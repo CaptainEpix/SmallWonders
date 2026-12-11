@@ -1,0 +1,21 @@
+{
+  "window": "Small Wonders Laboratory",
+  "pausedTick": 302,
+  "nonFatalWarnings": [
+    "D3D12 optional info-queue query unavailable",
+    "ICU data unavailable: basic text segmentation fallback"
+  ],
+  "runtimeErrors": [],
+  "nativeChecks": [
+    "pause",
+    "single step 301 to 302",
+    "sidebar scroll reaches export and tabs",
+    "diagnostic export",
+    "World inspector"
+  ],
+  "pid": 21356,
+  "elapsedSeconds": 223.8430137,
+  "responding": true,
+  "replayVerified": true,
+  "replayHash": "bc67f44ee426d4159f20308782c71a770e23504d88575420d1f17ffd09511204"
+}

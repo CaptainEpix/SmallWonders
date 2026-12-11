@@ -1,0 +1,7 @@
+{
+  "cpu": "11th Gen Intel(R) Core(TM) i9-11900K @ 3.50GHz",
+  "logicalProcessors": 16,
+  "os": "Microsoft Windows 10 Home",
+  "cores": 8,
+  "memoryGiB": 63.87
+}

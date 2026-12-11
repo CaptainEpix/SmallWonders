@@ -1,1 +1,1 @@
-{"name":"SmallWonders.Tests","references":["SmallWonders.Core"],"includePlatforms":["Editor"],"optionalUnityReferences":["TestAssemblies"]}
+{"name":"SmallWonders.Tests","references":["SmallWonders.Core","SmallWonders.Validation"],"includePlatforms":["Editor"],"optionalUnityReferences":["TestAssemblies"]}

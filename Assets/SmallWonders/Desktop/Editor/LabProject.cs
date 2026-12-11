@@ -22,7 +22,15 @@ namespace SmallWonders.Desktop.Editor
             EditorBuildSettings.scenes=new[]{new EditorBuildSettingsScene("Assets/SmallWonders/Scenes/Laboratory.unity",true)}; PlayerSettings.companyName="SpaceProgram";PlayerSettings.productName="Small Wonders Laboratory";PlayerSettings.runInBackground=true;
             AssetDatabase.SaveAssets();
         }
-        public static GameObject Primitive(string name,PrimitiveType type,Vector3 pos,Vector3 scale,Color color) { var g=GameObject.CreatePrimitive(type);g.name=name;g.transform.position=pos;g.transform.localScale=scale;var m=new Material(Shader.Find("Universal Render Pipeline/Lit"));m.color=color;g.GetComponent<Renderer>().sharedMaterial=m;return g; }
+        public static GameObject Primitive(string name,PrimitiveType type,Vector3 pos,Vector3 scale,Color color) { var g=GameObject.CreatePrimitive(type);g.name=name;g.transform.position=pos;g.transform.localScale=scale;Directory.CreateDirectory("Assets/SmallWonders/Desktop/Materials");string path="Assets/SmallWonders/Desktop/Materials/"+name+".mat";var m=AssetDatabase.LoadAssetAtPath<Material>(path);if(!m){m=new Material(Shader.Find("Universal Render Pipeline/Lit"));m.color=color;AssetDatabase.CreateAsset(m,path);}g.GetComponent<Renderer>().sharedMaterial=m;return g; }
+        [MenuItem("Small Wonders/Create B1 Laboratory")]
+        public static void CreateBehaviorLab()
+        {
+            Create();foreach(string name in new[]{"Pip","Tern","Moss","Wren"})Object.DestroyImmediate(GameObject.Find(name));var old=GameObject.Find("Laboratory").GetComponent<BootstrapLab>();Object.DestroyImmediate(old);GameObject.Find("Laboratory").AddComponent<DesktopLab>();
+            var c=Camera.main;c.rect=new Rect(.18f,.07f,.52f,.82f);c.transform.position=new Vector3(7.5f,18,-4);c.transform.LookAt(new Vector3(7.5f,0,5.5f));c.orthographicSize=8.8f;
+            for(int i=0;i<4;i++)Primitive("Rest space "+(i+1),PrimitiveType.Cube,new Vector3(4+i,.08f,1),new Vector3(.7f,.12f,.9f),new Color(.53f,.36f,.27f));
+            EditorSceneManager.SaveScene(EditorSceneManager.GetActiveScene());AssetDatabase.SaveAssets();
+        }
         public static void Build() { var r=BuildPipeline.BuildPlayer(EditorBuildSettings.scenes,"Builds/Desktop/SmallWonders.exe",BuildTarget.StandaloneWindows64,BuildOptions.Development); if(r.summary.result!=UnityEditor.Build.Reporting.BuildResult.Succeeded) throw new System.Exception("Desktop build failed: "+r.summary.result); }
     }
 }
