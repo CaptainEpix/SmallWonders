@@ -1,0 +1,1 @@
+{"name":"SmallWonders.Editor","references":["SmallWonders.Core","SmallWonders.Desktop","Unity.RenderPipelines.Universal.Runtime"],"includePlatforms":["Editor"]}

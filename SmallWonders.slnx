@@ -1,0 +1,8 @@
+﻿<Solution>
+  <Project Path="SmallWonders.Core.csproj" />
+  <Project Path="SmallWonders.Tests.csproj" />
+  <Project Path="SmallWonders.Editor.csproj" />
+  <Project Path="Assembly-CSharp.csproj" />
+  <Project Path="SmallWonders.Desktop.csproj" />
+  <Project Path="Assembly-CSharp-Editor.csproj" />
+</Solution>
