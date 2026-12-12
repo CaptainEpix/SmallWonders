@@ -1,0 +1,98 @@
+Mono path[0] = 'C:/GameDev/SpaceProjectPICO/SpaceProgram/SmallWonders/Builds/B12-Desktop/SmallWonders_Data/Managed'
+Mono config path = 'C:/GameDev/SpaceProjectPICO/SpaceProgram/SmallWonders/Builds/B12-Desktop/MonoBleedingEdge/etc'
+CodeReloadManager initialized
+Found 5 interfaces on host : 0) 192.168.1.154 1) 172.29.48.1 2) 169.254.236.251 3) 192.168.79.1 4) 169.254.217.141
+Player connection [56976]  Target information:
+
+Player connection [56976]  * "[IP] 192.168.1.154 [Port] 55000 [Flags] 2 [Guid] 2665138471 [EditorId] 162231975 [Version] 1048832 [Id] WindowsPlayer(2,Smugbles) [Debug] 0 [PackageName] WindowsPlayer [ProjectName] Small Wonders Laboratory" 
+
+Player connection [56976]  * "[IP] 172.29.48.1 [Port] 55000 [Flags] 2 [Guid] 2665138471 [EditorId] 162231975 [Version] 1048832 [Id] WindowsPlayer(2,Smugbles) [Debug] 0 [PackageName] WindowsPlayer [ProjectName] Small Wonders Laboratory" 
+
+Player connection [56976]  * "[IP] 169.254.236.251 [Port] 55000 [Flags] 2 [Guid] 2665138471 [EditorId] 162231975 [Version] 1048832 [Id] WindowsPlayer(2,Smugbles) [Debug] 0 [PackageName] WindowsPlayer [ProjectName] Small Wonders Laboratory" 
+
+Player connection [56976]  * "[IP] 192.168.79.1 [Port] 55000 [Flags] 2 [Guid] 2665138471 [EditorId] 162231975 [Version] 1048832 [Id] WindowsPlayer(2,Smugbles) [Debug] 0 [PackageName] WindowsPlayer [ProjectName] Small Wonders Laboratory" 
+
+Player connection [56976]  * "[IP] 169.254.217.141 [Port] 55000 [Flags] 2 [Guid] 2665138471 [EditorId] 162231975 [Version] 1048832 [Id] WindowsPlayer(2,Smugbles) [Debug] 0 [PackageName] WindowsPlayer [ProjectName] Small Wonders Laboratory" 
+
+Player connection [56976] Started UDP target info broadcast (1) on [225.0.0.222:54997].
+
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.6.12f1 (ab2f669eaf9f)
+[EntityIdStore] init: VM path (explicit commit), pageSize=4096, blockCount=262144, entitiesPerBlock=1024, blocksPerSlotPage=0, slots reserved=4294967296 bytes
+[Subsystems] Discovering subsystems at path C:/GameDev/SpaceProjectPICO/SpaceProgram/SmallWonders/Builds/B12-Desktop/SmallWonders_Data/UnitySubsystems
+[Subsystems] No descriptors matched for  examples in UnitySubsystems/PxrPlatform/UnitySubsystemsManifest.json.
+[Subsystems] 1 'inputs' descriptors matched in UnitySubsystems/PxrPlatform/UnitySubsystemsManifest.json
+[Subsystems] 1 'displays' descriptors matched in UnitySubsystems/PxrPlatform/UnitySubsystemsManifest.json
+[Subsystems] 1 'meshings' descriptors matched in UnitySubsystems/PxrPlatform/UnitySubsystemsManifest.json
+[D3D12 Device Filter] Vendor Name: NVIDIA
+[D3D12 Device Filter] Device Name: NVIDIA GeForce RTX 3080
+[D3D12 Device Filter] Driver Version: 32.0.16.2147
+[D3D12 Device Filter] Feature Level: 12.2
+[D3D12 Device Filter] Graphics Memory: 10053 MB
+[D3D12 Device Filter] Processor Count: 16
+[D3D12 Device Filter] Device Type: Discrete
+GfxDevice: creating device client; kGfxThreadingModeSplitJobs
+d3d12: failed to query info queue interface (0x80004002).
+Direct3D:
+    Version:         Direct3D 12 [level 12.2]
+    Renderer:        NVIDIA GeForce RTX 3080 (ID=0x2206)
+    Vendor:          NVIDIA
+    VRAM:            10053 MB
+    App VRAM Budget: 9285 MB
+    Driver:          32.0.16.2147
+Begin MonoManager ReloadAssembly
+- Finished resetting the current domain, in  0.013 seconds
+[Physics::Module] Selected backend (deferred post-plugins).
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+Using Windows.Gaming.Input
+UnloadTime: 3.717200 ms
+ICU Data not available: falling back to minimal text segmentation (basic line breaking rules only, emoji sequences may not render correctly). The data is automatically assigned to the PanelSettings in the editor if the advanced text option is enabled in the project settings. It will not be present on PanelSettings created at runtime, so make sure the build contains at least one PanelSettings asset to get full international text support.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at C:/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at C:/build/output/unity/unity/Runtime/Export/Logging/DebugLogHandler.cs:9)
+UnityEngine.Logger:Log (UnityEngine.LogType,object) (at C:/build/output/unity/unity/Runtime/Export/Logging/Logger.cs:60)
+UnityEngine.Debug:LogWarning (object) (at C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs:223)
+UnityEngine.UIElements.UITKTextHandle:GetICUAsset () (at C:/build/output/unity/unity/Modules/UIElements/Core/Text/ATGTextHandle.cs:435)
+UnityEngine.TextCore.Text.TextHandle:InitTextLib () (at C:/build/output/unity/unity/Modules/TextCoreTextEngine/Managed/TextHandle.cs:746)
+UnityEngine.UIElements.UITKTextHandle:EnsureIsReadyForJobs () (at C:/build/output/unity/unity/Modules/UIElements/Core/Text/ATGTextHandle.cs:202)
+UnityEngine.UIElements.ATGTextJobSystem:PrepareTextElementForJobsOnMainThread (UnityEngine.UIElements.TextElement) (at C:/build/output/unity/unity/Modules/UIElements/Core/Text/ATGTextJobSystem.cs:113)
+UnityEngine.UIElements.ATGTextJobSystem:PrepareShapingBeforeLayout (UnityEngine.UIElements.BaseVisualElementPanel) (at C:/build/output/unity/unity/Modules/UIElements/Core/Text/ATGTextJobSystem.cs:168)
+UnityEngine.UIElements.TextJobSystem:PrepareShapingBeforeLayout (UnityEngine.UIElements.BaseVisualElementPanel) (at C:/build/output/unity/unity/Modules/UIElements/Core/Text/TextJobSystem.cs:25)
+UnityEngine.UIElements.VisualTreeLayoutUpdater:Update () (at C:/build/output/unity/unity/Modules/UIElements/Core/VisualTreeLayoutUpdater.cs:245)
+UnityEngine.UIElements.VisualTreeUpdater:UpdateVisualTreePhase (UnityEngine.UIElements.VisualTreeUpdatePhase) (at C:/build/output/unity/unity/Modules/UIElements/Core/VisualTreeUpdater.cs:146)
+UnityEngine.UIElements.Panel:ValidateLayout () (at C:/build/output/unity/unity/Modules/UIElements/Core/Panel.cs:1668)
+UnityEngine.UIElements.BaseRuntimePanel:Update () (at C:/build/output/unity/unity/Modules/UIElements/Core/Panel.cs:2028)
+UnityEngine.UIElements.RuntimePanel:Update () (at C:/build/output/unity/unity/Modules/UIElements/Core/GameObjects/RuntimePanel.cs:343)
+UnityEngine.UIElements.UIElementsRuntimeUtility:UpdatePanels () (at C:/build/output/unity/unity/Modules/UIElements/Core/UIElementsRuntimeUtility.cs:356)
+UnityEngine.UIElements.UIElementsRuntimeUtilityNative:UpdatePanels () (at C:/build/output/unity/unity/Modules/UIElements/Core/Native/UIElementsUtility.bindings.cs:18)
+
+(Filename: C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs Line: 223)
+
+No ICU data provided. Falling back to minimal text segmentation (basic line breaking rules only, emoji sequences may not render correctly).
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at C:/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.TextCore.Text.TextLib:GetInstance (byte[])
+UnityEngine.TextCore.Text.TextLib:.ctor (byte[]) (at C:/build/output/unity/unity/Modules/TextCoreTextEngine/Managed/TextGenerator/TextLib.bindings.cs:23)
+UnityEngine.TextCore.Text.TextHandle:InitTextLib () (at C:/build/output/unity/unity/Modules/TextCoreTextEngine/Managed/TextHandle.cs:747)
+UnityEngine.UIElements.UITKTextHandle:EnsureIsReadyForJobs () (at C:/build/output/unity/unity/Modules/UIElements/Core/Text/ATGTextHandle.cs:202)
+UnityEngine.UIElements.ATGTextJobSystem:PrepareTextElementForJobsOnMainThread (UnityEngine.UIElements.TextElement) (at C:/build/output/unity/unity/Modules/UIElements/Core/Text/ATGTextJobSystem.cs:113)
+UnityEngine.UIElements.ATGTextJobSystem:PrepareShapingBeforeLayout (UnityEngine.UIElements.BaseVisualElementPanel) (at C:/build/output/unity/unity/Modules/UIElements/Core/Text/ATGTextJobSystem.cs:168)
+UnityEngine.UIElements.TextJobSystem:PrepareShapingBeforeLayout (UnityEngine.UIElements.BaseVisualElementPanel) (at C:/build/output/unity/unity/Modules/UIElements/Core/Text/TextJobSystem.cs:25)
+UnityEngine.UIElements.VisualTreeLayoutUpdater:Update () (at C:/build/output/unity/unity/Modules/UIElements/Core/VisualTreeLayoutUpdater.cs:245)
+UnityEngine.UIElements.VisualTreeUpdater:UpdateVisualTreePhase (UnityEngine.UIElements.VisualTreeUpdatePhase) (at C:/build/output/unity/unity/Modules/UIElements/Core/VisualTreeUpdater.cs:146)
+UnityEngine.UIElements.Panel:ValidateLayout () (at C:/build/output/unity/unity/Modules/UIElements/Core/Panel.cs:1668)
+UnityEngine.UIElements.BaseRuntimePanel:Update () (at C:/build/output/unity/unity/Modules/UIElements/Core/Panel.cs:2028)
+UnityEngine.UIElements.RuntimePanel:Update () (at C:/build/output/unity/unity/Modules/UIElements/Core/GameObjects/RuntimePanel.cs:343)
+UnityEngine.UIElements.UIElementsRuntimeUtility:UpdatePanels () (at C:/build/output/unity/unity/Modules/UIElements/Core/UIElementsRuntimeUtility.cs:356)
+UnityEngine.UIElements.UIElementsRuntimeUtilityNative:UpdatePanels () (at C:/build/output/unity/unity/Modules/UIElements/Core/Native/UIElementsUtility.bindings.cs:18)
+
+[C:/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs line 23]
+

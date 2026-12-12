@@ -1,0 +1,17 @@
+# B1.2 completed checkpoint
+
+Stop for owner review. Do not start B1.1, B2 or later phases without the next instruction.
+
+Project: `C:\GameDev\SpaceProjectPICO\SpaceProgram\SmallWonders`. B0/B1 were accepted; B1.2 introduces the existing B1 simulation into the native PICO XR emulator client. The authoritative core remains the accepted `b1.1` identifier, catalog hash `b5cac89138e0c9db386d9aff816cb5370f1a821a249d93386d9ced30f950dbaa`. Core, Desktop, Laboratory scene and Cup Toss source/configuration match their pre-B1.2 hashes.
+
+Verified: Android IL2CPP ARM64 APK builds, installs, runs with simulated bedroom passthrough, four autonomous inhabitants, fixed manually calibrated bed plane and 9.18 cm placeholders. Normal-speed logs reach 49,951 ticks with zero fallback. Both Android startup replay proofs pass. Actual Android tick 47,476 and actual Windows Mono tick 512 replay exactly in headless. Original EditMode 10/10, spatial mapping 3/3, original PlayMode 1/1 and headless B01–B07 pass. Native Windows run/pause/export were verified.
+
+Final APK: `Builds/PicoB12/SmallWonders-B12.apk`, SHA-256 `2b4a24fdc5720d45baf5b67014591204ee3e9891023441f7f4cfdadb0c45f01f`; identical installed `base.apk`. Windows: `Builds/B12-Desktop/SmallWonders.exe` plus adjacent data/DLLs. The original B1 `Builds/Desktop` executable remains preserved.
+
+The task-owned emulator `SpaceProgramCupToss_OS6` was stopped after evidence capture. Its app remains installed. `Open-SpatialSettlement.ps1` restarts/installs/launches it; `-SkipInstall` reuses the installed app. `Open-Laboratory.ps1` prefers the new Windows build; `-ReferenceB1` selects the older reference. The new Windows application was left paused at tick 512 (process 53992 at handoff); re-check its live process/window on continuation rather than reusing stale UI handles.
+
+Important: the embedded SpatialAdapter is ignored by Git. For a fresh checkout, restore it before opening Unity: run `python Tools/BootstrapPicoB12.py`, then `python Tools/ApplyB12DesktopCompatibility.py`, using the preserved sibling Cup Toss reference. The bootstrap is a first-time restore and refuses conflicting existing files/dependencies. Do not rerun it against an initialized working copy. Project `DesktopPluginPolicy.cs` excludes the Editor-dependent vendor preview DLL only from Win64 players. The local SDK scene validator is restricted to Android. Vendor DLL bytes and Cup Toss remain unchanged. Details/provenance are in the full report.
+
+There is no required B1.2 test left pending. Limitations: emulator native hand/passthrough diagnostics remain noisy; real headset/hand tracking and hardware FPS were not verified. The official performance advisory skips emulator sampling. Its CRLF template workaround copies the official runner locally without changing installed tooling. The generic camera gRPC helper is unavailable; native pan/pitch/reset controls were verified and three actual guest screenshots retained. Native PICO MCP tools are absent and Unity MCP remains pinned to Cup Toss; Small Wonders authoring used the official project-pinned Unity CLI/Pipeline. No global MCP/network/firewall settings changed.
+
+Read `Docs/B12-SPATIAL-SETTLEMENT.md`, `Evidence/B12/HANDOFF.json`, the preserved GDD/TDD and the historical feasibility report for context. Re-audit retained results with `python Tools/VerifyB12Preservation.py` then `python Tools/BuildB12Handoff.py`. These do not rerun simulation acceptance tests or relaunch the emulator.

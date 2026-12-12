@@ -1,0 +1,17 @@
+{
+  "tool_name": "camera.get",
+  "tool_status": "FAILED",
+  "summary": "connect ETIMEDOUT 127.0.0.1:21785",
+  "data": null,
+  "errors": [
+    {
+      "code": "COMMAND_FAILED",
+      "message": "connect ETIMEDOUT 127.0.0.1:21785"
+    }
+  ],
+  "resources": [],
+  "meta": {
+    "format": "json",
+    "truncated": false
+  }
+}

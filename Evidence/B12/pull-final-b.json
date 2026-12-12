@@ -1,0 +1,22 @@
+{
+  "tool_name": "files.pull",
+  "tool_status": "SUCCESS",
+  "summary": "files.pull completed.",
+  "data": {
+    "deviceId": "emulator-5554",
+    "path": "/sdcard/Android/data/com.spaceprogram.smallwonders/files/B12",
+    "remotePath": "/sdcard/Android/data/com.spaceprogram.smallwonders/files/B12",
+    "localPath": "C:\\GameDev\\SpaceProjectPICO\\SpaceProgram\\SmallWonders\\Evidence\\B12\\Android-final-observation-b",
+    "targetPath": "C:\\GameDev\\SpaceProjectPICO\\SpaceProgram\\SmallWonders\\Evidence\\B12\\Android-final-observation-b",
+    "transferred": true
+  },
+  "errors": [],
+  "resources": [],
+  "meta": {
+    "format": "json",
+    "truncated": false,
+    "budget": {
+      "elapsedMs": 296
+    }
+  }
+}

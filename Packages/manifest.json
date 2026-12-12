@@ -42,6 +42,14 @@
     "com.unity.modules.video": "1.0.0",
     "com.unity.modules.wind": "1.0.0",
     "com.unity.modules.xr": "1.0.0",
-    "com.unity.pipeline": "1.1.0"
+    "com.unity.pipeline": "1.1.0",
+    "com.bytedance.pico.xr": "https://github.com/Pico-Developer/PICO-Unity-SDK.git?path=/XR#a4010e79840d27b66e1dc564784217f7a1ea6654",
+    "com.bytedance.pico.spatialadapter": "https://github.com/Pico-Developer/PICO-Unity-SDK.git?path=/SpatialAdapter#a4010e79840d27b66e1dc564784217f7a1ea6654",
+    "com.bytedance.pico.mcp-extensions": "https://github.com/Pico-Developer/Unity-MCP-Extensions.git#7c473b1f66052d17d3c0aaf11553de6189e953dd",
+    "com.plattar.unitygltf": "https://github.com/Pico-Developer/gltf-exporter.git?path=package/com.plattar.unitygltf#513adabe051d098b5d25b99e840fe9684e135e5e",
+    "com.unity.ai.assistant": "2.21.0-pre.2",
+    "com.unity.xr.management": "4.6.1",
+    "com.unity.xr.interaction.toolkit": "3.6.1",
+    "com.unity.xr.hands": "1.7.3"
   }
 }

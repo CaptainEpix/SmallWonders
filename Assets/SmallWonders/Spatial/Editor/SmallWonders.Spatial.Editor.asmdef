@@ -1,0 +1,1 @@
+{"name":"SmallWonders.Spatial.Editor","includePlatforms":["Editor"],"references":["SmallWonders.Spatial","SmallWonders.Core","ByteDance.PICO.XR","Unity.XR.Management","Unity.XR.Management.Editor","Unity.XR.CoreUtils","Unity.InputSystem","Unity.RenderPipelines.Universal.Runtime"]}

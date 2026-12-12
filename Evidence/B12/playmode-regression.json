@@ -1,0 +1,1 @@
+{"status":"completed","duration":1.23,"summary":{"total":1,"passed":1,"failed":0,"skipped":0,"inconclusive":0},"results":[{"fullName":"SmallWonders.Tests.LaboratoryTests.LaboratoryAdapterControlsAndLayout","status":"Passed","duration":1.1462521,"message":null,"stackTrace":null}],"id":"6bd1ee4398c54780be20f900e028cd91"}

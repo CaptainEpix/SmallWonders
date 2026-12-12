@@ -1,0 +1,169 @@
+{
+  "milestone": "B1.2",
+  "boundary": "Stop for owner review; B1.1 and B2 deferred",
+  "builds": {
+    "android": {
+      "path": "Builds/PicoB12/SmallWonders-B12.apk",
+      "bytes": 76745973,
+      "sha256": "2b4a24fdc5720d45baf5b67014591204ee3e9891023441f7f4cfdadb0c45f01f",
+      "build": {
+        "editor": "6000.6.12f1",
+        "target": "Android",
+        "scene": "Assets/SmallWonders/Scenes/PicoSettlement.unity",
+        "path": "C:\\GameDev\\SpaceProjectPICO\\SpaceProgram\\SmallWonders\\Builds\\PicoB12\\SmallWonders-B12.apk",
+        "result": "Succeeded",
+        "errors": 0,
+        "warnings": 15,
+        "bytes": 912364826,
+        "seconds": 88.2867254
+      }
+    },
+    "desktop": {
+      "path": "Builds/B12-Desktop/SmallWonders.exe",
+      "bytes": 667136,
+      "sha256": "3a9073f129fe258ba3b631b86ffae05a5fdac95dbdfc90289107fd89284b0af2",
+      "build": {
+        "editor": "6000.6.12f1",
+        "target": "StandaloneWindows64",
+        "scene": "Assets/SmallWonders/Scenes/Laboratory.unity",
+        "path": "C:\\GameDev\\SpaceProjectPICO\\SpaceProgram\\SmallWonders\\Builds\\B12-Desktop\\SmallWonders.exe",
+        "result": "Succeeded",
+        "errors": 0,
+        "warnings": 11,
+        "bytes": 317342823,
+        "seconds": 117.15756959999999
+      }
+    }
+  },
+  "unityTests": {
+    "originalEditMode": {
+      "total": 10,
+      "passed": 10,
+      "failed": 0,
+      "skipped": 0,
+      "inconclusive": 0
+    },
+    "spatialMapping": {
+      "total": 3,
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "inconclusive": 0
+    },
+    "originalPlayMode": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "inconclusive": 0
+    }
+  },
+  "androidStartupReplays": [
+    {
+      "platform": "Android",
+      "core": "b1.1",
+      "definitions": "b5cac89138e0c9db386d9aff816cb5370f1a821a249d93386d9ced30f950dbaa",
+      "expected": "423a162fc67cfe4e505506afba5f1dd289bc46aa44c7569ec249dada3ebab296",
+      "actual": "423a162fc67cfe4e505506afba5f1dd289bc46aa44c7569ec249dada3ebab296",
+      "il2cpp": true,
+      "passed": true,
+      "ticks": 1200,
+      "seconds": 0.2227084
+    },
+    {
+      "platform": "Android",
+      "core": "b1.1",
+      "definitions": "b5cac89138e0c9db386d9aff816cb5370f1a821a249d93386d9ced30f950dbaa",
+      "expected": "3ed7531493b687e750a9e83caa3583c27e0bcc11aff806dabe1f00b10a95e3f5",
+      "actual": "3ed7531493b687e750a9e83caa3583c27e0bcc11aff806dabe1f00b10a95e3f5",
+      "il2cpp": true,
+      "passed": true,
+      "ticks": 6000,
+      "seconds": 0.6253831999999999
+    }
+  ],
+  "headlessAgreementWithAndroidLive": {
+    "CoreVersion": "b1.1",
+    "Definitions": "b5cac89138e0c9db386d9aff816cb5370f1a821a249d93386d9ced30f950dbaa",
+    "Seed": 42,
+    "Ticks": 47476,
+    "Commands": [],
+    "ExpectedHash": "aa79372a6c806d27b755245355017e0f632312f1d314fc46d16ec05e7e90656b"
+  },
+  "headlessAgreementWithDesktopMono": {
+    "CoreVersion": "b1.1",
+    "Definitions": "b5cac89138e0c9db386d9aff816cb5370f1a821a249d93386d9ced30f950dbaa",
+    "ExpectedHash": "15d68a61d68759c9e02fe7b66936384ae61199a3cfa954ea972eeebd7cb0b276",
+    "Seed": 42,
+    "Ticks": 512,
+    "Commands": []
+  },
+  "normalSpeedObservation": {
+    "from": 22797,
+    "to": 47476,
+    "population": 4,
+    "fallbacks": 0,
+    "project": 3,
+    "completed": [
+      "Pip|Eat=9,Expedition=14,Experiment=2,Explore=267,Gather=1,Idle=103,Inspect=131,Maintain=1,Observe=65,Play=212,Refuge=1,Rest=5",
+      "Tern|Eat=11,Experiment=1,Explore=182,Gather=3,Idle=1198,Inspect=143,Maintain=3,Play=99,Refuge=2,Rest=8",
+      "Moss|Chat=49,Deliver=1,Eat=11,Experiment=4,Explore=170,Gather=8,Idle=905,Inspect=125,Maintain=3,Play=141,Refuge=2,Rest=5",
+      "Wren|Assemble=1,Chat=5,Eat=10,Expedition=1,Experiment=1,Explore=197,Gather=6,Idle=278,Inspect=96,Observe=108,Play=316,Refuge=2,Rest=5"
+    ]
+  },
+  "screenshots": [
+    {
+      "path": "settlement-final-default-front.png",
+      "width": 2160,
+      "height": 2158,
+      "sha256": "94328f1468601c2bb52285f0f502d82981a5c3c77e11376efee5e9c36299d8c9",
+      "nearbyRuntimeTick": 46452,
+      "eyePosition": {
+        "x": 0.0,
+        "y": 1.649999976158142,
+        "z": 0.0
+      },
+      "eyeEuler": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      }
+    },
+    {
+      "path": "settlement-final-close-front.png",
+      "width": 2160,
+      "height": 2158,
+      "sha256": "9c6073fd219edbee86fd916da793c8071017597bf7e90840cf6128f932afda80",
+      "nearbyRuntimeTick": 23460,
+      "eyePosition": {
+        "x": 0.0,
+        "y": 1.649999976158142,
+        "z": 0.5999999642372131
+      },
+      "eyeEuler": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      }
+    },
+    {
+      "path": "settlement-final-down.png",
+      "width": 2160,
+      "height": 2158,
+      "sha256": "fc8b17e8a5b67e1f8418d9b518cf890bd39e163e656dc8769d08d0c46d5159f1",
+      "nearbyRuntimeTick": 45380,
+      "eyePosition": {
+        "x": 0.0,
+        "y": 1.649999976158142,
+        "z": 0.5999999642372131
+      },
+      "eyeEuler": {
+        "x": 15.000001907348633,
+        "y": 0.0,
+        "z": 0.0
+      }
+    }
+  ],
+  "preservationPassed": true,
+  "performanceAdvisory": "SKIPPED"
+}

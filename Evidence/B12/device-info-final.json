@@ -1,0 +1,24 @@
+{
+  "tool_name": "device.info",
+  "tool_status": "SUCCESS",
+  "summary": "device.info completed.",
+  "data": {
+    "id": "emulator-5554",
+    "state": "device",
+    "model": "swan_oversea_x86_64",
+    "device": "pico_spaceos_oversea_emulator_x86_64",
+    "product": "swan_oversea",
+    "androidVersion": "16",
+    "sdk": "36",
+    "abi": "x86_64"
+  },
+  "errors": [],
+  "resources": [],
+  "meta": {
+    "format": "json",
+    "truncated": false,
+    "budget": {
+      "elapsedMs": 1762
+    }
+  }
+}

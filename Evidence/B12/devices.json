@@ -1,0 +1,25 @@
+{
+  "tool_name": "device.list",
+  "tool_status": "SUCCESS",
+  "summary": "device.list completed.",
+  "data": {
+    "devices": [
+      {
+        "id": "emulator-5554",
+        "state": "device",
+        "details": {},
+        "name": "unknown",
+        "type": "unknown"
+      }
+    ]
+  },
+  "errors": [],
+  "resources": [],
+  "meta": {
+    "format": "json",
+    "truncated": false,
+    "budget": {
+      "elapsedMs": 7600
+    }
+  }
+}

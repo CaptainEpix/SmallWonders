@@ -1,0 +1,17 @@
+{
+  "tool_name": "app.launch",
+  "tool_status": "FAILED",
+  "summary": "Launch timed out for com.spaceprogram.smallwonders after 120000 ms: could not confirm a running process. Last package PID: not observed; Activity: no resumed target with an attached process. Start output: Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.spaceprogram.smallwonders/com.unity3d.player.UnityPlayerActivity }",
+  "data": null,
+  "errors": [
+    {
+      "code": "APP_LAUNCH_TIMEOUT",
+      "message": "Launch timed out for com.spaceprogram.smallwonders after 120000 ms: could not confirm a running process. Last package PID: not observed; Activity: no resumed target with an attached process. Start output: Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=com.spaceprogram.smallwonders/com.unity3d.player.UnityPlayerActivity }"
+    }
+  ],
+  "resources": [],
+  "meta": {
+    "format": "json",
+    "truncated": false
+  }
+}

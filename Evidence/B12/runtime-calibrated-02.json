@@ -1,0 +1,27 @@
+{
+    "tick": 397,
+    "hash": "7bbf005352ee4c618df177eea4968049416eb81f0063da948d11872f19655649",
+    "core": "b1.1",
+    "definitions": "b5cac89138e0c9db386d9aff816cb5370f1a821a249d93386d9ced30f950dbaa",
+    "anchor": "{\"x\":0.0,\"y\":0.8500000238418579,\"z\":2.5999999046325684,\"yaw\":0.0,\"metresPerCell\":0.08500000089406967,\"activitySpeed\":1,\"labels\":true,\"frame\":true}",
+    "population": 4,
+    "food": 22,
+    "consumed": 2,
+    "carried": 0,
+    "project": 3,
+    "fallBacks": 0,
+    "agents": [
+        "Pip|159|Expedition|Perform|offstage=True",
+        "Tern|120|Idle|Perform|offstage=False",
+        "Moss|117|Play|Perform|offstage=False",
+        "Wren|10|Experiment|Navigate|offstage=False"
+    ],
+    "completed": [
+        "Pip|Explore=1,Observe=1",
+        "Tern|Eat=1,Experiment=1,Explore=1,Idle=1,Inspect=2,Play=1",
+        "Moss|Chat=1,Deliver=1,Eat=1,Experiment=1,Idle=2,Inspect=1",
+        "Wren|Assemble=1,Explore=1,Idle=1,Inspect=1,Observe=1,Play=2"
+    ],
+    "xrRunning": true,
+    "xrDisplays": 1
+}

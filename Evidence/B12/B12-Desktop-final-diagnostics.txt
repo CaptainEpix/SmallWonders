@@ -1,0 +1,26 @@
+			LogAssemblyErrors (3ms)
+UnityEngine.Debug:LogWarningFormat (string,object[])
+UnityEditor.Scripting.ScriptCompilation.EditorCompilationInterface:EmitExceptionAsError<UnityEditor.Scripting.ScriptCompilation.EditorCompilation/CompileStatus> (System.Func`1<UnityEditor.Scripting.ScriptCompilation.EditorCompilation/CompileStatus>,UnityEditor.Scripting.ScriptCompilation.EditorCompilation/CompileStatus)
+[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
+[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
+[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)
+			LogAssemblyErrors (6ms)
+UnityEngine.Debug:LogWarning (object)
+UnityEngine.Debug:LogWarningFormat (string,object[])
+UnityEditor.Scripting.ScriptCompilation.EditorCompilationInterface:EmitExceptionAsError<UnityEditor.Scripting.ScriptCompilation.EditorCompilation/CompileStatus> (System.Func`1<UnityEditor.Scripting.ScriptCompilation.EditorCompilation/CompileStatus>,UnityEditor.Scripting.ScriptCompilation.EditorCompilation/CompileStatus)
+Compiling shader "Hidden/Core/FallbackError"
+Serialized binary data for shader Hidden/Core/FallbackError in 0.00s
+Compiling shader "Hidden/Universal Render Pipeline/FallbackError"
+Serialized binary data for shader Hidden/Universal Render Pipeline/FallbackError in 0.00s
+Shader warning in 'o_com_shader_code': floating point division by zero at 4U/Shader/o_com_shader_code.shader(72) (on dx11)
+Shader warning in 'o_com_shader_code': floating point division by zero at 4U/Shader/o_com_shader_code.shader(72) (on dx12)
+Shader warning in 'PICO/EnvironmentDepth/Preprocessing': 'i': loop control variable conflicts with a previous declaration in the outer scope; most recent declaration will be used at Packages/com.bytedance.pico.xr/Resources/Shader/DepthPreprocessing.shader(108) (on dx11)
+Shader warning in 'PICO/EnvironmentDepth/BIRP/OcclusionUnlit': Output value 'vert' is not completely initialized at Packages/com.bytedance.pico.xr/Resources/Shader/OcclusionUnlit.shader(48) (on dx11)
+Shader warning in 'HPE/Outline': Output value 'outlineVertex' is not completely initialized at Packages/com.bytedance.pico.xr/Resources/Hand/HandPose/Shaders/HPE_hand_outline.shader(91) (on dx11)
+Shader warning in 'HPE/Outline': Output value 'outlineVertex' is not completely initialized at Packages/com.bytedance.pico.xr/Resources/Hand/HandPose/Shaders/HPE_hand_outline.shader(175) (on dx11)
+ 5.5 kb	 0.0% Packages/com.bytedance.pico.xr/Debugger/Prefabs/Log/ListItemWarning Variant.prefab
+ 5.5 kb	 0.0% Packages/com.bytedance.pico.xr/Debugger/Prefabs/Log/ListItemError Variant.prefab
+ 5.1 kb	 0.0% Packages/com.unity.render-pipelines.universal/Shaders/Utils/FallbackError.shader
+ 0.1 kb	 0.0% Packages/com.unity.render-pipelines.universal/Runtime/Decal/DecalDrawErrorRenderPass.cs
+Build Finished, Result: Success.
+UnityEngine.Debug:LogWarning (object)

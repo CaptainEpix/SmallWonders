@@ -4,6 +4,7 @@
 /[Ll]ogs/
 /[Uu]ser[Ss]ettings/
 /Builds/
+/build/
 /Evidence/Raw/
 **/bin/
 **/obj/
@@ -12,3 +13,4 @@
 /.vs/
 /*.csproj
 /*.slnx
+/Packages/com.bytedance.pico.spatialadapter/

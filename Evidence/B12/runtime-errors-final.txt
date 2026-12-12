@@ -1,0 +1,100 @@
+12-11 19:12:30.761 17394 17455 E APxrRuntime: PassthroughFB: Passthrough effect data is NULL!
+12-11 19:12:30.765 17394 17413 E TrackingServiceApi: TrackingService_getSpecificHandPoseFromHT is NULL!
+12-11 19:12:30.766 17394 17413 E TrackingServiceApi: TrackingService_getSpecificHandPoseFromCtrl is NULL!
+12-11 19:12:30.774 17394 17455 E APxrRuntime: PassthroughFB: Passthrough effect data is NULL!
+12-11 19:12:30.785 17394 17413 E TrackingServiceApi: TrackingService_getSpecificHandPoseFromHT is NULL!
+12-11 19:12:30.785 17394 17413 E TrackingServiceApi: TrackingService_getSpecificHandPoseFromCtrl is NULL!
+12-11 19:12:30.793 17394 17455 E APxrRuntime: PassthroughFB: Passthrough effect data is NULL!
+12-11 19:12:30.798 17394 17413 E TrackingServiceApi: TrackingService_getSpecificHandPoseFromHT is NULL!
+12-11 19:12:30.799 17394 17413 E TrackingServiceApi: TrackingService_getSpecificHandPoseFromCtrl is NULL!
+12-11 19:12:30.820 17394 17455 E APxrRuntime: PassthroughFB: Passthrough effect data is NULL!
+12-11 19:12:30.825 17394 17413 E TrackingServiceApi: TrackingService_getSpecificHandPoseFromHT is NULL!
+12-11 19:12:30.825 17394 17413 E TrackingServiceApi: TrackingService_getSpecificHandPoseFromCtrl is NULL!
+12-11 19:12:30.837 17394 17455 E APxrRuntime: PassthroughFB: Passthrough effect data is NULL!
+12-11 19:12:30.847 17394 17413 E TrackingServiceApi: TrackingService_getSpecificHandPoseFromHT is NULL!
+12-11 19:12:30.847 17394 17413 E TrackingServiceApi: TrackingService_getSpecificHandPoseFromCtrl is NULL!
+12-11 19:12:30.864 17394 17455 E APxrRuntime: PassthroughFB: Passthrough effect data is NULL!
+12-11 19:12:30.866 17394 17413 E TrackingServiceApi: TrackingService_getSpecificHandPoseFromHT is NULL!
+12-11 19:12:30.866 17394 17413 E TrackingServiceApi: TrackingService_getSpecificHandPoseFromCtrl is NULL!
+12-11 19:12:30.891 17394 17455 E APxrRuntime: PassthroughFB: Passthrough effect data is NULL!
+12-11 19:12:30.897 17394 17413 E TrackingServiceApi: TrackingService_getSpecificHandPoseFromHT is NULL!
+12-11 19:12:30.897 17394 17413 E TrackingServiceApi: TrackingService_getSpecificHandPoseFromCtrl is NULL!
+12-11 19:12:30.923 17394 17455 E APxrRuntime: PassthroughFB: Passthrough effect data is NULL!
+12-11 19:12:30.931 17394 17413 E TrackingServiceApi: TrackingService_getSpecificHandPoseFromHT is NULL!
+12-11 19:12:30.931 17394 17413 E TrackingServiceApi: TrackingService_getSpecificHandPoseFromCtrl is NULL!
+12-11 19:12:30.945 17394 17455 E APxrRuntime: PassthroughFB: Passthrough effect data is NULL!
+12-11 19:12:30.955 17394 17413 E TrackingServiceApi: TrackingService_getSpecificHandPoseFromHT is NULL!
+12-11 19:12:30.955 17394 17413 E TrackingServiceApi: TrackingService_getSpecificHandPoseFromCtrl is NULL!
+12-11 19:12:30.965 17394 17455 E APxrRuntime: PassthroughFB: Passthrough effect data is NULL!
+12-11 19:12:30.973 17394 17413 E TrackingServiceApi: TrackingService_getSpecificHandPoseFromHT is NULL!
+12-11 19:12:30.973 17394 17413 E TrackingServiceApi: TrackingService_getSpecificHandPoseFromCtrl is NULL!
+12-11 19:12:30.995 17394 17455 E APxrRuntime: PassthroughFB: Passthrough effect data is NULL!
+12-11 19:12:31.000 17394 17413 E TrackingServiceApi: TrackingService_getSpecificHandPoseFromHT is NULL!
+12-11 19:12:31.000 17394 17413 E TrackingServiceApi: TrackingService_getSpecificHandPoseFromCtrl is NULL!
+12-11 19:12:31.013 17394 17455 E APxrRuntime: PassthroughFB: Passthrough effect data is NULL!
+12-11 19:12:31.020 17394 17413 E TrackingServiceApi: TrackingService_getSpecificHandPoseFromHT is NULL!
+12-11 19:12:31.020 17394 17413 E TrackingServiceApi: TrackingService_getSpecificHandPoseFromCtrl is NULL!
+12-11 19:12:31.033 17394 17455 E APxrRuntime: PassthroughFB: Passthrough effect data is NULL!
+12-11 19:12:31.058 17394 17413 E TrackingServiceApi: TrackingService_getSpecificHandPoseFromHT is NULL!
+12-11 19:12:31.058 17394 17413 E TrackingServiceApi: TrackingService_getSpecificHandPoseFromCtrl is NULL!
+12-11 19:12:31.073 17394 17455 E APxrRuntime: PassthroughFB: Passthrough effect data is NULL!
+12-11 19:12:31.089 17394 17413 E TrackingServiceApi: TrackingService_getSpecificHandPoseFromHT is NULL!
+12-11 19:12:31.089 17394 17413 E TrackingServiceApi: TrackingService_getSpecificHandPoseFromCtrl is NULL!
+12-11 19:12:31.102 17394 17455 E APxrRuntime: PassthroughFB: Passthrough effect data is NULL!
+12-11 19:12:31.123 17394 17413 E TrackingServiceApi: TrackingService_getSpecificHandPoseFromHT is NULL!
+12-11 19:12:31.123 17394 17413 E TrackingServiceApi: TrackingService_getSpecificHandPoseFromCtrl is NULL!
+12-11 19:12:31.132 17394 17455 E APxrRuntime: PassthroughFB: Passthrough effect data is NULL!
+12-11 19:12:31.138 17394 17413 E TrackingServiceApi: TrackingService_getSpecificHandPoseFromHT is NULL!
+12-11 19:12:31.139 17394 17413 E TrackingServiceApi: TrackingService_getSpecificHandPoseFromCtrl is NULL!
+12-11 19:12:31.160 17394 17455 E APxrRuntime: PassthroughFB: Passthrough effect data is NULL!
+12-11 19:12:31.167 17394 17413 E TrackingServiceApi: TrackingService_getSpecificHandPoseFromHT is NULL!
+12-11 19:12:31.167 17394 17413 E TrackingServiceApi: TrackingService_getSpecificHandPoseFromCtrl is NULL!
+12-11 19:12:31.186 17394 17455 E APxrRuntime: PassthroughFB: Passthrough effect data is NULL!
+12-11 19:12:31.194 17394 17413 E TrackingServiceApi: TrackingService_getSpecificHandPoseFromHT is NULL!
+12-11 19:12:31.194 17394 17413 E TrackingServiceApi: TrackingService_getSpecificHandPoseFromCtrl is NULL!
+12-11 19:12:31.226 17394 17455 E APxrRuntime: PassthroughFB: Passthrough effect data is NULL!
+12-11 19:12:31.240 17394 17413 E TrackingServiceApi: TrackingService_getSpecificHandPoseFromHT is NULL!
+12-11 19:12:31.240 17394 17413 E TrackingServiceApi: TrackingService_getSpecificHandPoseFromCtrl is NULL!
+12-11 19:12:31.285 17394 17455 E APxrRuntime: PassthroughFB: Passthrough effect data is NULL!
+12-11 19:12:31.290 17394 17413 E TrackingServiceApi: TrackingService_getSpecificHandPoseFromHT is NULL!
+12-11 19:12:31.290 17394 17413 E TrackingServiceApi: TrackingService_getSpecificHandPoseFromCtrl is NULL!
+12-11 19:12:31.321 17394 17455 E APxrRuntime: PassthroughFB: Passthrough effect data is NULL!
+12-11 19:12:31.373 17394 17413 E TrackingServiceApi: TrackingService_getSpecificHandPoseFromHT is NULL!
+12-11 19:12:31.373 17394 17413 E TrackingServiceApi: TrackingService_getSpecificHandPoseFromCtrl is NULL!
+12-11 19:12:31.439 17394 17455 E APxrRuntime: PassthroughFB: Passthrough effect data is NULL!
+12-11 19:12:31.467 17394 17413 E TrackingServiceApi: TrackingService_getSpecificHandPoseFromHT is NULL!
+12-11 19:12:31.467 17394 17413 E TrackingServiceApi: TrackingService_getSpecificHandPoseFromCtrl is NULL!
+12-11 19:12:31.495 17394 17455 E APxrRuntime: PassthroughFB: Passthrough effect data is NULL!
+12-11 19:12:31.532 17394 17413 E TrackingServiceApi: TrackingService_getSpecificHandPoseFromHT is NULL!
+12-11 19:12:31.532 17394 17413 E TrackingServiceApi: TrackingService_getSpecificHandPoseFromCtrl is NULL!
+12-11 19:12:31.546 17394 17455 E APxrRuntime: PassthroughFB: Passthrough effect data is NULL!
+12-11 19:12:31.606 17394 17413 E TrackingServiceApi: TrackingService_getSpecificHandPoseFromHT is NULL!
+12-11 19:12:31.606 17394 17413 E TrackingServiceApi: TrackingService_getSpecificHandPoseFromCtrl is NULL!
+12-11 19:12:31.629 17394 17455 E APxrRuntime: PassthroughFB: Passthrough effect data is NULL!
+12-11 19:12:31.658 17394 17413 E TrackingServiceApi: TrackingService_getSpecificHandPoseFromHT is NULL!
+12-11 19:12:31.658 17394 17413 E TrackingServiceApi: TrackingService_getSpecificHandPoseFromCtrl is NULL!
+12-11 19:12:31.668 17394 17455 E APxrRuntime: PassthroughFB: Passthrough effect data is NULL!
+12-11 19:12:31.684 17394 17413 E TrackingServiceApi: TrackingService_getSpecificHandPoseFromHT is NULL!
+12-11 19:12:31.684 17394 17413 E TrackingServiceApi: TrackingService_getSpecificHandPoseFromCtrl is NULL!
+12-11 19:12:31.695 17394 17455 E APxrRuntime: PassthroughFB: Passthrough effect data is NULL!
+12-11 19:12:31.712 17394 17413 E TrackingServiceApi: TrackingService_getSpecificHandPoseFromHT is NULL!
+12-11 19:12:31.712 17394 17413 E TrackingServiceApi: TrackingService_getSpecificHandPoseFromCtrl is NULL!
+12-11 19:12:31.721 17394 17455 E APxrRuntime: PassthroughFB: Passthrough effect data is NULL!
+12-11 19:12:31.754 17394 17413 E TrackingServiceApi: TrackingService_getSpecificHandPoseFromHT is NULL!
+12-11 19:12:31.754 17394 17413 E TrackingServiceApi: TrackingService_getSpecificHandPoseFromCtrl is NULL!
+12-11 19:12:31.778 17394 17455 E APxrRuntime: PassthroughFB: Passthrough effect data is NULL!
+12-11 19:12:31.806 17394 17413 E TrackingServiceApi: TrackingService_getSpecificHandPoseFromHT is NULL!
+12-11 19:12:31.806 17394 17413 E TrackingServiceApi: TrackingService_getSpecificHandPoseFromCtrl is NULL!
+12-11 19:12:31.831 17394 17455 E APxrRuntime: PassthroughFB: Passthrough effect data is NULL!
+12-11 19:12:31.858 17394 17413 E TrackingServiceApi: TrackingService_getSpecificHandPoseFromHT is NULL!
+12-11 19:12:31.858 17394 17413 E TrackingServiceApi: TrackingService_getSpecificHandPoseFromCtrl is NULL!
+12-11 19:12:31.873 17394 17455 E APxrRuntime: PassthroughFB: Passthrough effect data is NULL!
+12-11 19:12:31.891 17394 17413 E TrackingServiceApi: TrackingService_getSpecificHandPoseFromHT is NULL!
+12-11 19:12:31.891 17394 17413 E TrackingServiceApi: TrackingService_getSpecificHandPoseFromCtrl is NULL!
+12-11 19:12:31.931 17394 17455 E APxrRuntime: PassthroughFB: Passthrough effect data is NULL!
+12-11 19:12:31.949 17394 17413 E TrackingServiceApi: TrackingService_getSpecificHandPoseFromHT is NULL!
+12-11 19:12:31.949 17394 17413 E TrackingServiceApi: TrackingService_getSpecificHandPoseFromCtrl is NULL!
+12-11 19:12:31.987 17394 17455 E APxrRuntime: PassthroughFB: Passthrough effect data is NULL!
+12-11 19:12:32.026 17394 17413 E TrackingServiceApi: TrackingService_getSpecificHandPoseFromHT is NULL!
+12-11 19:12:32.026 17394 17413 E TrackingServiceApi: TrackingService_getSpecificHandPoseFromCtrl is NULL!
+12-11 19:12:32.047 17394 17455 E APxrRuntime: PassthroughFB: Passthrough effect data is NULL!

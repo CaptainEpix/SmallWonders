@@ -1,0 +1,26 @@
+{
+  "tool_name": "app.info",
+  "tool_status": "SUCCESS",
+  "summary": "app.info completed.",
+  "data": {
+    "deviceId": "emulator-5554",
+    "packageName": "com.spaceprogram.smallwonders",
+    "running": true,
+    "pid": 17394,
+    "versionName": "0.1.2",
+    "versionCode": "12",
+    "userId": "10090",
+    "apkPaths": [
+      "/data/app/~~KbQBv2nXaMmGxZwGXl6qyg==/com.spaceprogram.smallwonders-BbCnNqXfj5VXTtcU9sFacw==/base.apk"
+    ]
+  },
+  "errors": [],
+  "resources": [],
+  "meta": {
+    "format": "json",
+    "truncated": false,
+    "budget": {
+      "elapsedMs": 942
+    }
+  }
+}

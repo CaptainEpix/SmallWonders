@@ -1,0 +1,8 @@
+{
+  "repair": "Android-only scene validation; exclude Editor-dependent preview DLL from Win64 using project importer policy",
+  "source": "C:\\GameDev\\SpaceProjectPICO\\SpaceProgram\\CupToss\\Packages\\com.bytedance.pico.spatialadapter\\Scripts\\Editor\\SceneValidator.cs",
+  "target": "C:\\GameDev\\SpaceProjectPICO\\SpaceProgram\\SmallWonders\\Packages\\com.bytedance.pico.spatialadapter\\Scripts\\Editor\\SceneValidator.cs",
+  "referenceValidatorSha256": "4a43f96de96beb213f21052af816a70fcfd6baf7b3559fa3feb62c6a33c1b996",
+  "repairedValidatorSha256": "cdc35cd5c63ef57d8173fe91bbcc76157465c34c1dd97792aa82a045db0097a3",
+  "previewDllUnchanged": true
+}

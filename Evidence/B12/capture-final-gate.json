@@ -1,0 +1,84 @@
+{
+  "tool_name": "emulator.status",
+  "tool_status": "SUCCESS",
+  "summary": "Collected emulator runtime status.",
+  "data": {
+    "processRunning": true,
+    "adbOnline": true,
+    "adbDeviceId": "emulator-5554",
+    "state": {
+      "pid": 43028,
+      "avd": "SpaceProgramCupToss_OS6",
+      "testServerPort": 20178,
+      "executablePath": "C:\\GameDev\\SpaceProjectPICO\\SpaceProgram\\tools\\pico\\6.3\\emulator\\emulator.exe",
+      "alreadyRunning": false,
+      "lifecycleBackend": "primer",
+      "args": [
+        "-avd",
+        "SpaceProgramCupToss_OS6"
+      ],
+      "startedAt": "2026-12-11T22:05:11.448Z",
+      "logFile": "C:\\Users\\capta\\.pico\\logs\\emulator-SpaceProgramCupToss_OS6-1797026706128.log",
+      "avdRoot": "C:\\Users\\capta\\.pico\\avd",
+      "launchCwd": "C:\\GameDev\\SpaceProjectPICO\\SpaceProgram\\tools\\pico\\6.3\\emulator",
+      "sdkRoot": "C:\\GameDev\\SpaceProjectPICO\\SpaceProgram\\tools\\pico\\6.3\\emulator",
+      "source": "standard",
+      "createdNewAvd": false,
+      "actualSysdir": "C:\\GameDev\\SpaceProjectPICO\\SpaceProgram\\tools\\pico\\6.3\\emulator\\system-images\\system-images",
+      "bundleVersion": "6.3.0",
+      "bootCompleted": true,
+      "startupStatus": "ready",
+      "adbDeviceId": "emulator-5554",
+      "startupMessage": "Emulator SpaceProgramCupToss_OS6 has finished booting.",
+      "startupWarnings": [],
+      "processRunning": true,
+      "adbStatus": "online"
+    },
+    "selectedCandidate": {
+      "adbDeviceId": "emulator-5554",
+      "adbState": "device",
+      "model": "swan_oversea_x86_64",
+      "device": "pico_spaceos_oversea_emulator_x86_64",
+      "product": "swan_oversea",
+      "isPico": true,
+      "isCliManaged": true,
+      "score": 0,
+      "source": "adb"
+    },
+    "candidates": [
+      {
+        "adbDeviceId": "emulator-5554",
+        "adbState": "device",
+        "model": "swan_oversea_x86_64",
+        "device": "pico_spaceos_oversea_emulator_x86_64",
+        "product": "swan_oversea",
+        "isPico": true,
+        "isCliManaged": true,
+        "score": 0,
+        "source": "adb"
+      }
+    ],
+    "guestProperties": {
+      "roBootQemu": "1",
+      "cpuAbi": "x86_64"
+    },
+    "power": {
+      "platform": "win32",
+      "pid": null,
+      "appNap": {
+        "supported": false,
+        "preference": "unknown",
+        "suppressed": null
+      },
+      "reason": "app-nap-is-macos-only",
+      "checkedAt": "2026-12-12T01:20:06.350Z"
+    }
+  },
+  "errors": [],
+  "resources": [],
+  "meta": {
+    "format": "json",
+    "truncated": false,
+    "candidateCount": 1
+  }
+}

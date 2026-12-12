@@ -1,0 +1,14 @@
+12-11 15:34:01.214 16112 16139 I Unity   : SW_B12 replay 1200 passed=True hash=423a162fc67cfe4e505506afba5f1dd289bc46aa44c7569ec249dada3ebab296
+12-11 15:34:01.726 16112 16139 I Unity   : SW_B12 replay 6000 passed=True hash=3ed7531493b687e750a9e83caa3583c27e0bcc11aff806dabe1f00b10a95e3f5
+12-11 15:34:01.906 16112 16139 I Unity   : SW_B12 calibration {"x":0.0,"y":0.6499999761581421,"z":1.600000023841858,"yaw":0.0,"metresPerCell":0.08500000089406967,"activitySpeed":1,"labels":true,"frame":true}
+12-11 15:34:02.031 16112 16139 I Unity   : SW_B12 started: authoritative B1 core b1.1 config=b5cac89138e0c9db386d9aff816cb5370f1a821a249d93386d9ced30f950dbaa data=/storage/emulated/0/Android/data/com.spaceprogram.smallwonders/files/B12
+12-11 15:34:02.039 16112 16139 I Unity   : SW_B12 tick=0 hash=c5aa825655627089b54650c56f0782054fbcb541ce34fec47f46542992b4d5aa population=4 project=0 fallback=0 xr=True
+12-11 15:34:04.008 16112 16139 I Unity   : SW_B12 tick=12 hash=d5e7eaf26834a97856e4a730c75af40b6ab2f42c87a34cd6ce8fda9f54a2e43f population=4 project=0 fallback=0 xr=True
+12-11 15:34:07.007 16112 16139 I Unity   : SW_B12 tick=24 hash=62df4daaa04621f03665073330c280e0a878e8062d9f3b1ca6671d144d8654bb population=4 project=0 fallback=0 xr=True
+12-11 15:34:10.007 16112 16139 I Unity   : SW_B12 tick=36 hash=cf41fe9643af914abcd247e131b56da11c5e1a0b0b6b252bd10e4295be01223a population=4 project=0 fallback=0 xr=True
+12-11 15:34:13.022 16112 16139 I Unity   : SW_B12 tick=48 hash=cfee55ae4a15260c1db4edbe6fcde8086b6fe1cd8974f7a639b62e820fa35d46 population=4 project=0 fallback=0 xr=True
+12-11 15:34:16.040 16112 16139 I Unity   : SW_B12 tick=60 hash=57e03e9b49f91cfd1c98fe352ee1a935c06c2977dcfa57fa9de56c4ef354209d population=4 project=0 fallback=0 xr=True
+12-11 15:34:19.056 16112 16139 I Unity   : SW_B12 tick=72 hash=0c50f7df04d03eb1bfe6b4ea5230de60cb9833ca86b17a3db59b1f9f959785e3 population=4 project=0 fallback=0 xr=True
+12-11 15:34:22.056 16112 16139 I Unity   : SW_B12 tick=84 hash=e8e707257aa023015bcc8e06ccd51e34a1b20f1be31c642a8980f75b48427039 population=4 project=1 fallback=0 xr=True
+12-11 15:34:25.073 16112 16139 I Unity   : SW_B12 tick=96 hash=e63e6a7afca3c7d994280ce5e30f7014eace4a315b3cab792d5d53776a7e0010 population=4 project=1 fallback=0 xr=True
+12-11 15:34:28.090 16112 16139 I Unity   : SW_B12 tick=108 hash=24c9df037a68c84616864af833658112f5e51a4956564ab87c67ce2dd59d7890 population=4 project=1 fallback=0 xr=True

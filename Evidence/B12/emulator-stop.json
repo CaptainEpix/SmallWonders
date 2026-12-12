@@ -1,0 +1,24 @@
+{
+  "tool_name": "emulator.stop",
+  "tool_status": "SUCCESS",
+  "summary": "Stopped the emulator.",
+  "data": {
+    "stopped": true,
+    "targetMatched": true,
+    "targetWasRunning": true,
+    "staleStateRemoved": false,
+    "requestedAvd": "SpaceProgramCupToss_OS6",
+    "matchedAvd": "SpaceProgramCupToss_OS6",
+    "adbDeviceId": "emulator-5554",
+    "pid": 43028,
+    "usedAdbKill": false,
+    "usedPidKill": true,
+    "runningTargets": []
+  },
+  "errors": [],
+  "resources": [],
+  "meta": {
+    "format": "json",
+    "truncated": false
+  }
+}

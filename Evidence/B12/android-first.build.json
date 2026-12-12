@@ -1,0 +1,11 @@
+{
+    "editor": "6000.6.12f1",
+    "target": "Android",
+    "scene": "Assets/SmallWonders/Scenes/PicoSettlement.unity",
+    "path": "C:\\GameDev\\SpaceProjectPICO\\SpaceProgram\\SmallWonders\\Builds\\PicoB12\\SmallWonders-B12.apk",
+    "result": "Succeeded",
+    "errors": 0,
+    "warnings": 15,
+    "bytes": 894594146,
+    "seconds": 679.7438242
+}

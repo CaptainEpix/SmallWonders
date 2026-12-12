@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "application": {
+    "package": "com.spaceprogram.smallwonders",
+    "form": "XR",
+    "build": {
+      "type": "debug",
+      "note": "Installed development APK bound by final installation receipt; emulator-only feasibility increment, physical-device Release FPS unavailable."
+    },
+    "evidence": [
+      {
+        "source": "--package",
+        "package": "com.spaceprogram.smallwonders"
+      },
+      {
+        "source": "--form",
+        "form": "XR"
+      },
+      {
+        "source": "C:\\GameDev\\SpaceProjectPICO\\SpaceProgram\\SmallWonders\\ProjectSettings\\ProjectSettings.asset",
+        "package": "com.spaceprogram.smallwonders",
+        "form": null
+      },
+      {
+        "source": "C:\\GameDev\\SpaceProjectPICO\\SpaceProgram\\SmallWonders\\Assets\\Resources\\PXR_ProjectSetting.asset",
+        "package": null,
+        "form": "XR",
+        "declaration": {
+          "name": "isSpatialAdapter",
+          "value": "0"
+        }
+      }
+    ]
+  },
+  "scenario": {
+    "description": "Autonomous four-inhabitant settlement in simulated bedroom",
+    "timingBasis": "Thirty seconds covers 120 activity ticks at normal speed; emulator eligibility is checked before sampling.",
+    "plannedSeconds": 30,
+    "timeoutSeconds": null
+  },
+  "device": {
+    "id": "emulator-5554",
+    "type": "unknown",
+    "evidence": null
+  },
+  "cli": "C:\\GameDev\\SpaceProjectPICO\\SpaceProgram\\tools\\pico-cli\\node_modules\\@picoxr\\pico-cli\\dist\\index.js",
+  "port": null,
+  "state": "not-started",
+  "collection": "NOT_RUN",
+  "limitations": [
+    "Debug build measured; debugging overhead may affect FPS and does not establish Release performance",
+    "Build note: Installed development APK bound by final installation receipt; emulator-only feasibility increment, physical-device Release FPS unavailable."
+  ],
+  "artifacts": {
+    "session": "C:\\GameDev\\SpaceProjectPICO\\SpaceProgram\\SmallWonders\\Evidence\\B12\\performance-advisory\\session.json",
+    "summary": "C:\\GameDev\\SpaceProjectPICO\\SpaceProgram\\SmallWonders\\Evidence\\B12\\performance-advisory\\summary.md",
+    "report": "C:\\GameDev\\SpaceProjectPICO\\SpaceProgram\\SmallWonders\\Evidence\\B12\\performance-advisory\\live.json"
+  },
+  "result": {
+    "status": "SKIPPED",
+    "metrics": {},
+    "coverage": {
+      "complete": false,
+      "notes": [
+        "Not sampled"
+      ]
+    }
+  }
+}

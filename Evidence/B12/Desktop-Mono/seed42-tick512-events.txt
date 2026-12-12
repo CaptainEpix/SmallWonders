@@ -1,0 +1,182 @@
+1|1|Reserved|1|5031|10001|explore
+2|1|Decision|1|5031|0|categorical draw=5463 T=90 explore:5031 U=192 N=32 D=820 V=552 P=0 K=650 C=0 S=0 H=0 R=71 E=600 Q=0
+3|2|Reserved|2|105|10002|inspect
+4|2|Decision|2|105|0|categorical draw=3321 T=90 inspect:105 U=237 N=40 D=650 V=484 P=350 K=650 C=0 S=0 H=0 R=69 E=350 Q=0
+5|3|Reserved|3|4|10003|chat
+6|3|Decision|3|4|0|categorical draw=3629 T=90 chat:4 U=272 N=30 D=300 V=469 P=350 K=760 C=0 S=640 H=0 R=0 E=235 Q=0
+7|4|Decision|4|0|0|categorical draw=-1 T=90 none
+8|8|Decision|4|0|0|categorical draw=-1 T=90 none
+9|10|Perform|3|4|10003|chat
+10|12|Decision|4|0|0|categorical draw=-1 T=90 none
+11|15|Perform|2|105|10002|inspect
+12|16|Decision|4|0|0|categorical draw=-1 T=90 none
+13|20|Decision|4|0|0|categorical draw=-1 T=90 none
+14|24|Decision|4|0|0|categorical draw=-1 T=90 none
+15|28|Decision|4|0|0|categorical draw=-1 T=90 none
+16|32|Decision|4|0|0|categorical draw=-1 T=90 none
+17|34|Perform|1|5031|10001|explore
+18|36|Decision|4|0|0|categorical draw=-1 T=90 none
+19|40|Decision|4|0|0|categorical draw=-1 T=90 none
+20|44|Decision|4|0|0|categorical draw=-1 T=90 none
+21|48|Complete|3|4|10003|chat
+22|48|Reserved|4|104|10004|play
+23|48|Decision|4|104|0|categorical draw=1876 T=90 play:104 U=310 N=72 D=860 V=515 P=450 K=580 C=0 S=0 H=0 R=0 E=392 Q=0
+24|51|Reserved|3|200|10005|deliver
+25|51|Decision|3|200|0|categorical draw=7486 T=90 deliver:200 U=134 N=14 D=0 V=0 P=300 K=480 C=470 S=0 H=0 R=0 E=475 Q=0
+26|54|Complete|2|105|10002|inspect
+27|54|Reserved|2|106|10006|experiment
+28|54|Decision|2|106|0|categorical draw=8831 T=90 experiment:106 U=80 N=0 D=650 V=0 P=0 K=650 C=0 S=0 H=0 R=155 E=392 Q=0
+29|59|Perform|4|104|10004|play
+30|65|Perform|2|106|10006|experiment
+31|73|Complete|1|5031|10001|explore
+32|73|Reserved|1|1|10007|observe
+33|73|Decision|1|1|0|categorical draw=29150 T=90 observe:1 U=40 N=0 D=300 V=0 P=0 K=0 C=0 S=0 H=0 R=0 E=100 Q=0
+34|74|Perform|1|1|10007|observe
+35|74|Carry|3|108|10005|component
+36|83|Perform|3|200|10005|deliver
+37|97|Complete|1|1|10007|observe
+38|97|Reserved|1|109|10008|expedition
+39|97|Decision|1|109|0|categorical draw=17613 T=90 expedition:109 U=137 N=50 D=820 V=552 P=0 K=650 C=0 S=0 H=0 R=106 E=1000 Q=0
+40|113|Complete|4|104|10004|play
+41|114|Perform|1|109|10008|expedition
+42|114|Departed|1|109|10008|stored outcome=spool
+43|116|Reserved|4|4|10010|observe
+44|116|Decision|4|4|0|categorical draw=15031 T=90 observe:4 U=54 N=0 D=0 V=485 P=0 K=0 C=0 S=0 H=0 R=0 E=100 Q=0
+45|117|Perform|4|4|10010|observe
+46|118|Experiment|2|106|10006|discovered clip-hook
+47|118|Complete|2|106|10006|experiment
+48|118|Reserved|2|104|10011|play
+49|118|Decision|2|104|0|categorical draw=33404 T=90 play:104 U=16 N=0 D=250 V=0 P=0 K=450 C=0 S=0 H=0 R=0 E=467 Q=0
+50|124|Staged|3|108|10005|cap for dish/table
+51|124|Complete|3|200|10005|deliver
+52|127|Reserved|3|105|10012|inspect
+53|127|Decision|3|105|0|categorical draw=2017 T=90 inspect:105 U=56 N=20 D=400 V=0 P=0 K=350 C=0 S=0 H=0 R=63 E=275 Q=0
+54|134|Perform|3|105|10012|inspect
+55|135|Perform|2|104|10011|play
+56|140|Complete|4|4|10010|observe
+57|140|Reserved|4|200|10014|assemble
+58|140|Decision|4|200|0|categorical draw=10015 T=90 assemble:200 U=91 N=48 D=0 V=0 P=0 K=400 C=342 S=0 H=0 R=0 E=350 Q=0
+59|153|Perform|4|200|10014|assemble
+60|172|WorkCheckpoint|4|200|10014|22
+61|177|Complete|3|105|10012|inspect
+62|179|Reserved|3|3|10015|idle
+63|179|Decision|3|3|0|categorical draw=22246 T=90 idle:3 U=20 N=0 D=0 V=0 P=0 K=0 C=0 S=0 H=0 R=0 E=67 Q=0
+64|180|Perform|3|3|10015|idle
+65|191|Complete|2|104|10011|play
+66|192|WorkCheckpoint|4|200|10014|44
+67|194|Reserved|2|2|10016|idle
+68|194|Decision|2|2|0|categorical draw=23555 T=90 idle:2 U=20 N=0 D=0 V=0 P=0 K=0 C=0 S=0 H=0 R=0 E=67 Q=0
+69|195|Perform|2|2|10016|idle
+70|195|Complete|3|3|10015|idle
+71|195|Reserved|3|106|10017|experiment
+72|195|Decision|3|106|0|categorical draw=30411 T=90 experiment:106 U=14 N=0 D=400 V=0 P=0 K=350 C=0 S=0 H=0 R=142 E=392 Q=0
+73|196|ProjectComplete|4|200|10014|cap dish/table, intact cap installed
+74|196|Complete|4|200|10014|assemble
+75|196|Reserved|4|105|10018|inspect
+76|196|Decision|4|105|0|categorical draw=13128 T=90 inspect:105 U=71 N=0 D=480 V=0 P=0 K=450 C=0 S=0 H=0 R=55 E=275 Q=0
+77|203|Perform|4|105|10018|inspect
+78|206|Perform|3|106|10017|experiment
+79|210|Complete|2|2|10016|idle
+80|210|Reserved|2|101|10019|eat
+81|210|Decision|2|101|0|categorical draw=17778 T=90 eat:101 U=56 N=96 D=0 V=516 P=0 K=0 C=0 S=0 H=0 R=0 E=425 Q=0
+82|229|Perform|2|101|10019|eat
+83|245|Complete|4|105|10018|inspect
+84|248|Reserved|4|104|10020|play
+85|248|Decision|4|104|0|categorical draw=2271 T=90 play:104 U=224 N=0 D=860 V=515 P=450 K=580 C=0 S=0 H=0 R=0 E=342 Q=333
+86|255|Perform|4|104|10020|play
+87|263|Experiment|3|106|10017|attempt failed
+88|263|Complete|3|106|10017|experiment
+89|263|Reserved|3|108|10021|sharedmeal
+90|263|Decision|3|108|0|categorical draw=6343 T=90 sharedmeal:108 U=181 N=90 D=350 V=469 P=350 K=0 C=0 S=0 H=0 R=0 E=250 Q=0
+91|268|Perform|3|108|10021|sharedmeal
+92|276|Complete|2|101|10019|eat
+93|278|Reserved|2|5131|10022|explore
+94|278|Decision|2|5131|0|categorical draw=16638 T=90 explore:5131 U=7 N=0 D=280 V=0 P=0 K=450 C=0 S=0 H=0 R=103 E=400 Q=0
+95|295|Perform|2|5131|10022|explore
+96|309|Complete|4|104|10020|play
+97|312|Reserved|4|5010|10023|explore
+98|312|Decision|4|5010|0|categorical draw=11728 T=90 explore:5010 U=70 N=0 D=620 V=0 P=0 K=580 C=0 S=0 H=0 R=83 E=500 Q=0
+99|315|Complete|3|108|10021|sharedmeal
+100|315|Reserved|3|3|10024|idle
+101|315|Decision|3|3|0|categorical draw=21241 T=90 idle:3 U=20 N=0 D=0 V=0 P=0 K=0 C=0 S=0 H=0 R=0 E=67 Q=333
+102|316|Perform|3|3|10024|idle
+103|331|Complete|3|3|10024|idle
+104|331|Reserved|3|104|10025|play
+105|331|Decision|3|104|0|categorical draw=6745 T=90 play:104 U=55 N=0 D=450 V=0 P=0 K=400 C=0 S=0 H=0 R=0 E=417 Q=0
+106|337|Complete|2|5131|10022|explore
+107|337|Perform|4|5010|10023|explore
+108|338|Reserved|2|105|10026|inspect
+109|338|Decision|2|105|0|categorical draw=5064 T=90 inspect:105 U=159 N=0 D=650 V=484 P=350 K=650 C=0 S=0 H=0 R=69 E=350 Q=333
+110|344|Perform|3|104|10025|play
+111|351|Perform|2|105|10026|inspect
+112|377|Complete|4|5010|10023|explore
+113|380|Reserved|4|4|10027|idle
+114|380|Decision|4|4|0|categorical draw=23511 T=90 idle:4 U=20 N=0 D=0 V=0 P=0 K=0 C=0 S=0 H=0 R=0 E=67 Q=0
+115|381|Perform|4|4|10027|idle
+116|390|Complete|2|105|10026|inspect
+117|390|Reserved|2|2|10028|idle
+118|390|Decision|2|2|0|categorical draw=6357 T=90 idle:2 U=20 N=0 D=0 V=0 P=0 K=0 C=0 S=0 H=0 R=0 E=67 Q=333
+119|391|Perform|2|2|10028|idle
+120|396|Complete|4|4|10027|idle
+121|396|Reserved|4|106|10029|experiment
+122|396|Decision|4|106|0|categorical draw=1051 T=90 experiment:106 U=44 N=0 D=480 V=0 P=0 K=450 C=0 S=0 H=0 R=124 E=367 Q=0
+123|401|Complete|3|104|10025|play
+124|403|Reserved|3|3|10030|idle
+125|403|Decision|3|3|0|categorical draw=16260 T=90 idle:3 U=20 N=0 D=0 V=0 P=0 K=0 C=0 S=0 H=0 R=0 E=67 Q=667
+126|404|Perform|3|3|10030|idle
+127|405|Perform|4|106|10029|experiment
+128|406|Complete|2|2|10028|idle
+129|406|Reserved|2|2|10031|idle
+130|406|Decision|2|2|0|categorical draw=9668 T=90 idle:2 U=20 N=0 D=0 V=0 P=0 K=0 C=0 S=0 H=0 R=0 E=67 Q=667
+131|407|Perform|2|2|10031|idle
+132|415|Returned|1|109|10008|spool
+133|415|Complete|1|109|10008|expedition
+134|417|Reserved|1|104|10033|play
+135|417|Decision|1|104|0|categorical draw=15753 T=90 play:104 U=148 N=0 D=620 V=448 P=0 K=650 C=0 S=0 H=0 R=0 E=567 Q=0
+136|419|Complete|3|3|10030|idle
+137|419|Reserved|3|5005|10034|explore
+138|419|Decision|3|5005|0|categorical draw=17866 T=90 explore:5005 U=34 N=0 D=420 V=0 P=0 K=400 C=0 S=0 H=0 R=95 E=375 Q=0
+139|422|Complete|2|2|10031|idle
+140|422|Reserved|2|2|10035|idle
+141|422|Decision|2|2|0|categorical draw=3599 T=90 idle:2 U=20 N=0 D=0 V=0 P=0 K=0 C=0 S=0 H=0 R=0 E=67 Q=1000
+142|423|Perform|2|2|10035|idle
+143|434|Perform|3|5005|10034|explore
+144|438|Complete|2|2|10035|idle
+145|438|Reserved|2|2|10036|idle
+146|438|Decision|2|2|0|categorical draw=7612 T=90 idle:2 U=20 N=0 D=0 V=0 P=0 K=0 C=0 S=0 H=0 R=0 E=67 Q=1000
+147|439|Perform|2|2|10036|idle
+148|442|Perform|1|104|10033|play
+149|454|Complete|2|2|10036|idle
+150|454|Reserved|2|2|10037|idle
+151|454|Decision|2|2|0|categorical draw=7881 T=90 idle:2 U=20 N=0 D=0 V=0 P=0 K=0 C=0 S=0 H=0 R=0 E=67 Q=1000
+152|455|Perform|2|2|10037|idle
+153|461|Experiment|4|106|10029|discovered clip-hook
+154|461|Complete|4|106|10029|experiment
+155|464|Reserved|4|4|10038|observe
+156|464|Decision|4|4|0|categorical draw=8097 T=90 observe:4 U=54 N=0 D=0 V=485 P=0 K=0 C=0 S=0 H=0 R=0 E=100 Q=0
+157|465|Perform|4|4|10038|observe
+158|470|Complete|2|2|10037|idle
+159|470|Reserved|2|5179|10039|explore
+160|470|Decision|2|5179|0|categorical draw=16559 T=90 explore:5179 U=3 N=0 D=280 V=0 P=0 K=450 C=0 S=0 H=0 R=103 E=425 Q=0
+161|476|Complete|3|5005|10034|explore
+162|479|Reserved|3|3|10040|idle
+163|479|Decision|3|3|0|categorical draw=13776 T=90 idle:3 U=20 N=0 D=0 V=0 P=0 K=0 C=0 S=0 H=0 R=0 E=67 Q=667
+164|480|Perform|3|3|10040|idle
+165|488|Complete|4|4|10038|observe
+166|488|Reserved|4|4|10041|idle
+167|488|Decision|4|4|0|categorical draw=15828 T=90 idle:4 U=20 N=0 D=0 V=0 P=0 K=0 C=0 S=0 H=0 R=0 E=67 Q=333
+168|489|Perform|2|5179|10039|explore
+169|489|Perform|4|4|10041|idle
+170|495|Complete|1|104|10033|play
+171|495|Complete|3|3|10040|idle
+172|495|Reserved|3|1|10042|chat
+173|495|Decision|3|1|0|categorical draw=5162 T=90 chat:1 U=255 N=0 D=350 V=469 P=350 K=760 C=0 S=640 H=0 R=0 E=321 Q=0
+174|497|Decision|1|0|0|categorical draw=-1 T=90 none
+175|501|Decision|1|0|0|categorical draw=-1 T=90 none
+176|504|Complete|4|4|10041|idle
+177|504|Reserved|4|5058|10043|explore
+178|504|Decision|4|5058|0|categorical draw=13798 T=90 explore:5058 U=48 N=0 D=620 V=0 P=0 K=580 C=0 S=0 H=0 R=83 E=225 Q=333
+179|505|Decision|1|0|0|categorical draw=-1 T=90 none
+180|507|Perform|4|5058|10043|explore
+181|509|Decision|1|0|0|categorical draw=-1 T=90 none
+182|510|Perform|3|1|10042|chat

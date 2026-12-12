@@ -1,0 +1,756 @@
+{
+  "tool_name": "doctor",
+  "tool_status": "FAILED",
+  "summary": "pico-cli user-level and unity project environment has blocking issues.",
+  "data": {
+    "version": "1.0.0 (public)",
+    "distribution": "public",
+    "platform": "win32",
+    "hostPlatform": "win32",
+    "targetPlatform": "unity",
+    "project": {
+      "root": "C:\\GameDev\\SpaceProjectPICO\\SpaceProgram\\SmallWonders",
+      "workspaceRoot": "C:\\GameDev\\SpaceProjectPICO",
+      "basis": "explicit",
+      "platform": "unity",
+      "configured": true,
+      "mixed": false
+    },
+    "overview": {
+      "cli": "1.0.0 (public)",
+      "pluginName": "pico-general-agentic-tools@1.0.0",
+      "pluginStatus": "configured",
+      "projectPluginName": "pico-unity-agentic-tools@1.0.0",
+      "targetPlatform": "unity",
+      "sdk": {
+        "status": "unresolved",
+        "version": null
+      },
+      "picoDevelopmentKnowledge": "6.3",
+      "profilingTool": "0.3.8",
+      "emulator": "6.3.0",
+      "editor": null
+    },
+    "selfVersion": {
+      "current": "1.0.0 (public)",
+      "distribution": "public",
+      "updateCheckSupported": true,
+      "updateChannel": "public-npm"
+    },
+    "node": {
+      "version": "v24.19.0",
+      "major": 24,
+      "supported": true,
+      "minimumMajor": 20
+    },
+    "checks": [
+      {
+        "id": "runtime",
+        "label": "Runtime",
+        "status": "ok",
+        "summary": "Runtime checks passed.",
+        "checks": [
+          {
+            "id": "node.version",
+            "label": "Node.js version",
+            "status": "ok",
+            "summary": "Node.js v24.19.0 satisfies the Node.js 20+ requirement.",
+            "details": {
+              "version": "v24.19.0",
+              "minimumMajor": 20
+            }
+          }
+        ]
+      },
+      {
+        "id": "common-doctors",
+        "label": "User-level doctors",
+        "status": "error",
+        "summary": "User-level checks have blocking issues.",
+        "checks": [
+          {
+            "id": "cli.version",
+            "label": "CLI version and channel",
+            "status": "ok",
+            "summary": "pico-cli 1.0.0 is up to date.",
+            "details": {
+              "currentVersion": "1.0.0",
+              "latestVersion": "1.0.0",
+              "distribution": "public",
+              "packageName": "@picoxr/pico-cli",
+              "registry": "https://registry.npmjs.org/",
+              "updateAvailable": false,
+              "checkedAt": "2026-12-11T18:41:04.834Z",
+              "source": "cache",
+              "releaseNotesUrl": "https://developer.picoxr.com/document/pico-cli/release-notes/",
+              "updateCheckSupported": true,
+              "durationMs": 87
+            }
+          },
+          {
+            "id": "npm.version",
+            "label": "npm version",
+            "status": "ok",
+            "summary": "npm 11.17.0 is available.",
+            "details": {
+              "command": "npm --version",
+              "version": "11.17.0",
+              "durationMs": 2526
+            }
+          },
+          {
+            "id": "perf.doctor",
+            "label": "Performance diagnostics tool",
+            "status": "warn",
+            "summary": "Performance diagnostics tool dependencies need attention.",
+            "details": {
+              "command": "pico-cli perf doctor check",
+              "result": {
+                "expectedVersion": "0.3.8",
+                "available": true,
+                "healthy": false,
+                "output": "{\"success\":false,\"exitCode\":1,\"resource\":\"doctor\",\"action\":\"check\",\"data\":{\"ok\":false,\"daemon\":{\"ok\":true,\"status\":\"skip\",\"port\":9500,\"cliVersion\":\"0.3.8\",\"issues\":[],\"summary\":\"No daemon is listening; daemon check skipped.\"}},\"error\":\"Doctor check failed\",\"formattedOutput\":null}",
+                "summary": "Performance diagnostics tool dependencies need attention.",
+                "error": "Doctor check failed"
+              },
+              "durationMs": 1423
+            },
+            "nextAction": "Run pico-cli perf doctor install --all to install missing performance dependencies."
+          },
+          {
+            "id": "emulator.doctor",
+            "label": "Emulator doctor",
+            "status": "skip",
+            "summary": "Emulator-specific diagnostics are blocked by common PICO prerequisites.",
+            "details": {
+              "command": "pico-cli emulator doctor --format json",
+              "result": {
+                "platform": "windows",
+                "androidStudio": {
+                  "installed": true,
+                  "candidates": [
+                    {
+                      "path": "C:\\Program Files\\Android\\Android Studio",
+                      "launcherPath": "C:\\Program Files\\Android\\Android Studio\\bin\\studio64.exe",
+                      "version": "AI-241.19072.14.2412.12360217",
+                      "isRequiredVersion": false
+                    }
+                  ]
+                },
+                "androidSdk": {
+                  "root": "C:\\Users\\capta\\AppData\\Local\\Android\\Sdk",
+                  "hasPlatform35": false,
+                  "hasSources35": false
+                },
+                "virtualization": {
+                  "applicable": true,
+                  "hyperVFeatureEnabled": false,
+                  "hypervisorPresent": true,
+                  "virtualizationFirmwareEnabled": false,
+                  "ready": true,
+                  "rebootRequired": false
+                },
+                "emulator": {
+                  "path": "C:\\GameDev\\SpaceProjectPICO\\SpaceProgram\\tools\\pico\\6.3\\emulator\\emulator.exe",
+                  "source": "C:\\GameDev\\SpaceProjectPICO\\SpaceProgram\\tools\\pico\\6.3\\emulator"
+                },
+                "picoBundles": [
+                  {
+                    "root": "C:\\GameDev\\SpaceProjectPICO\\SpaceProgram\\tools\\pico\\6.3\\emulator",
+                    "emulatorPath": "C:\\GameDev\\SpaceProjectPICO\\SpaceProgram\\tools\\pico\\6.3\\emulator\\emulator.exe",
+                    "avdRoot": "C:\\Users\\capta\\.pico\\avd",
+                    "sdkRoot": "C:\\GameDev\\SpaceProjectPICO\\SpaceProgram\\tools\\pico\\6.3\\emulator",
+                    "avds": [
+                      {
+                        "name": "SpaceProgramCupToss_OS6",
+                        "iniPath": "C:\\Users\\capta\\.pico\\avd\\SpaceProgramCupToss_OS6.ini",
+                        "avdRoot": "C:\\Users\\capta\\.pico\\avd",
+                        "source": "pico_bundle",
+                        "bundleRoot": "C:\\GameDev\\SpaceProjectPICO\\SpaceProgram\\tools\\pico\\6.3\\emulator",
+                        "emulatorPath": "C:\\GameDev\\SpaceProjectPICO\\SpaceProgram\\tools\\pico\\6.3\\emulator\\emulator.exe",
+                        "sdkRoot": "C:\\GameDev\\SpaceProjectPICO\\SpaceProgram\\tools\\pico\\6.3\\emulator",
+                        "displayName": "PICO Emulator 6.3.0"
+                      }
+                    ],
+                    "version": "6.3.0",
+                    "actualSysdir": "C:\\GameDev\\SpaceProjectPICO\\SpaceProgram\\tools\\pico\\6.3\\emulator\\system-images\\system-images",
+                    "abiType": "x86_64",
+                    "apiLevel": "36",
+                    "buildType": "user",
+                    "buildFlavor": "picosdk_spaceos_oversea_x86_64-user",
+                    "emulatorBuildId": "2611210207",
+                    "emulatorBuildDate": "20261121"
+                  }
+                ],
+                "storageLayout": {
+                  "status": "clean",
+                  "picoHome": "C:\\GameDev\\SpaceProjectPICO\\SpaceProgram\\tools\\pico",
+                  "cliDataPath": "C:\\Users\\capta\\.pico\\cli",
+                  "avdPath": "C:\\Users\\capta\\.pico\\avd",
+                  "legacyCliDataPath": "C:\\GameDev\\SpaceProjectPICO\\SpaceProgram\\tools\\pico\\cli",
+                  "legacyAvdPath": "C:\\GameDev\\SpaceProjectPICO\\SpaceProgram\\tools\\pico\\avd",
+                  "legacyEmulatorHomePath": "C:\\Users\\capta\\picoAvdConfig",
+                  "migratedPaths": [],
+                  "warnings": []
+                },
+                "common": {
+                  "primer": {
+                    "installed": true,
+                    "jarPath": "C:\\GameDev\\SpaceProjectPICO\\SpaceProgram\\tools\\pico-cli\\node_modules\\@picoxr\\pico-cli\\vendor\\primer-cli\\primer-cli-all.jar",
+                    "envDoctorStatus": "ok"
+                  },
+                  "payload": {
+                    "javaHomeValid": true,
+                    "javaHomePath": "C:\\Program Files\\Android\\Android Studio\\jbr",
+                    "androidSdkInstalled": true,
+                    "androidSdkPath": "C:\\Users\\capta\\AppData\\Local\\Android\\Sdk",
+                    "androidSdkHasPlatformsAndSources": false,
+                    "picoHomeConfigured": true,
+                    "picoHomePath": "C:\\GameDev\\SpaceProjectPICO\\SpaceProgram\\tools\\pico",
+                    "agentVaultInstalled": true,
+                    "agentVaultPath": "C:\\GameDev\\SpaceProjectPICO\\SpaceProgram\\tools\\pico/6.3/agent-vault",
+                    "templatesInstalled": false,
+                    "spatialSdkToolsVersion": "6.3",
+                    "picoSdk": {
+                      "found": true,
+                      "sdks": [
+                        {
+                          "path": "C:\\GameDev\\SpaceProjectPICO\\SpaceProgram\\tools\\pico",
+                          "isPicoHome": true,
+                          "versions": [
+                            {
+                              "name": "6.3",
+                              "components": [
+                                {
+                                  "name": "agent-vault",
+                                  "version": "6.3.0"
+                                },
+                                {
+                                  "name": "emulator",
+                                  "version": "6.3.0"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  "available": true
+                },
+                "checks": [
+                  {
+                    "id": "storage.layout",
+                    "label": "PICO emulator storage layout",
+                    "status": "ok",
+                    "summary": "CLI data uses C:\\Users\\capta\\.pico\\cli; AVDs and emulator runtime data use C:\\Users\\capta\\.pico\\avd (shared with primer-cli)."
+                  },
+                  {
+                    "id": "windows.virtualization",
+                    "label": "Windows virtualization",
+                    "status": "ok",
+                    "summary": "Windows virtualization prerequisites are ready."
+                  },
+                  {
+                    "id": "pico.emulator",
+                    "label": "PICO Emulator bundle",
+                    "status": "ok",
+                    "summary": "PICO Emulator is available at C:\\GameDev\\SpaceProjectPICO\\SpaceProgram\\tools\\pico\\6.3\\emulator\\emulator.exe."
+                  }
+                ]
+              },
+              "errors": [],
+              "durationMs": 2106
+            }
+          },
+          {
+            "id": "setup.doctor",
+            "label": "PICO environment setup",
+            "status": "ok",
+            "summary": "PICO environment is set up.",
+            "details": {
+              "userEnvPath": "C:\\Users\\capta\\.pico\\.pico-env.json",
+              "knowledgeLevel": "project",
+              "picoDevelopmentKnowledgeVersion": "6.3",
+              "recordedVersion": "6.3",
+              "workspaceVersion": "6.3",
+              "versionMismatch": false,
+              "resolvedPath": "C:\\GameDev\\SpaceProjectPICO\\.pico-env.json",
+              "fileExists": true,
+              "durationMs": 0
+            }
+          },
+          {
+            "id": "common.pico.home",
+            "label": "PICO_HOME",
+            "status": "ok",
+            "summary": "PICO_HOME is configured at C:\\GameDev\\SpaceProjectPICO\\SpaceProgram\\tools\\pico.",
+            "details": {
+              "command": "pico-cli primer env doctor --format json",
+              "configured": true,
+              "path": "C:\\GameDev\\SpaceProjectPICO\\SpaceProgram\\tools\\pico",
+              "source": "environment",
+              "durationMs": 0
+            }
+          },
+          {
+            "id": "common.android.sdk",
+            "label": "Android SDK",
+            "status": "error",
+            "summary": "Android SDK is installed, but Platform 35 or Sources for Android 35 is missing (often from an interrupted download).",
+            "details": {
+              "command": "pico-cli primer env doctor --format json",
+              "installed": true,
+              "path": "C:\\Users\\capta\\AppData\\Local\\Android\\Sdk",
+              "hasPlatformsAndSources": false,
+              "durationMs": 0
+            },
+            "nextAction": "Run pico-cli doctor --fix --project C:\\GameDev\\SpaceProjectPICO\\SpaceProgram\\SmallWonders --workspace-root C:\\GameDev\\SpaceProjectPICO to finish installing the missing Android SDK components.",
+            "repair": [
+              {
+                "mode": "automatic",
+                "action": "primer",
+                "command": "pico-cli doctor --fix --project C:\\GameDev\\SpaceProjectPICO\\SpaceProgram\\SmallWonders --workspace-root C:\\GameDev\\SpaceProjectPICO"
+              }
+            ]
+          },
+          {
+            "id": "knowledge.doctor",
+            "label": "Knowledge doctor",
+            "status": "ok",
+            "summary": "Knowledge static checks completed successfully. Run pico-cli knowledge doctor --format json to check Graphify MCP serve readiness.",
+            "details": {
+              "command": "pico-cli knowledge doctor --format json",
+              "result": {
+                "graphify": {
+                  "knowledgeType": "unity",
+                  "versions": [
+                    {
+                      "version": "6.3",
+                      "graphJsonExists": true,
+                      "workspace": "C:\\GameDev\\SpaceProjectPICO\\SpaceProgram\\tools\\pico\\6.3\\agent-vault\\unity"
+                    }
+                  ],
+                  "latestVersion": "6.3",
+                  "resolvedGraphPath": "C:\\GameDev\\SpaceProjectPICO\\SpaceProgram\\tools\\pico\\6.3\\agent-vault\\unity\\graphify-out\\graph.json",
+                  "resolvedWorkspace": "C:\\GameDev\\SpaceProjectPICO\\SpaceProgram\\tools\\pico\\6.3\\agent-vault\\unity",
+                  "graphDataChecked": true,
+                  "graphDataBlockedReason": null,
+                  "graphifyBin": "C:\\Users\\capta\\.local\\bin\\graphify.exe",
+                  "graphifyBinExists": true,
+                  "graphifyBinState": "ok",
+                  "graphifyVersion": "graphify 0.6.3",
+                  "graphifyVersionProbeStatus": "ok",
+                  "graphifyServeChecked": false,
+                  "graphifyServeReady": false,
+                  "graphifyServeError": null,
+                  "envDiagnostic": {
+                    "scope": "local",
+                    "filePath": "C:\\GameDev\\SpaceProjectPICO\\.pico-env.json",
+                    "userFilePath": "C:\\Users\\capta\\.pico\\.pico-env.json",
+                    "projectFilePath": "C:\\GameDev\\SpaceProjectPICO\\.pico-env.json",
+                    "recordedVersion": "6.3",
+                    "recordedPlatform": "unity",
+                    "recordedWorkspace": "6.3/agent-vault/unity",
+                    "installedVersions": [
+                      "6.3"
+                    ]
+                  }
+                },
+                "graphifyError": null,
+                "findings": []
+              },
+              "errors": [],
+              "findings": [],
+              "durationMs": 3014
+            }
+          },
+          {
+            "id": "managed-tool.pico-aps",
+            "label": "pico-aps",
+            "status": "skip",
+            "summary": "Tool pico-aps is unavailable for public/us/win32/x64.",
+            "nextAction": "Check the selected setup region and available tool artifacts.",
+            "details": {
+              "durationMs": 3
+            }
+          },
+          {
+            "id": "managed-tool.pico-auth",
+            "label": "pico-auth",
+            "status": "ok",
+            "summary": "pico-auth 0.0.31 is ready.",
+            "details": {
+              "region": "us",
+              "version": "0.0.31",
+              "artifactId": "pico-auth-public-us-0.0.31",
+              "installation": "ready",
+              "command": "C:\\Users\\capta\\.pico\\bin\\pico-auth-cli-us.cmd",
+              "linked": true,
+              "durationMs": 2428
+            }
+          },
+          {
+            "id": "managed-tool.pico-release",
+            "label": "pico-release",
+            "status": "skip",
+            "summary": "Tool pico-release is unavailable for public/us/win32/x64.",
+            "nextAction": "Check the selected setup region and available tool artifacts.",
+            "details": {
+              "durationMs": 1
+            }
+          },
+          {
+            "id": "managed-tool.pico-sgs",
+            "label": "pico-sgs",
+            "status": "skip",
+            "summary": "Tool pico-sgs is unavailable for public/us/win32/x64.",
+            "nextAction": "Check the selected setup region and available tool artifacts.",
+            "details": {
+              "durationMs": 1
+            }
+          },
+          {
+            "id": "unity.cli",
+            "label": "Unity CLI",
+            "status": "ok",
+            "summary": "Unity CLI is available (1.3.0).",
+            "details": {
+              "command": "unity --version",
+              "available": true,
+              "version": "1.3.0",
+              "executable": "C:\\GameDev\\SpaceProjectPICO\\SpaceProgram\\tools\\unity-cli\\bin\\unity.EXE",
+              "source": "path",
+              "onPath": true,
+              "pathStatus": "ready",
+              "durationMs": 198
+            }
+          },
+          {
+            "id": "plugin.doctor",
+            "label": "User-level plugins",
+            "status": "ok",
+            "summary": "Checked the user-level general plugin for every recorded Agent Host.",
+            "details": {
+              "command": "pico-cli doctor --format json",
+              "level": "user",
+              "result": {
+                "envExists": true,
+                "envPath": "C:\\Users\\capta\\.pico\\.pico-env.json",
+                "findings": [],
+                "hosts": [
+                  {
+                    "host": "codex",
+                    "pluginVersion": "1.0.0",
+                    "executableRequired": true,
+                    "executableAvailable": true,
+                    "installedPluginNames": [
+                      "pico-general-agentic-tools"
+                    ],
+                    "missingPluginNames": [],
+                    "findings": [
+                      {
+                        "code": "PLUGIN_HEALTHY",
+                        "message": "codex plugin resources are current and complete.",
+                        "severity": "ok"
+                      }
+                    ],
+                    "resources": [
+                      {
+                        "id": "b6be650d-d013-4cc9-8a1b-a2eba9b42b2c",
+                        "kind": "staging-source",
+                        "path": "C:\\Users\\capta\\.pico-cli\\cache\\setup-global\\managed-v1\\payloads\\b6be650d-d013-4cc9-8a1b-a2eba9b42b2c",
+                        "status": "ok"
+                      },
+                      {
+                        "id": "pico-dev-knowledge",
+                        "kind": "mcp",
+                        "path": "C:\\Users\\capta\\.pico-cli\\cache\\setup-global\\managed-v1\\payloads\\b6be650d-d013-4cc9-8a1b-a2eba9b42b2c\\pico-general-agentic-tools\\.mcp.json",
+                        "status": "ok"
+                      },
+                      {
+                        "id": "pico-spatial-editor",
+                        "kind": "mcp",
+                        "path": "C:\\Users\\capta\\.pico-cli\\cache\\setup-global\\managed-v1\\payloads\\b6be650d-d013-4cc9-8a1b-a2eba9b42b2c\\pico-general-agentic-tools\\.mcp.json",
+                        "status": "ok"
+                      },
+                      {
+                        "id": "unity-mcp",
+                        "kind": "mcp",
+                        "path": "C:\\Users\\capta\\.pico-cli\\cache\\setup-global\\managed-v1\\payloads\\b6be650d-d013-4cc9-8a1b-a2eba9b42b2c\\pico-general-agentic-tools\\.mcp.json",
+                        "status": "ok"
+                      },
+                      {
+                        "id": "pico-general-agentic-tools",
+                        "kind": "host-plugin",
+                        "status": "ok"
+                      }
+                    ],
+                    "versionChecks": [
+                      {
+                        "host": "codex",
+                        "pluginName": "pico-general-agentic-tools",
+                        "installedVersion": "1.0.0",
+                        "availableVersion": "1.0.0",
+                        "updateAvailable": false
+                      }
+                    ],
+                    "status": "ok",
+                    "summary": "codex plugin resources are current and complete."
+                  }
+                ],
+                "pluginNames": [
+                  "pico-general-agentic-tools"
+                ],
+                "projectRoot": "C:\\GameDev\\SpaceProjectPICO",
+                "scope": "global"
+              },
+              "errors": [],
+              "durationMs": 7084
+            }
+          }
+        ]
+      },
+      {
+        "id": "unity-doctors",
+        "label": "Unity project doctors",
+        "status": "warn",
+        "summary": "Unity project checks found warnings.",
+        "checks": [
+          {
+            "id": "project.configure",
+            "label": "Project configuration",
+            "status": "ok",
+            "summary": "Project C:\\GameDev\\SpaceProjectPICO\\SpaceProgram\\SmallWonders is configured for unity.",
+            "details": {
+              "projectRoot": "C:\\GameDev\\SpaceProjectPICO\\SpaceProgram\\SmallWonders",
+              "workspaceRoot": "C:\\GameDev\\SpaceProjectPICO",
+              "basis": "explicit",
+              "recordedPlatforms": [
+                "unity"
+              ],
+              "declaredPlatform": "unity"
+            }
+          },
+          {
+            "id": "unity.editor",
+            "label": "Unity Editor",
+            "status": "warn",
+            "summary": "Unity Editor was found at C:\\GameDev\\SpaceProjectPICO\\SpaceProgram\\6000.6.12f1\\Editor\\Unity.exe, but its version could not be verified against 6000.6.12f1.",
+            "details": {
+              "projectVersionPath": "C:\\GameDev\\SpaceProjectPICO\\SpaceProgram\\SmallWonders\\ProjectSettings\\ProjectVersion.txt",
+              "projectVersion": "6000.6.12f1",
+              "editorPath": "C:\\GameDev\\SpaceProjectPICO\\SpaceProgram\\6000.6.12f1\\Editor\\Unity.exe",
+              "source": "explicit",
+              "candidates": [
+                "C:\\Program Files\\Unity\\Hub\\Editor\\6000.6.12f1\\Editor\\Unity.exe",
+                "C:\\Program Files (x86)\\Unity\\Hub\\Editor\\6000.6.12f1\\Editor\\Unity.exe",
+                "C:\\Users\\capta\\Unity\\Unity\\Hub\\Editor\\6000.6.12f1\\Editor\\Unity.exe"
+              ]
+            },
+            "nextAction": "Point PICO_CLI_UNITY_EDITOR at a versioned Unity Hub installation, or verify the configured Editor version manually."
+          },
+          {
+            "id": "project.plugin.doctor",
+            "label": "Project plugins",
+            "status": "ok",
+            "summary": "Checked the project platform plugin for every recorded Agent Host.",
+            "details": {
+              "command": "pico-cli doctor --format json",
+              "level": "project",
+              "result": {
+                "envExists": true,
+                "envPath": "C:\\GameDev\\SpaceProjectPICO\\.pico-env.json",
+                "findings": [],
+                "hosts": [
+                  {
+                    "host": "codex",
+                    "platform": "unity",
+                    "pluginVersion": "1.0.0",
+                    "executableRequired": false,
+                    "executableAvailable": true,
+                    "installedPluginNames": [
+                      "pico-unity-agentic-tools"
+                    ],
+                    "missingPluginNames": [],
+                    "findings": [
+                      {
+                        "code": "PLUGIN_HEALTHY",
+                        "message": "codex plugin resources are current and complete.",
+                        "severity": "ok"
+                      }
+                    ],
+                    "resources": [
+                      {
+                        "id": "pico-unity-build",
+                        "kind": "skill",
+                        "path": "C:\\GameDev\\SpaceProjectPICO\\.agents\\skills\\pico-unity-build\\SKILL.md",
+                        "status": "ok"
+                      },
+                      {
+                        "id": "pico-unity-buildingblocks",
+                        "kind": "skill",
+                        "path": "C:\\GameDev\\SpaceProjectPICO\\.agents\\skills\\pico-unity-buildingblocks\\SKILL.md",
+                        "status": "ok"
+                      },
+                      {
+                        "id": "pico-unity-init",
+                        "kind": "skill",
+                        "path": "C:\\GameDev\\SpaceProjectPICO\\.agents\\skills\\pico-unity-init\\SKILL.md",
+                        "status": "ok"
+                      },
+                      {
+                        "id": "pico-unity-package-manager",
+                        "kind": "skill",
+                        "path": "C:\\GameDev\\SpaceProjectPICO\\.agents\\skills\\pico-unity-package-manager\\SKILL.md",
+                        "status": "ok"
+                      },
+                      {
+                        "id": "pico-unity-spatial",
+                        "kind": "skill",
+                        "path": "C:\\GameDev\\SpaceProjectPICO\\.agents\\skills\\pico-unity-spatial\\SKILL.md",
+                        "status": "ok"
+                      },
+                      {
+                        "id": "spatialadapter-camera-window-api",
+                        "kind": "skill",
+                        "path": "C:\\GameDev\\SpaceProjectPICO\\.agents\\skills\\spatialadapter-camera-window-api\\SKILL.md",
+                        "status": "ok"
+                      },
+                      {
+                        "id": "spatialadapter-components-api",
+                        "kind": "skill",
+                        "path": "C:\\GameDev\\SpaceProjectPICO\\.agents\\skills\\spatialadapter-components-api\\SKILL.md",
+                        "status": "ok"
+                      },
+                      {
+                        "id": "spatialadapter-input-api",
+                        "kind": "skill",
+                        "path": "C:\\GameDev\\SpaceProjectPICO\\.agents\\skills\\spatialadapter-input-api\\SKILL.md",
+                        "status": "ok"
+                      },
+                      {
+                        "id": "spatialadapter-lighting",
+                        "kind": "skill",
+                        "path": "C:\\GameDev\\SpaceProjectPICO\\.agents\\skills\\spatialadapter-lighting\\SKILL.md",
+                        "status": "ok"
+                      },
+                      {
+                        "id": "spatialadapter-runtime-core-api",
+                        "kind": "skill",
+                        "path": "C:\\GameDev\\SpaceProjectPICO\\.agents\\skills\\spatialadapter-runtime-core-api\\SKILL.md",
+                        "status": "ok"
+                      },
+                      {
+                        "id": "spatialadapter-runtime-overview",
+                        "kind": "skill",
+                        "path": "C:\\GameDev\\SpaceProjectPICO\\.agents\\skills\\spatialadapter-runtime-overview\\SKILL.md",
+                        "status": "ok"
+                      },
+                      {
+                        "id": "spatialadapter-scene-setup",
+                        "kind": "skill",
+                        "path": "C:\\GameDev\\SpaceProjectPICO\\.agents\\skills\\spatialadapter-scene-setup\\SKILL.md",
+                        "status": "ok"
+                      },
+                      {
+                        "id": "spatialadapter-spatial-camera-focus",
+                        "kind": "skill",
+                        "path": "C:\\GameDev\\SpaceProjectPICO\\.agents\\skills\\spatialadapter-spatial-camera-focus\\SKILL.md",
+                        "status": "ok"
+                      },
+                      {
+                        "id": "spatialadapter-ui",
+                        "kind": "skill",
+                        "path": "C:\\GameDev\\SpaceProjectPICO\\.agents\\skills\\spatialadapter-ui\\SKILL.md",
+                        "status": "ok"
+                      },
+                      {
+                        "id": "spatialml",
+                        "kind": "skill",
+                        "path": "C:\\GameDev\\SpaceProjectPICO\\.agents\\skills\\spatialml\\SKILL.md",
+                        "status": "ok"
+                      },
+                      {
+                        "id": "spatialml-debugging",
+                        "kind": "skill",
+                        "path": "C:\\GameDev\\SpaceProjectPICO\\.agents\\skills\\spatialml-debugging\\SKILL.md",
+                        "status": "ok"
+                      },
+                      {
+                        "id": "update-pico-unity-sdk",
+                        "kind": "skill",
+                        "path": "C:\\GameDev\\SpaceProjectPICO\\.agents\\skills\\update-pico-unity-sdk\\SKILL.md",
+                        "status": "ok"
+                      }
+                    ],
+                    "versionChecks": [
+                      {
+                        "host": "codex",
+                        "pluginName": "pico-unity-agentic-tools",
+                        "installedVersion": "1.0.0",
+                        "availableVersion": "1.0.0",
+                        "updateAvailable": false
+                      }
+                    ],
+                    "status": "ok",
+                    "summary": "codex plugin resources are current and complete."
+                  }
+                ],
+                "pluginNames": [
+                  "pico-unity-agentic-tools"
+                ],
+                "projectRoot": "C:\\GameDev\\SpaceProjectPICO",
+                "scope": "local"
+              },
+              "errors": [],
+              "durationMs": 6996
+            }
+          },
+          {
+            "id": "project.context.doctor",
+            "label": "Project context",
+            "status": "ok",
+            "summary": "Project context is configured for pico-unity-agentic-tools.",
+            "details": {
+              "command": "pico-cli doctor --format json",
+              "result": {
+                "pluginName": "pico-unity-agentic-tools",
+                "projectRoot": "C:\\GameDev\\SpaceProjectPICO",
+                "contextFileName": "PICO-UNITY-AGENTIC-TOOLS.AGENTS.md",
+                "contextPath": "C:\\GameDev\\SpaceProjectPICO\\PICO-UNITY-AGENTIC-TOOLS.AGENTS.md",
+                "contextExists": true,
+                "routes": [
+                  {
+                    "host": "codex",
+                    "path": "C:\\GameDev\\SpaceProjectPICO\\AGENTS.md",
+                    "exists": true,
+                    "linked": true
+                  }
+                ],
+                "status": "ok",
+                "summary": "Project context is configured for pico-unity-agentic-tools."
+              },
+              "durationMs": 7
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "errors": [
+    {
+      "code": "COMMON_ANDROID_SDK",
+      "message": "Android SDK is installed, but Platform 35 or Sources for Android 35 is missing (often from an interrupted download)."
+    }
+  ],
+  "resources": [],
+  "meta": {
+    "format": "json",
+    "truncated": false,
+    "platform": "win32",
+    "hostPlatform": "win32",
+    "targetPlatform": "unity",
+    "distribution": "public"
+  }
+}

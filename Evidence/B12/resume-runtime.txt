@@ -1,0 +1,12 @@
+12-11 17:04:17.354 17394 17413 I Unity   : SW_B12 tick=19188 hash=265a4c7b101bdefcf03a6308456650295f1645750a4fd21ced86b2539bf06cb2 population=4 project=3 fallback=0 xr=True
+12-11 17:04:20.311 17394 17413 I Unity   : SW_B12 tick=19200 hash=7a2bb38915c95318a0fafcac5c60fa91f18938f41c2ca3fa2f5abc793bcfbe6b population=4 project=3 fallback=0 xr=True
+12-11 17:04:23.360 17394 17413 I Unity   : SW_B12 tick=19212 hash=062cb288f3373548c1e15b99b68509348dcd50830623b7a3a9f96bc743160612 population=4 project=3 fallback=0 xr=True
+12-11 17:04:26.368 17394 17413 I Unity   : SW_B12 tick=19224 hash=0b468e93a078e730217ea4b1dc50350d814e37271e3fa3a979334b87e933ba1e population=4 project=3 fallback=0 xr=True
+12-11 17:04:29.364 17394 17413 I Unity   : SW_B12 tick=19236 hash=1f27f5b0612dd7c6fc66d19a6b8640e5eac4ce1bc47cc4407020628692075a14 population=4 project=3 fallback=0 xr=True
+12-11 17:04:33.294 17394 17413 I Unity   : SW_B12 tick=19252 hash=5fb3009d22e2f524baee62dc26e0e6d55c5548bd6be5496a30a698bed9be981b population=4 project=3 fallback=0 xr=True
+12-11 17:04:37.289 17394 17413 I Unity   : SW_B12 tick=19268 hash=af1fc92e02b399e9da177b2cb79a7696fbe044e2ccea871e5d59e14edc300cdb population=4 project=3 fallback=0 xr=True
+12-11 17:04:40.286 17394 17413 I Unity   : SW_B12 tick=19280 hash=81e2a947b5a4c68be322b74e042c141ab49339d60e71427c366c584239f004ec population=4 project=3 fallback=0 xr=True
+12-11 17:04:43.302 17394 17413 I Unity   : SW_B12 tick=19292 hash=523a08e78fa75c815623b5871fe9662f052d461cb110ca3cdae1df82a9d4f692 population=4 project=3 fallback=0 xr=True
+12-11 17:04:46.302 17394 17413 I Unity   : SW_B12 tick=19304 hash=2e983d61c271453aa26b5fa462a4d7aa1b7e1c62d0d47b4295fe204141aa1418 population=4 project=3 fallback=0 xr=True
+12-11 17:04:49.315 17394 17413 I Unity   : SW_B12 tick=19316 hash=19a7cb90975eb225339dc8dc2edbb797d8895f12a6d8cc18cd24e3363d418f52 population=4 project=3 fallback=0 xr=True
+12-11 17:04:52.319 17394 17413 I Unity   : SW_B12 tick=19328 hash=e249ffb231dbfb9a510a034020acd4e64f58267b843a087d71cd253b237eb936 population=4 project=3 fallback=0 xr=True

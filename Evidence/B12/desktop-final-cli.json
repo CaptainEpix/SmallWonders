@@ -1,0 +1,39 @@
+{
+  "success": true,
+  "command": "build",
+  "data": {
+    "target": "StandaloneWindows64",
+    "logFile": "C:\\GameDev\\SpaceProjectPICO\\SpaceProgram\\SmallWonders\\Logs\\B12-Desktop-final.log",
+    "version": null,
+    "editorErrors": [
+      {
+        "type": "license-error",
+        "raw": "[Licensing::Module] LicensingClient has failed validation; ignoring",
+        "message": "[Licensing::Module] LicensingClient has failed validation; ignoring",
+        "lineNumber": 17
+      },
+      {
+        "type": "license-error",
+        "raw": "[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)",
+        "message": "[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)",
+        "lineNumber": 350
+      },
+      {
+        "type": "license-error",
+        "raw": "[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)",
+        "message": "[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)",
+        "lineNumber": 351
+      },
+      {
+        "type": "license-error",
+        "raw": "[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)",
+        "message": "[Licensing::Client] Error: Code 404 while processing request (status: Found 0 entitlement groups and 0 free entitlements matching requested entitlement ids)",
+        "lineNumber": 352
+      }
+    ],
+    "provenance": "C:\\GameDev\\SpaceProjectPICO\\SpaceProgram\\SmallWonders\\Builds\\B12-Desktop\\SmallWonders.provenance.json",
+    "outputPath": "C:\\GameDev\\SpaceProjectPICO\\SpaceProgram\\SmallWonders\\Builds\\B12-Desktop\\SmallWonders.exe"
+  },
+  "errors": [],
+  "warnings": []
+}

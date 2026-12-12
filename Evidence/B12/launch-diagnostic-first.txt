@@ -1,0 +1,150 @@
+12-11 14:08:11.229   912  1738 I WindowManager: Resumed activity; dropping state of: ActivityRecord{229270655 u0 com.pxr.scenarioprovider/com.unity3d.player.UnityPlayerActivity t7}
+12-11 14:08:11.237   912  1283 W WindowManager: resetDrawState Window{9a90c6f u0 com.pxr.scenarioprovider/com.unity3d.player.UnityPlayerActivity}, to DRAW_PENDING com.android.server.wm.WindowStateAnimator.createSurfaceLocked:318 com.android.server.wm.WindowManagerService.createSurfaceControl:3112 com.android.server.wm.WindowManagerService.relayoutWindow:2823 com.android.server.wm.Session.relayout:293 android.view.IWindowSession$Stub.onTransact:756 com.android.server.wm.Session.onTransact:212 
+12-11 14:08:11.242   912  1283 I WindowManager: updateFocusedWindowLocked, displayId: 2, focus: Window{9a90c6f u0 com.pxr.scenarioprovider/com.unity3d.player.UnityPlayerActivity}, isTop: false
+12-11 14:08:11.242   912  1283 W ContainerManager: updateFocusedWindow, oldFocus: null, newFocus: Window{9a90c6f u0 com.pxr.scenarioprovider/com.unity3d.player.UnityPlayerActivity}
+12-11 14:08:11.247   912  1283 I WindowManagerSpace: updateTopFocusedWindow: Window{9a90c6f u0 com.pxr.scenarioprovider/com.unity3d.player.UnityPlayerActivity}
+12-11 14:08:11.248   912   959 W SurfaceControl: setInputWindowInfo: sc: Surface(name=com.pxr.scenarioprovider/com.unity3d.player.UnityPlayerActivity)/@0xc06e0bd, inputWindowHandle: 9a90c6f com.pxr.scenarioprovider/com.unity3d.player.UnityPlayerActivity, frame=[Rect(0, 0 - 0, 0)], touchableRegion=SkRegion((0,0,10,10)), scaleFactor=1.0, transform=null, windowToken=android.os.BinderProxy@8ca734e, displayId=2, isClone=false, contentSize=0x0, alpha=0.0, canOccludePresentation=false, caller: com.android.server.wm.InputWindowHandleWrapper.applyChangesToSurface:66 com.android.server.wm.InputMonitor.setInputWindowInfoIfNeeded:715 com.android.server.wm.InputMonitor$UpdateInputForAllWindowsConsumer.accept:702 com.android.server.wm.InputMonitor$UpdateInputForAllWindowsConsumer.accept:593 com.android.server.wm.WindowContainer$ForAllWindowsConsumerWrapper.apply:2826 com.android.server.wm.WindowContainer$ForAllWindowsConsumerWrapper.apply:2816 com.android.server.wm.WindowState.applyInOrderWithImeWindows:4717 com.android.server.wm.WindowState.forAllWindows:4518 com.android.server.wm.WindowContainer.forAllWindows:1785 com.android.server.wm.WindowContainer.forAllWindows:1785 
+12-11 14:08:11.255   912   959 I WindowManager: UpdateSpatialAttrs for 9a90c6f com.pxr.scenarioprovider/com.unity3d.player.UnityPlayerActivity spatialWindowFlags: 0
+12-11 14:08:11.325   912  1738 W WindowManager: finishDrawingLocked Window{9a90c6f u0 com.pxr.scenarioprovider/com.unity3d.player.UnityPlayerActivity}, mDrawState=DRAW_PENDING
+12-11 14:08:11.331   912   959 I WindowManager: commitFinishDrawingLocked Window{9a90c6f u0 com.pxr.scenarioprovider/com.unity3d.player.UnityPlayerActivity}, to READY_TO_SHOW
+12-11 14:08:11.332   912   959 I TransitionController: onActivityWindowsDrawn: activity=ActivityRecord{229270655 u0 com.pxr.scenarioprovider/com.unity3d.player.UnityPlayerActivity t7}
+12-11 14:08:11.332   912   959 W WindowManager: performShowLocked Window{9a90c6f u0 com.pxr.scenarioprovider/com.unity3d.player.UnityPlayerActivity}, to HAS_DRAWN com.android.server.wm.WindowStateAnimator.commitFinishDrawingLocked:286 com.android.server.wm.DisplayContent.lambda$new$8:1028 com.android.server.wm.DisplayContent.$r8$lambda$-dBz3LtsWovWVT0SE5m__EwNfT4:0 com.android.server.wm.DisplayContent$$ExternalSyntheticLambda39.accept:0 com.android.server.wm.WindowContainer$ForAllWindowsConsumerWrapper.apply:2826 com.android.server.wm.WindowContainer$ForAllWindowsConsumerWrapper.apply:2816 
+12-11 14:08:11.332   912   959 I WindowManager: window first visible. w=Window{9a90c6f u0 com.pxr.scenarioprovider/com.unity3d.player.UnityPlayerActivity} uid=1000 freeze=false
+12-11 14:08:12.174   912   959 W SurfaceControl: setInputWindowInfo: sc: Surface(name=com.pxr.scenarioprovider/com.unity3d.player.UnityPlayerActivity)/@0xc06e0bd, inputWindowHandle: 9a90c6f com.pxr.scenarioprovider/com.unity3d.player.UnityPlayerActivity, frame=[Rect(0, 0 - 0, 0)], touchableRegion=SkRegion((0,0,10,10)), scaleFactor=1.0, transform=null, windowToken=android.os.BinderProxy@8ca734e, displayId=2, isClone=false, contentSize=0x0, alpha=0.0, canOccludePresentation=false, caller: com.android.server.wm.InputWindowHandleWrapper.applyChangesToSurface:66 com.android.server.wm.InputMonitor.setInputWindowInfoIfNeeded:715 com.android.server.wm.InputMonitor$UpdateInputForAllWindowsConsumer.accept:702 com.android.server.wm.InputMonitor$UpdateInputForAllWindowsConsumer.accept:593 com.android.server.wm.WindowContainer$ForAllWindowsConsumerWrapper.apply:2826 com.android.server.wm.WindowContainer$ForAllWindowsConsumerWrapper.apply:2816 com.android.server.wm.WindowState.applyInOrderWithImeWindows:4717 com.android.server.wm.WindowState.forAllWindows:4518 com.android.server.wm.WindowContainer.forAllWindows:1785 com.android.server.wm.WindowContainer.forAllWindows:1785 
+12-11 14:08:15.481   912   959 W SurfaceControl: setInputWindowInfo: sc: Surface(name=com.pxr.scenarioprovider/com.unity3d.player.UnityPlayerActivity)/@0xc06e0bd, inputWindowHandle: 9a90c6f com.pxr.scenarioprovider/com.unity3d.player.UnityPlayerActivity, frame=[Rect(0, 0 - 0, 0)], touchableRegion=SkRegion((0,0,10,10)), scaleFactor=1.0, transform=null, windowToken=android.os.BinderProxy@8ca734e, displayId=2, isClone=false, contentSize=0x0, alpha=0.0, canOccludePresentation=false, caller: com.android.server.wm.InputWindowHandleWrapper.applyChangesToSurface:66 com.android.server.wm.InputMonitor.setInputWindowInfoIfNeeded:715 com.android.server.wm.InputMonitor$UpdateInputForAllWindowsConsumer.accept:702 com.android.server.wm.InputMonitor$UpdateInputForAllWindowsConsumer.accept:593 com.android.server.wm.WindowContainer$ForAllWindowsConsumerWrapper.apply:2826 com.android.server.wm.WindowContainer$ForAllWindowsConsumerWrapper.apply:2816 com.android.server.wm.WindowState.applyInOrderWithImeWindows:4717 com.android.server.wm.WindowState.forAllWindows:4518 com.android.server.wm.WindowContainer.forAllWindows:1785 com.android.server.wm.WindowContainer.forAllWindows:1785 
+12-11 15:25:49.610  2038  3533 I Unity   : [ScenarioProvider] Info: AVATAR_SERVICE_NATIVE:Unity SendTexture, Update, frameCount = 13000
+12-11 15:25:49.610  2038  3533 I Unity   : SendTexture:Update()
+12-11 15:25:49.610  2038  3533 I Unity   : 
+12-11 15:25:49.634  2038  3533 I Unity   : [ScenarioProvider] Info: AVATAR_SERVICE_NATIVE:Unity SendTexture, CallPluginAtEndOfFrames, frameCount = 13000
+12-11 15:25:49.634  2038  3533 I Unity   : <CallPluginAtEndOfFrames>d__86:MoveNext()
+12-11 15:25:49.634  2038  3533 I Unity   : UnityEngine.SetupCoroutine:InvokeMoveNext(IEnumerator, IntPtr)
+12-11 15:25:49.634  2038  3533 I Unity   : 
+12-11 15:27:35.472  2038  3533 I Unity   : [ScenarioProvider] Info: AVATAR_SERVICE_NATIVE:Unity SendTexture, Update, frameCount = 14000
+12-11 15:27:35.472  2038  3533 I Unity   : SendTexture:Update()
+12-11 15:27:35.472  2038  3533 I Unity   : 
+12-11 15:27:35.497  2038  3533 I Unity   : [ScenarioProvider] Info: AVATAR_SERVICE_NATIVE:Unity SendTexture, CallPluginAtEndOfFrames, frameCount = 14000
+12-11 15:27:35.497  2038  3533 I Unity   : <CallPluginAtEndOfFrames>d__86:MoveNext()
+12-11 15:27:35.497  2038  3533 I Unity   : UnityEngine.SetupCoroutine:InvokeMoveNext(IEnumerator, IntPtr)
+12-11 15:27:35.497  2038  3533 I Unity   : 
+12-11 15:28:33.673  2038  3533 I Unity   : [ScenarioProvider] Info: AVATAR_SERVICE_NATIVE:Unity SendTexture, targetFrameRate = 60
+12-11 15:28:33.673  2038  3533 I Unity   : SendTexture:ApplyTargetFrameRate(Int32)
+12-11 15:28:33.673  2038  3533 I Unity   : SendTexture:Update()
+12-11 15:28:33.673  2038  3533 I Unity   : 
+12-11 15:28:36.724  2038  3533 I Unity   : [ScenarioProvider] Info: AVATAR_SERVICE_NATIVE:Unity SendTexture, 6DoF pose unchanged for 3s, lowering targetFrameRate to 10
+12-11 15:28:36.724  2038  3533 I Unity   : SendTexture:UpdateTargetFrameRate()
+12-11 15:28:36.724  2038  3533 I Unity   : SendTexture:Update()
+12-11 15:28:36.724  2038  3533 I Unity   : 
+12-11 15:28:36.725  2038  3533 I Unity   : [ScenarioProvider] Info: AVATAR_SERVICE_NATIVE:Unity SendTexture, targetFrameRate = 10
+12-11 15:28:36.725  2038  3533 I Unity   : SendTexture:ApplyTargetFrameRate(Int32)
+12-11 15:28:36.725  2038  3533 I Unity   : SendTexture:Update()
+12-11 15:28:36.725  2038  3533 I Unity   : 
+12-11 15:29:08.439  2038  3533 I Unity   : [ScenarioProvider] Info: AVATAR_SERVICE_NATIVE:Unity SendTexture, Update, frameCount = 15000
+12-11 15:29:08.439  2038  3533 I Unity   : SendTexture:Update()
+12-11 15:29:08.439  2038  3533 I Unity   : 
+12-11 15:29:08.443  2038  3533 I Unity   : [ScenarioProvider] Info: AVATAR_SERVICE_NATIVE:Unity SendTexture, CallPluginAtEndOfFrames, frameCount = 15000
+12-11 15:29:08.443  2038  3533 I Unity   : <CallPluginAtEndOfFrames>d__86:MoveNext()
+12-11 15:29:08.443  2038  3533 I Unity   : UnityEngine.SetupCoroutine:InvokeMoveNext(IEnumerator, IntPtr)
+12-11 15:29:08.443  2038  3533 I Unity   : 
+12-11 15:29:32.273  2038  3533 I Unity   : [ScenarioProvider] Info: AVATAR_SERVICE_NATIVE:Unity SendTexture, targetFrameRate = 60
+12-11 15:29:32.273  2038  3533 I Unity   : SendTexture:ApplyTargetFrameRate(Int32)
+12-11 15:29:32.273  2038  3533 I Unity   : SendTexture:Update()
+12-11 15:29:32.273  2038  3533 I Unity   : 
+12-11 15:29:35.265  2038  3533 I Unity   : [ScenarioProvider] Info: AVATAR_SERVICE_NATIVE:Unity SendTexture, 6DoF pose unchanged for 3s, lowering targetFrameRate to 10
+12-11 15:29:35.265  2038  3533 I Unity   : SendTexture:UpdateTargetFrameRate()
+12-11 15:29:35.265  2038  3533 I Unity   : SendTexture:Update()
+12-11 15:29:35.265  2038  3533 I Unity   : 
+12-11 15:29:35.266  2038  3533 I Unity   : [ScenarioProvider] Info: AVATAR_SERVICE_NATIVE:Unity SendTexture, targetFrameRate = 10
+12-11 15:29:35.266  2038  3533 I Unity   : SendTexture:ApplyTargetFrameRate(Int32)
+12-11 15:29:35.266  2038  3533 I Unity   : SendTexture:Update()
+12-11 15:29:35.266  2038  3533 I Unity   : 
+12-11 15:30:34.412  2038  3533 I Unity   : [ScenarioProvider] Info: AVATAR_SERVICE_NATIVE:Unity SendTexture, Update, frameCount = 16000
+12-11 15:30:34.412  2038  3533 I Unity   : SendTexture:Update()
+12-11 15:30:34.412  2038  3533 I Unity   : 
+12-11 15:30:34.416  2038  3533 I Unity   : [ScenarioProvider] Info: AVATAR_SERVICE_NATIVE:Unity SendTexture, CallPluginAtEndOfFrames, frameCount = 16000
+12-11 15:30:34.416  2038  3533 I Unity   : <CallPluginAtEndOfFrames>d__86:MoveNext()
+12-11 15:30:34.416  2038  3533 I Unity   : UnityEngine.SetupCoroutine:InvokeMoveNext(IEnumerator, IntPtr)
+12-11 15:30:34.416  2038  3533 I Unity   : 
+12-11 15:31:42.925   912  1004 W PackageManager: we do nothing for common package:com.spaceprogram.smallwonders
+12-11 15:31:42.925   912  1004 W PackageManager: we notifyPackageInstallResult examine_install_app:packagename:com.spaceprogram.smallwonders;install_from:adb;is_developer_mode:0;is_within_list:0;is_same_signature:-1;is_new_applist:-1
+12-11 15:31:42.925   912  1004 W PackageManager: allowInstallForSimulator appPublicKeytest = OpenSSLRSAPublicKey{modulus=bf0ef2bdfbc649a6e1bd04072107f15648a9466960d9810870d02272ab99a54599f206a72a70a0e0b34a4f339397d33658231d0b9fdf612a209d4fff45fdc24dc92170f9cdce1a30e4636a66cef41f71700cdf281d051b2acbdaf05017e6cd8eee71286dba39d925281e8a4883ecae12284fcf1ed0d21aa8e0996dd5b016f75a2621996dd24967c38a6fe3963ef32b7615e2daa52b074dabcc1caff0985ffc5a2890d58987d42539e7232c7e790d83b4b7264021a5f61d203e2b6c833a66732b4364d43f3e05d17935b964a1072d2406b81ebd9991dbd864af83e6c98613e340f16f22edbcc6ffc9ec688e6e11453ee251efb0c4f812292bd0e9a887b608964b,publicExponent=10001},pkg:com.spaceprogram.smallwonders
+12-11 15:31:42.944   912  1004 W PackageManager: we notifyPackageInstallResult install_app_result:packagename:com.spaceprogram.smallwonders;install_from:adb;result:1;fail_reason:null
+12-11 15:31:43.047   912  1305 I CommPermissionService: tryAddCachePermission pkgName=com.spaceprogram.smallwonders
+12-11 15:31:43.078   912  1004 I PackageManager: installation completed for package:com.spaceprogram.smallwonders. Final code path: /data/app/~~KbP9prcGaCFsESgdpvPbJQ==/com.spaceprogram.smallwonders-N_gSL-IMS6DNMpopL5ph4g==
+12-11 15:31:43.080   912  1004 I AppsFilter: interaction: PackageSetting{a38e506 com.spaceprogram.cuptoss/10089} -> PackageSetting{8a587c7 com.spaceprogram.smallwonders/10090} BLOCKED
+12-11 15:31:43.084   912  1004 I PackageManager: notifyPkgLifeCycleEvent uid=10090, pkg=com.spaceprogram.smallwonders.
+12-11 15:31:43.085   681   700 I PtePreload: callbackFunc: recv event:10025, uid:10090  type:0 pkg:com.spaceprogram.smallwonders
+12-11 15:31:43.092   912  1032 W PackageInstallerSession: MSG_ON_PACKAGE_INSTALLED packageName: com.spaceprogram.smallwonders,message:Session installed,returnCode:1
+12-11 15:31:43.111   912  1208 I SdkSandboxManager: No SDKs used. Skipping SDK data reconcilation for CallingInfo{mUid=10090, mPackageName='com.spaceprogram.smallwonders, mAppProcessToken='null'}
+12-11 15:31:43.123   912  1251 I AppRecordManagerService: setLauncherIconState pkg:com.spaceprogram.smallwonders launcherIntent:Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 pkg=com.spaceprogram.smallwonders cmp=com.spaceprogram.smallwonders/com.unity3d.player.UnityPlayerActivity }
+12-11 15:31:43.123   912  1251 I AppRecordManagerService: addPackage: 10090, com.spaceprogram.smallwonders
+12-11 15:31:43.123   912  1251 I AppTypeClassifier: onAddPackage, pkg:com.spaceprogram.smallwonders isSystem:false type:Pair{0 0}
+12-11 15:31:43.141  3101  3101 I VersionReceiver: action:android.intent.action.PACKAGE_ADDED, packageName:com.spaceprogram.smallwonders, dataString:package:com.spaceprogram.smallwonders
+12-11 15:31:43.142  3101  3101 I Coreservice: Alogger writeLog: action:android.intent.action.PACKAGE_ADDED, packageName:com.spaceprogram.smallwonders, dataString:package:com.spaceprogram.smallwonders
+12-11 15:31:43.149  3101  3101 I ServerBasePolicy: PackageAdded:com.spaceprogram.smallwonders
+12-11 15:31:43.152  3101  3101 I Coreservice: Alogger writeLog: PackageAdded:com.spaceprogram.smallwonders
+12-11 15:31:43.153  3101  3101 I PPSInstalledPkgMgr: onInstallApp() called with: packageName = com.spaceprogram.smallwonders
+12-11 15:31:43.153  3101  3101 I Coreservice: Alogger writeLog: onInstallApp() called with: packageName = com.spaceprogram.smallwonders
+12-11 15:31:43.168  3437  3663 I SpatialSystemUI: SystemReceiver, onReceive, action=android.intent.action.PACKAGE_ADDED, data=package:com.spaceprogram.smallwonders
+12-11 15:31:43.173  1461  1461 I ResourceUpdater: Action: android.intent.action.PACKAGE_ADDED, Is isRemoved: false, isAdded: true, isReplacing: false, pkgName: com.spaceprogram.smallwonders
+12-11 15:31:43.176  3647  3823 I SpatialDecor: SystemReceiver, onReceive, action=android.intent.action.PACKAGE_ADDED, data=package:com.spaceprogram.smallwonders
+12-11 15:31:43.176  1461  1461 I ResourceUpdater: Package added: PackageResult{packageName='com.spaceprogram.smallwonders', codePath='/data/app/~~KbP9prcGaCFsESgdpvPbJQ==/com.spaceprogram.smallwonders-N_gSL-IMS6DNMpopL5ph4g==/base.apk', versionCode=12, isSystemApp=false}
+12-11 15:31:43.183  3647  3821 I SpatialDecor: SystemReceiver, onReceive, action=android.intent.action.PACKAGE_ADDED, data=package:com.spaceprogram.smallwonders
+12-11 15:31:43.188  3101  3101 I getAppVersion: packageInfo  platformPackageName com.spaceprogram.smallwonders versionName 0.1.2  packageInfo versioncode 12
+12-11 15:31:43.188  3101  3101 I Coreservice: Alogger writeLog: packageInfo  platformPackageName com.spaceprogram.smallwonders versionName 0.1.2  packageInfo versioncode 12
+12-11 15:31:43.190  1461  1461 I NativeResourceUpdater: OnPackageAdded, packageName = com.spaceprogram.smallwonders
+12-11 15:31:43.194  1461  2025 I NativeResourceUpdater: Start to update material for app com.spaceprogram.smallwonders
+12-11 15:31:43.196  3647  3823 I SpatialDecor: onAppInstall: com.spaceprogram.smallwonders
+12-11 15:31:43.225  1583  1583 I SafetyLabelChangedBroadcastReceiver: received broadcast packageName: com.spaceprogram.smallwonders, current user: UserHandle{0}, packageChangeEvent: NEW_INSTALL, intent user: UserHandle{0}
+12-11 15:31:43.231  3437  3663 I SpatialSystemUI: TaskCenterDataManager, receiver onAppInstall: packageName=com.spaceprogram.smallwonders
+12-11 15:31:43.232  3437  3663 I SpatialSystemUI: TaskCenterDataManager, onAppInstall start: packageName=com.spaceprogram.smallwonders
+12-11 15:31:43.234  3101  3101 I PPSInstalledPkgMgr: onInstallApp() with ThirdXrPkgInfo = PkgInfo(packageName=com.spaceprogram.smallwonders, versionCode=12, signSha256Str=3FBCD49A58F365426D53426B0D613D87C708AD48526D40B20E21321CCB2F5AA2, platformAppId=)
+12-11 15:31:43.234  3101  3101 I Coreservice: Alogger writeLog: onInstallApp() with ThirdXrPkgInfo = PkgInfo(packageName=com.spaceprogram.smallwonders, versionCode=12, signSha256Str=3FBCD49A58F365426D53426B0D613D87C708AD48526D40B20E21321CCB2F5AA2, platformAppId=)
+12-11 15:31:43.236  3437  3663 I SpatialSystemUI: TaskCenterDataManager, invalidateTaskCacheByPackages start: packageList=[com.spaceprogram.smallwonders], iconCacheSizeBefore=0, titleCacheSizeBefore=0, removedIconKeyCount=0, removedTitleKeyCount=0, removedIconKeys=[], removedTitleKeys=[], rebuildSpaceIds=[1, 2, 3, 4]
+12-11 15:31:43.240  3101  3101 I PPSApiPackageChangeListener: onPackageChanged ADDED, com.spaceprogram.smallwonders
+12-11 15:31:43.240  3101  3101 I Coreservice: Alogger writeLog: onPackageChanged ADDED, com.spaceprogram.smallwonders
+12-11 15:31:43.244  3437  3465 I SpatialSystemUI: DataLoader, handleAppChange, action=android.intent.action.PACKAGE_ADDED, pkg=com.spaceprogram.smallwonders, replacing=false
+12-11 15:31:43.270  3437  3465 I SpatialSystemUI: LaunchpadIconGeneration, start IconGenerateService, packageNames=[com.spaceprogram.smallwonders]
+12-11 15:31:43.297  3437  3465 I SpatialSystemUI: DataLoader, queryAllLaunch, packageName=com.spaceprogram.smallwonders, className=, launcherEntries=[1][AppEntry(packageName=com.spaceprogram.smallwonders, className=com.unity3d.player.UnityPlayerActivity, source=Launcher)]
+12-11 15:31:43.312  3437  3465 I SpatialSystemUI: DataLoader, queryAllLaunch, packageName=com.spaceprogram.smallwonders, className=, unknownEntries=[0][]
+12-11 15:31:43.312  3437  3465 I SpatialSystemUI: DataLoader, update, changeAppList=[AppEntry(packageName=com.spaceprogram.smallwonders, className=com.unity3d.player.UnityPlayerActivity, source=Launcher)]
+12-11 15:31:43.313  3437  3465 I SpatialSystemUI: DataLoader, update, packageName=com.spaceprogram.smallwonders, preferredPosition=null
+12-11 15:31:43.314  3437  3465 I SpatialSystemUI: DataLoader, appEntry=AppEntry(packageName=com.spaceprogram.smallwonders, className=com.unity3d.player.UnityPlayerActivity, source=Launcher)
+12-11 15:31:43.318  3437  3465 I SpatialSystemUI: DataLoader, update, packageName=com.spaceprogram.smallwonders, insertedNormalItemPosition=4, inheritedPosition=null
+12-11 15:31:43.323  3437  3465 I SpatialSystemUI: DataLoader, update, installApp=Item@214440560(id=5,Application,'com.spaceprogram.smallwonders','Small Wonders Laboratory',class='com.unity3d.player.UnityPlayerActivity',status=Normal,flags=0,pageID=0,cell={4,0},modified=1797031902925,)
+12-11 15:31:43.326  3437  3465 I SpatialSystemUI: DataLoader, reconcilePinShortcuts: packageName=com.spaceprogram.smallwonders, result=Success(pinnedShortcuts=[])
+12-11 15:31:44.144  1477 14913 E SlardarOS_SlardarPluginImpl_ApiHelper: handleQueryAppType result is null for requestBody:{"product_id":10094,"package_names":["com.spaceprogram.smallwonders"]}
+12-11 15:31:44.660   912  1283 I AppRecordManagerService: getActivityStartType:ActivityRecord{58226787 u0 com.spaceprogram.smallwonders/com.unity3d.player.UnityPlayerActivity t-1} startType:1
+12-11 15:31:44.662   912  1283 W ActivityTaskManager: startActivity, ComponentInfo{com.spaceprogram.smallwonders/com.unity3d.player.UnityPlayerActivity} intent Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 xflg=0x4 cmp=com.spaceprogram.smallwonders/com.unity3d.player.UnityPlayerActivity }
+12-11 15:31:44.662   912  1283 W AppStartInterceptManager: Unexpected controller requirement value for com.spaceprogram.smallwonders: null
+12-11 15:31:44.662   912  1283 I AppStartInterceptManager: Intercepted for ControllerOnly: Controller paired but not connected. Pkg: com.spaceprogram.smallwonders
+12-11 15:31:44.664   912  1283 W ActivityTaskManager: addPendingControllerOnlyLaunchItem com.android.server.wm.SpaceActivityStartControllerImpl$PendingLaunchItem@bf0f9de, ComponentInfo{com.spaceprogram.smallwonders/com.unity3d.player.UnityPlayerActivity}
+12-11 15:31:44.664   912  1283 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 xflg=0x4 cmp=com.spaceprogram.smallwonders/com.unity3d.player.UnityPlayerActivity} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=100
+12-11 15:31:44.664   912  1283 W ContainerManager: handleOpenRequestResult callback null, lunch intent Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 xflg=0x4 cmp=com.spaceprogram.smallwonders/com.unity3d.player.UnityPlayerActivity }
+12-11 15:31:45.302 14933 14950 I IconService: [DefaultDispatcher-worker-1]|IconService-TaskMgr-->pollInfo success, pkg=com.spaceprogram.smallwonders, taskId=821aa96e-0cea-42d5-ab60-50af6c9ed1fa
+12-11 15:31:48.101 14933 14950 I IconService: [DefaultDispatcher-worker-1]|IconService-Downloader-->download done, pkg=com.spaceprogram.smallwonders, layers=2, sdf=2, icon=merged.png
+12-11 15:31:48.105   912   947 I ResourcesRedirectionProvider: call method=sync_resources arg=com.spaceprogram.smallwonders
+12-11 15:31:48.105   912   947 I ResourcesRedirectionPolicy: onResourcesReady: resId=com.spaceprogram.smallwonders
+12-11 15:31:48.106 14933 14950 I IconService: [DefaultDispatcher-worker-1]|IconService-Sync-->sync done, pkg=com.spaceprogram.smallwonders, success=true
+12-11 15:31:48.106 14933 14950 I IconService: [DefaultDispatcher-worker-1]|IconService-TaskMgr-->process success, pkg=com.spaceprogram.smallwonders, taskId=821aa96e-0cea-42d5-ab60-50af6c9ed1fa
+12-11 15:31:48.112   912   964 W ActivityManager: beforeSendResourcesChangedBroadcast intent=Intent { act=android.intent.action.PICO_RESOURCES_CHANGED flg=0x10 xflg=0x4 (has extras) }, pkgList=[com.spaceprogram.smallwonders]
+12-11 15:31:48.135   912   964 I ResourcesRedirectionPolicy: sendResourceChangeBroadcast: pkgList=[com.spaceprogram.smallwonders]
+12-11 15:31:48.138  3437  3661 I SpatialSystemUI: SystemReceiver, resource change, pkgList=[com.spaceprogram.smallwonders]
+12-11 15:31:48.139  3437  3661 I SpatialSystemUI: TaskCenterDataManager, receiver onAppResourceChange: changePkgList=[com.spaceprogram.smallwonders]
+12-11 15:31:48.139  3437  3661 I SpatialSystemUI: TaskCenterDataManager, onAppResourceChange start: changePkgList=[com.spaceprogram.smallwonders]
+12-11 15:31:48.139  3647  3823 I SpatialDecor: SystemReceiver, resource change, pkgList=[com.spaceprogram.smallwonders]
+12-11 15:31:48.140  3437  3661 I SpatialSystemUI: TaskCenterDataManager, invalidateTaskCacheByPackages start: packageList=[com.spaceprogram.smallwonders], iconCacheSizeBefore=0, titleCacheSizeBefore=0, removedIconKeyCount=0, removedTitleKeyCount=0, removedIconKeys=[], removedTitleKeys=[], rebuildSpaceIds=[1, 2, 3, 4]
+12-11 15:31:48.142  3647  3823 I SpatialDecor: onAppResourceChange: [com.spaceprogram.smallwonders]
+12-11 15:31:48.142  3437  3465 I SpatialSystemUI: DataLoader, queryAllLaunch, packageName=com.spaceprogram.smallwonders, className=, launcherEntries=[1][AppEntry(packageName=com.spaceprogram.smallwonders, className=com.unity3d.player.UnityPlayerActivity, source=Launcher)]
+12-11 15:31:48.143  3437  3465 I SpatialSystemUI: DataLoader, queryAllLaunch, packageName=com.spaceprogram.smallwonders, className=, unknownEntries=[0][]
+12-11 15:31:48.143  3437  3465 I SpatialSystemUI: DataLoader, update, changeAppList=[AppEntry(packageName=com.spaceprogram.smallwonders, className=com.unity3d.player.UnityPlayerActivity, source=Launcher)]
+12-11 15:31:48.144  3437  3465 I SpatialSystemUI: DataLoader, update, packageName=com.spaceprogram.smallwonders, preferredPosition=null
+12-11 15:31:48.149  3647  3683 I SpatialDecor: SystemReceiver, resource change, pkgList=[com.spaceprogram.smallwonders]
+12-11 15:31:48.152  3437  3465 I SpatialSystemUI: DataLoader, update, updateApp , item=Item@214440560(id=5,Application,'com.spaceprogram.smallwonders','Small Wonders Laboratory',class='com.unity3d.player.UnityPlayerActivity',status=Normal,flags=0,pageID=0,cell={4,0},modified=1797031902925,)
+12-11 15:31:48.157  3437  3465 I SpatialSystemUI: DataLoader, reconcilePinShortcuts: packageName=com.spaceprogram.smallwonders, result=Success(pinnedShortcuts=[])
+12-11 15:32:14.539  2038  3533 I Unity   : [ScenarioProvider] Info: AVATAR_SERVICE_NATIVE:Unity SendTexture, Update, frameCount = 17000
+12-11 15:32:14.539  2038  3533 I Unity   : SendTexture:Update()
+12-11 15:32:14.539  2038  3533 I Unity   : 
+12-11 15:32:14.544  2038  3533 I Unity   : [ScenarioProvider] Info: AVATAR_SERVICE_NATIVE:Unity SendTexture, CallPluginAtEndOfFrames, frameCount = 17000
+12-11 15:32:14.544  2038  3533 I Unity   : <CallPluginAtEndOfFrames>d__86:MoveNext()
+12-11 15:32:14.544  2038  3533 I Unity   : UnityEngine.SetupCoroutine:InvokeMoveNext(IEnumerator, IntPtr)
+12-11 15:32:14.544  2038  3533 I Unity   :

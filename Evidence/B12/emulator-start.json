@@ -1,0 +1,35 @@
+{
+  "tool_name": "emulator.start",
+  "tool_status": "SUCCESS",
+  "summary": "Started emulator SpaceProgramCupToss_OS6.",
+  "data": {
+    "pid": 43028,
+    "avd": "SpaceProgramCupToss_OS6",
+    "adbDeviceId": "emulator-5554",
+    "logFile": "C:\\Users\\capta\\.pico\\logs\\emulator-SpaceProgramCupToss_OS6-1797026706128.log",
+    "avdRoot": "C:\\Users\\capta\\.pico\\avd",
+    "source": "standard",
+    "bundleVersion": "6.3.0",
+    "createdNewAvd": false,
+    "alreadyRunning": false,
+    "bootCompleted": true,
+    "startupStatus": "ready",
+    "startupMessage": "Emulator SpaceProgramCupToss_OS6 has finished booting.",
+    "startupLogTail": null,
+    "startupWarnings": [],
+    "processRunning": true,
+    "processExitCode": null,
+    "processExitSignal": null,
+    "failureReason": null,
+    "recoverable": false,
+    "retrySameContext": null,
+    "recoveryAction": null,
+    "adbStatus": "online"
+  },
+  "errors": [],
+  "resources": [],
+  "meta": {
+    "format": "json",
+    "truncated": false
+  }
+}

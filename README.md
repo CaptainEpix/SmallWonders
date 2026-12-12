@@ -1,6 +1,6 @@
-# Small Wonders — B1 laboratory
+# Small Wonders — B1.2 spatial settlement and desktop laboratory
 
-Separate Unity **6000.6.12f1** project. Cup Toss remains the platform reference in `../CupToss`. This is an autonomous desktop laboratory, not the full desktop game or an XR build. Development stops at B1 for owner review.
+Separate Unity **6000.6.12f1** project with distinct desktop and PICO scenes. Cup Toss remains the preserved platform reference in `../CupToss`. B1.2 runs the unchanged B1 behavioral simulation on a manually calibrated bed surface in the PICO emulator. Development stops at B1.2 for owner review; B1.1 balancing/readability and B2 are deferred. Read the [B1.2 handoff and evidence](Docs/B12-SPATIAL-SETTLEMENT.md).
 
 ## Run
 
@@ -10,7 +10,7 @@ From this folder in PowerShell:
 .\Open-Laboratory.ps1
 ```
 
-The helper runs `Builds\Desktop\SmallWonders.exe` at 1280×720 when available. Keep the executable with its adjacent data and DLL files. Every launch starts a disposable seed-42 scenario; there is **no production save/load** yet. Alt+F4 closes it.
+The helper prefers `Builds\B12-Desktop\SmallWonders.exe` at 1280×720, falling back to the preserved B1 executable. Use `-ReferenceB1` to select `Builds\Desktop` explicitly. Keep each executable with its adjacent data and DLL files. Every launch starts a disposable seed-42 scenario; there is **no production save/load** yet. Alt+F4 closes it.
 
 For the Editor:
 
@@ -18,7 +18,9 @@ For the Editor:
 .\Open-Laboratory.ps1 -Editor
 ```
 
-Open `Assets/SmallWonders/Scenes/Laboratory.unity` and press Play. No PICO emulator, webcam or XR package is required.
+Open `Assets/SmallWonders/Scenes/Laboratory.unity` and press Play. Desktop XR startup is disabled; no emulator, webcam or headset is needed to run the laboratory.
+
+For the spatial client, run `.\Open-SpatialSettlement.ps1`. It starts the existing `SpaceProgramCupToss_OS6` emulator, installs the B1.2 APK and launches `com.spaceprogram.smallwonders`. See the handoff for calibration, camera controls and build commands.
 
 ## Controls
 
@@ -85,4 +87,4 @@ unity command build status --project-path $project
 
 Read [implementation status](Docs/IMPLEMENTATION_STATUS.md), [technical choices and tuning](Docs/DECISIONS.md), [B0 checkpoint](Docs/B0_CHECKPOINT.md), and [measured soak charts](Evidence/soak-charts.html). Original design documents and the historical feasibility report are preserved in `Docs/Design`.
 
-Owner review should consider whether the independent activity is interesting and the individuals are distinguishable. Numerical tests do not establish appeal. Purpose/leisure balance, the small content repertoire and placeholder readability are known review issues. B2 and all C/D/E work require the next authorization.
+Owner review should consider whether the independent activity is interesting and the individuals are distinguishable. Numerical tests do not establish appeal. Purpose/leisure balance, the small content repertoire and placeholder readability remain known review issues for B1.1. B2 and subsequent work require the next authorization.

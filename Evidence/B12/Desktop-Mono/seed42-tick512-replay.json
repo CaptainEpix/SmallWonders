@@ -1,0 +1,8 @@
+{
+    "CoreVersion": "b1.1",
+    "Definitions": "b5cac89138e0c9db386d9aff816cb5370f1a821a249d93386d9ced30f950dbaa",
+    "ExpectedHash": "15d68a61d68759c9e02fe7b66936384ae61199a3cfa954ea972eeebd7cb0b276",
+    "Seed": 42,
+    "Ticks": 512,
+    "Commands": []
+}

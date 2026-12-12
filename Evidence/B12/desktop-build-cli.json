@@ -1,0 +1,15 @@
+{
+  "success": false,
+  "command": "build",
+  "data": {
+    "provenance": "C:\\GameDev\\SpaceProjectPICO\\SpaceProgram\\SmallWonders\\Builds\\B12-Desktop\\SmallWonders.provenance.json",
+    "outputPath": "C:\\GameDev\\SpaceProjectPICO\\SpaceProgram\\SmallWonders\\Builds\\B12-Desktop\\SmallWonders.exe"
+  },
+  "errors": [
+    {
+      "code": "COMMAND_FAILED",
+      "message": "Build failed (exit 1). See log: C:\\GameDev\\SpaceProjectPICO\\SpaceProgram\\SmallWonders\\Logs\\B12-Desktop.log"
+    }
+  ],
+  "warnings": []
+}

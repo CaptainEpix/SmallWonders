@@ -1,0 +1,66 @@
+{"sequence":1,"tick":1,"actor":1,"target":5031,"cause":10001,"kind":"Reserved","detail":"explore"}
+{"sequence":2,"tick":1,"actor":1,"target":5031,"cause":0,"kind":"Decision","detail":"categorical draw=5463 T=90 explore:5031 U=192 N=32 D=820 V=552 P=0 K=650 C=0 S=0 H=0 R=71 E=600 Q=0"}
+{"sequence":3,"tick":2,"actor":2,"target":105,"cause":10002,"kind":"Reserved","detail":"inspect"}
+{"sequence":4,"tick":2,"actor":2,"target":105,"cause":0,"kind":"Decision","detail":"categorical draw=3321 T=90 inspect:105 U=237 N=40 D=650 V=484 P=350 K=650 C=0 S=0 H=0 R=69 E=350 Q=0"}
+{"sequence":5,"tick":3,"actor":3,"target":4,"cause":10003,"kind":"Reserved","detail":"chat"}
+{"sequence":6,"tick":3,"actor":3,"target":4,"cause":0,"kind":"Decision","detail":"categorical draw=3629 T=90 chat:4 U=272 N=30 D=300 V=469 P=350 K=760 C=0 S=640 H=0 R=0 E=235 Q=0"}
+{"sequence":7,"tick":4,"actor":4,"target":0,"cause":0,"kind":"Decision","detail":"categorical draw=-1 T=90 none"}
+{"sequence":8,"tick":8,"actor":4,"target":0,"cause":0,"kind":"Decision","detail":"categorical draw=-1 T=90 none"}
+{"sequence":9,"tick":10,"actor":3,"target":4,"cause":10003,"kind":"Perform","detail":"chat"}
+{"sequence":10,"tick":12,"actor":4,"target":0,"cause":0,"kind":"Decision","detail":"categorical draw=-1 T=90 none"}
+{"sequence":11,"tick":15,"actor":2,"target":105,"cause":10002,"kind":"Perform","detail":"inspect"}
+{"sequence":12,"tick":16,"actor":4,"target":0,"cause":0,"kind":"Decision","detail":"categorical draw=-1 T=90 none"}
+{"sequence":13,"tick":20,"actor":4,"target":0,"cause":0,"kind":"Decision","detail":"categorical draw=-1 T=90 none"}
+{"sequence":14,"tick":24,"actor":4,"target":0,"cause":0,"kind":"Decision","detail":"categorical draw=-1 T=90 none"}
+{"sequence":15,"tick":28,"actor":4,"target":0,"cause":0,"kind":"Decision","detail":"categorical draw=-1 T=90 none"}
+{"sequence":16,"tick":32,"actor":4,"target":0,"cause":0,"kind":"Decision","detail":"categorical draw=-1 T=90 none"}
+{"sequence":17,"tick":34,"actor":1,"target":5031,"cause":10001,"kind":"Perform","detail":"explore"}
+{"sequence":18,"tick":36,"actor":4,"target":0,"cause":0,"kind":"Decision","detail":"categorical draw=-1 T=90 none"}
+{"sequence":19,"tick":40,"actor":4,"target":0,"cause":0,"kind":"Decision","detail":"categorical draw=-1 T=90 none"}
+{"sequence":20,"tick":44,"actor":4,"target":0,"cause":0,"kind":"Decision","detail":"categorical draw=-1 T=90 none"}
+{"sequence":21,"tick":48,"actor":3,"target":4,"cause":10003,"kind":"Complete","detail":"chat"}
+{"sequence":22,"tick":48,"actor":4,"target":104,"cause":10004,"kind":"Reserved","detail":"play"}
+{"sequence":23,"tick":48,"actor":4,"target":104,"cause":0,"kind":"Decision","detail":"categorical draw=1876 T=90 play:104 U=310 N=72 D=860 V=515 P=450 K=580 C=0 S=0 H=0 R=0 E=392 Q=0"}
+{"sequence":24,"tick":51,"actor":3,"target":200,"cause":10005,"kind":"Reserved","detail":"deliver"}
+{"sequence":25,"tick":51,"actor":3,"target":200,"cause":0,"kind":"Decision","detail":"categorical draw=7486 T=90 deliver:200 U=134 N=14 D=0 V=0 P=300 K=480 C=470 S=0 H=0 R=0 E=475 Q=0"}
+{"sequence":26,"tick":54,"actor":2,"target":105,"cause":10002,"kind":"Complete","detail":"inspect"}
+{"sequence":27,"tick":54,"actor":2,"target":106,"cause":10006,"kind":"Reserved","detail":"experiment"}
+{"sequence":28,"tick":54,"actor":2,"target":106,"cause":0,"kind":"Decision","detail":"categorical draw=8831 T=90 experiment:106 U=80 N=0 D=650 V=0 P=0 K=650 C=0 S=0 H=0 R=155 E=392 Q=0"}
+{"sequence":29,"tick":59,"actor":4,"target":104,"cause":10004,"kind":"Perform","detail":"play"}
+{"sequence":30,"tick":65,"actor":2,"target":106,"cause":10006,"kind":"Perform","detail":"experiment"}
+{"sequence":31,"tick":73,"actor":1,"target":5031,"cause":10001,"kind":"Complete","detail":"explore"}
+{"sequence":32,"tick":73,"actor":1,"target":1,"cause":10007,"kind":"Reserved","detail":"observe"}
+{"sequence":33,"tick":73,"actor":1,"target":1,"cause":0,"kind":"Decision","detail":"categorical draw=29150 T=90 observe:1 U=40 N=0 D=300 V=0 P=0 K=0 C=0 S=0 H=0 R=0 E=100 Q=0"}
+{"sequence":34,"tick":74,"actor":1,"target":1,"cause":10007,"kind":"Perform","detail":"observe"}
+{"sequence":35,"tick":74,"actor":3,"target":108,"cause":10005,"kind":"Carry","detail":"component"}
+{"sequence":36,"tick":83,"actor":3,"target":200,"cause":10005,"kind":"Perform","detail":"deliver"}
+{"sequence":37,"tick":97,"actor":1,"target":1,"cause":10007,"kind":"Complete","detail":"observe"}
+{"sequence":38,"tick":97,"actor":1,"target":109,"cause":10008,"kind":"Reserved","detail":"expedition"}
+{"sequence":39,"tick":97,"actor":1,"target":109,"cause":0,"kind":"Decision","detail":"categorical draw=17613 T=90 expedition:109 U=137 N=50 D=820 V=552 P=0 K=650 C=0 S=0 H=0 R=106 E=1000 Q=0"}
+{"sequence":40,"tick":113,"actor":4,"target":104,"cause":10004,"kind":"Complete","detail":"play"}
+{"sequence":41,"tick":114,"actor":1,"target":109,"cause":10008,"kind":"Perform","detail":"expedition"}
+{"sequence":42,"tick":114,"actor":1,"target":109,"cause":10008,"kind":"Departed","detail":"stored outcome=spool"}
+{"sequence":43,"tick":116,"actor":4,"target":4,"cause":10010,"kind":"Reserved","detail":"observe"}
+{"sequence":44,"tick":116,"actor":4,"target":4,"cause":0,"kind":"Decision","detail":"categorical draw=15031 T=90 observe:4 U=54 N=0 D=0 V=485 P=0 K=0 C=0 S=0 H=0 R=0 E=100 Q=0"}
+{"sequence":45,"tick":117,"actor":4,"target":4,"cause":10010,"kind":"Perform","detail":"observe"}
+{"sequence":46,"tick":118,"actor":2,"target":106,"cause":10006,"kind":"Experiment","detail":"discovered clip-hook"}
+{"sequence":47,"tick":118,"actor":2,"target":106,"cause":10006,"kind":"Complete","detail":"experiment"}
+{"sequence":48,"tick":118,"actor":2,"target":104,"cause":10011,"kind":"Reserved","detail":"play"}
+{"sequence":49,"tick":118,"actor":2,"target":104,"cause":0,"kind":"Decision","detail":"categorical draw=33404 T=90 play:104 U=16 N=0 D=250 V=0 P=0 K=450 C=0 S=0 H=0 R=0 E=467 Q=0"}
+{"sequence":50,"tick":124,"actor":3,"target":108,"cause":10005,"kind":"Staged","detail":"cap for dish/table"}
+{"sequence":51,"tick":124,"actor":3,"target":200,"cause":10005,"kind":"Complete","detail":"deliver"}
+{"sequence":52,"tick":127,"actor":3,"target":105,"cause":10012,"kind":"Reserved","detail":"inspect"}
+{"sequence":53,"tick":127,"actor":3,"target":105,"cause":0,"kind":"Decision","detail":"categorical draw=2017 T=90 inspect:105 U=56 N=20 D=400 V=0 P=0 K=350 C=0 S=0 H=0 R=63 E=275 Q=0"}
+{"sequence":54,"tick":134,"actor":3,"target":105,"cause":10012,"kind":"Perform","detail":"inspect"}
+{"sequence":55,"tick":135,"actor":2,"target":104,"cause":10011,"kind":"Perform","detail":"play"}
+{"sequence":56,"tick":140,"actor":4,"target":4,"cause":10010,"kind":"Complete","detail":"observe"}
+{"sequence":57,"tick":140,"actor":4,"target":200,"cause":10014,"kind":"Reserved","detail":"assemble"}
+{"sequence":58,"tick":140,"actor":4,"target":200,"cause":0,"kind":"Decision","detail":"categorical draw=10015 T=90 assemble:200 U=91 N=48 D=0 V=0 P=0 K=400 C=342 S=0 H=0 R=0 E=350 Q=0"}
+{"sequence":59,"tick":153,"actor":4,"target":200,"cause":10014,"kind":"Perform","detail":"assemble"}
+{"sequence":60,"tick":172,"actor":4,"target":200,"cause":10014,"kind":"WorkCheckpoint","detail":"22"}
+{"sequence":61,"tick":177,"actor":3,"target":105,"cause":10012,"kind":"Complete","detail":"inspect"}
+{"sequence":62,"tick":179,"actor":3,"target":3,"cause":10015,"kind":"Reserved","detail":"idle"}
+{"sequence":63,"tick":179,"actor":3,"target":3,"cause":0,"kind":"Decision","detail":"categorical draw=22246 T=90 idle:3 U=20 N=0 D=0 V=0 P=0 K=0 C=0 S=0 H=0 R=0 E=67 Q=0"}
+{"sequence":64,"tick":180,"actor":3,"target":3,"cause":10015,"kind":"Perform","detail":"idle"}
+{"sequence":65,"tick":191,"actor":2,"target":104,"cause":10011,"kind":"Complete","detail":"play"}
+{"sequence":66,"tick":192,"actor":4,"target":200,"cause":10014,"kind":"WorkCheckpoint","detail":"44"}

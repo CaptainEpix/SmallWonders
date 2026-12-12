@@ -1,0 +1,23 @@
+{
+  "tool_name": "files.pull",
+  "tool_status": "SUCCESS",
+  "summary": "files.pull completed.",
+  "data": {
+    "deviceId": "emulator-5554",
+    "path": "/sdcard/Android/data/com.spaceprogram.smallwonders/files/B12/runtime.json",
+    "remotePath": "/sdcard/Android/data/com.spaceprogram.smallwonders/files/B12/runtime.json",
+    "localPath": "C:\\GameDev\\SpaceProjectPICO\\SpaceProgram\\SmallWonders\\Evidence\\B12\\runtime-default-front.json",
+    "targetPath": "C:\\GameDev\\SpaceProjectPICO\\SpaceProgram\\SmallWonders\\Evidence\\B12\\runtime-default-front.json",
+    "transferred": true,
+    "size": 1534
+  },
+  "errors": [],
+  "resources": [],
+  "meta": {
+    "format": "json",
+    "truncated": false,
+    "budget": {
+      "elapsedMs": 209
+    }
+  }
+}

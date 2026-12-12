@@ -1,0 +1,52 @@
+12-11 15:25:49.610  2038  3533 I Unity   : [ScenarioProvider] Info: AVATAR_SERVICE_NATIVE:Unity SendTexture, Update, frameCount = 13000
+12-11 15:25:49.610  2038  3533 I Unity   : SendTexture:Update()
+12-11 15:25:49.610  2038  3533 I Unity   : 
+12-11 15:25:49.634  2038  3533 I Unity   : [ScenarioProvider] Info: AVATAR_SERVICE_NATIVE:Unity SendTexture, CallPluginAtEndOfFrames, frameCount = 13000
+12-11 15:25:49.634  2038  3533 I Unity   : <CallPluginAtEndOfFrames>d__86:MoveNext()
+12-11 15:25:49.634  2038  3533 I Unity   : UnityEngine.SetupCoroutine:InvokeMoveNext(IEnumerator, IntPtr)
+12-11 15:25:49.634  2038  3533 I Unity   : 
+12-11 15:27:35.472  2038  3533 I Unity   : [ScenarioProvider] Info: AVATAR_SERVICE_NATIVE:Unity SendTexture, Update, frameCount = 14000
+12-11 15:27:35.472  2038  3533 I Unity   : SendTexture:Update()
+12-11 15:27:35.472  2038  3533 I Unity   : 
+12-11 15:27:35.497  2038  3533 I Unity   : [ScenarioProvider] Info: AVATAR_SERVICE_NATIVE:Unity SendTexture, CallPluginAtEndOfFrames, frameCount = 14000
+12-11 15:27:35.497  2038  3533 I Unity   : <CallPluginAtEndOfFrames>d__86:MoveNext()
+12-11 15:27:35.497  2038  3533 I Unity   : UnityEngine.SetupCoroutine:InvokeMoveNext(IEnumerator, IntPtr)
+12-11 15:27:35.497  2038  3533 I Unity   : 
+12-11 15:28:33.673  2038  3533 I Unity   : [ScenarioProvider] Info: AVATAR_SERVICE_NATIVE:Unity SendTexture, targetFrameRate = 60
+12-11 15:28:33.673  2038  3533 I Unity   : SendTexture:ApplyTargetFrameRate(Int32)
+12-11 15:28:33.673  2038  3533 I Unity   : SendTexture:Update()
+12-11 15:28:33.673  2038  3533 I Unity   : 
+12-11 15:28:36.724  2038  3533 I Unity   : [ScenarioProvider] Info: AVATAR_SERVICE_NATIVE:Unity SendTexture, 6DoF pose unchanged for 3s, lowering targetFrameRate to 10
+12-11 15:28:36.724  2038  3533 I Unity   : SendTexture:UpdateTargetFrameRate()
+12-11 15:28:36.724  2038  3533 I Unity   : SendTexture:Update()
+12-11 15:28:36.724  2038  3533 I Unity   : 
+12-11 15:28:36.725  2038  3533 I Unity   : [ScenarioProvider] Info: AVATAR_SERVICE_NATIVE:Unity SendTexture, targetFrameRate = 10
+12-11 15:28:36.725  2038  3533 I Unity   : SendTexture:ApplyTargetFrameRate(Int32)
+12-11 15:28:36.725  2038  3533 I Unity   : SendTexture:Update()
+12-11 15:28:36.725  2038  3533 I Unity   : 
+12-11 15:29:08.439  2038  3533 I Unity   : [ScenarioProvider] Info: AVATAR_SERVICE_NATIVE:Unity SendTexture, Update, frameCount = 15000
+12-11 15:29:08.439  2038  3533 I Unity   : SendTexture:Update()
+12-11 15:29:08.439  2038  3533 I Unity   : 
+12-11 15:29:08.443  2038  3533 I Unity   : [ScenarioProvider] Info: AVATAR_SERVICE_NATIVE:Unity SendTexture, CallPluginAtEndOfFrames, frameCount = 15000
+12-11 15:29:08.443  2038  3533 I Unity   : <CallPluginAtEndOfFrames>d__86:MoveNext()
+12-11 15:29:08.443  2038  3533 I Unity   : UnityEngine.SetupCoroutine:InvokeMoveNext(IEnumerator, IntPtr)
+12-11 15:29:08.443  2038  3533 I Unity   : 
+12-11 15:29:32.273  2038  3533 I Unity   : [ScenarioProvider] Info: AVATAR_SERVICE_NATIVE:Unity SendTexture, targetFrameRate = 60
+12-11 15:29:32.273  2038  3533 I Unity   : SendTexture:ApplyTargetFrameRate(Int32)
+12-11 15:29:32.273  2038  3533 I Unity   : SendTexture:Update()
+12-11 15:29:32.273  2038  3533 I Unity   : 
+12-11 15:29:35.265  2038  3533 I Unity   : [ScenarioProvider] Info: AVATAR_SERVICE_NATIVE:Unity SendTexture, 6DoF pose unchanged for 3s, lowering targetFrameRate to 10
+12-11 15:29:35.265  2038  3533 I Unity   : SendTexture:UpdateTargetFrameRate()
+12-11 15:29:35.265  2038  3533 I Unity   : SendTexture:Update()
+12-11 15:29:35.265  2038  3533 I Unity   : 
+12-11 15:29:35.266  2038  3533 I Unity   : [ScenarioProvider] Info: AVATAR_SERVICE_NATIVE:Unity SendTexture, targetFrameRate = 10
+12-11 15:29:35.266  2038  3533 I Unity   : SendTexture:ApplyTargetFrameRate(Int32)
+12-11 15:29:35.266  2038  3533 I Unity   : SendTexture:Update()
+12-11 15:29:35.266  2038  3533 I Unity   : 
+12-11 15:30:34.412  2038  3533 I Unity   : [ScenarioProvider] Info: AVATAR_SERVICE_NATIVE:Unity SendTexture, Update, frameCount = 16000
+12-11 15:30:34.412  2038  3533 I Unity   : SendTexture:Update()
+12-11 15:30:34.412  2038  3533 I Unity   : 
+12-11 15:30:34.416  2038  3533 I Unity   : [ScenarioProvider] Info: AVATAR_SERVICE_NATIVE:Unity SendTexture, CallPluginAtEndOfFrames, frameCount = 16000
+12-11 15:30:34.416  2038  3533 I Unity   : <CallPluginAtEndOfFrames>d__86:MoveNext()
+12-11 15:30:34.416  2038  3533 I Unity   : UnityEngine.SetupCoroutine:InvokeMoveNext(IEnumerator, IntPtr)
+12-11 15:30:34.416  2038  3533 I Unity   :

@@ -1,0 +1,1 @@
+{"name":"SmallWonders.Spatial.Tests","references":["SmallWonders.Spatial","SmallWonders.Core"],"includePlatforms":["Editor"],"optionalUnityReferences":["TestAssemblies"]}

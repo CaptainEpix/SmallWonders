@@ -1,0 +1,28 @@
+B0 PASS: PCG published vector, validated definitions, 1000 fixed ticks replay. hash=cbfe98570d8f84a348a674aa217fbcc1b897890d43f5bf0ae1d55dd97dd3d5b7 config=b5cac89138e0c9db386d9aff816cb5370f1a821a249d93386d9ced30f950dbaa
+B01 PASS replay hash=3ed7531493b687e750a9e83caa3583c27e0bcc11aff806dabe1f00b10a95e3f5 eventDigest=d62d11ea44026f6a
+B02 PASS equal-weight n=50000 histogram=10097,9898,9954,9978,10073 U=175 N=26 D=820 V=552 P=0 K=650 C=0 S=0 H=0 R=71 E=700 Q=0
+B03 PASS four-agent critical food/rest contention recovers; forced fallback=1; ordinary commitment preempted
+B04 PASS collision one owner; interrupt/remove/expiry release and retry pass
+B05 PASS interrupted carry deposits same ID; staged cap dish completes once; food ledger=26=26
+B06 PASS 20 seeds x 10 cycles x 4 agents pass, elapsedMs=17121
+B07 PASS 20 matched seeds, 1000 choices per profile/seed: explore+experiment high/low=16683/10124; social high/low=2486/0; exact reversal after trait swap. Per seed originalH,originalL,swappedH,swappedL:
+1,810,474,474,810
+2,858,507,507,858
+3,860,498,498,860
+4,859,520,520,859
+5,813,523,523,813
+6,818,496,496,818
+7,863,487,487,863
+8,833,519,519,833
+9,861,528,528,861
+10,811,483,483,811
+11,814,497,497,814
+12,813,514,514,813
+13,833,509,509,833
+14,837,507,507,837
+15,828,497,497,828
+16,831,476,476,831
+17,848,519,519,848
+18,816,522,522,816
+19,829,524,524,829
+20,848,524,524,848
