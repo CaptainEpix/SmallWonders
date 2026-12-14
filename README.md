@@ -1,90 +1,70 @@
-# Small Wonders — B1.2 spatial settlement and desktop laboratory
+# Small Wonders
 
-Separate Unity **6000.6.12f1** project with distinct desktop and PICO scenes. Cup Toss remains the preserved platform reference in `../CupToss`. B1.2 runs the unchanged B1 behavioral simulation on a manually calibrated bed surface in the PICO emulator. Development stops at B1.2 for owner review; B1.1 balancing/readability and B2 are deferred. Read the [B1.2 handoff and evidence](Docs/B12-SPATIAL-SETTLEMENT.md).
+A mixed-reality life simulation for PICO headsets. A family of tiny people has moved into your home: you see them through passthrough on a table or a bed. You watch their independent lives, earn their trust and find out how a small civilization grows out of ordinary household objects.
 
-## Run
+The inhabitants aren't pets, subjects or employees. They choose what to do, organize their own communal work and form opinions about the giant who shares their room. You're a neighbour in their world, not its manager.
 
-From this folder in PowerShell:
+## End goal
 
-```powershell
-.\Open-Laboratory.ps1
-```
+The finished prototype should show that a few tiny people can live recognizable, independent lives in your real space, and that you'll want to come back to them. It's built around these ideas:
 
-The helper prefers `Builds\B12-Desktop\SmallWonders.exe` at 1280×720, falling back to the preserved B1 executable. Use `-ReferenceB1` to select `Builds\Desktop` explicitly. Keep each executable with its adjacent data and DLL files. Every launch starts a disposable seed-42 scenario; there is **no production save/load** yet. Alt+F4 closes it.
+- **Autonomy.** Inhabitants pick their own actions from their needs, personalities and circumstances. There are no orders, assigned jobs or quests.
+- **Individuality.** Personality shows in visible behaviour, not just in hidden numbers.
+- **Physicality.** You interact through your hands: offering gifts, moving objects, presenting an open hand, and picking inhabitants up and carrying them. You can never cause them real harm.
+- **Reciprocity.** Inhabitants have opinions about you. They start encounters, set boundaries and can refuse you.
+- **Communication.** At first they speak an original, invented language and use gestures. You build mutual understanding through repeated encounters rather than unlocking it.
+- **Household ingenuity.** They scavenge, repurpose oversized everyday objects and discover a handful of constructions.
+- **Continuity.** Time passes while you're away. Experiences shape future choices, and generations succeed one another without tragedy or collapse.
+- **No win or lose condition.** Their ambitions come from the inhabitants themselves.
 
-For the Editor:
+Everything runs locally on the headset, with no network dependency and no runtime AI services.
 
-```powershell
-.\Open-Laboratory.ps1 -Editor
-```
+## Current state
 
-Open `Assets/SmallWonders/Scenes/Laboratory.unity` and press Play. Desktop XR startup is disabled; no emulator, webcam or headset is needed to run the laboratory.
+The PICO client runs a working early build of the settlement:
 
-For the spatial client, run `.\Open-SpatialSettlement.ps1`. It starts the existing `SpaceProgramCupToss_OS6` emulator, installs the B1.2 APK and launches `com.spaceprogram.smallwonders`. See the handoff for calibration, camera controls and build commands.
+- **Autonomous simulation.** Four inhabitants with distinct temperaments live in one shared settlement. They eat, rest, explore, socialize, play, gather and carry materials, maintain things, go on expeditions and build together. Everything they do is their own decision.
+- **Mixed-reality placement.** The settlement sits on a real surface seen through passthrough. Its position, rotation and scale are set by manual calibration (the default is a footprint of about 1.4 × 1.0 m, with inhabitants about 9 cm tall). The app doesn't detect surfaces or anchor them yet.
+- **Deterministic core.** The simulation is engine-independent C# that steps in fixed 250 ms ticks. Given the same seed and commands, it produces the same state on the headset as off it. On every launch, the app replays its built-in checks against known results before it starts the live settlement.
+- **Placeholder presentation.** Inhabitants and objects are primitive shapes, with optional name labels and a footprint frame.
+- **Observation only.** You can watch the settlement but not interact with it yet. Hand interaction, communication, learning, relationships, saving and offline time aren't implemented.
 
-## Controls
+The client has been verified in the PICO emulator, but not yet on a physical headset.
 
-| Control | Effect |
+## Technology
+
+| | |
 |---|---|
-| Inhabitant button | Select that inhabitant for inspection |
-| Pause / resume | Freeze/resume activity ticks |
-| Step | Pause and advance exactly one 250 ms tick |
-| 1× / 4× / 16× | Accelerate activity, with no biological aging |
-| Observe / inspect | Hide/show numerical inspector and developer injections |
-| Seed + Reset from seed | Replace the disposable scenario; replay initial conditions |
-| Agent / World / Trace | Inspect decisions, communal ledger/claims, or bounded events |
-| Interrupt selected | Developer-only action cancellation / safe carried-item return |
-| Force food shortage / Brief threat | Clearly marked adversarial developer fixtures |
-| Export diagnostics | Write canonical text, latest 512 events and a replay trace to `%USERPROFILE%\AppData\LocalLow\SpaceProgram\Small Wonders Laboratory\LabExports` |
+| Engine | Unity 6000.6.12f1, Universal Render Pipeline |
+| PICO SDK | PICO XR 6.3.2 and SpatialAdapter 6.3.0, pinned to SDK commit `a4010e7` |
+| XR | XR Management 4.6.1, XR Interaction Toolkit 3.6.1, XR Hands 1.7.3 |
+| Android | ARM64, IL2CPP, OpenGL ES 3, API 29 minimum and API 36 target |
+| Package ID | `com.spaceprogram.smallwonders` |
 
-The observation view retains observable action labels and lab time controls. Giant interaction and the full C1 clean-play experience are deferred. No job assignment or forced acceptance exists. Inhabitants autonomously eat, rest, investigate, socialize, play, maintain, transport, build and make expeditions. Watch before intervening; the cap may be admired or repurposed into a communal dish/table.
+## Project layout
 
-Both sidebars scroll. At 720p, scroll the left sidebar to reach Export and the Agent/World/Trace tabs.
+| Path | Contents |
+|---|---|
+| `Assets/SmallWonders/Core` | Engine-independent behavioural simulation |
+| `Assets/SmallWonders/Content` | Authored action and affordance data |
+| `Assets/SmallWonders/Spatial` | PICO runtime: simulation host, settlement presenter, habitat calibration, XR settings |
+| `Assets/SmallWonders/Spatial/Editor` | Android build configuration (`SettlementBuild`) |
+| `Assets/SmallWonders/Scenes/PicoSettlement.unity` | The PICO scene |
+| `Headless` | .NET runner for the same core source: behaviour checks and replay verification |
+| `Docs/Design` | Game design and behavioural simulation design documents |
 
-## Reproduce checks
+## Building for PICO
 
-The already-installed .NET SDK links the **same Core source** as Unity, with no NuGet test dependencies. Run from this project folder:
+1. Open the project in Unity 6000.6.12f1 with Android build support installed.
+2. Build with `SmallWonders.Spatial.Editor.SettlementBuild.BuildAndroid`. The method configures the PICO XR loader, passthrough and the Android player settings, then builds `PicoSettlement.unity` to the path passed as `-buildOutput` (it must end in `.apk`).
+3. Install the APK on a PICO device or the PICO emulator and launch `com.spaceprogram.smallwonders`.
+
+> The project depends on a locally patched copy of the SpatialAdapter package for Unity 6.6 compatibility. Because that copy contains vendor binaries, it isn't committed. A fresh clone resolves the upstream package from `Packages/manifest.json` instead, so it may need the same compatibility fixes before it compiles.
+
+Inside the app, the settlement's placement, scale, speed (1–16×) and overlays come from a calibration file in the app's external files directory. The app reads that file while it runs, and changing it doesn't reset the simulation.
+
+To run the simulation checks without Unity, using only the .NET SDK:
 
 ```powershell
-dotnet run --project Headless\SmallWonders.Headless.csproj -c Release -- b0
 dotnet run --project Headless\SmallWonders.Headless.csproj -c Release -- all
-dotnet run --project Headless\SmallWonders.Headless.csproj -c Release -- bench
-dotnet run --project Headless\SmallWonders.Headless.csproj -c Release -- trace
-dotnet run --project Headless\SmallWonders.Headless.csproj -c Release -- replay Evidence\replay-seed42.json
-python Tools\ReportMetrics.py
 ```
-
-`all` runs B01–B07 and writes JSON/CSV. A single ID such as `B05` runs only that group. `bench` records wall time, process CPU, allocation and diagnostic-state size for four/eight agents. `trace` produces representative autonomous events and a version-checked replay. Replay JSON also works with a lab export while its command history is complete (maximum 128 commands). Core/content mismatch fails explicitly. Exports are diagnostic replays, not production saves.
-
-With the project open and stopped in Unity, use the official CLI, always pinned to this project:
-
-```powershell
-. ..\Enter-SpaceProgram.ps1
-$project = (Get-Location).Path
-unity command test run --project-path $project --mode editor --filter SmallWonders.Tests --async-tests true
-unity command test status --project-path $project -- --detail full
-unity command test run --project-path $project --mode playmode --filter LaboratoryAdapterControlsAndLayout --async-tests true
-unity command test status --project-path $project -- --detail full
-```
-
-Poll status until completed before starting the next run. When the project is **closed**, Unity batch alternatives are:
-
-```powershell
-unity test $project --mode EditMode --output Evidence\editmode.xml --timeout 600
-unity test $project --mode PlayMode --output Evidence\playmode.xml --timeout 600
-```
-
-The recorded results used the live Editor route. Do not close someone else's Editor or launch batch tests against a locked project.
-
-To rebuild from the stopped Editor:
-
-```powershell
-unity command build run --project-path $project -- --target StandaloneWindows64 --output-path Builds/Desktop/SmallWonders.exe --options '["Development","DetailedBuildReport"]' --scenes '["Assets/SmallWonders/Scenes/Laboratory.unity"]' --confirm true
-unity command build status --project-path $project
-```
-
-## Evidence and review
-
-Read [implementation status](Docs/IMPLEMENTATION_STATUS.md), [technical choices and tuning](Docs/DECISIONS.md), [B0 checkpoint](Docs/B0_CHECKPOINT.md), and [measured soak charts](Evidence/soak-charts.html). Original design documents and the historical feasibility report are preserved in `Docs/Design`.
-
-Owner review should consider whether the independent activity is interesting and the individuals are distinguishable. Numerical tests do not establish appeal. Purpose/leisure balance, the small content repertoire and placeholder readability remain known review issues for B1.1. B2 and subsequent work require the next authorization.
