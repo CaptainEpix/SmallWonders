@@ -1,0 +1,2 @@
+# Frozen reference files are verified byte-for-byte; never convert line endings.
+Historical/** -text
