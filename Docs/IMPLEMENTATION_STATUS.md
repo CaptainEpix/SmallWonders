@@ -2,6 +2,10 @@
 
 **Current status: B1.1 motivational balance and behavioural readability is complete and was accepted by the owner on December 14, 2026.** Read [the B1.1 handoff](B11-MOTIVATION-AND-READABILITY.md) for behaviour changes, evidence and limitations. B2 and C1 have not begun. The sections below are earlier handoffs, kept as written.
 
+## Known issues
+
+- **The Windows desktop app sometimes crashes while closing.** Seen once each in the B1, B1.2 and final B1.1 builds (December 11–12, 2026), with the same 41-frame stack each time. Another B1.1 run closed cleanly. The crash comes after Unity's normal shutdown messages, and the stack contains only Unity and Windows window-handling code. The cause is unknown. There is no save data to lose. The reports cover only the desktop app, so they don't show whether the PICO app is affected. Evidence: the end of [the B1.1 player log](../Evidence/B11/desktop-player-final.log).
+
 ## Historical B1.2 handoff, December 11, 2026 (Pacific)
 
 **Status at that handoff: B1.2 functional verification is complete; stop for owner review.** B0/B1 were accepted by the owner, who authorized spatial integration ahead of Gate D. The same B1 core now runs in separate desktop/PICO scenes. Android IL2CPP builds/installs/runs in the PICO OS 6 bedroom; Windows builds and runs; 14 Unity tests and the headless acceptance suite pass. Actual Android and Windows Mono states replay exactly in headless. Core, desktop source/scene and Cup Toss hashes are unchanged.
