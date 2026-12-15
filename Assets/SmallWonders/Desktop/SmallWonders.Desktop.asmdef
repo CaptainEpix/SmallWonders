@@ -1,1 +1,7 @@
-{"name":"SmallWonders.Desktop","references":["SmallWonders.Core"]}
+{
+  "name": "SmallWonders.Desktop",
+  "references": [
+    "SmallWonders.Core",
+    "SmallWonders.Presentation"
+  ]
+}

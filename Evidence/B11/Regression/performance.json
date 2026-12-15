@@ -1,0 +1,38 @@
+{
+  "machine": "SMUGBLES",
+  "os": "Microsoft Windows NT 10.0.19045.0",
+  "runtime": "10.0.14",
+  "logicalProcessors": 16,
+  "results": [
+    {
+      "agents": 4,
+      "ticks": 57600,
+      "seconds": 1.8340314,
+      "microsecondsPerTick": 31.84082291666667,
+      "cpuMilliseconds": 1656.25,
+      "cpuMicrosecondsPerTick": 28.75434027777778,
+      "allocatedBytes": 1922404672,
+      "allocatedBytesPerTick": 33375.08111111111,
+      "canonicalDiagnosticBytes": 4319,
+      "eventRing": 512,
+      "fallback": 0,
+      "hash": "b6a8c130077858a8de542a5985a56e8193ebb59e548a4e837e4232c2f15296d6",
+      "workingSetBytes": 42647552
+    },
+    {
+      "agents": 8,
+      "ticks": 57600,
+      "seconds": 3.7627518,
+      "microsecondsPerTick": 65.32555208333333,
+      "cpuMilliseconds": 3500,
+      "cpuMicrosecondsPerTick": 60.763888888888886,
+      "allocatedBytes": 5963837664,
+      "allocatedBytesPerTick": 103538.84833333333,
+      "canonicalDiagnosticBytes": 7062,
+      "eventRing": 512,
+      "fallback": 0,
+      "hash": "0392444f18e29140d537fa6327a37add321541341048a14ef6331ea138ad44a2",
+      "workingSetBytes": 46768128
+    }
+  ]
+}

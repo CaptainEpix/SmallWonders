@@ -1,0 +1,5 @@
+{
+  "requestId": "b11-owned-emulator-close",
+  "version": 1,
+  "op": "close_emulator"
+}

@@ -1,0 +1,19 @@
+{
+  "success": true,
+  "command": "test",
+  "data": {
+    "projectPath": "C:\\GameDev\\SpaceProjectPICO\\SpaceProgram\\SmallWonders",
+    "output": "C:\\GameDev\\SpaceProjectPICO\\SpaceProgram\\SmallWonders\\Evidence\\B11\\Unity-final-edit.xml",
+    "reports": {
+      "nunit": "C:\\GameDev\\SpaceProjectPICO\\SpaceProgram\\SmallWonders\\Evidence\\B11\\Unity-final-edit.xml",
+      "junit": null
+    },
+    "coverage": {
+      "requested": false,
+      "enabled": false,
+      "output": null
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

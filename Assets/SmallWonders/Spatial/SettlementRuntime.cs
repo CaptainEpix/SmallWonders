@@ -23,30 +23,17 @@ namespace SmallWonders.Spatial
         void Start()
         {
             Application.runInBackground=true;
-            directory=Path.Combine(Application.persistentDataPath,"B12");Directory.CreateDirectory(directory);configPath=Path.Combine(directory,"calibration.json");
+            directory=Path.Combine(Application.persistentDataPath,"B11");Directory.CreateDirectory(directory);configPath=Path.Combine(directory,"calibration.json");
             catalog=Catalog.Load(Resources.Load<TextAsset>("actions").text);
-            VerifyReplay(1200,false,"423a162fc67cfe4e505506afba5f1dd289bc46aa44c7569ec249dada3ebab296");
-            VerifyReplay(6000,true,"3ed7531493b687e750a9e83caa3583c27e0bcc11aff806dabe1f00b10a95e3f5");
+            SmallWonders.Presentation.RuntimeProof.Verify(catalog,directory);
             World=new Simulation(catalog,42){TraceChoices=true};
             if(!File.Exists(configPath))File.WriteAllText(configPath,JsonUtility.ToJson(calibration,true));
             ReadCalibration();presenter.Initialize(World,habitat,eye);
 #if UNITY_ANDROID && !UNITY_EDITOR
             PXR_Manager.EnableVideoSeeThrough=true;
 #endif
-            UnityEngine.Debug.Log("SW_B12 started: authoritative B1 core "+Simulation.CoreVersion+" config="+catalog.SourceHash+" data="+directory);
+            UnityEngine.Debug.Log("SW_B11 started: authoritative B1 core "+Simulation.CoreVersion+" config="+catalog.SourceHash+" data="+directory);
             SaveReport();
-        }
-        void VerifyReplay(int ticks,bool commands,string expected)
-        {
-            var watch=Stopwatch.StartNew();var sim=new Simulation(catalog,42);
-            if(commands){sim.Enqueue(new LabCommand{Sequence=1,Tick=100,Kind=LabCommandKind.Interrupt,Target=1});sim.Enqueue(new LabCommand{Sequence=2,Tick=200,Kind=LabCommandKind.BlockCell,Target=70});sim.Enqueue(new LabCommand{Sequence=3,Tick=500,Kind=LabCommandKind.UnblockCell,Target=70});}
-            sim.Step(ticks);watch.Stop();var proof=new Proof{platform=Application.platform.ToString(),core=Simulation.CoreVersion,definitions=catalog.SourceHash,expected=expected,actual=sim.CanonicalHash(),ticks=ticks,passed=sim.CanonicalHash()==expected,seconds=watch.Elapsed.TotalSeconds};
-#if ENABLE_IL2CPP
-            proof.il2cpp=true;
-#endif
-            File.WriteAllText(Path.Combine(directory,"replay-"+ticks+".json"),JsonUtility.ToJson(proof,true));
-            UnityEngine.Debug.Log("SW_B12 replay "+ticks+" passed="+proof.passed+" hash="+proof.actual);
-            if(!proof.passed)throw new InvalidOperationException("B1 cross-runtime replay mismatch");
         }
         void Update()
         {
@@ -60,8 +47,8 @@ namespace SmallWonders.Spatial
         void ReadCalibration()
         {
             DateTime stamp=File.GetLastWriteTimeUtc(configPath);if(stamp==configStamp)return;
-            try{var next=JsonUtility.FromJson<HabitatCalibration>(File.ReadAllText(configPath));next.Validate();calibration=next;configStamp=stamp;habitat.position=new Vector3(next.x,next.y,next.z);habitat.rotation=Quaternion.Euler(0,next.yaw,0);habitat.localScale=Vector3.one*next.metresPerCell;UnityEngine.Debug.Log("SW_B12 calibration "+JsonUtility.ToJson(next));}
-            catch(ArgumentException e){UnityEngine.Debug.LogWarning("SW_B12 rejected calibration: "+e.Message);}
+            try{var next=JsonUtility.FromJson<HabitatCalibration>(File.ReadAllText(configPath));next.Validate();calibration=next;configStamp=stamp;habitat.position=new Vector3(next.x,next.y,next.z);habitat.rotation=Quaternion.Euler(0,next.yaw,0);habitat.localScale=Vector3.one*next.metresPerCell;UnityEngine.Debug.Log("SW_B11 calibration "+JsonUtility.ToJson(next));}
+            catch(ArgumentException e){UnityEngine.Debug.LogWarning("SW_B11 rejected calibration: "+e.Message);}
         }
         void SaveReport()
         {
@@ -71,8 +58,9 @@ namespace SmallWonders.Spatial
             result.capturedUtc=DateTime.UtcNow.ToString("O");if(eye){result.eyePosition=eye.transform.position;result.eyeEuler=eye.transform.eulerAngles;}
             File.WriteAllText(Path.Combine(directory,"runtime.json"),JsonUtility.ToJson(result,true));
             File.WriteAllText(Path.Combine(directory,"state.txt"),World.CanonicalState());
+            SmallWonders.Presentation.RuntimeProof.Export(World,directory);
             File.WriteAllLines(Path.Combine(directory,"events.jsonl"),World.Events.Select(e=>JsonUtility.ToJson(new EventLine{sequence=e.Sequence,tick=e.Tick,kind=e.Kind,actor=e.Actor,target=e.Target,cause=e.Cause,detail=e.Detail})).ToArray());
-            UnityEngine.Debug.Log("SW_B12 tick="+World.Tick+" hash="+result.hash+" population="+result.population+" project="+result.project+" fallback="+result.fallBacks+" xr="+result.xrRunning);
+            UnityEngine.Debug.Log("SW_B11 tick="+World.Tick+" hash="+result.hash+" population="+result.population+" project="+result.project+" fallback="+result.fallBacks+" xr="+result.xrRunning);
         }
         void OnApplicationPause(bool paused){if(paused)SaveReport();}
         void OnApplicationQuit(){SaveReport();}

@@ -1,0 +1,11 @@
+{
+  "frame": false,
+  "labels": true,
+  "yaw": 0,
+  "activitySpeed": 1,
+  "diagnostics": false,
+  "z": 2.6,
+  "x": 0,
+  "metresPerCell": 0.085,
+  "y": 0.85
+}

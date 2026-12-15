@@ -1,0 +1,11 @@
+{
+    "platform": "Android",
+    "core": "b1.1",
+    "definitions": "b5cac89138e0c9db386d9aff816cb5370f1a821a249d93386d9ced30f950dbaa",
+    "expected": "3ed7531493b687e750a9e83caa3583c27e0bcc11aff806dabe1f00b10a95e3f5",
+    "actual": "3ed7531493b687e750a9e83caa3583c27e0bcc11aff806dabe1f00b10a95e3f5",
+    "il2cpp": true,
+    "passed": true,
+    "ticks": 6000,
+    "seconds": 0.6253831999999999
+}

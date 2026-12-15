@@ -1,0 +1,49 @@
+{
+  "core": "b11.0",
+  "config": "0555a1c131760430fa4b61be5cb5349dda87d81ea2c981e6d7b625c21453a51a",
+  "runtime": "10.0.14",
+  "results": [
+    {
+      "test": "B01",
+      "result": "PASS",
+      "milliseconds": 798.3672,
+      "detail": "replay hash=65eef7b67002da825e2cfe53376bd28ef173f6896b5ac082e8e3fa3c66b07650 eventDigest=4156552196f99018"
+    },
+    {
+      "test": "B02",
+      "result": "PASS",
+      "milliseconds": 33.3625,
+      "detail": "equal-weight n=50000 histogram=10097,9898,9954,9978,10073 U=136 N=6 D=820 V=552 P=0 K=650 C=0 S=0 H=0 R=71 E=917 Q=0"
+    },
+    {
+      "test": "B03",
+      "result": "PASS",
+      "milliseconds": 37.0907,
+      "detail": "four-agent critical food/rest contention recovers; forced fallback=1; ordinary commitment preempted"
+    },
+    {
+      "test": "B04",
+      "result": "PASS",
+      "milliseconds": 3.2638,
+      "detail": "collision one owner; interrupt/remove/expiry release and retry pass"
+    },
+    {
+      "test": "B05",
+      "result": "PASS",
+      "milliseconds": 41.6954,
+      "detail": "interrupted carry deposits same ID; staged cap dish completes once; food ledger=26=26"
+    },
+    {
+      "test": "B06",
+      "result": "PASS",
+      "milliseconds": 18600.7934,
+      "detail": "20 seeds x 10 cycles x 4 agents pass, elapsedMs=18597"
+    },
+    {
+      "test": "B07",
+      "result": "PASS",
+      "milliseconds": 26.4819,
+      "detail": "20 matched seeds, 1000 choices per profile/seed: explore\u002Bexperiment high/low=17310/11094; social high/low=2752/0; exact reversal after trait swap. Per seed originalH,originalL,swappedH,swappedL:\n1,884,551,551,884\n2,868,548,548,868\n3,875,541,541,875\n4,858,581,581,858\n5,875,577,577,875\n6,862,537,537,862\n7,860,536,536,860\n8,861,587,587,861\n9,885,545,545,885\n10,848,560,560,848\n11,856,531,531,856\n12,854,526,526,854\n13,842,586,586,842\n14,890,539,539,890\n15,869,505,505,869\n16,878,581,581,878\n17,855,557,557,855\n18,868,571,571,868\n19,855,554,554,855\n20,867,581,581,867"
+    }
+  ]
+}

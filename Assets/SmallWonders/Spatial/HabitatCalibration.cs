@@ -8,7 +8,7 @@ namespace SmallWonders.Spatial
         // Manually calibrated against the emulator bedroom; no room recognition.
         public float x=0, y=.85f, z=2.6f, yaw=0, metresPerCell=.085f;
         public int activitySpeed=1;
-        public bool labels=true, frame=true;
+        public bool labels=false, frame=false, diagnostics=false;
         public void Validate()
         {
             foreach(float v in new[]{x,y,z,yaw,metresPerCell})if(float.IsNaN(v)||float.IsInfinity(v))throw new ArgumentException("Calibration must be finite");

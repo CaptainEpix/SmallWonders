@@ -1,0 +1,5 @@
+Measured b11.0: 5 seeds x 10 cycles in 4.89s; config=e5b17b6d9eeb41ea8beea7f5755f96c4b01083cb0dfb40a71c0e223cd6c2a05a
+Pip: purpose=92.4, stimulation=89.8, quiet choice=5.9%, quiet no alternative=0.0%, null=0.01%, saturated stimulation decisions=0/3014
+Tern: purpose=94.3, stimulation=81.0, quiet choice=11.5%, quiet no alternative=9.9%, null=0.01%, saturated stimulation decisions=0/3115
+Moss: purpose=93.8, stimulation=83.0, quiet choice=13.0%, quiet no alternative=9.7%, null=0.07%, saturated stimulation decisions=0/3162
+Wren: purpose=84.1, stimulation=90.5, quiet choice=9.5%, quiet no alternative=1.5%, null=0.04%, saturated stimulation decisions=0/3375

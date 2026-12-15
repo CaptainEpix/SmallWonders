@@ -1,0 +1,6 @@
+B0 PASS: PCG published vector, validated definitions, 1000 fixed ticks replay. hash=e65479cee9c7faa7897a7a0cb1dff194a1292a7688e002acf0b60c6574ea20e8 config=e5b17b6d9eeb41ea8beea7f5755f96c4b01083cb0dfb40a71c0e223cd6c2a05a
+B11 PASS practice relief, interruption, claims, no XP or material creation
+B11 PASS same card ID, commit-only fold, no duplicate input or repeat reward
+B11 PASS real bed use creates dirtiness; tending clears only the claimed bed
+B11 PASS communal relaxation requires real company; quiet sitting works alone
+B11 PASS 48-candidate cap retains all essential slots; stimulation diminishing, survival unchanged

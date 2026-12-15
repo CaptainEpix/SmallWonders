@@ -1,6 +1,6 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements">
   <ui:VisualElement name="lab" class="lab">
-    <ui:VisualElement class="banner"><ui:Label text="SMALL WONDERS" class="title"/><ui:Label text="Behavioral laboratory · B1 review · a community with its own priorities" class="sub"/></ui:VisualElement>
+    <ui:VisualElement class="banner"><ui:Label text="SMALL WONDERS" class="title"/><ui:Label text="Behavioral laboratory · B1.1 review · a community with its own priorities" class="sub"/></ui:VisualElement>
     <ui:VisualElement name="toolbar" class="toolbar"/>
     <ui:ScrollView name="left" class="left" mode="Vertical"/>
     <ui:VisualElement name="right" class="right"><ui:ScrollView name="inspector"/></ui:VisualElement>

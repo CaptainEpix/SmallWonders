@@ -1,0 +1,49 @@
+{
+  "core": "b11.0",
+  "config": "e5b17b6d9eeb41ea8beea7f5755f96c4b01083cb0dfb40a71c0e223cd6c2a05a",
+  "runtime": "10.0.14",
+  "results": [
+    {
+      "test": "B01",
+      "result": "PASS",
+      "milliseconds": 547.2878,
+      "detail": "replay hash=bec2ccb44175685cdf3a335325d52adcdcde58d792753f4489170e0befcfa568 eventDigest=912d5314dc3bef34"
+    },
+    {
+      "test": "B02",
+      "result": "PASS",
+      "milliseconds": 22.915,
+      "detail": "equal-weight n=50000 histogram=10097,9898,9954,9978,10073 U=134 N=2 D=820 V=552 P=0 K=650 C=0 S=0 H=0 R=71 E=917 Q=0"
+    },
+    {
+      "test": "B03",
+      "result": "PASS",
+      "milliseconds": 36.2869,
+      "detail": "four-agent critical food/rest contention recovers; forced fallback=1; ordinary commitment preempted"
+    },
+    {
+      "test": "B04",
+      "result": "PASS",
+      "milliseconds": 2.2152,
+      "detail": "collision one owner; interrupt/remove/expiry release and retry pass"
+    },
+    {
+      "test": "B05",
+      "result": "PASS",
+      "milliseconds": 43.4992,
+      "detail": "interrupted carry deposits same ID; staged cap dish completes once; food ledger=26=26"
+    },
+    {
+      "test": "B06",
+      "result": "PASS",
+      "milliseconds": 13448.9255,
+      "detail": "20 seeds x 10 cycles x 4 agents pass, elapsedMs=13446"
+    },
+    {
+      "test": "B07",
+      "result": "PASS",
+      "milliseconds": 27.1927,
+      "detail": "20 matched seeds, 1000 choices per profile/seed: explore\u002Bexperiment high/low=17409/11501; social high/low=2788/0; exact reversal after trait swap. Per seed originalH,originalL,swappedH,swappedL:\n1,884,595,595,884\n2,868,565,565,868\n3,868,589,589,868\n4,875,595,595,875\n5,875,605,605,875\n6,862,594,594,862\n7,866,534,534,866\n8,861,562,562,861\n9,885,555,555,885\n10,855,569,569,855\n11,891,598,598,891\n12,879,580,580,879\n13,842,587,587,842\n14,890,521,521,890\n15,869,532,532,869\n16,878,572,572,878\n17,872,600,600,872\n18,868,578,578,868\n19,855,572,572,855\n20,866,598,598,866"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "tool_name": "files.pull",
+  "tool_status": "SUCCESS",
+  "summary": "files.pull completed.",
+  "data": {
+    "deviceId": "emulator-5554",
+    "path": "/sdcard/Android/data/com.spaceprogram.smallwonders.b11/files/B11",
+    "remotePath": "/sdcard/Android/data/com.spaceprogram.smallwonders.b11/files/B11",
+    "localPath": "C:/GameDev/SpaceProjectPICO/SpaceProgram/SmallWonders/Evidence/B11/Android-front-close",
+    "targetPath": "C:\\GameDev\\SpaceProjectPICO\\SpaceProgram\\SmallWonders\\Evidence\\B11\\Android-front-close",
+    "transferred": true
+  },
+  "errors": [],
+  "resources": [],
+  "meta": {
+    "format": "json",
+    "truncated": false,
+    "budget": {
+      "elapsedMs": 275
+    }
+  }
+}

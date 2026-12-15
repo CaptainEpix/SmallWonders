@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "requestId": "b11-camera-restore",
+  "op": "click",
+  "className": "QPushButton",
+  "target": "camera_reset_button",
+  "scopeObjectName": "BottomToolWindow"
+}

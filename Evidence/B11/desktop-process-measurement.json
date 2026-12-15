@@ -1,0 +1,8 @@
+{
+  "pid": 63004,
+  "workingSetBytes": 653438976,
+  "privateBytes": 1086935040,
+  "cpuSeconds": 347.703125,
+  "elapsedSeconds": 132.7960748,
+  "note": "Visible Windows Mono development client; whole-process allocation includes Unity, UI and graphics. Not a headset FPS measurement."
+}

@@ -1,0 +1,35 @@
+{"sequence":1,"tick":1,"actor":1,"target":5031,"cause":10002,"kind":"Reserved","detail":"explore"}
+{"sequence":2,"tick":1,"actor":1,"target":5031,"cause":0,"kind":"Decision","detail":"categorical draw=13409 T=90 explore:5031 U=148 N=2 D=820 V=552 P=0 K=650 C=0 S=0 H=0 R=71 E=817 Q=0"}
+{"sequence":3,"tick":2,"actor":2,"target":200,"cause":10003,"kind":"Reserved","detail":"deliver"}
+{"sequence":4,"tick":2,"actor":2,"target":200,"cause":0,"kind":"Decision","detail":"categorical draw=5362 T=90 deliver:200 U=244 N=18 D=300 V=484 P=0 K=780 C=375 S=0 H=0 R=0 E=300 Q=0"}
+{"sequence":5,"tick":3,"actor":3,"target":1002,"cause":10004,"kind":"Reserved","detail":"tend"}
+{"sequence":6,"tick":3,"actor":3,"target":1002,"cause":0,"kind":"Decision","detail":"categorical draw=11404 T=90 tend:1002 U=193 N=12 D=300 V=531 P=300 K=780 C=141 S=0 H=0 R=0 E=550 Q=0"}
+{"sequence":7,"tick":4,"actor":4,"target":104,"cause":10005,"kind":"Reserved","detail":"play"}
+{"sequence":8,"tick":4,"actor":4,"target":104,"cause":0,"kind":"Decision","detail":"categorical draw=8895 T=90 play:104 U=258 N=4 D=860 V=515 P=450 K=580 C=0 S=0 H=0 R=0 E=542 Q=0"}
+{"sequence":9,"tick":8,"actor":3,"target":1002,"cause":10004,"kind":"Perform","detail":"tend"}
+{"sequence":10,"tick":11,"actor":2,"target":108,"cause":10003,"kind":"Carry","detail":"component"}
+{"sequence":11,"tick":14,"actor":2,"target":200,"cause":10003,"kind":"Perform","detail":"deliver"}
+{"sequence":12,"tick":15,"actor":4,"target":104,"cause":10005,"kind":"Perform","detail":"play"}
+{"sequence":13,"tick":34,"actor":1,"target":5031,"cause":10002,"kind":"Perform","detail":"explore"}
+{"sequence":14,"tick":52,"actor":2,"target":108,"cause":10003,"kind":"Staged","detail":"cap for dish/table"}
+{"sequence":15,"tick":52,"actor":2,"target":200,"cause":10003,"kind":"Complete","detail":"deliver"}
+{"sequence":16,"tick":54,"actor":2,"target":106,"cause":10006,"kind":"Reserved","detail":"experiment"}
+{"sequence":17,"tick":54,"actor":2,"target":106,"cause":0,"kind":"Decision","detail":"categorical draw=10831 T=90 experiment:106 U=94 N=16 D=650 V=0 P=0 K=650 C=0 S=0 H=0 R=155 E=342 Q=0"}
+{"sequence":18,"tick":61,"actor":2,"target":106,"cause":10006,"kind":"Perform","detail":"experiment"}
+{"sequence":19,"tick":100,"actor":4,"target":104,"cause":10005,"kind":"Complete","detail":"play"}
+{"sequence":20,"tick":100,"actor":4,"target":104,"cause":10008,"kind":"Reserved","detail":"play"}
+{"sequence":21,"tick":100,"actor":4,"target":104,"cause":0,"kind":"Decision","detail":"categorical draw=2176 T=90 play:104 U=216 N=4 D=860 V=515 P=450 K=580 C=0 S=0 H=0 R=0 E=417 Q=333"}
+{"sequence":22,"tick":101,"actor":4,"target":104,"cause":10008,"kind":"Perform","detail":"play"}
+{"sequence":23,"tick":104,"actor":3,"target":1002,"cause":10004,"kind":"Tended","detail":"bedding straightened"}
+{"sequence":24,"tick":104,"actor":3,"target":1002,"cause":10004,"kind":"Complete","detail":"tend"}
+{"sequence":25,"tick":107,"actor":3,"target":3,"cause":10009,"kind":"Reserved","detail":"idle"}
+{"sequence":26,"tick":107,"actor":3,"target":3,"cause":0,"kind":"Decision","detail":"categorical draw=27926 T=90 idle:3 U=20 N=0 D=0 V=0 P=0 K=0 C=0 S=0 H=0 R=0 E=200 Q=0"}
+{"sequence":27,"tick":108,"actor":3,"target":3,"cause":10009,"kind":"Perform","detail":"idle"}
+{"sequence":28,"tick":114,"actor":2,"target":106,"cause":10006,"kind":"Experiment","detail":"discovered clip-hook"}
+{"sequence":29,"tick":114,"actor":2,"target":106,"cause":10006,"kind":"Complete","detail":"experiment"}
+{"sequence":30,"tick":114,"actor":2,"target":200,"cause":10010,"kind":"Reserved","detail":"assemble"}
+{"sequence":31,"tick":114,"actor":2,"target":200,"cause":0,"kind":"Decision","detail":"categorical draw=7833 T=90 assemble:200 U=406 N=0 D=300 V=484 P=350 K=780 C=458 S=0 H=1000 R=0 E=275 Q=0"}
+{"sequence":32,"tick":117,"actor":1,"target":5031,"cause":10002,"kind":"Complete","detail":"explore"}
+{"sequence":33,"tick":117,"actor":1,"target":109,"cause":10011,"kind":"Reserved","detail":"expedition"}
+{"sequence":34,"tick":117,"actor":1,"target":109,"cause":0,"kind":"Decision","detail":"categorical draw=3660 T=90 expedition:109 U=137 N=50 D=820 V=552 P=0 K=650 C=0 S=0 H=0 R=106 E=1000 Q=0"}
+{"sequence":35,"tick":121,"actor":2,"target":200,"cause":10010,"kind":"Perform","detail":"assemble"}

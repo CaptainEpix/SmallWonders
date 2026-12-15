@@ -1,0 +1,12 @@
+{
+  "success": false,
+  "command": "command",
+  "data": null,
+  "errors": [
+    {
+      "code": "COMMAND_FAILED",
+      "message": "No Pipeline runtime instance found at: C:\\GameDev\\SpaceProjectPICO\\SpaceProgram\\SmallWonders\\Builds\\B11-Desktop. Make sure the path contains a .unity-pipeline-runtime-port file from a running Unity Player build."
+    }
+  ],
+  "warnings": []
+}

@@ -1,0 +1,37 @@
+{
+  "tool_name": "capture.record",
+  "tool_status": "SUCCESS",
+  "summary": "Recording saved to C:\\GameDev\\SpaceProjectPICO\\SpaceProgram\\SmallWonders\\Evidence\\B11\\pico-clean-activity.mp4",
+  "data": {
+    "success": true,
+    "requestedDurationSec": 30,
+    "actualDurationSec": 29.265,
+    "outPath": "C:\\GameDev\\SpaceProjectPICO\\SpaceProgram\\SmallWonders\\Evidence\\B11\\pico-clean-activity.mp4",
+    "recordingSource": "android-screenrecord",
+    "videoFrameCount": 611,
+    "effectiveFrameRate": 20.878,
+    "durationToleranceSec": 2,
+    "maximumDurationToleranceSec": 1.5,
+    "route": "adb"
+  },
+  "errors": [],
+  "resources": [
+    {
+      "resource_id": "C:\\GameDev\\SpaceProjectPICO\\SpaceProgram\\SmallWonders\\Evidence\\B11\\pico-clean-activity.mp4",
+      "type": "video/mp4",
+      "transfer_method": "url",
+      "uri": "file:///C:/GameDev/SpaceProjectPICO/SpaceProgram/SmallWonders/Evidence/B11/pico-clean-activity.mp4",
+      "kind": "file",
+      "path": "C:\\GameDev\\SpaceProjectPICO\\SpaceProgram\\SmallWonders\\Evidence\\B11\\pico-clean-activity.mp4",
+      "mime": "video/mp4",
+      "bytes": 23256587
+    }
+  ],
+  "meta": {
+    "format": "json",
+    "truncated": false,
+    "budget": {
+      "elapsedMs": 33215
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "tool_name": "interact.query",
+  "tool_status": "FAILED",
+  "summary": "No accessibility root matched package=com.android.permissioncontroller, windowId=-1 within 2000 ms. The app may not be running or visible. Run pico-cli app launch com.android.permissioncontroller, then retry.",
+  "data": null,
+  "errors": [
+    {
+      "code": "TARGET_ROOT_TIMEOUT",
+      "message": "No accessibility root matched package=com.android.permissioncontroller, windowId=-1 within 2000 ms. The app may not be running or visible. Run pico-cli app launch com.android.permissioncontroller, then retry."
+    }
+  ],
+  "resources": [],
+  "meta": {
+    "format": "json",
+    "truncated": false
+  }
+}

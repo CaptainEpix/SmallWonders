@@ -1,0 +1,48 @@
+{
+  "tool_name": "emulator.input.tap",
+  "tool_status": "SUCCESS",
+  "summary": "PICO Emulator controller tap action 1 completed on the Host; Guest outcome is unknown.",
+  "data": {
+    "status": "SUCCESS",
+    "actionId": 1,
+    "state": "completed",
+    "source": "controller",
+    "hand": "right",
+    "mode": "controller_right",
+    "modeChanged": false,
+    "dispatchScope": "host",
+    "guestResultAvailable": false,
+    "guestOutcome": "unknown",
+    "action": {
+      "actionId": 1,
+      "active": false,
+      "coordinateSpace": "normalized",
+      "dispatchScope": "host",
+      "guestResultAvailable": false,
+      "hand": "right",
+      "holdMs": 80,
+      "logical": {
+        "x": 325,
+        "y": 415
+      },
+      "normalized": {
+        "x": 0.441,
+        "y": 0.564
+      },
+      "source": "controller",
+      "state": "completed",
+      "type": "tap",
+      "viewport": {
+        "height": 736,
+        "width": 737
+      }
+    },
+    "errors": []
+  },
+  "errors": [],
+  "resources": [],
+  "meta": {
+    "format": "json",
+    "truncated": false
+  }
+}

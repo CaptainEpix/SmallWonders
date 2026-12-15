@@ -4,19 +4,25 @@ sharedmeal|Eat|dish|48|0|480|socialize|community|shared|none|0|0|0|650|3|140
 nap|Rest|bed|140|1|350|none|security|rest|none|0|0|0|650|-1|0
 sleep|Rest|bed|300|1|750|none|security|rest|none|0|0|0|650|-1|0
 refuge|Refuge|refuge|40|2|350|protect|security|safe|none|0|0|0|650|-1|0
-observe|Observe|self|24|5|80|explore|beauty|novel|none|0|0|0|1000|-1|0
-explore|Explore|cell|48|5|240|explore|courage|novel|athletics|120|0|250|1000|-1|0
-inspect|Inspect|spool|48|5|240|invent|craftsmanship|thread|ingenuity|80|0|350|1000|-1|0
-admire|Play|cap|64|5|280|collect|beauty|shiny|none|0|0|0|1000|-1|0
-play|Play|bead|64|5|350|play|independence|beads|athletics|0|0|200|1000|-1|0
-chat|Chat|agent|48|3|220|socialize|community|shared|social|0|0|200|1000|-1|0
+observe|Observe|self|64|5|40|explore|beauty|novel|none|0|0|0|1000|4|2
+explore|Explore|cell|100|5|60|explore|courage|novel|athletics|120|0|250|1000|4|2
+inspect|Inspect|spool|100|5|60|invent|craftsmanship|thread|ingenuity|80|0|350|1000|4|2
+admire|Play|cap|120|5|70|collect|beauty|shiny|none|0|0|0|1000|4|2
+play|Play|bead|100|5|60|play|independence|beads|athletics|0|0|200|1000|4|2
+chat|Chat|agent|96|3|220|socialize|community|shared|social|0|0|200|1000|-1|0
 gather|Gather|source|48|4|220|protect|generosity|helping|forage|0|850|350|1000|-1|0
 maintain|Maintain|shelter|80|4|280|order|security|tidy|craft|0|800|500|1000|-1|0
 deliver|Deliver|project|48|4|220|make|craftsmanship|helping|craft|0|700|400|1000|-1|0
 assemble|Assemble|project|48|4|350|make|craftsmanship|thread|craft|0|800|600|1000|-1|0
 experiment|Experiment|clip|64|5|300|invent|courage|experiment|ingenuity|180|300|500|1000|-1|0
 expedition|Expedition|exit|360|4|250|explore|courage|novel|forage|180|500|450|1000|-1|0
-idle|Idle|self|16|-1|0|none|none|none|none|0|0|0|1000|-1|0
+idle|Idle|self|48|-1|0|none|none|none|none|0|0|0|1000|-1|0
+practice|Practice|workbench|80|4|180|make|craftsmanship|thread|craft|0|0|400|850|5|20
+decorate|Decorate|card|120|4|180|collect|beauty|shiny|craft|0|0|300|850|5|40
+tend|Tend|bed|120|4|160|protect|generosity|helping|care|0|450|200|850|-1|0
+relax|Relax|stool|160|3|140|socialize|community|shared|none|0|0|0|1000|5|60
+# B1.1: stimulation relief is the maximum at zero satisfaction, scaled by current deficit.
+# Practice is a hobby, not skill learning. Tend/Decorate require actual untidy/unaltered targets.
 # Policy: rates in integer satisfaction units/minute; weights N,D,V,P,K,C,S,H,R,E,Q
 @rates|20,15,3,10,9,12
 @weights|460,180,140,130,80,250,100,100,220,140,180
@@ -25,3 +31,4 @@ idle|Idle|self|16|-1|0|none|none|none|none|0|0|0|1000|-1|0
 @profile|Tern|280,380,650,250,620,450|780,450,650,350,450,450|make,order|security,craftsmanship|800,750|thread,tidy|350,250|adult
 @profile|Moss|420,820,400,450,860,580|480,500,350,760,400,780|protect,socialize|generosity,community|850,750|shared,helping|350,300|adult
 @profile|Wren|620,620,480,860,380,680|400,550,450,600,580,350|collect,play|beauty,independence|800,850|beads,solo|450,200|adult
+quiet-sit|Quiet|stool|160|5|30|order|security|thread|none|0|0|0|1000|-1|0

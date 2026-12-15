@@ -1,0 +1,11 @@
+{
+    "platform": "WindowsPlayer",
+    "core": "b11.0",
+    "definitions": "e5b17b6d9eeb41ea8beea7f5755f96c4b01083cb0dfb40a71c0e223cd6c2a05a",
+    "expected": "bec2ccb44175685cdf3a335325d52adcdcde58d792753f4489170e0befcfa568",
+    "actual": "bec2ccb44175685cdf3a335325d52adcdcde58d792753f4489170e0befcfa568",
+    "il2cpp": false,
+    "passed": true,
+    "ticks": 6000,
+    "seconds": 0.6123681
+}

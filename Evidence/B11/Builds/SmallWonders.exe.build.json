@@ -1,0 +1,12 @@
+{
+    "editor": "6000.6.12f1",
+    "core": "b11.0",
+    "target": "StandaloneWindows64",
+    "scene": "Assets/SmallWonders/Scenes/Laboratory.unity",
+    "path": "C:\\GameDev\\SpaceProjectPICO\\SpaceProgram\\SmallWonders\\Builds\\B11-Desktop\\SmallWonders.exe",
+    "result": "Succeeded",
+    "errors": 0,
+    "warnings": 11,
+    "bytes": 317392555,
+    "seconds": 20.473921
+}

@@ -1,0 +1,22 @@
+{
+  "tool_name": "app.install",
+  "tool_status": "SUCCESS",
+  "summary": "APK installation completed.",
+  "data": {
+    "deviceId": "emulator-5554",
+    "output": "Performing Streamed Install\r\nSuccess",
+    "stdout": "Performing Streamed Install\r\nSuccess",
+    "localPath": "C:\\GameDev\\SpaceProjectPICO\\SpaceProgram\\SmallWonders\\Builds\\PicoB11\\SmallWonders-B11.apk",
+    "apkPath": "C:\\GameDev\\SpaceProjectPICO\\SpaceProgram\\SmallWonders\\Builds\\PicoB11\\SmallWonders-B11.apk",
+    "installed": true
+  },
+  "errors": [],
+  "resources": [],
+  "meta": {
+    "format": "json",
+    "truncated": false,
+    "budget": {
+      "elapsedMs": 3999
+    }
+  }
+}

@@ -6,7 +6,7 @@ namespace SmallWonders.Core
     // Single authoritative writer. No engine references, clocks, filesystem or presentation callbacks.
     public sealed class Simulation
     {
-        public const string CoreVersion="b1.1";
+        public const string CoreVersion="b11.0";
         public readonly Catalog Catalog;
         public readonly ulong Seed;
         public long Tick { get; private set; }
@@ -19,6 +19,7 @@ namespace SmallWonders.Core
         public readonly List<ExpeditionRecord> Trips=new List<ExpeditionRecord>();
         public readonly List<EventRecord> Events=new List<EventRecord>();
         public readonly bool[] Blocked=new bool[Grid.Count];
+        public readonly bool[] BedUntidy=new bool[8];
         public readonly Project Construction=new Project();
         readonly List<LabCommand> pending=new List<LabCommand>();
         public readonly List<LabCommand> AppliedCommands=new List<LabCommand>();
@@ -34,8 +35,9 @@ namespace SmallWonders.Core
             if(count<1||count>8)throw new ArgumentOutOfRangeException(nameof(count));Catalog=catalog;Seed=seed;
             Choice=new Pcg32(seed,54);Expeditions=new Pcg32(seed,55);Discovery=new Pcg32(seed,56);Demographics=new Pcg32(seed,57);Offline=new Pcg32(seed,58);
             for(int i=0;i<count;i++)Agents.Add(Profiles.Create(catalog,i,i+1,Demographics));
-            Add(100,"food",35);Add(101,"source",33);Add(102,"refuge",18);Add(103,"shelter",19);
-            Add(104,"bead",117);Add(105,"spool",120);Add(106,"clip",74);Add(107,"card",91);Add(108,"cap",93);Add(109,"exit",159);Add(110,"matchbox",21);
+            Add(100,"food",HabitatLayout.Store);Add(101,"source",HabitatLayout.Source);Add(102,"refuge",HabitatLayout.Refuge);Add(103,"shelter",HabitatLayout.Shelter);
+            Add(104,"bead",88);Add(105,"spool",90);Add(106,"clip",91);Add(107,"card",121);Add(108,"cap",HabitatLayout.LooseCap);Add(109,"exit",HabitatLayout.Exit);Add(110,"matchbox",70);
+            Add(111,"workbench",75);Add(112,"workbench",123);Add(113,"stool",101);Add(114,"stool",105);BedUntidy[2]=true;
             GenerateTasks();Validate();
         }
         void Add(long id,string kind,int cell)=>Items.Add(new Item{Id=id,Kind=kind,Cell=cell});
@@ -111,7 +113,7 @@ namespace SmallWonders.Core
         {
             int[] rate=Catalog.NeedRates;bool resting=a.Action?.Candidate.Def.Family=="Rest";
             for(int i=0;i<6;i++) { int r=rate[i]*(resting&&i!=1?7:10);a.Residuals[i]+=r;int loss=a.Residuals[i]/600;a.Residuals[i]%=600;a.Needs[i]=Units.Clamp(a.Needs[i]-loss); }
-            if(a.Cell==18&&Tick>=ThreatUntil)a.Needs[2]=Math.Max(650,a.Needs[2]);
+            if(a.Cell==HabitatLayout.Refuge&&Tick>=ThreatUntil)a.Needs[2]=Math.Max(650,a.Needs[2]);
         }
         int Emergency(Agent a)
         {
@@ -131,8 +133,8 @@ namespace SmallWonders.Core
             if(a.Candidates.Exists(c=>Serves(c,need)&&c.Rejection=="claimed"))return null;
             // Explicit protected access: source/refuge/rest never require giant assistance. Forced adversarial only.
             if(need==0&&Store==0&&Source==0){Source++;Produced++;}
-            int cell=need==0?33:18;Blocked[cell]=false;if(Blocked[a.Cell]){a.Cell=18;Blocked[18]=false;}
-            if(Grid.Path(a.Cell,cell,Blocked)==null)a.Cell=18;
+            int cell=need==0?HabitatLayout.Source:HabitatLayout.Refuge;Blocked[cell]=false;if(Blocked[a.Cell]){a.Cell=HabitatLayout.Refuge;Blocked[HabitatLayout.Refuge]=false;}
+            if(Grid.Path(a.Cell,cell,Blocked)==null)a.Cell=HabitatLayout.Refuge;
             Fallbacks++;Emit("EssentialFallback",a.Id,0,0,"restore reachable protected "+(Need)need);
             var d=Catalog.Actions.Find(x=>x.Id==(need==0?"eat":need==1?"nap":"refuge"));
             return Build(a,d,need==0?101:102,cell,0,1000,true);
@@ -142,21 +144,25 @@ namespace SmallWonders.Core
             var result=new List<Candidate>();
             foreach(var d in Catalog.Actions)
             {
-                if(d.Target=="bed") {for(int k=0;k<Agents.Count;k++)result.Add(Build(a,d,1000+k,20+k,0,0));continue;}
+                if(d.Target=="bed") {for(int k=0;k<Agents.Count;k++){var task=d.Family=="Tend"?Tasks.Find(t=>t.Valid&&t.Kind=="Tend"&&t.Target==1000+k):null;result.Add(Build(a,d,1000+k,HabitatLayout.Bed(k),task?.Id??0,task?.Urgency??0));}continue;}
                 if(d.Target=="agent") {foreach(var other in Agents)if(other.Id!=a.Id)result.Add(Build(a,d,other.Id,other.Cell,0,0));continue;}
                 if(d.Target=="project") {var t=Tasks.Find(x=>x.Valid&&x.Kind==d.Family);if(t!=null)result.Add(Build(a,d,200,d.Id=="deliver"?(Item(Construction.Component)?.Cell??Construction.Cell):Construction.Cell,t.Id,t.Urgency));continue;}
-                if(d.Target=="shelter"||d.Target=="source") {var t=Tasks.Find(x=>x.Valid&&x.Kind==d.Family);if(t!=null)result.Add(Build(a,d,d.Target=="source"?101:103,d.Target=="source"?33:19,t.Id,t.Urgency));continue;}
-                if(d.Target=="food") {result.Add(Build(a,d,100,35,0,0));result.Add(Build(a,d,101,33,0,0));continue;}
+                if(d.Target=="shelter"||d.Target=="source") {var t=Tasks.Find(x=>x.Valid&&x.Kind==d.Family);if(t!=null)result.Add(Build(a,d,d.Target=="source"?101:103,d.Target=="source"?HabitatLayout.Source:HabitatLayout.Shelter,t.Id,t.Urgency));continue;}
+                if(d.Target=="food") {result.Add(Build(a,d,100,HabitatLayout.Store,0,0));result.Add(Build(a,d,101,HabitatLayout.Source,0,0));continue;}
                 if(d.Target=="dish"){result.Add(Build(a,d,Construction.Component,Construction.Cell,0,0));continue;}
                 if(d.Target=="self") {result.Add(Build(a,d,a.Id,a.Cell,0,0));continue;}
                 if(d.Target=="cell") {int cell=(int)((Tick/4+a.Id*31)%Grid.Count);result.Add(Build(a,d,5000+cell,cell,0,0));continue;}
                 foreach(var o in Items)if(o.Kind==d.Target)result.Add(Build(a,d,o.Id,o.Cell,0,0));
             }
-            // Current content is bounded below 48, even at eight agents. Never silently discard essentials.
-            if(result.Count>48)throw new InvalidOperationException("Candidate cap exceeded");return result;
+            // Retain every essential route, then best eligible optional candidates. Expose omissions.
+            a.CandidateOmitted=Math.Max(0,result.Count-48);
+            if(result.Count>48){result.Sort((x,y)=>{int p=Essential(y).CompareTo(Essential(x));if(p!=0)return p;p=(x.Rejection!=null).CompareTo(y.Rejection!=null);if(p!=0)return p;p=y.Score.Utility.CompareTo(x.Score.Utility);if(p!=0)return p;p=StringComparer.Ordinal.Compare(x.Def.Id,y.Def.Id);return p!=0?p:x.Target.CompareTo(y.Target);});result.RemoveRange(48,result.Count-48);}return result;
         }
+        static bool Essential(Candidate c)=>c.Def.Family=="Eat"||c.Def.Family=="Rest"||c.Def.Family=="Refuge";
+        public bool HasCompany(Agent actor,int cell)=>Agents.Exists(other=>other.Id!=actor.Id&&!other.Offstage&&Grid.Distance(other.Cell,cell)<=3&&!(other.Action?.Candidate.Def.Family=="Rest"&&other.Action.Stage==Stage.Perform));
         Candidate Build(Agent a,Definition d,long target,int cell,long task,int urgency,bool protectedAccess=false)
         {
+            if((d.Target!="bed"||d.Family=="Tend")&&d.Target!="stool"&&d.Target!="self"&&d.Target!="cell"&&d.Target!="refuge"&&d.Target!="exit"&&d.Family!="Rest")cell=HabitatLayout.Approach(a.Cell,cell,Blocked);
             var c=new Candidate{Def=d,Target=target,Cell=cell,Task=task,Duration=d.Ticks};var o=Item(target);c.TargetVersion=o?.Version??0;
             if(d.Skill!="none")c.Duration=Math.Max(8,Units.Mul(d.Ticks,1000-Utility.Skill(a,d.Skill)/4));
             if(d.Family=="Assemble")c.Duration=Math.Max(1,Units.Div((Construction.RequiredWork-Construction.Progress)*1000L,1000+a.Skills[0]/4));
@@ -174,6 +180,9 @@ namespace SmallWonders.Core
             if(d.Family=="Maintain"&&Shelter>=750)c.Rejection="shelter sufficient";
             if(d.Family=="Deliver"&&(Construction.Stage!=0||Item(Construction.Component)?.Ownership!=Ownership.AtSlot))c.Rejection="component not loose";
             if(d.Family=="Assemble"&&Construction.Stage!=2)c.Rejection="not staged";
+            if(d.Family=="Tend"&&(!BedUntidy[(int)(target-1000)]||task==0))c.Rejection="bedding tidy or household priority";
+            if(d.Family=="Decorate"&&o?.Decoration!=0)c.Rejection="already arranged";
+            if(d.Family=="Relax"&&!HasCompany(a,cell))c.Rejection="no company at common area";
             if(d.Family=="Experiment"&&(a.KnownUses.Contains("clip-hook")||Grid.Distance(a.Cell,cell)>5))c.Rejection="no perceived unknown use";
             if(d.Family=="Expedition"&&(a.Needs[0]<350||a.Needs[1]<350||Items.Count>=24))c.Rejection="expedition not prudent / storage full";
             if(d.Family=="Chat") {var other=Agent(target);if(other==null||other.Offstage||other.Action!=null||other.Needs[3]>950||other.Needs[0]<250||other.Needs[1]<250)c.Rejection="recipient unavailable or unwilling";}
@@ -214,7 +223,7 @@ namespace SmallWonders.Core
                 if(c.Def.Family=="Deliver"&&!x.Carrying)
                 {
                     var item=Item(Construction.Component);item.Ownership=Ownership.CarriedByAgent;item.Owner=a.Id;item.Version++;RenewVersion(x.Id,item);x.Carrying=true;Construction.Stage=1;
-                    c.Path=Grid.Path(a.Cell,Construction.Cell,Blocked);x.PathIndex=0;if(c.Path==null){Cancel(a,"delivery unreachable");return;}Emit("Carry",a.Id,item.Id,x.Id,"component");return;
+                    c.Path=Grid.Path(a.Cell,HabitatLayout.Approach(a.Cell,Construction.Cell,Blocked),Blocked);x.PathIndex=0;if(c.Path==null){Cancel(a,"delivery unreachable");return;}Emit("Carry",a.Id,item.Id,x.Id,"component");return;
                 }
                 x.Stage=Stage.Perform;Emit("Perform",a.Id,c.Target,x.Id,c.Def.Id);
                 if(c.Def.Family=="Expedition")
@@ -237,7 +246,7 @@ namespace SmallWonders.Core
             if(d.Family=="Eat"){bool fromStore=c.Target==100||d.Target=="dish";if((fromStore?Store:Source)<=0){Cancel(a,"food depleted");return;}if(fromStore)Store--;else Source--;Consumed++;}
             if(d.Family=="Gather")
             {
-                if(x.CarriedFood==0){if(Source<=0||Store>=4){Cancel(a,"source depleted or store sufficient");return;}int take=Math.Min(4-Store,Math.Min(4,Source));Source-=take;x.CarriedFood=take;c.Path=Grid.Path(a.Cell,35,Blocked);x.PathIndex=0;x.MoveTick=0;x.Remaining=8;if(c.Path==null){Cancel(a,"store unreachable");return;}x.Stage=Stage.Navigate;Emit("CarryFood",a.Id,101,x.Id,"servings "+take);return;}
+                if(x.CarriedFood==0){if(Source<=0||Store>=4){Cancel(a,"source depleted or store sufficient");return;}int take=Math.Min(4-Store,Math.Min(4,Source));Source-=take;x.CarriedFood=take;c.Path=Grid.Path(a.Cell,HabitatLayout.Approach(a.Cell,HabitatLayout.Store,Blocked),Blocked);x.PathIndex=0;x.MoveTick=0;x.Remaining=8;if(c.Path==null){Cancel(a,"store unreachable");return;}x.Stage=Stage.Navigate;Emit("CarryFood",a.Id,101,x.Id,"servings "+take);return;}
                 Store+=x.CarriedFood;Emit("Deposit",a.Id,100,x.Id,"food "+x.CarriedFood);x.CarriedFood=0;
             }
             if(d.Family=="Maintain")Shelter=1000;
@@ -255,11 +264,16 @@ namespace SmallWonders.Core
             if(d.Family=="Expedition")
             {
                 var tr=Trips.FindLast(t=>t.Actor==a.Id&&!t.Committed&&!t.Cancelled);if(tr==null||tr.Return>Tick){Cancel(a,"trip timing mismatch");return;}tr.Committed=true;a.Offstage=false;
-                if(tr.Outcome!="none"&&Items.Count<24){Items.Add(new Item{Id=NextId++,Kind=tr.Outcome,Cell=159});a.Perceived.Add(Items[Items.Count-1].Id);}
+                if(tr.Outcome!="none"&&Items.Count<24){Items.Add(new Item{Id=NextId++,Kind=tr.Outcome,Cell=HabitatLayout.Exit});a.Perceived.Add(Items[Items.Count-1].Id);}
                 Emit("Returned",a.Id,109,x.Id,tr.Outcome);
             }
-            if(d.ReliefNeed>=0)a.Needs[d.ReliefNeed]=Units.Clamp(a.Needs[d.ReliefNeed]+d.Relief);
-            if(d.SecondaryNeed>=0)a.Needs[d.SecondaryNeed]=Units.Clamp(a.Needs[d.SecondaryNeed]+d.SecondaryRelief);
+            if(d.Family=="Relax"&&!HasCompany(a,a.Cell)){a.Cooldowns[d.Family]=Tick+80;Cancel(a,"company left common area");return;}
+            if(d.Family=="Practice")Emit("Practiced",a.Id,c.Target,x.Id,"thread craft; no skill XP");
+            if(d.Family=="Decorate"){var card=Item(c.Target);card.Decoration=1;card.Version++;RenewVersion(x.Id,card);Emit("Decorated",a.Id,card.Id,x.Id,"existing card folded and arranged");}
+            if(d.Family=="Tend"){BedUntidy[(int)(c.Target-1000)]=false;Emit("Tended",a.Id,c.Target,x.Id,"bedding straightened");}
+            if(d.Family=="Rest"&&c.Target>=1000&&c.Target<1000+Agents.Count)BedUntidy[(int)(c.Target-1000)]=true;
+            if(d.ReliefNeed>=0)a.Needs[d.ReliefNeed]=Units.Clamp(a.Needs[d.ReliefNeed]+Utility.ExpectedRelief(a.Needs[d.ReliefNeed],d.ReliefNeed,d.Relief));
+            if(d.SecondaryNeed>=0)a.Needs[d.SecondaryNeed]=Units.Clamp(a.Needs[d.SecondaryNeed]+Utility.ExpectedRelief(a.Needs[d.SecondaryNeed],d.SecondaryNeed,d.SecondaryRelief));
             if(d.Family=="Chat"){var other=Agent(c.Target);other.Needs[3]=Units.Clamp(other.Needs[3]+220);other.Cooldowns["Chat"]=Tick+80;}
             for(int i=0;i<a.Drives.Length;i++)if(a.Drives[i]==d.Drive)a.Salience[i]=300;
             a.Recent.Add(d.Family);if(a.Recent.Count>6)a.Recent.RemoveAt(0);
@@ -267,6 +281,8 @@ namespace SmallWonders.Core
             if(d.Family=="Chat")a.Cooldowns[d.Family]=Tick+80;
             if(d.Family=="Inspect"||d.Family=="Experiment")a.Cooldowns[d.Family]=Tick+240;
             if(d.Family=="Expedition")a.Cooldowns[d.Family]=Tick+240;
+            if(d.Family=="Practice")a.Cooldowns[d.Family]=Tick+240;
+            if(d.Family=="Relax")a.Cooldowns[d.Family]=Tick+120;
             x.Stage=Stage.Complete;Emit("Complete",a.Id,c.Target,x.Id,d.Id);Release(x.Id);a.Action=null;
             // Old trips are summarized after a bounded recent record window.
             if(Trips.Count>32)Trips.RemoveAt(0);
@@ -276,7 +292,7 @@ namespace SmallWonders.Core
             var x=a.Action;if(x==null)return;
             if(x.CarriedFood>0){Source+=x.CarriedFood;Emit("FoodSafeReturn",a.Id,101,x.Id,x.CarriedFood.ToString());x.CarriedFood=0;}
             if(x.Carrying){var item=Item(Construction.Component);item.Cell=a.Cell;item.Owner=0;item.Ownership=Ownership.AtSlot;item.Version++;Construction.Stage=0;}
-            if(a.Offstage){a.Offstage=false;a.Cell=159;var t=Trips.FindLast(q=>q.Actor==a.Id&&!q.Committed&&!q.Cancelled);if(t!=null)t.Cancelled=true;}
+            if(a.Offstage){a.Offstage=false;a.Cell=HabitatLayout.Exit;var t=Trips.FindLast(q=>q.Actor==a.Id&&!q.Committed&&!q.Cancelled);if(t!=null)t.Cancelled=true;}
             x.Stage=Stage.Interrupted;Emit("Interrupted",a.Id,x.Candidate.Target,x.Id,reason);Release(x.Id);a.Action=null;
         }
         void Release(long action){Claims.RemoveAll(c=>c.Action==action);foreach(var t in Tasks)if(t.Claim==action)t.Claim=0;}
@@ -287,7 +303,7 @@ namespace SmallWonders.Core
             if(Store<4&&Source>0)Task("Gather",101,0,900,850);
             if(Shelter<750)Task("Maintain",103,0,850,800);
             // Optional work pauses when communal essentials need attention.
-            if(Store>=4&&Shelter>=750){if(Construction.Stage==0)Task("Deliver",200,0,750,700);else if(Construction.Stage==1)Task("Deliver",200,0,750,700);else if(Construction.Stage==2)Task("Assemble",200,2,800,800);}
+            if(Store>=4&&Shelter>=750){if(Construction.Stage==0)Task("Deliver",200,0,750,700);else if(Construction.Stage==1)Task("Deliver",200,0,750,700);else if(Construction.Stage==2)Task("Assemble",200,2,800,800);for(int i=0;i<Agents.Count;i++)if(BedUntidy[i])Task("Tend",1000+i,0,350,450);}
             Tasks.RemoveAll(t=>!t.Valid&&t.Claim==0);
             if(Tasks.Count>48)throw new InvalidOperationException("Task cap");
         }
@@ -315,8 +331,9 @@ namespace SmallWonders.Core
             var b=new StringBuilder();b.Append(CoreVersion).Append('|').Append(Catalog.SourceHash).Append('|').Append(Seed).Append('|').Append(Tick).Append('|').Append(NextId).Append('|').Append(LastCommand).Append('|').Append(Rotation).Append('|').Append(ThreatUntil).Append('|').Append(Store).Append('|').Append(Source).Append('|').Append(Produced).Append('|').Append(Consumed).Append('|').Append(RetiredFood).Append('|').Append(Shelter).Append('|').Append(Fallbacks);
             foreach(var r in new[]{Choice,Expeditions,Discovery,Demographics,Offline})b.Append('|').Append(r.State).Append(':').Append(r.Increment);
             for(int i=0;i<Blocked.Length;i++)if(Blocked[i])b.Append("|blocked:").Append(i);
+            b.Append("|beds:");foreach(bool untidy in BedUntidy)b.Append(untidy?'1':'0');
             foreach(var a in Agents){b.Append("|a:").Append(a.Id).Append(':').Append(a.Name).Append(':').Append(a.ExperimentFailures).Append(':').Append(a.Cell).Append(':').Append(a.Emergency).Append(':').Append(a.Offstage);foreach(int[] array in new[]{a.Needs,a.Residuals,a.Traits,a.Skills,a.Salience,a.ValueWeights,a.PreferenceWeights})foreach(int n in array)b.Append(':').Append(n);foreach(string d in a.Values)b.Append(':').Append(d);foreach(string d in a.PreferenceTags)b.Append(':').Append(d);foreach(string d in a.Drives)b.Append(':').Append(d);foreach(var n in a.KnownUses)b.Append(":k").Append(n);foreach(var n in a.Perceived)b.Append(":p").Append(n);foreach(var n in a.Cooldowns)b.Append(':').Append(n.Key).Append('=').Append(n.Value);foreach(var n in a.Recent)b.Append(':').Append(n);if(a.Action!=null){var x=a.Action;b.Append(":x").Append(x.Id).Append(':').Append(x.Candidate.Key).Append(':').Append(x.LockedOutcome).Append(':').Append(x.Start).Append(':').Append(x.Candidate.TargetVersion).Append(':').Append(x.Candidate.Task).Append(':').Append(x.Candidate.Duration).Append(':').Append(x.Stage).Append(':').Append(x.PathIndex).Append(':').Append(x.MoveTick).Append(':').Append(x.Remaining).Append(':').Append(x.WorkCheckpoint).Append(':').Append(x.Carrying).Append(':').Append(x.CarriedFood).Append(':').Append(x.LastHeartbeat);foreach(int cell in x.Candidate.Path)b.Append(':').Append(cell);}}
-            foreach(var o in Items)b.Append("|o:").Append(o.Id).Append(':').Append(o.Kind).Append(':').Append(o.Cell).Append(':').Append(o.Version).Append(':').Append(o.Ownership).Append(':').Append(o.Owner).Append(':').Append(o.Quantity);
+            foreach(var o in Items)b.Append("|o:").Append(o.Id).Append(':').Append(o.Kind).Append(':').Append(o.Cell).Append(':').Append(o.Version).Append(':').Append(o.Ownership).Append(':').Append(o.Owner).Append(':').Append(o.Quantity).Append(':').Append(o.Decoration);
             foreach(var c in Claims)b.Append("|c:").Append(c.Resource).Append(':').Append(c.Actor).Append(':').Append(c.Action).Append(':').Append(c.Expires).Append(':').Append(c.Version);
             foreach(var t in Tasks)b.Append("|t:").Append(t.Id).Append(':').Append(t.Key).Append(':').Append(t.Claim).Append(':').Append(t.Urgency).Append(':').Append(t.Valid);
             b.Append("|project:").Append(Construction.Stage).Append(':').Append(Construction.Progress).Append(':').Append(Construction.WorkResidual).Append(':').Append(Construction.Sponsor);foreach(long id in Construction.Contributors)b.Append(':').Append(id);

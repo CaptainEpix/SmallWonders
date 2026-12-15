@@ -11,11 +11,14 @@ namespace SmallWonders.Core
         {
             if(need<0)return 0;int deficit=1000-needs[need];return Units.Clamp(2*Units.Mul(Units.Mul(deficit,deficit),Math.Min(deficit,relief)));
         }
+        // B1.1 stimulation has diminishing returns. Other needs retain their additive contract.
+        // Planning and successful execution use this same integer rule; no passive need floor.
+        public static int ExpectedRelief(int current,int need,int authored)=>need==5?Units.Mul(authored,1000-current):authored;
         public static int Skill(Agent a,string skill){int i=Array.IndexOf(new[]{"craft","forage","ingenuity","social","athletics","care"},skill);return i<0?0:a.Skills[i];}
         public static Score Evaluate(Agent a,Definition d,int travelTicks,int urgency,bool sameIntention=false)
         {
-            var s=new Score { N=NeedTerm(a.Needs,d.ReliefNeed,d.Relief),K=Skill(a,d.Skill),R=Units.Mul(d.Risk,1000-a.Traits[0]/2),E=Units.Clamp(Units.Div((long)travelTicks*1000,80)+Units.Div((long)d.Ticks*1000,240)),H=sameIntention?1000:0 };
-            s.N=Units.Clamp(s.N+NeedTerm(a.Needs,d.SecondaryNeed,d.SecondaryRelief));
+            var s=new Score { N=NeedTerm(a.Needs,d.ReliefNeed,d.ReliefNeed<0?0:ExpectedRelief(a.Needs[d.ReliefNeed],d.ReliefNeed,d.Relief)),K=Skill(a,d.Skill),R=Units.Mul(d.Risk,1000-a.Traits[0]/2),E=Units.Clamp(Units.Div((long)travelTicks*1000,80)+Units.Div((long)d.Ticks*1000,240)),H=sameIntention?1000:0 };
+            s.N=Units.Clamp(s.N+NeedTerm(a.Needs,d.SecondaryNeed,d.SecondaryNeed<0?0:ExpectedRelief(a.Needs[d.SecondaryNeed],d.SecondaryNeed,d.SecondaryRelief)));
             for(int i=0;i<a.Drives.Length;i++)if(a.Drives[i]==d.Drive)s.D=Math.Max(s.D,a.Salience[i]);
             // Personality enters a single corresponding term rather than duplicated score multipliers.
             if(d.Family=="Explore"||d.Family=="Expedition")s.D=Math.Max(s.D,a.Traits[0]);
@@ -24,7 +27,8 @@ namespace SmallWonders.Core
             int totalWeight=0,value=0;for(int i=0;i<a.Values.Length;i++){totalWeight+=a.ValueWeights[i];if(a.Values[i]==d.Value)value+=a.ValueWeights[i]*1000;}s.V=totalWeight==0?0:Units.Div(value,totalWeight);
             int pref=0,count=0;for(int i=0;i<a.PreferenceTags.Length;i++)if(a.PreferenceTags[i]==d.Preference){pref+=a.PreferenceWeights[i];count++;}s.P=count==0?0:pref/count;
             s.C=Units.Mul(Units.Mul(d.Benefit,urgency),250+Units.Mul(750,a.Traits[4]));
-            s.S=d.Family=="Chat"?2*a.Traits[1]-1000:0;
+            s.S=d.Family=="Chat"||d.Family=="Relax"?2*a.Traits[1]-1000:0;
+            if(d.Family=="Quiet")s.S=1000-2*a.Traits[1];
             if(d.Family=="Chat")s.E=Units.Mul(s.E,1000-a.Traits[5]/4);
             int repeat=0;foreach(string f in a.Recent)if(f==d.Family)repeat++;s.Q=Math.Min(1000,Units.Div(repeat*1000L,3));
             int[] w=d.Weights;

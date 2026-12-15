@@ -1,0 +1,38 @@
+{
+    "tick": 816,
+    "hash": "0797a33862a945e048c645ac5d0ab0396542cacb9806fbb1a6487386037abd91",
+    "core": "b11.0",
+    "definitions": "e5b17b6d9eeb41ea8beea7f5755f96c4b01083cb0dfb40a71c0e223cd6c2a05a",
+    "anchor": "{\"x\":0.0,\"y\":0.8500000238418579,\"z\":2.5999999046325684,\"yaw\":0.0,\"metresPerCell\":0.08500000089406967,\"activitySpeed\":1,\"labels\":false,\"frame\":false,\"diagnostics\":false}",
+    "capturedUtc": "2026-12-12T16:39:56.1775460Z",
+    "eyePosition": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+    },
+    "eyeEuler": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+    },
+    "population": 4,
+    "food": 23,
+    "consumed": 2,
+    "carried": 0,
+    "project": 3,
+    "fallBacks": 0,
+    "agents": [
+        "Pip|31|Explore|Perform|offstage=False",
+        "Tern|106|Inspect|Perform|offstage=False",
+        "Moss|105|Relax|Perform|offstage=False",
+        "Wren|89|Play|Perform|offstage=False"
+    ],
+    "completed": [
+        "Pip|Expedition=1,Experiment=1,Explore=2,Observe=1,Play=1",
+        "Tern|Assemble=1,Deliver=1,Eat=1,Experiment=1,Idle=3,Inspect=1,Quiet=2",
+        "Moss|Eat=1,Idle=3,Inspect=1,Play=1,Tend=1",
+        "Wren|Decorate=1,Experiment=1,Explore=1,Idle=1,Inspect=1,Observe=1,Play=3"
+    ],
+    "xrRunning": true,
+    "xrDisplays": 1
+}

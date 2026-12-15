@@ -1,0 +1,23 @@
+{
+  "tool_name": "files.pull",
+  "tool_status": "SUCCESS",
+  "summary": "files.pull completed.",
+  "data": {
+    "deviceId": "emulator-5554",
+    "path": "/sdcard/Android/data/com.spaceprogram.smallwonders.b11/files/B11/runtime.json",
+    "remotePath": "/sdcard/Android/data/com.spaceprogram.smallwonders.b11/files/B11/runtime.json",
+    "localPath": "C:/GameDev/SpaceProjectPICO/SpaceProgram/SmallWonders/Evidence/B11/camera-reset-runtime.json",
+    "targetPath": "C:\\GameDev\\SpaceProjectPICO\\SpaceProgram\\SmallWonders\\Evidence\\B11\\camera-reset-runtime.json",
+    "transferred": true,
+    "size": 1630
+  },
+  "errors": [],
+  "resources": [],
+  "meta": {
+    "format": "json",
+    "truncated": false,
+    "budget": {
+      "elapsedMs": 173
+    }
+  }
+}

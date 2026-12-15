@@ -1,0 +1,10 @@
+{
+  "source": "C:\\Users\\capta\\.codex\\plugins\\cache\\pico-xr\\pico-general-agentic-tools\\1.0.0\\skills\\pico-app-performance-check",
+  "copy": "C:\\GameDev\\SpaceProjectPICO\\SpaceProgram\\SmallWonders\\Evidence\\Raw\\B11-performance-runner",
+  "scriptHashes": {
+    "scripts/input-discovery.mjs": "8fcb6cfbca23c808eb4c4e8b820906fa7768c61d41a95e67850c98925ec409a4",
+    "scripts/performance-check.mjs": "9c43c2f2203461dc4c48a136c3b6a38f72cbc9ae96fc0c03bf3709dd2e169854",
+    "scripts/session-lock.mjs": "9569a140cee28419574b6e5eb080e63bca2682dd9b7ec21fd36d82a3a23d184d"
+  },
+  "onlyChange": "Normalize CRLF to LF in assets/performance-summary-template.md"
+}

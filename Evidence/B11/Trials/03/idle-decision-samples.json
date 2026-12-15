@@ -1,0 +1,2602 @@
+[
+  {
+    "tick": 240,
+    "actor": "Tern",
+    "needs": [
+      762,
+      675,
+      661,
+      821,
+      999,
+      815
+    ],
+    "choice": "idle:2",
+    "top": [
+      {
+        "key": "deliver:200",
+        "rejected": "component not loose",
+        "score": "U=290 N=0 D=300 V=484 P=0 K=780 C=375 S=0 H=1000 R=0 E=200 Q=333"
+      },
+      {
+        "key": "inspect:105",
+        "rejected": "cooldown",
+        "score": "U=143 N=0 D=650 V=484 P=350 K=650 C=0 S=0 H=0 R=69 E=467 Q=333"
+      },
+      {
+        "key": "practice:111",
+        "rejected": "cooldown",
+        "score": "U=109 N=0 D=300 V=484 P=350 K=780 C=0 S=0 H=0 R=0 E=433 Q=333"
+      },
+      {
+        "key": "practice:112",
+        "rejected": "cooldown",
+        "score": "U=106 N=0 D=300 V=484 P=350 K=780 C=0 S=0 H=0 R=0 E=458 Q=333"
+      },
+      {
+        "key": "quiet-sit:113",
+        "rejected": "claimed",
+        "score": "U=92 N=0 D=300 V=516 P=350 K=0 C=0 S=240 H=0 R=0 E=742 Q=0"
+      },
+      {
+        "key": "quiet-sit:114",
+        "rejected": null,
+        "score": "U=92 N=0 D=300 V=516 P=350 K=0 C=0 S=240 H=0 R=0 E=742 Q=0"
+      },
+      {
+        "key": "experiment:106",
+        "rejected": null,
+        "score": "U=89 N=4 D=650 V=0 P=0 K=650 C=0 S=0 H=0 R=155 E=342 Q=0"
+      },
+      {
+        "key": "refuge:102",
+        "rejected": "need already satisfied",
+        "score": "U=74 N=78 D=0 V=516 P=0 K=0 C=0 S=0 H=0 R=0 E=242 Q=0"
+      },
+      {
+        "key": "eat:100",
+        "rejected": "need already satisfied",
+        "score": "U=56 N=26 D=0 V=516 P=0 K=0 C=0 S=0 H=0 R=0 E=200 Q=0"
+      },
+      {
+        "key": "eat:101",
+        "rejected": "need already satisfied",
+        "score": "U=31 N=26 D=0 V=516 P=0 K=0 C=0 S=0 H=0 R=0 E=375 Q=0"
+      }
+    ]
+  },
+  {
+    "tick": 480,
+    "actor": "Moss",
+    "needs": [
+      818,
+      698,
+      796,
+      948,
+      871,
+      873
+    ],
+    "choice": "idle:3",
+    "top": [
+      {
+        "key": "chat:4",
+        "rejected": "claimed",
+        "score": "U=171 N=0 D=350 V=469 P=350 K=760 C=0 S=640 H=0 R=0 E=492 Q=333"
+      },
+      {
+        "key": "chat:2",
+        "rejected": "claimed",
+        "score": "U=168 N=0 D=350 V=469 P=350 K=760 C=0 S=640 H=0 R=0 E=513 Q=333"
+      },
+      {
+        "key": "chat:1",
+        "rejected": "claimed",
+        "score": "U=162 N=0 D=350 V=469 P=350 K=760 C=0 S=640 H=0 R=0 E=556 Q=333"
+      },
+      {
+        "key": "sharedmeal:108",
+        "rejected": "need already satisfied",
+        "score": "U=139 N=12 D=350 V=469 P=350 K=0 C=0 S=0 H=0 R=0 E=300 Q=0"
+      },
+      {
+        "key": "relax:113",
+        "rejected": "no company at common area",
+        "score": "U=121 N=0 D=350 V=469 P=350 K=0 C=0 S=640 H=0 R=0 E=842 Q=0"
+      },
+      {
+        "key": "relax:114",
+        "rejected": "claimed",
+        "score": "U=121 N=0 D=350 V=469 P=350 K=0 C=0 S=640 H=0 R=0 E=842 Q=0"
+      },
+      {
+        "key": "tend:1003",
+        "rejected": "bedding tidy or household priority",
+        "score": "U=85 N=4 D=350 V=531 P=300 K=780 C=0 S=0 H=0 R=0 E=675 Q=333"
+      },
+      {
+        "key": "tend:1002",
+        "rejected": "bedding tidy or household priority",
+        "score": "U=82 N=4 D=350 V=531 P=300 K=780 C=0 S=0 H=0 R=0 E=700 Q=333"
+      },
+      {
+        "key": "tend:1001",
+        "rejected": "bedding tidy or household priority",
+        "score": "U=78 N=4 D=350 V=531 P=300 K=780 C=0 S=0 H=0 R=0 E=725 Q=333"
+      },
+      {
+        "key": "tend:1000",
+        "rejected": "bedding tidy or household priority",
+        "score": "U=75 N=4 D=350 V=531 P=300 K=780 C=0 S=0 H=0 R=0 E=750 Q=333"
+      }
+    ]
+  },
+  {
+    "tick": 1680,
+    "actor": "Moss",
+    "needs": [
+      718,
+      623,
+      781,
+      978,
+      986,
+      915
+    ],
+    "choice": "idle:3",
+    "top": [
+      {
+        "key": "chat:2",
+        "rejected": "claimed",
+        "score": "U=201 N=0 D=400 V=469 P=350 K=760 C=0 S=640 H=0 R=0 E=342 Q=333"
+      },
+      {
+        "key": "chat:4",
+        "rejected": "claimed",
+        "score": "U=189 N=0 D=400 V=469 P=350 K=760 C=0 S=640 H=0 R=0 E=428 Q=333"
+      },
+      {
+        "key": "chat:1",
+        "rejected": "claimed",
+        "score": "U=186 N=0 D=400 V=469 P=350 K=760 C=0 S=640 H=0 R=0 E=449 Q=333"
+      },
+      {
+        "key": "sharedmeal:108",
+        "rejected": "need already satisfied",
+        "score": "U=165 N=44 D=400 V=469 P=350 K=0 C=0 S=0 H=0 R=0 E=275 Q=0"
+      },
+      {
+        "key": "relax:114",
+        "rejected": "cooldown",
+        "score": "U=88 N=0 D=400 V=469 P=350 K=0 C=0 S=640 H=0 R=0 E=717 Q=333"
+      },
+      {
+        "key": "tend:1003",
+        "rejected": "bedding tidy or household priority",
+        "score": "U=87 N=0 D=350 V=531 P=300 K=780 C=0 S=0 H=0 R=0 E=650 Q=333"
+      },
+      {
+        "key": "tend:1002",
+        "rejected": "bedding tidy or household priority",
+        "score": "U=83 N=0 D=350 V=531 P=300 K=780 C=0 S=0 H=0 R=0 E=675 Q=333"
+      },
+      {
+        "key": "tend:1001",
+        "rejected": "bedding tidy or household priority",
+        "score": "U=80 N=0 D=350 V=531 P=300 K=780 C=0 S=0 H=0 R=0 E=700 Q=333"
+      },
+      {
+        "key": "tend:1000",
+        "rejected": "bedding tidy or household priority",
+        "score": "U=76 N=0 D=350 V=531 P=300 K=780 C=0 S=0 H=0 R=0 E=725 Q=333"
+      },
+      {
+        "key": "relax:113",
+        "rejected": "cooldown",
+        "score": "U=74 N=0 D=400 V=469 P=350 K=0 C=0 S=640 H=0 R=0 E=817 Q=333"
+      }
+    ]
+  },
+  {
+    "tick": 2400,
+    "actor": "Tern",
+    "needs": [
+      947,
+      890,
+      985,
+      733,
+      931,
+      833
+    ],
+    "choice": "idle:2",
+    "top": [
+      {
+        "key": "practice:112",
+        "rejected": "need already satisfied",
+        "score": "U=252 N=0 D=700 V=484 P=350 K=780 C=0 S=0 H=0 R=0 E=358 Q=0"
+      },
+      {
+        "key": "practice:111",
+        "rejected": "need already satisfied",
+        "score": "U=248 N=0 D=700 V=484 P=350 K=780 C=0 S=0 H=0 R=0 E=383 Q=0"
+      },
+      {
+        "key": "inspect:105",
+        "rejected": "cooldown",
+        "score": "U=150 N=0 D=650 V=484 P=350 K=650 C=0 S=0 H=0 R=69 E=417 Q=333"
+      },
+      {
+        "key": "experiment:106",
+        "rejected": "no perceived unknown use",
+        "score": "U=95 N=2 D=650 V=0 P=0 K=650 C=0 S=0 H=0 R=155 E=292 Q=0"
+      },
+      {
+        "key": "experiment:10064",
+        "rejected": "no perceived unknown use",
+        "score": "U=74 N=2 D=650 V=0 P=0 K=650 C=0 S=0 H=0 R=155 E=442 Q=0"
+      },
+      {
+        "key": "eat:100",
+        "rejected": "need already satisfied",
+        "score": "U=30 N=0 D=0 V=516 P=0 K=0 C=0 S=0 H=0 R=0 E=300 Q=0"
+      },
+      {
+        "key": "refuge:102",
+        "rejected": "need already satisfied",
+        "score": "U=24 N=0 D=0 V=516 P=0 K=0 C=0 S=0 H=0 R=0 E=342 Q=0"
+      },
+      {
+        "key": "idle:2",
+        "rejected": null,
+        "score": "U=20 N=0 D=0 V=0 P=0 K=0 C=0 S=0 H=0 R=0 E=200 Q=1000"
+      },
+      {
+        "key": "play:104",
+        "rejected": "claimed",
+        "score": "U=16 N=0 D=250 V=0 P=0 K=450 C=0 S=0 H=0 R=0 E=467 Q=0"
+      },
+      {
+        "key": "eat:101",
+        "rejected": "need already satisfied",
+        "score": "U=5 N=0 D=0 V=516 P=0 K=0 C=0 S=0 H=0 R=0 E=475 Q=0"
+      }
+    ]
+  },
+  {
+    "tick": 2880,
+    "actor": "Tern",
+    "needs": [
+      907,
+      860,
+      979,
+      713,
+      913,
+      820
+    ],
+    "choice": "idle:2",
+    "top": [
+      {
+        "key": "practice:112",
+        "rejected": "need already satisfied",
+        "score": "U=253 N=2 D=800 V=484 P=350 K=780 C=0 S=0 H=0 R=0 E=483 Q=0"
+      },
+      {
+        "key": "practice:111",
+        "rejected": "need already satisfied",
+        "score": "U=250 N=2 D=800 V=484 P=350 K=780 C=0 S=0 H=0 R=0 E=508 Q=0"
+      },
+      {
+        "key": "inspect:105",
+        "rejected": "claimed",
+        "score": "U=192 N=0 D=650 V=484 P=350 K=650 C=0 S=0 H=0 R=69 E=542 Q=0"
+      },
+      {
+        "key": "experiment:106",
+        "rejected": "no perceived unknown use",
+        "score": "U=79 N=4 D=650 V=0 P=0 K=650 C=0 S=0 H=0 R=155 E=417 Q=0"
+      },
+      {
+        "key": "experiment:10064",
+        "rejected": "no perceived unknown use",
+        "score": "U=58 N=4 D=650 V=0 P=0 K=650 C=0 S=0 H=0 R=155 E=567 Q=0"
+      },
+      {
+        "key": "refuge:102",
+        "rejected": "need already satisfied",
+        "score": "U=42 N=0 D=0 V=516 P=0 K=0 C=0 S=0 H=0 R=0 E=217 Q=0"
+      },
+      {
+        "key": "eat:100",
+        "rejected": "need already satisfied",
+        "score": "U=34 N=2 D=0 V=516 P=0 K=0 C=0 S=0 H=0 R=0 E=275 Q=0"
+      },
+      {
+        "key": "eat:101",
+        "rejected": "need already satisfied",
+        "score": "U=24 N=2 D=0 V=516 P=0 K=0 C=0 S=0 H=0 R=0 E=350 Q=0"
+      },
+      {
+        "key": "idle:2",
+        "rejected": null,
+        "score": "U=20 N=0 D=0 V=0 P=0 K=0 C=0 S=0 H=0 R=0 E=200 Q=1000"
+      },
+      {
+        "key": "play:104",
+        "rejected": null,
+        "score": "U=12 N=0 D=250 V=0 P=0 K=450 C=0 S=0 H=0 R=0 E=492 Q=0"
+      }
+    ]
+  },
+  {
+    "tick": 2880,
+    "actor": "Wren",
+    "needs": [
+      823,
+      542,
+      696,
+      988,
+      842,
+      907
+    ],
+    "choice": "idle:4",
+    "top": [
+      {
+        "key": "decorate:107",
+        "rejected": "already arranged",
+        "score": "U=153 N=8 D=800 V=485 P=0 K=400 C=0 S=0 H=0 R=0 E=675 Q=0"
+      },
+      {
+        "key": "decorate:10017",
+        "rejected": "not perceived",
+        "score": "U=146 N=8 D=800 V=485 P=0 K=400 C=0 S=0 H=0 R=0 E=725 Q=0"
+      },
+      {
+        "key": "play:104",
+        "rejected": null,
+        "score": "U=73 N=0 D=860 V=515 P=450 K=580 C=0 S=0 H=0 R=0 E=567 Q=1000"
+      },
+      {
+        "key": "experiment:106",
+        "rejected": "no perceived unknown use",
+        "score": "U=47 N=0 D=480 V=0 P=0 K=450 C=0 S=0 H=0 R=124 E=342 Q=0"
+      },
+      {
+        "key": "inspect:105",
+        "rejected": null,
+        "score": "U=38 N=0 D=480 V=0 P=0 K=450 C=0 S=0 H=0 R=55 E=517 Q=0"
+      },
+      {
+        "key": "experiment:10064",
+        "rejected": "no perceived unknown use",
+        "score": "U=26 N=0 D=480 V=0 P=0 K=450 C=0 S=0 H=0 R=124 E=492 Q=0"
+      },
+      {
+        "key": "idle:4",
+        "rejected": null,
+        "score": "U=20 N=0 D=0 V=0 P=0 K=0 C=0 S=0 H=0 R=0 E=200 Q=333"
+      },
+      {
+        "key": "chat:3",
+        "rejected": "claimed",
+        "score": "U=8 N=0 D=0 V=0 P=0 K=600 C=0 S=240 H=0 R=0 E=457 Q=0"
+      },
+      {
+        "key": "chat:1",
+        "rejected": "claimed",
+        "score": "U=5 N=0 D=0 V=0 P=0 K=600 C=0 S=240 H=0 R=0 E=477 Q=0"
+      },
+      {
+        "key": "chat:2",
+        "rejected": "claimed",
+        "score": "U=-4 N=0 D=0 V=0 P=0 K=600 C=0 S=240 H=0 R=0 E=540 Q=0"
+      }
+    ]
+  },
+  {
+    "tick": 3120,
+    "actor": "Tern",
+    "needs": [
+      887,
+      845,
+      976,
+      703,
+      906,
+      819
+    ],
+    "choice": "idle:2",
+    "top": [
+      {
+        "key": "practice:112",
+        "rejected": "need already satisfied",
+        "score": "U=280 N=2 D=850 V=484 P=350 K=780 C=0 S=0 H=0 R=0 E=358 Q=0"
+      },
+      {
+        "key": "practice:111",
+        "rejected": "need already satisfied",
+        "score": "U=276 N=2 D=850 V=484 P=350 K=780 C=0 S=0 H=0 R=0 E=383 Q=0"
+      },
+      {
+        "key": "inspect:105",
+        "rejected": "claimed",
+        "score": "U=150 N=0 D=650 V=484 P=350 K=650 C=0 S=0 H=0 R=69 E=417 Q=333"
+      },
+      {
+        "key": "experiment:106",
+        "rejected": "no perceived unknown use",
+        "score": "U=96 N=4 D=650 V=0 P=0 K=650 C=0 S=0 H=0 R=155 E=292 Q=0"
+      },
+      {
+        "key": "experiment:10064",
+        "rejected": "no perceived unknown use",
+        "score": "U=75 N=4 D=650 V=0 P=0 K=650 C=0 S=0 H=0 R=155 E=442 Q=0"
+      },
+      {
+        "key": "eat:100",
+        "rejected": "need already satisfied",
+        "score": "U=31 N=2 D=0 V=516 P=0 K=0 C=0 S=0 H=0 R=0 E=300 Q=0"
+      },
+      {
+        "key": "refuge:102",
+        "rejected": "need already satisfied",
+        "score": "U=24 N=0 D=0 V=516 P=0 K=0 C=0 S=0 H=0 R=0 E=342 Q=0"
+      },
+      {
+        "key": "idle:2",
+        "rejected": null,
+        "score": "U=20 N=0 D=0 V=0 P=0 K=0 C=0 S=0 H=0 R=0 E=200 Q=1000"
+      },
+      {
+        "key": "play:104",
+        "rejected": "claimed",
+        "score": "U=16 N=0 D=250 V=0 P=0 K=450 C=0 S=0 H=0 R=0 E=467 Q=0"
+      },
+      {
+        "key": "eat:101",
+        "rejected": "need already satisfied",
+        "score": "U=6 N=2 D=0 V=516 P=0 K=0 C=0 S=0 H=0 R=0 E=475 Q=0"
+      }
+    ]
+  },
+  {
+    "tick": 3600,
+    "actor": "Tern",
+    "needs": [
+      847,
+      815,
+      970,
+      683,
+      890,
+      819
+    ],
+    "choice": "idle:2",
+    "top": [
+      {
+        "key": "practice:112",
+        "rejected": "need already satisfied",
+        "score": "U=298 N=2 D=950 V=484 P=350 K=780 C=0 S=0 H=0 R=0 E=358 Q=0"
+      },
+      {
+        "key": "practice:111",
+        "rejected": "need already satisfied",
+        "score": "U=294 N=2 D=950 V=484 P=350 K=780 C=0 S=0 H=0 R=0 E=383 Q=0"
+      },
+      {
+        "key": "experiment:106",
+        "rejected": "no perceived unknown use",
+        "score": "U=96 N=4 D=650 V=0 P=0 K=650 C=0 S=0 H=0 R=155 E=292 Q=0"
+      },
+      {
+        "key": "inspect:105",
+        "rejected": "cooldown",
+        "score": "U=90 N=0 D=650 V=484 P=350 K=650 C=0 S=0 H=0 R=69 E=417 Q=667"
+      },
+      {
+        "key": "experiment:10064",
+        "rejected": "no perceived unknown use",
+        "score": "U=75 N=4 D=650 V=0 P=0 K=650 C=0 S=0 H=0 R=155 E=442 Q=0"
+      },
+      {
+        "key": "eat:100",
+        "rejected": "need already satisfied",
+        "score": "U=33 N=6 D=0 V=516 P=0 K=0 C=0 S=0 H=0 R=0 E=300 Q=0"
+      },
+      {
+        "key": "refuge:102",
+        "rejected": "need already satisfied",
+        "score": "U=24 N=0 D=0 V=516 P=0 K=0 C=0 S=0 H=0 R=0 E=342 Q=0"
+      },
+      {
+        "key": "idle:2",
+        "rejected": null,
+        "score": "U=20 N=0 D=0 V=0 P=0 K=0 C=0 S=0 H=0 R=0 E=200 Q=667"
+      },
+      {
+        "key": "play:104",
+        "rejected": "claimed",
+        "score": "U=16 N=0 D=250 V=0 P=0 K=450 C=0 S=0 H=0 R=0 E=467 Q=0"
+      },
+      {
+        "key": "eat:101",
+        "rejected": "need already satisfied",
+        "score": "U=8 N=6 D=0 V=516 P=0 K=0 C=0 S=0 H=0 R=0 E=475 Q=0"
+      }
+    ]
+  },
+  {
+    "tick": 4560,
+    "actor": "Moss",
+    "needs": [
+      837,
+      793,
+      746,
+      994,
+      898,
+      861
+    ],
+    "choice": "idle:3",
+    "top": [
+      {
+        "key": "tend:1002",
+        "rejected": "need already satisfied",
+        "score": "U=273 N=2 D=950 V=531 P=300 K=780 C=141 S=0 H=0 R=0 E=775 Q=0"
+      },
+      {
+        "key": "tend:1003",
+        "rejected": "bedding tidy or household priority",
+        "score": "U=242 N=2 D=950 V=531 P=300 K=780 C=0 S=0 H=0 R=0 E=750 Q=0"
+      },
+      {
+        "key": "tend:1001",
+        "rejected": "bedding tidy or household priority",
+        "score": "U=235 N=2 D=950 V=531 P=300 K=780 C=0 S=0 H=0 R=0 E=800 Q=0"
+      },
+      {
+        "key": "tend:1000",
+        "rejected": "claimed",
+        "score": "U=231 N=2 D=950 V=531 P=300 K=780 C=0 S=0 H=0 R=0 E=825 Q=0"
+      },
+      {
+        "key": "refuge:102",
+        "rejected": "need already satisfied",
+        "score": "U=121 N=32 D=950 V=0 P=0 K=0 C=0 S=0 H=0 R=0 E=467 Q=0"
+      },
+      {
+        "key": "sharedmeal:108",
+        "rejected": "need already satisfied",
+        "score": "U=117 N=8 D=300 V=469 P=350 K=0 C=0 S=0 H=0 R=0 E=375 Q=0"
+      },
+      {
+        "key": "relax:114",
+        "rejected": "claimed",
+        "score": "U=116 N=0 D=300 V=469 P=350 K=0 C=0 S=640 H=0 R=0 E=817 Q=0"
+      },
+      {
+        "key": "chat:1",
+        "rejected": "claimed",
+        "score": "U=111 N=0 D=300 V=469 P=350 K=760 C=0 S=640 H=0 R=0 E=428 Q=667"
+      },
+      {
+        "key": "chat:2",
+        "rejected": "claimed",
+        "score": "U=108 N=0 D=300 V=469 P=350 K=760 C=0 S=640 H=0 R=0 E=449 Q=667"
+      },
+      {
+        "key": "relax:113",
+        "rejected": "no company at common area",
+        "score": "U=102 N=0 D=300 V=469 P=350 K=0 C=0 S=640 H=0 R=0 E=917 Q=0"
+      }
+    ]
+  },
+  {
+    "tick": 4800,
+    "actor": "Wren",
+    "needs": [
+      671,
+      999,
+      674,
+      973,
+      804,
+      900
+    ],
+    "choice": "idle:4",
+    "top": [
+      {
+        "key": "play:104",
+        "rejected": "claimed",
+        "score": "U=196 N=0 D=860 V=515 P=450 K=580 C=0 S=0 H=0 R=0 E=542 Q=333"
+      },
+      {
+        "key": "decorate:107",
+        "rejected": "already arranged",
+        "score": "U=188 N=14 D=1000 V=485 P=0 K=400 C=0 S=0 H=0 R=0 E=700 Q=0"
+      },
+      {
+        "key": "decorate:10017",
+        "rejected": "not perceived",
+        "score": "U=160 N=14 D=1000 V=485 P=0 K=400 C=0 S=0 H=0 R=0 E=900 Q=0"
+      },
+      {
+        "key": "admire:108",
+        "rejected": "unavailable ownership",
+        "score": "U=100 N=0 D=1000 V=485 P=0 K=0 C=0 S=0 H=0 R=0 E=625 Q=333"
+      },
+      {
+        "key": "experiment:106",
+        "rejected": "no perceived unknown use",
+        "score": "U=30 N=0 D=480 V=0 P=0 K=450 C=0 S=0 H=0 R=124 E=467 Q=0"
+      },
+      {
+        "key": "idle:4",
+        "rejected": null,
+        "score": "U=20 N=0 D=0 V=0 P=0 K=0 C=0 S=0 H=0 R=0 E=200 Q=333"
+      },
+      {
+        "key": "chat:3",
+        "rejected": "claimed",
+        "score": "U=8 N=0 D=0 V=0 P=0 K=600 C=0 S=240 H=0 R=0 E=457 Q=0"
+      },
+      {
+        "key": "refuge:102",
+        "rejected": "need already satisfied",
+        "score": "U=2 N=70 D=0 V=0 P=0 K=0 C=0 S=0 H=0 R=0 E=217 Q=0"
+      },
+      {
+        "key": "chat:2",
+        "rejected": "claimed",
+        "score": "U=2 N=0 D=0 V=0 P=0 K=600 C=0 S=240 H=0 R=0 E=498 Q=0"
+      },
+      {
+        "key": "experiment:10064",
+        "rejected": "no perceived unknown use",
+        "score": "U=2 N=0 D=480 V=0 P=0 K=450 C=0 S=0 H=0 R=124 E=667 Q=0"
+      }
+    ]
+  },
+  {
+    "tick": 5040,
+    "actor": "Pip",
+    "needs": [
+      771,
+      453,
+      754,
+      974,
+      998,
+      837
+    ],
+    "choice": "idle:1",
+    "top": [
+      {
+        "key": "experiment:10064",
+        "rejected": "no perceived unknown use",
+        "score": "U=262 N=2 D=850 V=552 P=300 K=700 C=0 S=0 H=0 R=106 E=292 Q=0"
+      },
+      {
+        "key": "experiment:10185",
+        "rejected": "no perceived unknown use",
+        "score": "U=262 N=2 D=850 V=552 P=300 K=700 C=0 S=0 H=0 R=106 E=292 Q=0"
+      },
+      {
+        "key": "experiment:106",
+        "rejected": "no perceived unknown use",
+        "score": "U=241 N=2 D=850 V=552 P=300 K=700 C=0 S=0 H=0 R=106 E=442 Q=0"
+      },
+      {
+        "key": "play:10228",
+        "rejected": null,
+        "score": "U=165 N=0 D=620 V=448 P=0 K=650 C=0 S=0 H=0 R=0 E=442 Q=0"
+      },
+      {
+        "key": "play:104",
+        "rejected": "claimed",
+        "score": "U=134 N=0 D=620 V=448 P=0 K=650 C=0 S=0 H=0 R=0 E=667 Q=0"
+      },
+      {
+        "key": "admire:108",
+        "rejected": "unavailable ownership",
+        "score": "U=59 N=0 D=620 V=0 P=400 K=0 C=0 S=0 H=0 R=0 E=750 Q=0"
+      },
+      {
+        "key": "expedition:109",
+        "rejected": "cooldown",
+        "score": "U=54 N=0 D=820 V=552 P=0 K=650 C=0 S=0 H=0 R=106 E=1000 Q=333"
+      },
+      {
+        "key": "inspect:105",
+        "rejected": null,
+        "score": "U=53 N=0 D=850 V=0 P=0 K=700 C=0 S=0 H=0 R=47 E=617 Q=333"
+      },
+      {
+        "key": "idle:1",
+        "rejected": null,
+        "score": "U=20 N=0 D=0 V=0 P=0 K=0 C=0 S=0 H=0 R=0 E=200 Q=333"
+      },
+      {
+        "key": "observe:1",
+        "rejected": null,
+        "score": "U=17 N=0 D=300 V=0 P=0 K=0 C=0 S=0 H=0 R=0 E=267 Q=0"
+      }
+    ]
+  },
+  {
+    "tick": 5280,
+    "actor": "Moss",
+    "needs": [
+      777,
+      748,
+      737,
+      996,
+      877,
+      861
+    ],
+    "choice": "idle:3",
+    "top": [
+      {
+        "key": "tend:1002",
+        "rejected": "need already satisfied",
+        "score": "U=304 N=4 D=1000 V=531 P=300 K=780 C=141 S=0 H=0 R=0 E=625 Q=0"
+      },
+      {
+        "key": "tend:1000",
+        "rejected": "claimed",
+        "score": "U=297 N=4 D=1000 V=531 P=300 K=780 C=141 S=0 H=0 R=0 E=675 Q=0"
+      },
+      {
+        "key": "tend:1003",
+        "rejected": "bedding tidy or household priority",
+        "score": "U=273 N=4 D=1000 V=531 P=300 K=780 C=0 S=0 H=0 R=0 E=600 Q=0"
+      },
+      {
+        "key": "tend:1001",
+        "rejected": "bedding tidy or household priority",
+        "score": "U=266 N=4 D=1000 V=531 P=300 K=780 C=0 S=0 H=0 R=0 E=650 Q=0"
+      },
+      {
+        "key": "chat:2",
+        "rejected": "claimed",
+        "score": "U=237 N=0 D=300 V=469 P=350 K=760 C=0 S=640 H=0 R=0 E=385 Q=0"
+      },
+      {
+        "key": "chat:4",
+        "rejected": "claimed",
+        "score": "U=237 N=0 D=300 V=469 P=350 K=760 C=0 S=640 H=0 R=0 E=385 Q=0"
+      },
+      {
+        "key": "chat:1",
+        "rejected": "claimed",
+        "score": "U=222 N=0 D=300 V=469 P=350 K=760 C=0 S=640 H=0 R=0 E=492 Q=0"
+      },
+      {
+        "key": "refuge:102",
+        "rejected": "need already satisfied",
+        "score": "U=153 N=36 D=1000 V=0 P=0 K=0 C=0 S=0 H=0 R=0 E=317 Q=0"
+      },
+      {
+        "key": "sharedmeal:108",
+        "rejected": "need already satisfied",
+        "score": "U=144 N=22 D=300 V=469 P=350 K=0 C=0 S=0 H=0 R=0 E=225 Q=0"
+      },
+      {
+        "key": "relax:114",
+        "rejected": "cooldown",
+        "score": "U=77 N=0 D=300 V=469 P=350 K=0 C=0 S=640 H=0 R=0 E=667 Q=333"
+      }
+    ]
+  },
+  {
+    "tick": 5280,
+    "actor": "Wren",
+    "needs": [
+      631,
+      969,
+      668,
+      953,
+      796,
+      904
+    ],
+    "choice": "idle:4",
+    "top": [
+      {
+        "key": "decorate:107",
+        "rejected": "already arranged",
+        "score": "U=206 N=16 D=1000 V=485 P=0 K=400 C=0 S=0 H=0 R=0 E=575 Q=0"
+      },
+      {
+        "key": "decorate:10017",
+        "rejected": "not perceived",
+        "score": "U=178 N=16 D=1000 V=485 P=0 K=400 C=0 S=0 H=0 R=0 E=775 Q=0"
+      },
+      {
+        "key": "play:104",
+        "rejected": null,
+        "score": "U=94 N=0 D=860 V=515 P=450 K=580 C=0 S=0 H=0 R=0 E=417 Q=1000"
+      },
+      {
+        "key": "play:10228",
+        "rejected": "not perceived",
+        "score": "U=55 N=0 D=860 V=515 P=450 K=580 C=0 S=0 H=0 R=0 E=692 Q=1000"
+      },
+      {
+        "key": "explore:5097",
+        "rejected": null,
+        "score": "U=50 N=0 D=620 V=0 P=0 K=580 C=0 S=0 H=0 R=83 E=642 Q=0"
+      },
+      {
+        "key": "experiment:106",
+        "rejected": "no perceived unknown use",
+        "score": "U=47 N=0 D=480 V=0 P=0 K=450 C=0 S=0 H=0 R=124 E=342 Q=0"
+      },
+      {
+        "key": "inspect:105",
+        "rejected": null,
+        "score": "U=45 N=0 D=480 V=0 P=0 K=450 C=0 S=0 H=0 R=55 E=467 Q=0"
+      },
+      {
+        "key": "chat:3",
+        "rejected": "claimed",
+        "score": "U=20 N=0 D=0 V=0 P=0 K=600 C=0 S=240 H=0 R=0 E=374 Q=0"
+      },
+      {
+        "key": "idle:4",
+        "rejected": null,
+        "score": "U=20 N=0 D=0 V=0 P=0 K=0 C=0 S=0 H=0 R=0 E=200 Q=333"
+      },
+      {
+        "key": "experiment:10064",
+        "rejected": "no perceived unknown use",
+        "score": "U=19 N=0 D=480 V=0 P=0 K=450 C=0 S=0 H=0 R=124 E=542 Q=0"
+      }
+    ]
+  },
+  {
+    "tick": 5760,
+    "actor": "Tern",
+    "needs": [
+      667,
+      680,
+      943,
+      593,
+      977,
+      820
+    ],
+    "choice": "idle:2",
+    "top": [
+      {
+        "key": "practice:112",
+        "rejected": "need already satisfied",
+        "score": "U=198 N=0 D=400 V=484 P=350 K=780 C=0 S=0 H=0 R=0 E=358 Q=0"
+      },
+      {
+        "key": "practice:111",
+        "rejected": "need already satisfied",
+        "score": "U=194 N=0 D=400 V=484 P=350 K=780 C=0 S=0 H=0 R=0 E=383 Q=0"
+      },
+      {
+        "key": "inspect:105",
+        "rejected": "cooldown",
+        "score": "U=150 N=0 D=650 V=484 P=350 K=650 C=0 S=0 H=0 R=69 E=417 Q=333"
+      },
+      {
+        "key": "experiment:106",
+        "rejected": "no perceived unknown use",
+        "score": "U=96 N=4 D=650 V=0 P=0 K=650 C=0 S=0 H=0 R=155 E=292 Q=0"
+      },
+      {
+        "key": "experiment:10064",
+        "rejected": "no perceived unknown use",
+        "score": "U=75 N=4 D=650 V=0 P=0 K=650 C=0 S=0 H=0 R=155 E=442 Q=0"
+      },
+      {
+        "key": "experiment:10185",
+        "rejected": "no perceived unknown use",
+        "score": "U=75 N=4 D=650 V=0 P=0 K=650 C=0 S=0 H=0 R=155 E=442 Q=0"
+      },
+      {
+        "key": "tend:1002",
+        "rejected": "need already satisfied",
+        "score": "U=73 N=0 D=0 V=0 P=0 K=450 C=113 S=0 H=1000 R=0 E=650 Q=0"
+      },
+      {
+        "key": "tend:1000",
+        "rejected": "need already satisfied",
+        "score": "U=66 N=0 D=0 V=0 P=0 K=450 C=113 S=0 H=1000 R=0 E=700 Q=0"
+      },
+      {
+        "key": "eat:100",
+        "rejected": "need already satisfied",
+        "score": "U=64 N=74 D=0 V=516 P=0 K=0 C=0 S=0 H=0 R=0 E=300 Q=0"
+      },
+      {
+        "key": "eat:101",
+        "rejected": "need already satisfied",
+        "score": "U=39 N=74 D=0 V=516 P=0 K=0 C=0 S=0 H=0 R=0 E=475 Q=0"
+      }
+    ]
+  },
+  {
+    "tick": 5760,
+    "actor": "Moss",
+    "needs": [
+      737,
+      718,
+      731,
+      999,
+      865,
+      870
+    ],
+    "choice": "idle:3",
+    "top": [
+      {
+        "key": "tend:1002",
+        "rejected": "need already satisfied",
+        "score": "U=304 N=4 D=1000 V=531 P=300 K=780 C=141 S=0 H=0 R=0 E=625 Q=0"
+      },
+      {
+        "key": "tend:1000",
+        "rejected": "need already satisfied",
+        "score": "U=297 N=4 D=1000 V=531 P=300 K=780 C=141 S=0 H=0 R=0 E=675 Q=0"
+      },
+      {
+        "key": "tend:1003",
+        "rejected": "bedding tidy or household priority",
+        "score": "U=273 N=4 D=1000 V=531 P=300 K=780 C=0 S=0 H=0 R=0 E=600 Q=0"
+      },
+      {
+        "key": "tend:1001",
+        "rejected": "bedding tidy or household priority",
+        "score": "U=266 N=4 D=1000 V=531 P=300 K=780 C=0 S=0 H=0 R=0 E=650 Q=0"
+      },
+      {
+        "key": "chat:2",
+        "rejected": "claimed",
+        "score": "U=243 N=0 D=300 V=469 P=350 K=760 C=0 S=640 H=0 R=0 E=342 Q=0"
+      },
+      {
+        "key": "chat:4",
+        "rejected": "claimed",
+        "score": "U=240 N=0 D=300 V=469 P=350 K=760 C=0 S=640 H=0 R=0 E=363 Q=0"
+      },
+      {
+        "key": "chat:1",
+        "rejected": "claimed",
+        "score": "U=219 N=0 D=300 V=469 P=350 K=760 C=0 S=640 H=0 R=0 E=513 Q=0"
+      },
+      {
+        "key": "refuge:102",
+        "rejected": "need already satisfied",
+        "score": "U=153 N=38 D=1000 V=0 P=0 K=0 C=0 S=0 H=0 R=0 E=317 Q=0"
+      },
+      {
+        "key": "sharedmeal:108",
+        "rejected": "need already satisfied",
+        "score": "U=151 N=36 D=300 V=469 P=350 K=0 C=0 S=0 H=0 R=0 E=225 Q=0"
+      },
+      {
+        "key": "relax:114",
+        "rejected": "cooldown",
+        "score": "U=77 N=0 D=300 V=469 P=350 K=0 C=0 S=640 H=0 R=0 E=667 Q=333"
+      }
+    ]
+  },
+  {
+    "tick": 6480,
+    "actor": "Moss",
+    "needs": [
+      677,
+      673,
+      722,
+      986,
+      998,
+      859
+    ],
+    "choice": "idle:3",
+    "top": [
+      {
+        "key": "tend:1001",
+        "rejected": "bedding tidy or household priority",
+        "score": "U=285 N=0 D=1000 V=531 P=300 K=780 C=0 S=0 H=0 R=0 E=500 Q=0"
+      },
+      {
+        "key": "tend:1000",
+        "rejected": "claimed",
+        "score": "U=281 N=0 D=1000 V=531 P=300 K=780 C=0 S=0 H=0 R=0 E=525 Q=0"
+      },
+      {
+        "key": "tend:1002",
+        "rejected": "bedding tidy or household priority",
+        "score": "U=281 N=0 D=1000 V=531 P=300 K=780 C=0 S=0 H=0 R=0 E=525 Q=0"
+      },
+      {
+        "key": "tend:1003",
+        "rejected": "bedding tidy or household priority",
+        "score": "U=278 N=0 D=1000 V=531 P=300 K=780 C=0 S=0 H=0 R=0 E=550 Q=0"
+      },
+      {
+        "key": "chat:2",
+        "rejected": "claimed",
+        "score": "U=249 N=0 D=350 V=469 P=350 K=760 C=0 S=640 H=0 R=0 E=363 Q=0"
+      },
+      {
+        "key": "chat:4",
+        "rejected": "claimed",
+        "score": "U=225 N=0 D=350 V=469 P=350 K=760 C=0 S=640 H=0 R=0 E=534 Q=0"
+      },
+      {
+        "key": "chat:1",
+        "rejected": "claimed",
+        "score": "U=213 N=0 D=350 V=469 P=350 K=760 C=0 S=640 H=0 R=0 E=620 Q=0"
+      },
+      {
+        "key": "refuge:102",
+        "rejected": "need already satisfied",
+        "score": "U=176 N=42 D=1000 V=0 P=0 K=0 C=0 S=0 H=0 R=0 E=167 Q=0"
+      },
+      {
+        "key": "sharedmeal:108",
+        "rejected": "need already satisfied",
+        "score": "U=166 N=66 D=350 V=469 P=350 K=0 C=0 S=0 H=0 R=0 E=275 Q=0"
+      },
+      {
+        "key": "maintain:103",
+        "rejected": "shelter sufficient",
+        "score": "U=83 N=0 D=0 V=0 P=0 K=480 C=609 S=0 H=0 R=0 E=333 Q=333"
+      }
+    ]
+  },
+  {
+    "tick": 6720,
+    "actor": "Tern",
+    "needs": [
+      948,
+      970,
+      932,
+      555,
+      947,
+      809
+    ],
+    "choice": "idle:2",
+    "top": [
+      {
+        "key": "practice:111",
+        "rejected": "need already satisfied",
+        "score": "U=237 N=0 D=600 V=484 P=350 K=780 C=0 S=0 H=0 R=0 E=333 Q=0"
+      },
+      {
+        "key": "practice:112",
+        "rejected": "need already satisfied",
+        "score": "U=227 N=0 D=600 V=484 P=350 K=780 C=0 S=0 H=0 R=0 E=408 Q=0"
+      },
+      {
+        "key": "inspect:105",
+        "rejected": "cooldown",
+        "score": "U=150 N=0 D=650 V=484 P=350 K=650 C=0 S=0 H=0 R=69 E=417 Q=333"
+      },
+      {
+        "key": "experiment:106",
+        "rejected": "no perceived unknown use",
+        "score": "U=96 N=4 D=650 V=0 P=0 K=650 C=0 S=0 H=0 R=155 E=292 Q=0"
+      },
+      {
+        "key": "tend:1002",
+        "rejected": "need already satisfied",
+        "score": "U=80 N=0 D=0 V=0 P=0 K=450 C=113 S=0 H=1000 R=0 E=600 Q=0"
+      },
+      {
+        "key": "tend:1000",
+        "rejected": "need already satisfied",
+        "score": "U=73 N=0 D=0 V=0 P=0 K=450 C=113 S=0 H=1000 R=0 E=650 Q=0"
+      },
+      {
+        "key": "experiment:10064",
+        "rejected": "no perceived unknown use",
+        "score": "U=68 N=4 D=650 V=0 P=0 K=650 C=0 S=0 H=0 R=155 E=492 Q=0"
+      },
+      {
+        "key": "experiment:10185",
+        "rejected": "no perceived unknown use",
+        "score": "U=68 N=4 D=650 V=0 P=0 K=650 C=0 S=0 H=0 R=155 E=492 Q=0"
+      },
+      {
+        "key": "experiment:10266",
+        "rejected": "no perceived unknown use",
+        "score": "U=68 N=4 D=650 V=0 P=0 K=650 C=0 S=0 H=0 R=155 E=492 Q=0"
+      },
+      {
+        "key": "refuge:102",
+        "rejected": "need already satisfied",
+        "score": "U=31 N=0 D=0 V=516 P=0 K=0 C=0 S=0 H=0 R=0 E=292 Q=0"
+      }
+    ]
+  },
+  {
+    "tick": 6960,
+    "actor": "Moss",
+    "needs": [
+      996,
+      643,
+      716,
+      998,
+      984,
+      862
+    ],
+    "choice": "idle:3",
+    "top": [
+      {
+        "key": "tend:1002",
+        "rejected": "need already satisfied",
+        "score": "U=313 N=0 D=1000 V=531 P=300 K=780 C=141 S=0 H=0 R=0 E=550 Q=0"
+      },
+      {
+        "key": "tend:1000",
+        "rejected": "need already satisfied",
+        "score": "U=306 N=0 D=1000 V=531 P=300 K=780 C=141 S=0 H=0 R=0 E=600 Q=0"
+      },
+      {
+        "key": "tend:1003",
+        "rejected": "bedding tidy or household priority",
+        "score": "U=281 N=0 D=1000 V=531 P=300 K=780 C=0 S=0 H=0 R=0 E=525 Q=0"
+      },
+      {
+        "key": "tend:1001",
+        "rejected": "bedding tidy or household priority",
+        "score": "U=274 N=0 D=1000 V=531 P=300 K=780 C=0 S=0 H=0 R=0 E=575 Q=0"
+      },
+      {
+        "key": "chat:2",
+        "rejected": "claimed",
+        "score": "U=237 N=0 D=300 V=469 P=350 K=760 C=0 S=640 H=0 R=0 E=385 Q=0"
+      },
+      {
+        "key": "chat:4",
+        "rejected": "claimed",
+        "score": "U=219 N=0 D=300 V=469 P=350 K=760 C=0 S=640 H=0 R=0 E=513 Q=0"
+      },
+      {
+        "key": "chat:1",
+        "rejected": "claimed",
+        "score": "U=213 N=0 D=300 V=469 P=350 K=760 C=0 S=640 H=0 R=0 E=556 Q=0"
+      },
+      {
+        "key": "refuge:102",
+        "rejected": "need already satisfied",
+        "score": "U=167 N=46 D=1000 V=0 P=0 K=0 C=0 S=0 H=0 R=0 E=242 Q=0"
+      },
+      {
+        "key": "sharedmeal:108",
+        "rejected": "need already satisfied",
+        "score": "U=78 N=0 D=300 V=469 P=350 K=0 C=0 S=0 H=0 R=0 E=200 Q=333"
+      },
+      {
+        "key": "relax:113",
+        "rejected": "no company at common area",
+        "score": "U=66 N=0 D=300 V=469 P=350 K=0 C=0 S=640 H=0 R=0 E=742 Q=333"
+      }
+    ]
+  },
+  {
+    "tick": 7200,
+    "actor": "Tern",
+    "needs": [
+      908,
+      940,
+      926,
+      535,
+      931,
+      809
+    ],
+    "choice": "idle:2",
+    "top": [
+      {
+        "key": "practice:112",
+        "rejected": "need already satisfied",
+        "score": "U=252 N=0 D=700 V=484 P=350 K=780 C=0 S=0 H=0 R=0 E=358 Q=0"
+      },
+      {
+        "key": "practice:111",
+        "rejected": "need already satisfied",
+        "score": "U=248 N=0 D=700 V=484 P=350 K=780 C=0 S=0 H=0 R=0 E=383 Q=0"
+      },
+      {
+        "key": "experiment:106",
+        "rejected": "no perceived unknown use",
+        "score": "U=96 N=4 D=650 V=0 P=0 K=650 C=0 S=0 H=0 R=155 E=292 Q=0"
+      },
+      {
+        "key": "inspect:105",
+        "rejected": "cooldown",
+        "score": "U=90 N=0 D=650 V=484 P=350 K=650 C=0 S=0 H=0 R=69 E=417 Q=667"
+      },
+      {
+        "key": "experiment:10064",
+        "rejected": "no perceived unknown use",
+        "score": "U=75 N=4 D=650 V=0 P=0 K=650 C=0 S=0 H=0 R=155 E=442 Q=0"
+      },
+      {
+        "key": "experiment:10185",
+        "rejected": "no perceived unknown use",
+        "score": "U=75 N=4 D=650 V=0 P=0 K=650 C=0 S=0 H=0 R=155 E=442 Q=0"
+      },
+      {
+        "key": "experiment:10266",
+        "rejected": "no perceived unknown use",
+        "score": "U=75 N=4 D=650 V=0 P=0 K=650 C=0 S=0 H=0 R=155 E=442 Q=0"
+      },
+      {
+        "key": "tend:1002",
+        "rejected": "need already satisfied",
+        "score": "U=73 N=0 D=0 V=0 P=0 K=450 C=113 S=0 H=1000 R=0 E=650 Q=0"
+      },
+      {
+        "key": "tend:1000",
+        "rejected": "need already satisfied",
+        "score": "U=66 N=0 D=0 V=0 P=0 K=450 C=113 S=0 H=1000 R=0 E=700 Q=0"
+      },
+      {
+        "key": "inspect:10313",
+        "rejected": "cooldown",
+        "score": "U=65 N=0 D=650 V=484 P=350 K=650 C=0 S=0 H=0 R=69 E=592 Q=667"
+      }
+    ]
+  },
+  {
+    "tick": 7200,
+    "actor": "Wren",
+    "needs": [
+      851,
+      849,
+      644,
+      999,
+      993,
+      887
+    ],
+    "choice": "idle:4",
+    "top": [
+      {
+        "key": "decorate:107",
+        "rejected": "already arranged",
+        "score": "U=206 N=0 D=1000 V=485 P=0 K=400 C=0 S=0 H=0 R=0 E=525 Q=0"
+      },
+      {
+        "key": "decorate:10017",
+        "rejected": "not perceived",
+        "score": "U=178 N=0 D=1000 V=485 P=0 K=400 C=0 S=0 H=0 R=0 E=725 Q=0"
+      },
+      {
+        "key": "play:104",
+        "rejected": null,
+        "score": "U=154 N=0 D=860 V=515 P=450 K=580 C=0 S=0 H=0 R=0 E=417 Q=667"
+      },
+      {
+        "key": "play:10228",
+        "rejected": "not perceived",
+        "score": "U=122 N=0 D=860 V=515 P=450 K=580 C=0 S=0 H=0 R=0 E=642 Q=667"
+      },
+      {
+        "key": "play:10311",
+        "rejected": "not perceived",
+        "score": "U=122 N=0 D=860 V=515 P=450 K=580 C=0 S=0 H=0 R=0 E=642 Q=667"
+      },
+      {
+        "key": "experiment:106",
+        "rejected": "no perceived unknown use",
+        "score": "U=54 N=0 D=480 V=0 P=0 K=450 C=0 S=0 H=0 R=124 E=292 Q=0"
+      },
+      {
+        "key": "admire:108",
+        "rejected": "unavailable ownership",
+        "score": "U=51 N=0 D=1000 V=485 P=0 K=0 C=0 S=0 H=0 R=0 E=550 Q=667"
+      },
+      {
+        "key": "chat:3",
+        "rejected": "claimed",
+        "score": "U=26 N=0 D=0 V=0 P=0 K=600 C=0 S=240 H=0 R=0 E=332 Q=0"
+      },
+      {
+        "key": "experiment:10064",
+        "rejected": "no perceived unknown use",
+        "score": "U=26 N=0 D=480 V=0 P=0 K=450 C=0 S=0 H=0 R=124 E=492 Q=0"
+      },
+      {
+        "key": "experiment:10185",
+        "rejected": "no perceived unknown use",
+        "score": "U=26 N=0 D=480 V=0 P=0 K=450 C=0 S=0 H=0 R=124 E=492 Q=0"
+      }
+    ]
+  },
+  {
+    "tick": 7680,
+    "actor": "Pip",
+    "needs": [
+      560,
+      860,
+      723,
+      869,
+      999,
+      832
+    ],
+    "choice": "idle:1",
+    "top": [
+      {
+        "key": "experiment:10064",
+        "rejected": "no perceived unknown use",
+        "score": "U=262 N=2 D=850 V=552 P=300 K=700 C=0 S=0 H=0 R=106 E=292 Q=0"
+      },
+      {
+        "key": "experiment:10185",
+        "rejected": "no perceived unknown use",
+        "score": "U=262 N=2 D=850 V=552 P=300 K=700 C=0 S=0 H=0 R=106 E=292 Q=0"
+      },
+      {
+        "key": "experiment:10266",
+        "rejected": "no perceived unknown use",
+        "score": "U=262 N=2 D=850 V=552 P=300 K=700 C=0 S=0 H=0 R=106 E=292 Q=0"
+      },
+      {
+        "key": "experiment:106",
+        "rejected": "no perceived unknown use",
+        "score": "U=241 N=2 D=850 V=552 P=300 K=700 C=0 S=0 H=0 R=106 E=442 Q=0"
+      },
+      {
+        "key": "inspect:10313",
+        "rejected": "claimed",
+        "score": "U=137 N=0 D=850 V=0 P=0 K=700 C=0 S=0 H=0 R=47 E=442 Q=0"
+      },
+      {
+        "key": "inspect:105",
+        "rejected": null,
+        "score": "U=113 N=0 D=850 V=0 P=0 K=700 C=0 S=0 H=0 R=47 E=617 Q=0"
+      },
+      {
+        "key": "expedition:109",
+        "rejected": "cooldown",
+        "score": "U=54 N=0 D=820 V=552 P=0 K=650 C=0 S=0 H=0 R=106 E=1000 Q=333"
+      },
+      {
+        "key": "play:10228",
+        "rejected": null,
+        "score": "U=45 N=0 D=620 V=448 P=0 K=650 C=0 S=0 H=0 R=0 E=442 Q=667"
+      },
+      {
+        "key": "play:10311",
+        "rejected": null,
+        "score": "U=45 N=0 D=620 V=448 P=0 K=650 C=0 S=0 H=0 R=0 E=442 Q=667"
+      },
+      {
+        "key": "explore:5023",
+        "rejected": null,
+        "score": "U=27 N=0 D=820 V=552 P=0 K=650 C=0 S=0 H=0 R=71 E=817 Q=667"
+      }
+    ]
+  },
+  {
+    "tick": 7680,
+    "actor": "Tern",
+    "needs": [
+      868,
+      910,
+      920,
+      515,
+      915,
+      803
+    ],
+    "choice": "idle:2",
+    "top": [
+      {
+        "key": "practice:112",
+        "rejected": "need already satisfied",
+        "score": "U=271 N=2 D=800 V=484 P=350 K=780 C=0 S=0 H=0 R=0 E=358 Q=0"
+      },
+      {
+        "key": "practice:111",
+        "rejected": "need already satisfied",
+        "score": "U=267 N=2 D=800 V=484 P=350 K=780 C=0 S=0 H=0 R=0 E=383 Q=0"
+      },
+      {
+        "key": "inspect:105",
+        "rejected": "cooldown",
+        "score": "U=150 N=0 D=650 V=484 P=350 K=650 C=0 S=0 H=0 R=69 E=417 Q=333"
+      },
+      {
+        "key": "inspect:10313",
+        "rejected": "claimed",
+        "score": "U=125 N=0 D=650 V=484 P=350 K=650 C=0 S=0 H=0 R=69 E=592 Q=333"
+      },
+      {
+        "key": "experiment:106",
+        "rejected": "no perceived unknown use",
+        "score": "U=96 N=4 D=650 V=0 P=0 K=650 C=0 S=0 H=0 R=155 E=292 Q=0"
+      },
+      {
+        "key": "experiment:10064",
+        "rejected": "no perceived unknown use",
+        "score": "U=75 N=4 D=650 V=0 P=0 K=650 C=0 S=0 H=0 R=155 E=442 Q=0"
+      },
+      {
+        "key": "experiment:10185",
+        "rejected": "no perceived unknown use",
+        "score": "U=75 N=4 D=650 V=0 P=0 K=650 C=0 S=0 H=0 R=155 E=442 Q=0"
+      },
+      {
+        "key": "experiment:10266",
+        "rejected": "no perceived unknown use",
+        "score": "U=75 N=4 D=650 V=0 P=0 K=650 C=0 S=0 H=0 R=155 E=442 Q=0"
+      },
+      {
+        "key": "tend:1002",
+        "rejected": "need already satisfied",
+        "score": "U=74 N=2 D=0 V=0 P=0 K=450 C=113 S=0 H=1000 R=0 E=650 Q=0"
+      },
+      {
+        "key": "tend:1000",
+        "rejected": "need already satisfied",
+        "score": "U=67 N=2 D=0 V=0 P=0 K=450 C=113 S=0 H=1000 R=0 E=700 Q=0"
+      }
+    ]
+  },
+  {
+    "tick": 7920,
+    "actor": "Wren",
+    "needs": [
+      791,
+      804,
+      1000,
+      969,
+      978,
+      890
+    ],
+    "choice": "idle:4",
+    "top": [
+      {
+        "key": "decorate:107",
+        "rejected": "already arranged",
+        "score": "U=189 N=0 D=1000 V=485 P=0 K=400 C=0 S=0 H=0 R=0 E=650 Q=0"
+      },
+      {
+        "key": "decorate:10017",
+        "rejected": "not perceived",
+        "score": "U=161 N=0 D=1000 V=485 P=0 K=400 C=0 S=0 H=0 R=0 E=850 Q=0"
+      },
+      {
+        "key": "play:104",
+        "rejected": "claimed",
+        "score": "U=143 N=0 D=860 V=515 P=450 K=580 C=0 S=0 H=0 R=0 E=492 Q=667"
+      },
+      {
+        "key": "play:10228",
+        "rejected": "claimed",
+        "score": "U=105 N=0 D=860 V=515 P=450 K=580 C=0 S=0 H=0 R=0 E=767 Q=667"
+      },
+      {
+        "key": "play:10311",
+        "rejected": "not perceived",
+        "score": "U=105 N=0 D=860 V=515 P=450 K=580 C=0 S=0 H=0 R=0 E=767 Q=667"
+      },
+      {
+        "key": "admire:108",
+        "rejected": "unavailable ownership",
+        "score": "U=47 N=0 D=1000 V=485 P=0 K=0 C=0 S=0 H=0 R=0 E=575 Q=667"
+      },
+      {
+        "key": "experiment:106",
+        "rejected": "no perceived unknown use",
+        "score": "U=37 N=0 D=480 V=0 P=0 K=450 C=0 S=0 H=0 R=124 E=417 Q=0"
+      },
+      {
+        "key": "idle:4",
+        "rejected": null,
+        "score": "U=20 N=0 D=0 V=0 P=0 K=0 C=0 S=0 H=0 R=0 E=200 Q=0"
+      },
+      {
+        "key": "chat:3",
+        "rejected": "claimed",
+        "score": "U=14 N=0 D=0 V=0 P=0 K=600 C=0 S=240 H=0 R=0 E=415 Q=0"
+      },
+      {
+        "key": "experiment:10064",
+        "rejected": "no perceived unknown use",
+        "score": "U=9 N=0 D=480 V=0 P=0 K=450 C=0 S=0 H=0 R=124 E=617 Q=0"
+      }
+    ]
+  },
+  {
+    "tick": 8160,
+    "actor": "Moss",
+    "needs": [
+      896,
+      568,
+      701,
+      984,
+      945,
+      847
+    ],
+    "choice": "idle:3",
+    "top": [
+      {
+        "key": "tend:1000",
+        "rejected": "need already satisfied",
+        "score": "U=309 N=0 D=1000 V=531 P=300 K=780 C=141 S=0 H=0 R=0 E=575 Q=0"
+      },
+      {
+        "key": "tend:1002",
+        "rejected": "need already satisfied",
+        "score": "U=309 N=0 D=1000 V=531 P=300 K=780 C=141 S=0 H=0 R=0 E=575 Q=0"
+      },
+      {
+        "key": "tend:1001",
+        "rejected": "bedding tidy or household priority",
+        "score": "U=278 N=0 D=1000 V=531 P=300 K=780 C=0 S=0 H=0 R=0 E=550 Q=0"
+      },
+      {
+        "key": "tend:1003",
+        "rejected": "bedding tidy or household priority",
+        "score": "U=271 N=0 D=1000 V=531 P=300 K=780 C=0 S=0 H=0 R=0 E=600 Q=0"
+      },
+      {
+        "key": "chat:2",
+        "rejected": "claimed",
+        "score": "U=243 N=0 D=350 V=469 P=350 K=760 C=0 S=640 H=0 R=0 E=406 Q=0"
+      },
+      {
+        "key": "chat:4",
+        "rejected": "claimed",
+        "score": "U=240 N=0 D=350 V=469 P=350 K=760 C=0 S=640 H=0 R=0 E=428 Q=0"
+      },
+      {
+        "key": "chat:1",
+        "rejected": "claimed",
+        "score": "U=234 N=0 D=350 V=469 P=350 K=760 C=0 S=640 H=0 R=0 E=470 Q=0"
+      },
+      {
+        "key": "refuge:102",
+        "rejected": "need already satisfied",
+        "score": "U=175 N=54 D=1000 V=0 P=0 K=0 C=0 S=0 H=0 R=0 E=217 Q=0"
+      },
+      {
+        "key": "sharedmeal:108",
+        "rejected": "need already satisfied",
+        "score": "U=144 N=2 D=350 V=469 P=350 K=0 C=0 S=0 H=0 R=0 E=225 Q=0"
+      },
+      {
+        "key": "relax:113",
+        "rejected": "cooldown",
+        "score": "U=86 N=0 D=350 V=469 P=350 K=0 C=0 S=640 H=0 R=0 E=667 Q=333"
+      }
+    ]
+  },
+  {
+    "tick": 8640,
+    "actor": "Wren",
+    "needs": [
+      731,
+      759,
+      991,
+      939,
+      963,
+      895
+    ],
+    "choice": "idle:4",
+    "top": [
+      {
+        "key": "decorate:107",
+        "rejected": "already arranged",
+        "score": "U=199 N=0 D=1000 V=485 P=0 K=400 C=0 S=0 H=0 R=0 E=575 Q=0"
+      },
+      {
+        "key": "decorate:10017",
+        "rejected": "not perceived",
+        "score": "U=171 N=0 D=1000 V=485 P=0 K=400 C=0 S=0 H=0 R=0 E=775 Q=0"
+      },
+      {
+        "key": "play:104",
+        "rejected": "claimed",
+        "score": "U=94 N=0 D=860 V=515 P=450 K=580 C=0 S=0 H=0 R=0 E=417 Q=1000"
+      },
+      {
+        "key": "play:10228",
+        "rejected": "not perceived",
+        "score": "U=55 N=0 D=860 V=515 P=450 K=580 C=0 S=0 H=0 R=0 E=692 Q=1000"
+      },
+      {
+        "key": "play:10311",
+        "rejected": "not perceived",
+        "score": "U=55 N=0 D=860 V=515 P=450 K=580 C=0 S=0 H=0 R=0 E=692 Q=1000"
+      },
+      {
+        "key": "explore:5166",
+        "rejected": null,
+        "score": "U=54 N=0 D=620 V=0 P=0 K=580 C=0 S=0 H=0 R=83 E=617 Q=0"
+      },
+      {
+        "key": "experiment:106",
+        "rejected": "no perceived unknown use",
+        "score": "U=47 N=0 D=480 V=0 P=0 K=450 C=0 S=0 H=0 R=124 E=342 Q=0"
+      },
+      {
+        "key": "inspect:105",
+        "rejected": "claimed",
+        "score": "U=45 N=0 D=480 V=0 P=0 K=450 C=0 S=0 H=0 R=55 E=467 Q=0"
+      },
+      {
+        "key": "observe:4",
+        "rejected": null,
+        "score": "U=31 N=0 D=0 V=485 P=0 K=0 C=0 S=0 H=0 R=0 E=267 Q=0"
+      },
+      {
+        "key": "chat:2",
+        "rejected": "claimed",
+        "score": "U=23 N=0 D=0 V=0 P=0 K=600 C=0 S=240 H=0 R=0 E=353 Q=0"
+      }
+    ]
+  },
+  {
+    "tick": 8880,
+    "actor": "Tern",
+    "needs": [
+      768,
+      835,
+      905,
+      465,
+      876,
+      803
+    ],
+    "choice": "idle:2",
+    "top": [
+      {
+        "key": "practice:112",
+        "rejected": "need already satisfied",
+        "score": "U=290 N=4 D=1000 V=484 P=350 K=780 C=0 S=0 H=0 R=0 E=483 Q=0"
+      },
+      {
+        "key": "practice:111",
+        "rejected": "need already satisfied",
+        "score": "U=287 N=4 D=1000 V=484 P=350 K=780 C=0 S=0 H=0 R=0 E=508 Q=0"
+      },
+      {
+        "key": "inspect:105",
+        "rejected": "claimed",
+        "score": "U=132 N=0 D=650 V=484 P=350 K=650 C=0 S=0 H=0 R=69 E=542 Q=333"
+      },
+      {
+        "key": "inspect:10313",
+        "rejected": "not perceived",
+        "score": "U=108 N=0 D=650 V=484 P=350 K=650 C=0 S=0 H=0 R=69 E=717 Q=333"
+      },
+      {
+        "key": "tend:1000",
+        "rejected": "need already satisfied",
+        "score": "U=85 N=4 D=0 V=0 P=0 K=450 C=113 S=0 H=1000 R=0 E=575 Q=0"
+      },
+      {
+        "key": "tend:1002",
+        "rejected": "need already satisfied",
+        "score": "U=85 N=4 D=0 V=0 P=0 K=450 C=113 S=0 H=1000 R=0 E=575 Q=0"
+      },
+      {
+        "key": "experiment:106",
+        "rejected": "no perceived unknown use",
+        "score": "U=79 N=4 D=650 V=0 P=0 K=650 C=0 S=0 H=0 R=155 E=417 Q=0"
+      },
+      {
+        "key": "experiment:10064",
+        "rejected": "no perceived unknown use",
+        "score": "U=58 N=4 D=650 V=0 P=0 K=650 C=0 S=0 H=0 R=155 E=567 Q=0"
+      },
+      {
+        "key": "experiment:10185",
+        "rejected": "no perceived unknown use",
+        "score": "U=58 N=4 D=650 V=0 P=0 K=650 C=0 S=0 H=0 R=155 E=567 Q=0"
+      },
+      {
+        "key": "experiment:10266",
+        "rejected": "no perceived unknown use",
+        "score": "U=58 N=4 D=650 V=0 P=0 K=650 C=0 S=0 H=0 R=155 E=567 Q=0"
+      }
+    ]
+  },
+  {
+    "tick": 9120,
+    "actor": "Moss",
+    "needs": [
+      816,
+      508,
+      689,
+      990,
+      917,
+      857
+    ],
+    "choice": "idle:3",
+    "top": [
+      {
+        "key": "tend:1000",
+        "rejected": "need already satisfied",
+        "score": "U=321 N=2 D=1000 V=531 P=300 K=780 C=141 S=0 H=0 R=0 E=500 Q=0"
+      },
+      {
+        "key": "tend:1002",
+        "rejected": "need already satisfied",
+        "score": "U=314 N=2 D=1000 V=531 P=300 K=780 C=141 S=0 H=0 R=0 E=550 Q=0"
+      },
+      {
+        "key": "tend:1001",
+        "rejected": "bedding tidy or household priority",
+        "score": "U=282 N=2 D=1000 V=531 P=300 K=780 C=0 S=0 H=0 R=0 E=525 Q=0"
+      },
+      {
+        "key": "tend:1003",
+        "rejected": "bedding tidy or household priority",
+        "score": "U=275 N=2 D=1000 V=531 P=300 K=780 C=0 S=0 H=0 R=0 E=575 Q=0"
+      },
+      {
+        "key": "chat:2",
+        "rejected": "claimed",
+        "score": "U=231 N=0 D=300 V=469 P=350 K=760 C=0 S=640 H=0 R=0 E=428 Q=0"
+      },
+      {
+        "key": "chat:4",
+        "rejected": "claimed",
+        "score": "U=228 N=0 D=300 V=469 P=350 K=760 C=0 S=640 H=0 R=0 E=449 Q=0"
+      },
+      {
+        "key": "chat:1",
+        "rejected": "claimed",
+        "score": "U=198 N=0 D=300 V=469 P=350 K=760 C=0 S=640 H=0 R=0 E=663 Q=0"
+      },
+      {
+        "key": "refuge:102",
+        "rejected": "need already satisfied",
+        "score": "U=174 N=60 D=1000 V=0 P=0 K=0 C=0 S=0 H=0 R=0 E=242 Q=0"
+      },
+      {
+        "key": "sharedmeal:108",
+        "rejected": "need already satisfied",
+        "score": "U=123 N=12 D=300 V=469 P=350 K=0 C=0 S=0 H=0 R=0 E=350 Q=0"
+      },
+      {
+        "key": "idle:3",
+        "rejected": null,
+        "score": "U=20 N=0 D=0 V=0 P=0 K=0 C=0 S=0 H=0 R=0 E=200 Q=333"
+      }
+    ]
+  },
+  {
+    "tick": 9360,
+    "actor": "Moss",
+    "needs": [
+      796,
+      493,
+      686,
+      998,
+      908,
+      854
+    ],
+    "choice": "idle:3",
+    "top": [
+      {
+        "key": "tend:1002",
+        "rejected": "need already satisfied",
+        "score": "U=303 N=2 D=1000 V=531 P=300 K=780 C=141 S=0 H=0 R=0 E=625 Q=0"
+      },
+      {
+        "key": "tend:1000",
+        "rejected": "need already satisfied",
+        "score": "U=296 N=2 D=1000 V=531 P=300 K=780 C=141 S=0 H=0 R=0 E=675 Q=0"
+      },
+      {
+        "key": "tend:1003",
+        "rejected": "bedding tidy or household priority",
+        "score": "U=272 N=2 D=1000 V=531 P=300 K=780 C=0 S=0 H=0 R=0 E=600 Q=0"
+      },
+      {
+        "key": "tend:1001",
+        "rejected": "bedding tidy or household priority",
+        "score": "U=265 N=2 D=1000 V=531 P=300 K=780 C=0 S=0 H=0 R=0 E=650 Q=0"
+      },
+      {
+        "key": "chat:2",
+        "rejected": "claimed",
+        "score": "U=243 N=0 D=300 V=469 P=350 K=760 C=0 S=640 H=0 R=0 E=342 Q=0"
+      },
+      {
+        "key": "chat:4",
+        "rejected": "claimed",
+        "score": "U=237 N=0 D=300 V=469 P=350 K=760 C=0 S=640 H=0 R=0 E=385 Q=0"
+      },
+      {
+        "key": "chat:1",
+        "rejected": "claimed",
+        "score": "U=219 N=0 D=300 V=469 P=350 K=760 C=0 S=640 H=0 R=0 E=513 Q=0"
+      },
+      {
+        "key": "refuge:102",
+        "rejected": "need already satisfied",
+        "score": "U=165 N=62 D=1000 V=0 P=0 K=0 C=0 S=0 H=0 R=0 E=317 Q=0"
+      },
+      {
+        "key": "sharedmeal:108",
+        "rejected": "need already satisfied",
+        "score": "U=141 N=16 D=300 V=469 P=350 K=0 C=0 S=0 H=0 R=0 E=225 Q=0"
+      },
+      {
+        "key": "experiment:106",
+        "rejected": "no perceived unknown use",
+        "score": "U=26 N=2 D=400 V=0 P=0 K=350 C=0 S=0 H=0 R=142 E=317 Q=0"
+      }
+    ]
+  },
+  {
+    "tick": 9600,
+    "actor": "Pip",
+    "needs": [
+      880,
+      740,
+      699,
+      951,
+      997,
+      846
+    ],
+    "choice": "idle:1",
+    "top": [
+      {
+        "key": "experiment:10064",
+        "rejected": "no perceived unknown use",
+        "score": "U=266 N=2 D=850 V=552 P=300 K=700 C=0 S=0 H=0 R=106 E=267 Q=0"
+      },
+      {
+        "key": "experiment:10185",
+        "rejected": "no perceived unknown use",
+        "score": "U=266 N=2 D=850 V=552 P=300 K=700 C=0 S=0 H=0 R=106 E=267 Q=0"
+      },
+      {
+        "key": "experiment:10266",
+        "rejected": "no perceived unknown use",
+        "score": "U=266 N=2 D=850 V=552 P=300 K=700 C=0 S=0 H=0 R=106 E=267 Q=0"
+      },
+      {
+        "key": "experiment:10400",
+        "rejected": "no perceived unknown use",
+        "score": "U=266 N=2 D=850 V=552 P=300 K=700 C=0 S=0 H=0 R=106 E=267 Q=0"
+      },
+      {
+        "key": "experiment:106",
+        "rejected": "no perceived unknown use",
+        "score": "U=245 N=2 D=850 V=552 P=300 K=700 C=0 S=0 H=0 R=106 E=417 Q=0"
+      },
+      {
+        "key": "inspect:10313",
+        "rejected": "not perceived",
+        "score": "U=141 N=0 D=850 V=0 P=0 K=700 C=0 S=0 H=0 R=47 E=417 Q=0"
+      },
+      {
+        "key": "explore:5121",
+        "rejected": null,
+        "score": "U=118 N=0 D=820 V=552 P=0 K=650 C=0 S=0 H=0 R=71 E=592 Q=333"
+      },
+      {
+        "key": "inspect:105",
+        "rejected": null,
+        "score": "U=116 N=0 D=850 V=0 P=0 K=700 C=0 S=0 H=0 R=47 E=592 Q=0"
+      },
+      {
+        "key": "idle:1",
+        "rejected": null,
+        "score": "U=20 N=0 D=0 V=0 P=0 K=0 C=0 S=0 H=0 R=0 E=200 Q=0"
+      },
+      {
+        "key": "observe:1",
+        "rejected": null,
+        "score": "U=17 N=0 D=300 V=0 P=0 K=0 C=0 S=0 H=0 R=0 E=267 Q=0"
+      }
+    ]
+  },
+  {
+    "tick": 10320,
+    "actor": "Pip",
+    "needs": [
+      820,
+      695,
+      690,
+      921,
+      984,
+      869
+    ],
+    "choice": "idle:1",
+    "top": [
+      {
+        "key": "experiment:106",
+        "rejected": "no perceived unknown use",
+        "score": "U=238 N=2 D=850 V=552 P=300 K=700 C=0 S=0 H=0 R=106 E=467 Q=0"
+      },
+      {
+        "key": "experiment:10064",
+        "rejected": "no perceived unknown use",
+        "score": "U=210 N=2 D=850 V=552 P=300 K=700 C=0 S=0 H=0 R=106 E=667 Q=0"
+      },
+      {
+        "key": "experiment:10185",
+        "rejected": "no perceived unknown use",
+        "score": "U=210 N=2 D=850 V=552 P=300 K=700 C=0 S=0 H=0 R=106 E=667 Q=0"
+      },
+      {
+        "key": "experiment:10266",
+        "rejected": "no perceived unknown use",
+        "score": "U=210 N=2 D=850 V=552 P=300 K=700 C=0 S=0 H=0 R=106 E=667 Q=0"
+      },
+      {
+        "key": "experiment:10400",
+        "rejected": "no perceived unknown use",
+        "score": "U=210 N=2 D=850 V=552 P=300 K=700 C=0 S=0 H=0 R=106 E=667 Q=0"
+      },
+      {
+        "key": "inspect:105",
+        "rejected": "claimed",
+        "score": "U=116 N=0 D=850 V=0 P=0 K=700 C=0 S=0 H=0 R=47 E=592 Q=0"
+      },
+      {
+        "key": "expedition:109",
+        "rejected": "expedition not prudent / storage full",
+        "score": "U=114 N=0 D=820 V=552 P=0 K=650 C=0 S=0 H=0 R=106 E=1000 Q=0"
+      },
+      {
+        "key": "inspect:10313",
+        "rejected": "not perceived",
+        "score": "U=85 N=0 D=850 V=0 P=0 K=700 C=0 S=0 H=0 R=47 E=817 Q=0"
+      },
+      {
+        "key": "explore:5111",
+        "rejected": null,
+        "score": "U=34 N=0 D=820 V=552 P=0 K=650 C=0 S=0 H=0 R=71 E=767 Q=667"
+      },
+      {
+        "key": "idle:1",
+        "rejected": null,
+        "score": "U=20 N=0 D=0 V=0 P=0 K=0 C=0 S=0 H=0 R=0 E=200 Q=0"
+      }
+    ]
+  },
+  {
+    "tick": 10800,
+    "actor": "Tern",
+    "needs": [
+      974,
+      715,
+      881,
+      385,
+      974,
+      812
+    ],
+    "choice": "idle:2",
+    "top": [
+      {
+        "key": "practice:112",
+        "rejected": "need already satisfied",
+        "score": "U=189 N=0 D=450 V=484 P=350 K=780 C=0 S=0 H=0 R=0 E=483 Q=0"
+      },
+      {
+        "key": "practice:111",
+        "rejected": "need already satisfied",
+        "score": "U=186 N=0 D=450 V=484 P=350 K=780 C=0 S=0 H=0 R=0 E=508 Q=0"
+      },
+      {
+        "key": "inspect:105",
+        "rejected": "claimed",
+        "score": "U=132 N=0 D=650 V=484 P=350 K=650 C=0 S=0 H=0 R=69 E=542 Q=333"
+      },
+      {
+        "key": "inspect:10313",
+        "rejected": "cooldown",
+        "score": "U=108 N=0 D=650 V=484 P=350 K=650 C=0 S=0 H=0 R=69 E=717 Q=333"
+      },
+      {
+        "key": "tend:1000",
+        "rejected": "need already satisfied",
+        "score": "U=83 N=0 D=0 V=0 P=0 K=450 C=113 S=0 H=1000 R=0 E=575 Q=0"
+      },
+      {
+        "key": "tend:1002",
+        "rejected": "need already satisfied",
+        "score": "U=83 N=0 D=0 V=0 P=0 K=450 C=113 S=0 H=1000 R=0 E=575 Q=0"
+      },
+      {
+        "key": "experiment:106",
+        "rejected": "no perceived unknown use",
+        "score": "U=79 N=4 D=650 V=0 P=0 K=650 C=0 S=0 H=0 R=155 E=417 Q=0"
+      },
+      {
+        "key": "experiment:10064",
+        "rejected": "no perceived unknown use",
+        "score": "U=58 N=4 D=650 V=0 P=0 K=650 C=0 S=0 H=0 R=155 E=567 Q=0"
+      },
+      {
+        "key": "experiment:10185",
+        "rejected": "no perceived unknown use",
+        "score": "U=58 N=4 D=650 V=0 P=0 K=650 C=0 S=0 H=0 R=155 E=567 Q=0"
+      },
+      {
+        "key": "experiment:10266",
+        "rejected": "no perceived unknown use",
+        "score": "U=58 N=4 D=650 V=0 P=0 K=650 C=0 S=0 H=0 R=155 E=567 Q=0"
+      }
+    ]
+  },
+  {
+    "tick": 10800,
+    "actor": "Moss",
+    "needs": [
+      680,
+      753,
+      669,
+      994,
+      864,
+      844
+    ],
+    "choice": "idle:3",
+    "top": [
+      {
+        "key": "tend:1000",
+        "rejected": "need already satisfied",
+        "score": "U=318 N=4 D=1000 V=531 P=300 K=780 C=141 S=0 H=0 R=0 E=525 Q=0"
+      },
+      {
+        "key": "tend:1002",
+        "rejected": "need already satisfied",
+        "score": "U=311 N=4 D=1000 V=531 P=300 K=780 C=141 S=0 H=0 R=0 E=575 Q=0"
+      },
+      {
+        "key": "tend:1001",
+        "rejected": "bedding tidy or household priority",
+        "score": "U=280 N=4 D=1000 V=531 P=300 K=780 C=0 S=0 H=0 R=0 E=550 Q=0"
+      },
+      {
+        "key": "tend:1003",
+        "rejected": "bedding tidy or household priority",
+        "score": "U=273 N=4 D=1000 V=531 P=300 K=780 C=0 S=0 H=0 R=0 E=600 Q=0"
+      },
+      {
+        "key": "chat:2",
+        "rejected": "claimed",
+        "score": "U=234 N=0 D=300 V=469 P=350 K=760 C=0 S=640 H=0 R=0 E=406 Q=0"
+      },
+      {
+        "key": "chat:4",
+        "rejected": "claimed",
+        "score": "U=231 N=0 D=300 V=469 P=350 K=760 C=0 S=640 H=0 R=0 E=428 Q=0"
+      },
+      {
+        "key": "chat:1",
+        "rejected": "claimed",
+        "score": "U=192 N=0 D=300 V=469 P=350 K=760 C=0 S=640 H=0 R=0 E=705 Q=0"
+      },
+      {
+        "key": "refuge:102",
+        "rejected": "need already satisfied",
+        "score": "U=183 N=72 D=1000 V=0 P=0 K=0 C=0 S=0 H=0 R=0 E=217 Q=0"
+      },
+      {
+        "key": "sharedmeal:108",
+        "rejected": "need already satisfied",
+        "score": "U=149 N=64 D=300 V=469 P=350 K=0 C=0 S=0 H=0 R=0 E=325 Q=0"
+      },
+      {
+        "key": "relax:113",
+        "rejected": "cooldown",
+        "score": "U=63 N=0 D=300 V=469 P=350 K=0 C=0 S=640 H=0 R=0 E=767 Q=333"
+      }
+    ]
+  },
+  {
+    "tick": 11520,
+    "actor": "Tern",
+    "needs": [
+      914,
+      670,
+      872,
+      355,
+      951,
+      812
+    ],
+    "choice": "idle:2",
+    "top": [
+      {
+        "key": "practice:112",
+        "rejected": "need already satisfied",
+        "score": "U=234 N=0 D=600 V=484 P=350 K=780 C=0 S=0 H=0 R=0 E=358 Q=0"
+      },
+      {
+        "key": "practice:111",
+        "rejected": "need already satisfied",
+        "score": "U=230 N=0 D=600 V=484 P=350 K=780 C=0 S=0 H=0 R=0 E=383 Q=0"
+      },
+      {
+        "key": "experiment:106",
+        "rejected": "no perceived unknown use",
+        "score": "U=96 N=4 D=650 V=0 P=0 K=650 C=0 S=0 H=0 R=155 E=292 Q=0"
+      },
+      {
+        "key": "inspect:105",
+        "rejected": "claimed",
+        "score": "U=90 N=0 D=650 V=484 P=350 K=650 C=0 S=0 H=0 R=69 E=417 Q=667"
+      },
+      {
+        "key": "experiment:10064",
+        "rejected": "no perceived unknown use",
+        "score": "U=75 N=4 D=650 V=0 P=0 K=650 C=0 S=0 H=0 R=155 E=442 Q=0"
+      },
+      {
+        "key": "experiment:10185",
+        "rejected": "no perceived unknown use",
+        "score": "U=75 N=4 D=650 V=0 P=0 K=650 C=0 S=0 H=0 R=155 E=442 Q=0"
+      },
+      {
+        "key": "experiment:10266",
+        "rejected": "no perceived unknown use",
+        "score": "U=75 N=4 D=650 V=0 P=0 K=650 C=0 S=0 H=0 R=155 E=442 Q=0"
+      },
+      {
+        "key": "experiment:10400",
+        "rejected": "no perceived unknown use",
+        "score": "U=75 N=4 D=650 V=0 P=0 K=650 C=0 S=0 H=0 R=155 E=442 Q=0"
+      },
+      {
+        "key": "tend:1000",
+        "rejected": "need already satisfied",
+        "score": "U=66 N=0 D=0 V=0 P=0 K=450 C=113 S=0 H=1000 R=0 E=700 Q=0"
+      },
+      {
+        "key": "inspect:10313",
+        "rejected": "cooldown",
+        "score": "U=65 N=0 D=650 V=484 P=350 K=650 C=0 S=0 H=0 R=69 E=592 Q=667"
+      }
+    ]
+  },
+  {
+    "tick": 11520,
+    "actor": "Moss",
+    "needs": [
+      975,
+      708,
+      660,
+      987,
+      995,
+      838
+    ],
+    "choice": "idle:3",
+    "top": [
+      {
+        "key": "chat:1",
+        "rejected": "claimed",
+        "score": "U=234 N=0 D=350 V=469 P=350 K=760 C=0 S=640 H=0 R=0 E=470 Q=0"
+      },
+      {
+        "key": "chat:2",
+        "rejected": "claimed",
+        "score": "U=234 N=0 D=350 V=469 P=350 K=760 C=0 S=640 H=0 R=0 E=470 Q=0"
+      },
+      {
+        "key": "chat:4",
+        "rejected": "claimed",
+        "score": "U=231 N=0 D=350 V=469 P=350 K=760 C=0 S=640 H=0 R=0 E=492 Q=0"
+      },
+      {
+        "key": "tend:1000",
+        "rejected": "need already satisfied",
+        "score": "U=102 N=0 D=300 V=531 P=300 K=780 C=141 S=0 H=0 R=0 E=725 Q=333"
+      },
+      {
+        "key": "tend:1003",
+        "rejected": "bedding tidy or household priority",
+        "score": "U=78 N=0 D=300 V=531 P=300 K=780 C=0 S=0 H=0 R=0 E=650 Q=333"
+      },
+      {
+        "key": "tend:1002",
+        "rejected": "bedding tidy or household priority",
+        "score": "U=74 N=0 D=300 V=531 P=300 K=780 C=0 S=0 H=0 R=0 E=675 Q=333"
+      },
+      {
+        "key": "tend:1001",
+        "rejected": "bedding tidy or household priority",
+        "score": "U=71 N=0 D=300 V=531 P=300 K=780 C=0 S=0 H=0 R=0 E=700 Q=333"
+      },
+      {
+        "key": "relax:114",
+        "rejected": null,
+        "score": "U=58 N=0 D=350 V=469 P=350 K=0 C=0 S=640 H=0 R=0 E=867 Q=333"
+      },
+      {
+        "key": "sharedmeal:108",
+        "rejected": "need already satisfied",
+        "score": "U=55 N=0 D=350 V=469 P=350 K=0 C=0 S=0 H=0 R=0 E=425 Q=333"
+      },
+      {
+        "key": "relax:113",
+        "rejected": "no company at common area",
+        "score": "U=44 N=0 D=350 V=469 P=350 K=0 C=0 S=640 H=0 R=0 E=967 Q=333"
+      }
+    ]
+  },
+  {
+    "tick": 12240,
+    "actor": "Moss",
+    "needs": [
+      915,
+      663,
+      651,
+      997,
+      972,
+      842
+    ],
+    "choice": "idle:3",
+    "top": [
+      {
+        "key": "chat:4",
+        "rejected": "claimed",
+        "score": "U=237 N=0 D=300 V=469 P=350 K=760 C=0 S=640 H=0 R=0 E=385 Q=0"
+      },
+      {
+        "key": "chat:2",
+        "rejected": "claimed",
+        "score": "U=228 N=0 D=300 V=469 P=350 K=760 C=0 S=640 H=0 R=0 E=449 Q=0"
+      },
+      {
+        "key": "chat:1",
+        "rejected": "claimed",
+        "score": "U=219 N=0 D=300 V=469 P=350 K=760 C=0 S=640 H=0 R=0 E=513 Q=0"
+      },
+      {
+        "key": "tend:1000",
+        "rejected": "need already satisfied",
+        "score": "U=196 N=0 D=450 V=531 P=300 K=780 C=141 S=0 H=0 R=0 E=675 Q=0"
+      },
+      {
+        "key": "tend:1003",
+        "rejected": "bedding tidy or household priority",
+        "score": "U=172 N=0 D=450 V=531 P=300 K=780 C=0 S=0 H=0 R=0 E=600 Q=0"
+      },
+      {
+        "key": "tend:1002",
+        "rejected": "claimed",
+        "score": "U=168 N=0 D=450 V=531 P=300 K=780 C=0 S=0 H=0 R=0 E=625 Q=0"
+      },
+      {
+        "key": "tend:1001",
+        "rejected": "bedding tidy or household priority",
+        "score": "U=165 N=0 D=450 V=531 P=300 K=780 C=0 S=0 H=0 R=0 E=650 Q=0"
+      },
+      {
+        "key": "sharedmeal:108",
+        "rejected": "need already satisfied",
+        "score": "U=135 N=2 D=300 V=469 P=350 K=0 C=0 S=0 H=0 R=0 E=225 Q=0"
+      },
+      {
+        "key": "refuge:102",
+        "rejected": "need already satisfied",
+        "score": "U=77 N=86 D=450 V=0 P=0 K=0 C=0 S=0 H=0 R=0 E=317 Q=0"
+      },
+      {
+        "key": "relax:114",
+        "rejected": "cooldown",
+        "score": "U=77 N=0 D=300 V=469 P=350 K=0 C=0 S=640 H=0 R=0 E=667 Q=333"
+      }
+    ]
+  },
+  {
+    "tick": 12480,
+    "actor": "Moss",
+    "needs": [
+      895,
+      648,
+      999,
+      987,
+      963,
+      830
+    ],
+    "choice": "idle:3",
+    "top": [
+      {
+        "key": "chat:4",
+        "rejected": "claimed",
+        "score": "U=246 N=0 D=350 V=469 P=350 K=760 C=0 S=640 H=0 R=0 E=385 Q=0"
+      },
+      {
+        "key": "chat:1",
+        "rejected": "claimed",
+        "score": "U=240 N=0 D=350 V=469 P=350 K=760 C=0 S=640 H=0 R=0 E=428 Q=0"
+      },
+      {
+        "key": "chat:2",
+        "rejected": "claimed",
+        "score": "U=240 N=0 D=350 V=469 P=350 K=760 C=0 S=640 H=0 R=0 E=428 Q=0"
+      },
+      {
+        "key": "tend:1000",
+        "rejected": "need already satisfied",
+        "score": "U=190 N=0 D=300 V=531 P=300 K=780 C=141 S=0 H=0 R=0 E=525 Q=0"
+      },
+      {
+        "key": "tend:1002",
+        "rejected": "need already satisfied",
+        "score": "U=190 N=0 D=300 V=531 P=300 K=780 C=141 S=0 H=0 R=0 E=525 Q=0"
+      },
+      {
+        "key": "tend:1001",
+        "rejected": "bedding tidy or household priority",
+        "score": "U=159 N=0 D=300 V=531 P=300 K=780 C=0 S=0 H=0 R=0 E=500 Q=0"
+      },
+      {
+        "key": "tend:1003",
+        "rejected": "bedding tidy or household priority",
+        "score": "U=152 N=0 D=300 V=531 P=300 K=780 C=0 S=0 H=0 R=0 E=550 Q=0"
+      },
+      {
+        "key": "relax:113",
+        "rejected": "no company at common area",
+        "score": "U=139 N=0 D=350 V=469 P=350 K=0 C=0 S=640 H=0 R=0 E=717 Q=0"
+      },
+      {
+        "key": "sharedmeal:108",
+        "rejected": "need already satisfied",
+        "score": "U=137 N=2 D=350 V=469 P=350 K=0 C=0 S=0 H=0 R=0 E=275 Q=0"
+      },
+      {
+        "key": "relax:114",
+        "rejected": null,
+        "score": "U=125 N=0 D=350 V=469 P=350 K=0 C=0 S=640 H=0 R=0 E=817 Q=0"
+      }
+    ]
+  },
+  {
+    "tick": 12960,
+    "actor": "Moss",
+    "needs": [
+      855,
+      618,
+      993,
+      989,
+      949,
+      837
+    ],
+    "choice": "idle:3",
+    "top": [
+      {
+        "key": "chat:2",
+        "rejected": "claimed",
+        "score": "U=249 N=0 D=350 V=469 P=350 K=760 C=0 S=640 H=0 R=0 E=363 Q=0"
+      },
+      {
+        "key": "chat:4",
+        "rejected": "claimed",
+        "score": "U=249 N=0 D=350 V=469 P=350 K=760 C=0 S=640 H=0 R=0 E=363 Q=0"
+      },
+      {
+        "key": "chat:1",
+        "rejected": "claimed",
+        "score": "U=228 N=0 D=350 V=469 P=350 K=760 C=0 S=640 H=0 R=0 E=513 Q=0"
+      },
+      {
+        "key": "tend:1002",
+        "rejected": "need already satisfied",
+        "score": "U=198 N=0 D=400 V=531 P=300 K=780 C=141 S=0 H=0 R=0 E=600 Q=0"
+      },
+      {
+        "key": "tend:1000",
+        "rejected": "need already satisfied",
+        "score": "U=191 N=0 D=400 V=531 P=300 K=780 C=141 S=0 H=0 R=0 E=650 Q=0"
+      },
+      {
+        "key": "tend:1003",
+        "rejected": "bedding tidy or household priority",
+        "score": "U=166 N=0 D=400 V=531 P=300 K=780 C=0 S=0 H=0 R=0 E=575 Q=0"
+      },
+      {
+        "key": "tend:1001",
+        "rejected": "bedding tidy or household priority",
+        "score": "U=159 N=0 D=400 V=531 P=300 K=780 C=0 S=0 H=0 R=0 E=625 Q=0"
+      },
+      {
+        "key": "sharedmeal:108",
+        "rejected": "need already satisfied",
+        "score": "U=143 N=6 D=350 V=469 P=350 K=0 C=0 S=0 H=0 R=0 E=250 Q=0"
+      },
+      {
+        "key": "relax:114",
+        "rejected": null,
+        "score": "U=82 N=0 D=350 V=469 P=350 K=0 C=0 S=640 H=0 R=0 E=692 Q=333"
+      },
+      {
+        "key": "relax:113",
+        "rejected": null,
+        "score": "U=68 N=0 D=350 V=469 P=350 K=0 C=0 S=640 H=0 R=0 E=792 Q=333"
+      }
+    ]
+  },
+  {
+    "tick": 12960,
+    "actor": "Wren",
+    "needs": [
+      755,
+      489,
+      937,
+      877,
+      889,
+      913
+    ],
+    "choice": "idle:4",
+    "top": [
+      {
+        "key": "decorate:107",
+        "rejected": "already arranged",
+        "score": "U=200 N=2 D=1000 V=485 P=0 K=400 C=0 S=0 H=0 R=0 E=575 Q=0"
+      },
+      {
+        "key": "decorate:10017",
+        "rejected": "not perceived",
+        "score": "U=179 N=2 D=1000 V=485 P=0 K=400 C=0 S=0 H=0 R=0 E=725 Q=0"
+      },
+      {
+        "key": "play:104",
+        "rejected": "claimed",
+        "score": "U=87 N=0 D=860 V=515 P=450 K=580 C=0 S=0 H=0 R=0 E=467 Q=1000"
+      },
+      {
+        "key": "play:10228",
+        "rejected": "not perceived",
+        "score": "U=62 N=0 D=860 V=515 P=450 K=580 C=0 S=0 H=0 R=0 E=642 Q=1000"
+      },
+      {
+        "key": "play:10311",
+        "rejected": "claimed",
+        "score": "U=62 N=0 D=860 V=515 P=450 K=580 C=0 S=0 H=0 R=0 E=642 Q=1000"
+      },
+      {
+        "key": "play:10428",
+        "rejected": "not perceived",
+        "score": "U=62 N=0 D=860 V=515 P=450 K=580 C=0 S=0 H=0 R=0 E=642 Q=1000"
+      },
+      {
+        "key": "experiment:106",
+        "rejected": "no perceived unknown use",
+        "score": "U=54 N=0 D=480 V=0 P=0 K=450 C=0 S=0 H=0 R=124 E=292 Q=0"
+      },
+      {
+        "key": "experiment:10064",
+        "rejected": "no perceived unknown use",
+        "score": "U=26 N=0 D=480 V=0 P=0 K=450 C=0 S=0 H=0 R=124 E=492 Q=0"
+      },
+      {
+        "key": "experiment:10185",
+        "rejected": "no perceived unknown use",
+        "score": "U=26 N=0 D=480 V=0 P=0 K=450 C=0 S=0 H=0 R=124 E=492 Q=0"
+      },
+      {
+        "key": "experiment:10266",
+        "rejected": "no perceived unknown use",
+        "score": "U=26 N=0 D=480 V=0 P=0 K=450 C=0 S=0 H=0 R=124 E=492 Q=0"
+      }
+    ]
+  },
+  {
+    "tick": 13440,
+    "actor": "Moss",
+    "needs": [
+      815,
+      588,
+      987,
+      987,
+      933,
+      833
+    ],
+    "choice": "idle:3",
+    "top": [
+      {
+        "key": "chat:2",
+        "rejected": "claimed",
+        "score": "U=231 N=0 D=350 V=469 P=350 K=760 C=0 S=640 H=0 R=0 E=492 Q=0"
+      },
+      {
+        "key": "chat:4",
+        "rejected": "claimed",
+        "score": "U=228 N=0 D=350 V=469 P=350 K=760 C=0 S=640 H=0 R=0 E=513 Q=0"
+      },
+      {
+        "key": "chat:1",
+        "rejected": "claimed",
+        "score": "U=213 N=0 D=350 V=469 P=350 K=760 C=0 S=640 H=0 R=0 E=620 Q=0"
+      },
+      {
+        "key": "tend:1000",
+        "rejected": "need already satisfied",
+        "score": "U=212 N=0 D=500 V=531 P=300 K=780 C=141 S=0 H=0 R=0 E=625 Q=0"
+      },
+      {
+        "key": "tend:1002",
+        "rejected": "need already satisfied",
+        "score": "U=205 N=0 D=500 V=531 P=300 K=780 C=141 S=0 H=0 R=0 E=675 Q=0"
+      },
+      {
+        "key": "tend:1001",
+        "rejected": "bedding tidy or household priority",
+        "score": "U=174 N=0 D=500 V=531 P=300 K=780 C=0 S=0 H=0 R=0 E=650 Q=0"
+      },
+      {
+        "key": "tend:1003",
+        "rejected": "bedding tidy or household priority",
+        "score": "U=167 N=0 D=500 V=531 P=300 K=780 C=0 S=0 H=0 R=0 E=700 Q=0"
+      },
+      {
+        "key": "sharedmeal:108",
+        "rejected": "need already satisfied",
+        "score": "U=135 N=12 D=350 V=469 P=350 K=0 C=0 S=0 H=0 R=0 E=325 Q=0"
+      },
+      {
+        "key": "relax:113",
+        "rejected": "no company at common area",
+        "score": "U=72 N=0 D=350 V=469 P=350 K=0 C=0 S=640 H=0 R=0 E=767 Q=333"
+      },
+      {
+        "key": "relax:114",
+        "rejected": "claimed",
+        "score": "U=58 N=0 D=350 V=469 P=350 K=0 C=0 S=640 H=0 R=0 E=867 Q=333"
+      }
+    ]
+  },
+  {
+    "tick": 13680,
+    "actor": "Moss",
+    "needs": [
+      795,
+      573,
+      984,
+      994,
+      926,
+      832
+    ],
+    "choice": "idle:3",
+    "top": [
+      {
+        "key": "tend:1002",
+        "rejected": "need already satisfied",
+        "score": "U=218 N=0 D=550 V=531 P=300 K=780 C=141 S=0 H=0 R=0 E=650 Q=0"
+      },
+      {
+        "key": "tend:1000",
+        "rejected": "claimed",
+        "score": "U=211 N=0 D=550 V=531 P=300 K=780 C=141 S=0 H=0 R=0 E=700 Q=0"
+      },
+      {
+        "key": "tend:1003",
+        "rejected": "bedding tidy or household priority",
+        "score": "U=186 N=0 D=550 V=531 P=300 K=780 C=0 S=0 H=0 R=0 E=625 Q=0"
+      },
+      {
+        "key": "tend:1001",
+        "rejected": "bedding tidy or household priority",
+        "score": "U=179 N=0 D=550 V=531 P=300 K=780 C=0 S=0 H=0 R=0 E=675 Q=0"
+      },
+      {
+        "key": "chat:2",
+        "rejected": "claimed",
+        "score": "U=171 N=0 D=300 V=469 P=350 K=760 C=0 S=640 H=0 R=0 E=428 Q=333"
+      },
+      {
+        "key": "chat:1",
+        "rejected": "claimed",
+        "score": "U=165 N=0 D=300 V=469 P=350 K=760 C=0 S=640 H=0 R=0 E=470 Q=333"
+      },
+      {
+        "key": "chat:4",
+        "rejected": "claimed",
+        "score": "U=159 N=0 D=300 V=469 P=350 K=760 C=0 S=640 H=0 R=0 E=513 Q=333"
+      },
+      {
+        "key": "sharedmeal:108",
+        "rejected": "need already satisfied",
+        "score": "U=138 N=16 D=300 V=469 P=350 K=0 C=0 S=0 H=0 R=0 E=250 Q=0"
+      },
+      {
+        "key": "relax:114",
+        "rejected": "no company at common area",
+        "score": "U=133 N=0 D=300 V=469 P=350 K=0 C=0 S=640 H=0 R=0 E=692 Q=0"
+      },
+      {
+        "key": "relax:113",
+        "rejected": null,
+        "score": "U=119 N=0 D=300 V=469 P=350 K=0 C=0 S=640 H=0 R=0 E=792 Q=0"
+      }
+    ]
+  }
+]

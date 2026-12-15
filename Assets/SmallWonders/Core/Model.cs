@@ -21,10 +21,11 @@ namespace SmallWonders.Core
         public string Decision="not yet scheduled";
         public bool Offstage;
         public int ExperimentFailures;
+        public int CandidateOmitted; // Diagnostic only; not used by future decisions.
     }
     [Serializable] public sealed class Item
     {
-        public long Id; public string Kind; public int Cell,Version,Quantity=1;
+        public long Id; public string Kind; public int Cell,Version,Quantity=1,Decoration;
         public Ownership Ownership; public long Owner;
     }
     [Serializable] public sealed class Claim
@@ -37,7 +38,7 @@ namespace SmallWonders.Core
     }
     [Serializable] public sealed class Project
     {
-        public long Id=200; public int Cell=89,Progress,RequiredWork=48,WorkResidual;
+        public long Id=200; public int Cell=HabitatLayout.Project,Progress,RequiredWork=48,WorkResidual;
         public long Component=108, Sponsor;
         public int Stage; // 0 loose, 1 carried, 2 staged, 3 complete
         public readonly SortedSet<long> Contributors=new SortedSet<long>();
@@ -113,8 +114,8 @@ namespace SmallWonders.Core
         {
             var p=catalog.Profiles[profile%catalog.Profiles.Count];var a=new Agent{Id=id,Name=p.Name+(id>4?" "+id:""),Cell=82+(int)(id%4),Traits=(int[])p.Traits.Clone(),Skills=(int[])p.Skills.Clone(),Drives=(string[])p.Drives.Clone(),Values=(string[])p.Values.Clone(),ValueWeights=(int[])p.ValueWeights.Clone(),PreferenceTags=(string[])p.Preferences.Clone(),PreferenceWeights=(int[])p.PreferenceWeights.Clone()};
             for(int i=0;i<6;i++)a.Needs[i]=650+rng.Below(251);
-            foreach(string k in new[]{"eat","sharedmeal","nap","sleep","refuge","observe","explore","inspect","admire","play","chat","gather","maintain","deliver","assemble","expedition","idle"})a.KnownUses.Add(k);
-            foreach(long k in new long[]{100,101,102,103,104,105,106,107,108,109,110})a.Perceived.Add(k);return a;
+            foreach(string k in new[]{"eat","sharedmeal","nap","sleep","refuge","observe","explore","inspect","admire","play","chat","gather","maintain","deliver","assemble","expedition","idle","practice","decorate","tend","relax","quiet-sit"})a.KnownUses.Add(k);
+            for(long k=100;k<=114;k++)a.Perceived.Add(k);return a;
         }
     }
 }

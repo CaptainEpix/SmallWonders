@@ -63,12 +63,12 @@ namespace SmallWonders.Core
                 d.MaxSatisfaction=int.Parse(p[13]);if(d.MaxSatisfaction<0||d.MaxSatisfaction>1000)throw new FormatException("Satisfaction precondition");
                 d.SecondaryNeed=int.Parse(p[14]);d.SecondaryRelief=int.Parse(p[15]);if(d.SecondaryNeed < -1||d.SecondaryNeed>5||d.SecondaryRelief<0||d.SecondaryRelief>1000)throw new FormatException("Secondary relief range");
                 if (d.Ticks <= 0 || d.ReliefNeed < -1 || d.ReliefNeed > 5 || d.Relief < 0 || d.Relief > 1000 || d.Risk < 0 || d.Risk > 1000 || d.Benefit < 0 || d.Benefit > 1000 || d.Challenge < 0 || d.Challenge > 1000) throw new FormatException("Action range: " + d.Id);
-                if (!Known(d.Target,"self","food","bed","refuge","bead","cap","dish","spool","clip","agent","source","shelter","project","exit","cell")) throw new FormatException("Unknown target");
+                if (!Known(d.Target,"self","food","bed","refuge","bead","cap","dish","spool","clip","agent","source","shelter","project","exit","cell","card","workbench","stool")) throw new FormatException("Unknown target");
                 if (!Known(d.Skill,"none","craft","forage","ingenuity","social","athletics","care")) throw new FormatException("Unknown skill");
                 c.Actions.Add(d);
             }
             if(c.Actions.Count == 0||c.NeedRates==null||c.ScoreWeights==null||c.Profiles.Count!=4) throw new FormatException("Incomplete catalog/policy");
-            foreach(var d in c.Actions){d.Weights=c.ScoreWeights;if(!Known(d.Family,"Eat","Rest","Refuge","Observe","Explore","Inspect","Play","Chat","Gather","Maintain","Deliver","Assemble","Experiment","Expedition","Idle"))throw new FormatException("Unknown effect handler: "+d.Family);}
+            foreach(var d in c.Actions){d.Weights=c.ScoreWeights;if(!Known(d.Family,"Eat","Rest","Refuge","Observe","Explore","Inspect","Play","Chat","Gather","Maintain","Deliver","Assemble","Experiment","Expedition","Idle","Practice","Decorate","Tend","Relax","Quiet"))throw new FormatException("Unknown effect handler: "+d.Family);}
             c.SourceHash=Units.Hash(text.Replace("\r", "")); return c;
         }
         static int[] Numbers(string text,int count,int min,int max){var parts=text.Split(',');if(parts.Length!=count)throw new FormatException("Policy dimension");var result=new int[count];for(int i=0;i<count;i++){result[i]=int.Parse(parts[i]);if(result[i]<min||result[i]>max)throw new FormatException("Policy range");}return result;}

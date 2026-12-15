@@ -1,0 +1,46 @@
+using System;
+using System.IO;
+using SmallWonders.Core;
+using SmallWonders.Validation;
+using System.Diagnostics;
+using System.Collections.Generic;
+using System.Text.Json;
+class Program
+{
+    static int Main(string[] args)
+    {
+        try {
+            var r=new Pcg32(42,54); foreach(uint n in new uint[]{0xa15c02b7,0x7b47f409,0xba1d3330,0x83d2f293,0xbfa4784b,0xcbed606e}) if(n!=r.Next()) throw new Exception("PCG vector");
+            var cat=Catalog.Load(File.ReadAllText("Assets/SmallWonders/Content/Resources/actions.txt"));
+            string first=Run(cat), second=Run(cat); if(first!=second) throw new Exception("Replay mismatch");
+            Console.WriteLine("B0 PASS: PCG published vector, validated definitions, 1000 fixed ticks replay. hash="+first+" config="+cat.SourceHash);
+            if(args.Length==0||args[0]=="b0")return 0;
+            Directory.CreateDirectory("Evidence");
+            if(args[0]=="trace"){Trace(cat);return 0;}
+            if(args[0]=="diagnose") { var sim=new Simulation(cat,args.Length>1?ulong.Parse(args[1]):5);for(int i=0;i<Units.CycleTicks*10;i++){int falls=sim.Fallbacks;sim.Step();if(sim.Fallbacks>falls){Console.WriteLine("FALLBACK tick="+sim.Tick);foreach(var a in sim.Agents){Console.WriteLine(a.Name+" needs="+string.Join(",",a.Needs)+" decision="+a.Decision);foreach(var x in a.Candidates)Console.WriteLine(x.Key+" "+x.Rejection);}foreach(var e in sim.Events)if(e.Tick>sim.Tick-100)Console.WriteLine(e);break;}}return 0; }
+            if(args[0]=="bench"){Bench(cat);return 0;}
+            if(args[0]=="replay") { var input=JsonSerializer.Deserialize<CommandTrace>(File.ReadAllText(args[1]),new JsonSerializerOptions{IncludeFields=true});if(input.CoreVersion!=Simulation.CoreVersion||input.Definitions!=cat.SourceHash)throw new Exception("Replay core/content version mismatch");var replay=new Simulation(cat,input.Seed);foreach(var command in input.Commands)if(!replay.Enqueue(command))throw new Exception("Invalid replay command");replay.Step(checked((int)input.Ticks));if(replay.CanonicalHash()!=input.ExpectedHash)throw new Exception("Replay hash mismatch "+replay.CanonicalHash());Console.WriteLine("Replay PASS "+replay.CanonicalHash());return 0; }
+            var reports=new List<object>();int fails=0;
+            for(int i=1;i<=7;i++)
+            {
+                if(args[0]!="all"&&args[0]!="B0"+i)continue;
+                var watch=Stopwatch.StartNew();try{string detail="";switch(i){case 1:detail=Acceptance.B01(cat);break;case 2:detail=Acceptance.B02(cat);break;case 3:detail=Acceptance.B03(cat);break;case 4:detail=Acceptance.B04(cat);break;case 5:detail=Acceptance.B05(cat);break;case 6:detail=Acceptance.B06(cat,out string csv,out string cycles);File.WriteAllText("Evidence/soak.csv",csv);File.WriteAllText("Evidence/cycles.csv",cycles);break;case 7:detail=Acceptance.B07(cat);break;}
+                reports.Add(new{test="B0"+i,result="PASS",milliseconds=watch.Elapsed.TotalMilliseconds,detail});Console.WriteLine("B0"+i+" PASS "+detail);
+                }catch(Exception e){fails++;reports.Add(new{test="B0"+i,result="FAIL",milliseconds=watch.Elapsed.TotalMilliseconds,detail=e.ToString()});Console.WriteLine("B0"+i+" FAIL "+e.Message);}
+            }
+            File.WriteAllText("Evidence/headless-"+args[0]+".json",JsonSerializer.Serialize(new{core=Simulation.CoreVersion,config=cat.SourceHash,runtime=Environment.Version.ToString(),results=reports},new JsonSerializerOptions{WriteIndented=true}));return fails==0?0:1;
+        } catch(Exception e) { Console.Error.WriteLine(e);return 1; }
+    }
+    static string Run(Catalog cat) { var c=new ClockContract(); var r=new Pcg32(42,54); for(int i=0;i<1000;i++){c.Step();r.Next();} return new BootstrapSnapshot(c,r,cat.SourceHash).Hash; }
+    static void Bench(Catalog cat)
+    {
+        var results=new List<object>();foreach(int count in new[]{4,8}){
+            var warm=new Simulation(cat,42,count);warm.Step(1000);GC.Collect();long bytes=GC.GetAllocatedBytesForCurrentThread();var s=new Simulation(cat,42,count);var cpu=Process.GetCurrentProcess().TotalProcessorTime;var watch=Stopwatch.StartNew();s.Step(Units.CycleTicks*10);watch.Stop();var cpuElapsed=Process.GetCurrentProcess().TotalProcessorTime-cpu;bytes=GC.GetAllocatedBytesForCurrentThread()-bytes;
+            var record=new{agents=count,ticks=s.Tick,seconds=watch.Elapsed.TotalSeconds,microsecondsPerTick=watch.Elapsed.TotalMilliseconds*1000/s.Tick,cpuMilliseconds=cpuElapsed.TotalMilliseconds,cpuMicrosecondsPerTick=cpuElapsed.TotalMilliseconds*1000/s.Tick,allocatedBytes=bytes,allocatedBytesPerTick=(double)bytes/s.Tick,canonicalDiagnosticBytes=System.Text.Encoding.UTF8.GetByteCount(s.CanonicalState()),eventRing=s.Events.Count,fallback=s.Fallbacks,hash=s.CanonicalHash(),workingSetBytes=Process.GetCurrentProcess().WorkingSet64};results.Add(record);Console.WriteLine(JsonSerializer.Serialize(record));}
+        File.WriteAllText("Evidence/performance.json",JsonSerializer.Serialize(new{machine=Environment.MachineName,os=Environment.OSVersion.ToString(),runtime=Environment.Version.ToString(),logicalProcessors=Environment.ProcessorCount,results},new JsonSerializerOptions{WriteIndented=true}));
+    }
+    static void Trace(Catalog cat)
+    {
+        var s=new Simulation(cat,42){TraceChoices=true};var lines=new List<string>();for(int i=0;i<1200;i++){long seq=s.EventSequence;s.Step();foreach(var e in s.Events)if(e.Sequence>seq)lines.Add(e.ToString());}File.WriteAllLines("Evidence/seed42-trace.txt",lines);File.WriteAllText("Evidence/seed42-state.txt",s.CanonicalState());File.WriteAllText("Evidence/replay-seed42.json",JsonSerializer.Serialize(new CommandTrace{CoreVersion=Simulation.CoreVersion,Definitions=cat.SourceHash,Seed=42,Ticks=s.Tick,Commands=new LabCommand[0],ExpectedHash=s.CanonicalHash()},new JsonSerializerOptions{IncludeFields=true,WriteIndented=true}));Console.WriteLine("seed42 ticks="+s.Tick+" hash="+s.CanonicalHash()+" events="+lines.Count);
+    }
+}

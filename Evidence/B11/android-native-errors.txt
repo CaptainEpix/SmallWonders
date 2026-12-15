@@ -1,0 +1,80 @@
+12-12 08:51:25.171  3697  3718 E TrackingServiceApi: TrackingService_getSpecificHandPoseFromCtrl is NULL!
+12-12 08:51:25.177  3697  3787 E APxrRuntime: PassthroughFB: Passthrough effect data is NULL!
+12-12 08:51:25.188  3697  3718 E TrackingServiceApi: TrackingService_getSpecificHandPoseFromHT is NULL!
+12-12 08:51:25.188  3697  3718 E TrackingServiceApi: TrackingService_getSpecificHandPoseFromCtrl is NULL!
+12-12 08:51:25.192  3697  3787 E APxrRuntime: PassthroughFB: Passthrough effect data is NULL!
+12-12 08:51:25.204  3697  3718 E TrackingServiceApi: TrackingService_getSpecificHandPoseFromHT is NULL!
+12-12 08:51:25.204  3697  3718 E TrackingServiceApi: TrackingService_getSpecificHandPoseFromCtrl is NULL!
+12-12 08:51:25.210  3697  3787 E APxrRuntime: PassthroughFB: Passthrough effect data is NULL!
+12-12 08:51:25.223  3697  3718 E TrackingServiceApi: TrackingService_getSpecificHandPoseFromHT is NULL!
+12-12 08:51:25.223  3697  3718 E TrackingServiceApi: TrackingService_getSpecificHandPoseFromCtrl is NULL!
+12-12 08:51:25.232  3697  3787 E APxrRuntime: PassthroughFB: Passthrough effect data is NULL!
+12-12 08:51:25.239  3697  3718 E TrackingServiceApi: TrackingService_getSpecificHandPoseFromHT is NULL!
+12-12 08:51:25.239  3697  3718 E TrackingServiceApi: TrackingService_getSpecificHandPoseFromCtrl is NULL!
+12-12 08:51:25.245  3697  3787 E APxrRuntime: PassthroughFB: Passthrough effect data is NULL!
+12-12 08:51:25.254  3697  3718 E TrackingServiceApi: TrackingService_getSpecificHandPoseFromHT is NULL!
+12-12 08:51:25.254  3697  3718 E TrackingServiceApi: TrackingService_getSpecificHandPoseFromCtrl is NULL!
+12-12 08:51:25.262  3697  3787 E APxrRuntime: PassthroughFB: Passthrough effect data is NULL!
+12-12 08:51:25.272  3697  3718 E TrackingServiceApi: TrackingService_getSpecificHandPoseFromHT is NULL!
+12-12 08:51:25.272  3697  3718 E TrackingServiceApi: TrackingService_getSpecificHandPoseFromCtrl is NULL!
+12-12 08:51:25.277  3697  3787 E APxrRuntime: PassthroughFB: Passthrough effect data is NULL!
+12-12 08:51:25.288  3697  3718 E TrackingServiceApi: TrackingService_getSpecificHandPoseFromHT is NULL!
+12-12 08:51:25.288  3697  3718 E TrackingServiceApi: TrackingService_getSpecificHandPoseFromCtrl is NULL!
+12-12 08:51:25.294  3697  3787 E APxrRuntime: PassthroughFB: Passthrough effect data is NULL!
+12-12 08:51:25.310  3697  3718 E TrackingServiceApi: TrackingService_getSpecificHandPoseFromHT is NULL!
+12-12 08:51:25.310  3697  3718 E TrackingServiceApi: TrackingService_getSpecificHandPoseFromCtrl is NULL!
+12-12 08:51:25.315  3697  3787 E APxrRuntime: PassthroughFB: Passthrough effect data is NULL!
+12-12 08:51:25.321  3697  3718 E TrackingServiceApi: TrackingService_getSpecificHandPoseFromHT is NULL!
+12-12 08:51:25.321  3697  3718 E TrackingServiceApi: TrackingService_getSpecificHandPoseFromCtrl is NULL!
+12-12 08:51:25.325  3697  3787 E APxrRuntime: PassthroughFB: Passthrough effect data is NULL!
+12-12 08:51:25.338  3697  3718 E TrackingServiceApi: TrackingService_getSpecificHandPoseFromHT is NULL!
+12-12 08:51:25.338  3697  3718 E TrackingServiceApi: TrackingService_getSpecificHandPoseFromCtrl is NULL!
+12-12 08:51:25.341  3697  3787 E APxrRuntime: PassthroughFB: Passthrough effect data is NULL!
+12-12 08:51:25.354  3697  3718 E TrackingServiceApi: TrackingService_getSpecificHandPoseFromHT is NULL!
+12-12 08:51:25.354  3697  3718 E TrackingServiceApi: TrackingService_getSpecificHandPoseFromCtrl is NULL!
+12-12 08:51:25.359  3697  3787 E APxrRuntime: PassthroughFB: Passthrough effect data is NULL!
+12-12 08:51:25.371  3697  3718 E TrackingServiceApi: TrackingService_getSpecificHandPoseFromHT is NULL!
+12-12 08:51:25.371  3697  3718 E TrackingServiceApi: TrackingService_getSpecificHandPoseFromCtrl is NULL!
+12-12 08:51:25.379  3697  3787 E APxrRuntime: PassthroughFB: Passthrough effect data is NULL!
+12-12 08:51:25.388  3697  3718 E TrackingServiceApi: TrackingService_getSpecificHandPoseFromHT is NULL!
+12-12 08:51:25.388  3697  3718 E TrackingServiceApi: TrackingService_getSpecificHandPoseFromCtrl is NULL!
+12-12 08:51:25.394  3697  3787 E APxrRuntime: PassthroughFB: Passthrough effect data is NULL!
+12-12 08:51:25.403  3697  3718 E TrackingServiceApi: TrackingService_getSpecificHandPoseFromHT is NULL!
+12-12 08:51:25.404  3697  3718 E TrackingServiceApi: TrackingService_getSpecificHandPoseFromCtrl is NULL!
+12-12 08:51:25.409  3697  3787 E APxrRuntime: PassthroughFB: Passthrough effect data is NULL!
+12-12 08:51:25.421  3697  3718 E TrackingServiceApi: TrackingService_getSpecificHandPoseFromHT is NULL!
+12-12 08:51:25.421  3697  3718 E TrackingServiceApi: TrackingService_getSpecificHandPoseFromCtrl is NULL!
+12-12 08:51:25.429  3697  3787 E APxrRuntime: PassthroughFB: Passthrough effect data is NULL!
+12-12 08:51:25.438  3697  3718 E TrackingServiceApi: TrackingService_getSpecificHandPoseFromHT is NULL!
+12-12 08:51:25.439  3697  3718 E TrackingServiceApi: TrackingService_getSpecificHandPoseFromCtrl is NULL!
+12-12 08:51:25.446  3697  3787 E APxrRuntime: PassthroughFB: Passthrough effect data is NULL!
+12-12 08:51:25.453  3697  3718 E TrackingServiceApi: TrackingService_getSpecificHandPoseFromHT is NULL!
+12-12 08:51:25.453  3697  3718 E TrackingServiceApi: TrackingService_getSpecificHandPoseFromCtrl is NULL!
+12-12 08:51:25.460  3697  3787 E APxrRuntime: PassthroughFB: Passthrough effect data is NULL!
+12-12 08:51:25.470  3697  3718 E TrackingServiceApi: TrackingService_getSpecificHandPoseFromHT is NULL!
+12-12 08:51:25.470  3697  3718 E TrackingServiceApi: TrackingService_getSpecificHandPoseFromCtrl is NULL!
+12-12 08:51:25.477  3697  3787 E APxrRuntime: PassthroughFB: Passthrough effect data is NULL!
+12-12 08:51:25.487  3697  3718 E TrackingServiceApi: TrackingService_getSpecificHandPoseFromHT is NULL!
+12-12 08:51:25.487  3697  3718 E TrackingServiceApi: TrackingService_getSpecificHandPoseFromCtrl is NULL!
+12-12 08:51:25.496  3697  3787 E APxrRuntime: PassthroughFB: Passthrough effect data is NULL!
+12-12 08:51:25.502  3697  3718 E TrackingServiceApi: TrackingService_getSpecificHandPoseFromHT is NULL!
+12-12 08:51:25.502  3697  3718 E TrackingServiceApi: TrackingService_getSpecificHandPoseFromCtrl is NULL!
+12-12 08:51:25.510  3697  3787 E APxrRuntime: PassthroughFB: Passthrough effect data is NULL!
+12-12 08:51:25.522  3697  3718 E TrackingServiceApi: TrackingService_getSpecificHandPoseFromHT is NULL!
+12-12 08:51:25.522  3697  3718 E TrackingServiceApi: TrackingService_getSpecificHandPoseFromCtrl is NULL!
+12-12 08:51:25.527  3697  3787 E APxrRuntime: PassthroughFB: Passthrough effect data is NULL!
+12-12 08:51:25.536  3697  3718 E TrackingServiceApi: TrackingService_getSpecificHandPoseFromHT is NULL!
+12-12 08:51:25.536  3697  3718 E TrackingServiceApi: TrackingService_getSpecificHandPoseFromCtrl is NULL!
+12-12 08:51:25.541  3697  3787 E APxrRuntime: PassthroughFB: Passthrough effect data is NULL!
+12-12 08:51:25.553  3697  3718 E TrackingServiceApi: TrackingService_getSpecificHandPoseFromHT is NULL!
+12-12 08:51:25.553  3697  3718 E TrackingServiceApi: TrackingService_getSpecificHandPoseFromCtrl is NULL!
+12-12 08:51:25.560  3697  3787 E APxrRuntime: PassthroughFB: Passthrough effect data is NULL!
+12-12 08:51:25.571  3697  3718 E TrackingServiceApi: TrackingService_getSpecificHandPoseFromHT is NULL!
+12-12 08:51:25.571  3697  3718 E TrackingServiceApi: TrackingService_getSpecificHandPoseFromCtrl is NULL!
+12-12 08:51:25.577  3697  3787 E APxrRuntime: PassthroughFB: Passthrough effect data is NULL!
+12-12 08:51:25.587  3697  3718 E TrackingServiceApi: TrackingService_getSpecificHandPoseFromHT is NULL!
+12-12 08:51:25.587  3697  3718 E TrackingServiceApi: TrackingService_getSpecificHandPoseFromCtrl is NULL!
+12-12 08:51:25.595  3697  3787 E APxrRuntime: PassthroughFB: Passthrough effect data is NULL!
+12-12 08:51:25.604  3697  3718 E TrackingServiceApi: TrackingService_getSpecificHandPoseFromHT is NULL!
+12-12 08:51:25.604  3697  3718 E TrackingServiceApi: TrackingService_getSpecificHandPoseFromCtrl is NULL!
+12-12 08:51:25.611  3697  3787 E APxrRuntime: PassthroughFB: Passthrough effect data is NULL!

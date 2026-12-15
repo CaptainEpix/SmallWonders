@@ -1,0 +1,17 @@
+{
+  "tool_name": "capture.record",
+  "tool_status": "FAILED",
+  "summary": "Camera options require --camera-orbit, --camera-in-place, --text, or --intent-json.",
+  "data": null,
+  "errors": [
+    {
+      "code": "COMMAND_FAILED",
+      "message": "Camera options require --camera-orbit, --camera-in-place, --text, or --intent-json."
+    }
+  ],
+  "resources": [],
+  "meta": {
+    "format": "json",
+    "truncated": false
+  }
+}

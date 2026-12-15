@@ -70,13 +70,11 @@ namespace SmallWonders.Spatial.Editor
         }
         public static void BuildAndroid()
         {
-            ConfigureAndroid();Build(BuildTarget.Android,PicoScene,Output(".apk"));
+            throw new BuildFailedException("B1.2 outputs are preserved; use B11Build configuration and a B11 output path");
         }
         public static void BuildDesktop()
         {
-            var d=XRGeneralSettingsPerBuildTarget.XRGeneralSettingsForBuildTarget(BuildTargetGroup.Standalone);if(d){d.InitManagerOnStart=false;EditorUtility.SetDirty(d);AssetDatabase.SaveAssets();}
-            if(PlayerSettings.GetScriptingBackend(NamedBuildTarget.Standalone)!=ScriptingImplementation.Mono2x)throw new BuildFailedException("Preserve desktop Mono backend");
-            Build(BuildTarget.StandaloneWindows64,DesktopScene,Output(".exe"));
+            throw new BuildFailedException("B1.2 outputs are preserved; use B11 build profile");
         }
         static string Output(string extension)
         {

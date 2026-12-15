@@ -1,0 +1,25 @@
+{
+  "checks": {
+    "Unity edit": true,
+    "Unity play": true,
+    "Desktop-Mono-final-a 1200": true,
+    "Desktop-Mono-final-a 6000": true,
+    "Android-visible-first 1200": true,
+    "Android-visible-first 6000": true,
+    "Android-labels-only": true,
+    "Android-footprint-only": true,
+    "Android-diagnostics-only": true,
+    "Android-final-clean": true,
+    "Desktop build": true,
+    "Android build": true,
+    "B11-Desktop hash": true,
+    "PicoB11 hash": true,
+    "installed APK hash": true,
+    "actual video": true,
+    "preservation": true,
+    "20-seed outcomes": true,
+    "unmet-purpose quiet": true
+  },
+  "passed": true,
+  "note": "Independent replay execution is retained in CLI result files; this script validates the retained proofs and artifacts without updating expected values."
+}

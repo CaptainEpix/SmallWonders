@@ -1,0 +1,415 @@
+Mono path[0] = 'C:/GameDev/SpaceProjectPICO/SpaceProgram/SmallWonders/Builds/B11-Desktop/SmallWonders_Data/Managed'
+Mono config path = 'C:/GameDev/SpaceProjectPICO/SpaceProgram/SmallWonders/Builds/B11-Desktop/MonoBleedingEdge/etc'
+CodeReloadManager initialized
+Found 5 interfaces on host : 0) 192.168.1.154 1) 172.29.48.1 2) 169.254.236.251 3) 192.168.79.1 4) 169.254.217.141
+Player connection [43676]  Target information:
+
+Player connection [43676]  * "[IP] 192.168.1.154 [Port] 55001 [Flags] 2 [Guid] 2193543166 [EditorId] 1110969702 [Version] 1048832 [Id] WindowsPlayer(2,Smugbles) [Debug] 0 [PackageName] WindowsPlayer [ProjectName] Small Wonders Laboratory" 
+
+Player connection [43676]  * "[IP] 172.29.48.1 [Port] 55001 [Flags] 2 [Guid] 2193543166 [EditorId] 1110969702 [Version] 1048832 [Id] WindowsPlayer(2,Smugbles) [Debug] 0 [PackageName] WindowsPlayer [ProjectName] Small Wonders Laboratory" 
+
+Player connection [43676]  * "[IP] 169.254.236.251 [Port] 55001 [Flags] 2 [Guid] 2193543166 [EditorId] 1110969702 [Version] 1048832 [Id] WindowsPlayer(2,Smugbles) [Debug] 0 [PackageName] WindowsPlayer [ProjectName] Small Wonders Laboratory" 
+
+Player connection [43676]  * "[IP] 192.168.79.1 [Port] 55001 [Flags] 2 [Guid] 2193543166 [EditorId] 1110969702 [Version] 1048832 [Id] WindowsPlayer(2,Smugbles) [Debug] 0 [PackageName] WindowsPlayer [ProjectName] Small Wonders Laboratory" 
+
+Player connection [43676]  * "[IP] 169.254.217.141 [Port] 55001 [Flags] 2 [Guid] 2193543166 [EditorId] 1110969702 [Version] 1048832 [Id] WindowsPlayer(2,Smugbles) [Debug] 0 [PackageName] WindowsPlayer [ProjectName] Small Wonders Laboratory" 
+
+Player connection [43676] Started UDP target info broadcast (1) on [225.0.0.222:54997].
+
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.6.12f1 (ab2f669eaf9f)
+[EntityIdStore] init: VM path (explicit commit), pageSize=4096, blockCount=262144, entitiesPerBlock=1024, blocksPerSlotPage=0, slots reserved=4294967296 bytes
+[Subsystems] Discovering subsystems at path C:/GameDev/SpaceProjectPICO/SpaceProgram/SmallWonders/Builds/B11-Desktop/SmallWonders_Data/UnitySubsystems
+[Subsystems] No descriptors matched for  examples in UnitySubsystems/PxrPlatform/UnitySubsystemsManifest.json.
+[Subsystems] 1 'inputs' descriptors matched in UnitySubsystems/PxrPlatform/UnitySubsystemsManifest.json
+[Subsystems] 1 'displays' descriptors matched in UnitySubsystems/PxrPlatform/UnitySubsystemsManifest.json
+[Subsystems] 1 'meshings' descriptors matched in UnitySubsystems/PxrPlatform/UnitySubsystemsManifest.json
+[D3D12 Device Filter] Vendor Name: NVIDIA
+[D3D12 Device Filter] Device Name: NVIDIA GeForce RTX 3080
+[D3D12 Device Filter] Driver Version: 32.0.16.2147
+[D3D12 Device Filter] Feature Level: 12.2
+[D3D12 Device Filter] Graphics Memory: 10053 MB
+[D3D12 Device Filter] Processor Count: 16
+[D3D12 Device Filter] Device Type: Discrete
+GfxDevice: creating device client; kGfxThreadingModeSplitJobs
+d3d12: failed to query info queue interface (0x80004002).
+Direct3D:
+    Version:         Direct3D 12 [level 12.2]
+    Renderer:        NVIDIA GeForce RTX 3080 (ID=0x2206)
+    Vendor:          NVIDIA
+    VRAM:            10053 MB
+    App VRAM Budget: 9285 MB
+    Driver:          32.0.16.2147
+Begin MonoManager ReloadAssembly
+- Finished resetting the current domain, in  0.021 seconds
+[Physics::Module] Selected backend (deferred post-plugins).
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+Using Windows.Gaming.Input
+UnloadTime: 1.646500 ms
+ICU Data not available: falling back to minimal text segmentation (basic line breaking rules only, emoji sequences may not render correctly). The data is automatically assigned to the PanelSettings in the editor if the advanced text option is enabled in the project settings. It will not be present on PanelSettings created at runtime, so make sure the build contains at least one PanelSettings asset to get full international text support.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at C:/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at C:/build/output/unity/unity/Runtime/Export/Logging/DebugLogHandler.cs:9)
+UnityEngine.Logger:Log (UnityEngine.LogType,object) (at C:/build/output/unity/unity/Runtime/Export/Logging/Logger.cs:60)
+UnityEngine.Debug:LogWarning (object) (at C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs:223)
+UnityEngine.UIElements.UITKTextHandle:GetICUAsset () (at C:/build/output/unity/unity/Modules/UIElements/Core/Text/ATGTextHandle.cs:435)
+UnityEngine.TextCore.Text.TextHandle:InitTextLib () (at C:/build/output/unity/unity/Modules/TextCoreTextEngine/Managed/TextHandle.cs:746)
+UnityEngine.UIElements.UITKTextHandle:EnsureIsReadyForJobs () (at C:/build/output/unity/unity/Modules/UIElements/Core/Text/ATGTextHandle.cs:202)
+UnityEngine.UIElements.ATGTextJobSystem:PrepareTextElementForJobsOnMainThread (UnityEngine.UIElements.TextElement) (at C:/build/output/unity/unity/Modules/UIElements/Core/Text/ATGTextJobSystem.cs:113)
+UnityEngine.UIElements.ATGTextJobSystem:PrepareShapingBeforeLayout (UnityEngine.UIElements.BaseVisualElementPanel) (at C:/build/output/unity/unity/Modules/UIElements/Core/Text/ATGTextJobSystem.cs:168)
+UnityEngine.UIElements.TextJobSystem:PrepareShapingBeforeLayout (UnityEngine.UIElements.BaseVisualElementPanel) (at C:/build/output/unity/unity/Modules/UIElements/Core/Text/TextJobSystem.cs:25)
+UnityEngine.UIElements.VisualTreeLayoutUpdater:Update () (at C:/build/output/unity/unity/Modules/UIElements/Core/VisualTreeLayoutUpdater.cs:245)
+UnityEngine.UIElements.VisualTreeUpdater:UpdateVisualTreePhase (UnityEngine.UIElements.VisualTreeUpdatePhase) (at C:/build/output/unity/unity/Modules/UIElements/Core/VisualTreeUpdater.cs:146)
+UnityEngine.UIElements.Panel:ValidateLayout () (at C:/build/output/unity/unity/Modules/UIElements/Core/Panel.cs:1668)
+UnityEngine.UIElements.BaseRuntimePanel:Update () (at C:/build/output/unity/unity/Modules/UIElements/Core/Panel.cs:2028)
+UnityEngine.UIElements.RuntimePanel:Update () (at C:/build/output/unity/unity/Modules/UIElements/Core/GameObjects/RuntimePanel.cs:343)
+UnityEngine.UIElements.UIElementsRuntimeUtility:UpdatePanels () (at C:/build/output/unity/unity/Modules/UIElements/Core/UIElementsRuntimeUtility.cs:356)
+UnityEngine.UIElements.UIElementsRuntimeUtilityNative:UpdatePanels () (at C:/build/output/unity/unity/Modules/UIElements/Core/Native/UIElementsUtility.bindings.cs:18)
+
+(Filename: C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs Line: 223)
+
+No ICU data provided. Falling back to minimal text segmentation (basic line breaking rules only, emoji sequences may not render correctly).
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at C:/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.TextCore.Text.TextLib:GetInstance (byte[])
+UnityEngine.TextCore.Text.TextLib:.ctor (byte[]) (at C:/build/output/unity/unity/Modules/TextCoreTextEngine/Managed/TextGenerator/TextLib.bindings.cs:23)
+UnityEngine.TextCore.Text.TextHandle:InitTextLib () (at C:/build/output/unity/unity/Modules/TextCoreTextEngine/Managed/TextHandle.cs:747)
+UnityEngine.UIElements.UITKTextHandle:EnsureIsReadyForJobs () (at C:/build/output/unity/unity/Modules/UIElements/Core/Text/ATGTextHandle.cs:202)
+UnityEngine.UIElements.ATGTextJobSystem:PrepareTextElementForJobsOnMainThread (UnityEngine.UIElements.TextElement) (at C:/build/output/unity/unity/Modules/UIElements/Core/Text/ATGTextJobSystem.cs:113)
+UnityEngine.UIElements.ATGTextJobSystem:PrepareShapingBeforeLayout (UnityEngine.UIElements.BaseVisualElementPanel) (at C:/build/output/unity/unity/Modules/UIElements/Core/Text/ATGTextJobSystem.cs:168)
+UnityEngine.UIElements.TextJobSystem:PrepareShapingBeforeLayout (UnityEngine.UIElements.BaseVisualElementPanel) (at C:/build/output/unity/unity/Modules/UIElements/Core/Text/TextJobSystem.cs:25)
+UnityEngine.UIElements.VisualTreeLayoutUpdater:Update () (at C:/build/output/unity/unity/Modules/UIElements/Core/VisualTreeLayoutUpdater.cs:245)
+UnityEngine.UIElements.VisualTreeUpdater:UpdateVisualTreePhase (UnityEngine.UIElements.VisualTreeUpdatePhase) (at C:/build/output/unity/unity/Modules/UIElements/Core/VisualTreeUpdater.cs:146)
+UnityEngine.UIElements.Panel:ValidateLayout () (at C:/build/output/unity/unity/Modules/UIElements/Core/Panel.cs:1668)
+UnityEngine.UIElements.BaseRuntimePanel:Update () (at C:/build/output/unity/unity/Modules/UIElements/Core/Panel.cs:2028)
+UnityEngine.UIElements.RuntimePanel:Update () (at C:/build/output/unity/unity/Modules/UIElements/Core/GameObjects/RuntimePanel.cs:343)
+UnityEngine.UIElements.UIElementsRuntimeUtility:UpdatePanels () (at C:/build/output/unity/unity/Modules/UIElements/Core/UIElementsRuntimeUtility.cs:356)
+UnityEngine.UIElements.UIElementsRuntimeUtilityNative:UpdatePanels () (at C:/build/output/unity/unity/Modules/UIElements/Core/Native/UIElementsUtility.bindings.cs:18)
+
+[C:/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs line 23]
+
+[Physics::Module] Cleanup current backend.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input Polling Thread exited.
+Input System module state changed to: Shutdown.
+CodeReloadManager destroyed
+PlayerConnection::CleanupCrash!!!
+SymInit: Symbol-SearchPath: '.;C:\GameDev\SpaceProjectPICO\SpaceProgram\SmallWonders\Builds\B11-Desktop;C:/GameDev/SpaceProjectPICO/SpaceProgram/SmallWonders/Builds/B11-Desktop/SmallWonders_Data/Plugins\x86_64;C:/GameDev/SpaceProjectPICO/SpaceProgram/SmallWonders/Builds/B11-Desktop/SmallWonders_Data/Plugins;C:\GameDev\SpaceProjectPICO\SpaceProgram\SmallWonders\Builds\B11-Desktop;C:\Windows;C:\Windows\system32;', symOptions: 534, UserName: 'capta'
+OS-Version: 10.0.0
+C:\GameDev\SpaceProjectPICO\SpaceProgram\SmallWonders\Builds\B11-Desktop\SmallWonders.exe:SmallWonders.exe (00007FF763A60000), size: 679936 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 6000.6.12.12134
+C:\Windows\SYSTEM32\ntdll.dll:ntdll.dll (00007FF8DC430000), size: 2068480 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.7844
+C:\Windows\System32\KERNEL32.DLL:KERNEL32.DLL (00007FF8DB0D0000), size: 794624 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.7844
+C:\Windows\System32\KERNELBASE.dll:KERNELBASE.dll (00007FF8DA090000), size: 3108864 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.7844
+C:\Windows\SYSTEM32\apphelp.dll:apphelp.dll (00007FF8D4AE0000), size: 606208 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.7844
+C:\GameDev\SpaceProjectPICO\SpaceProgram\SmallWonders\Builds\B11-Desktop\UnityPlayer.dll:UnityPlayer.dll (00007FFF268E0000), size: 99786752 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 6000.6.12.12134
+C:\Windows\System32\CRYPT32.dll:CRYPT32.dll (00007FF8D9AF0000), size: 1429504 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.7811
+C:\Windows\System32\ucrtbase.dll:ucrtbase.dll (00007FF8D9F00000), size: 1048576 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.7802
+C:\Windows\SYSTEM32\dwmapi.dll:dwmapi.dll (00007FF8D66D0000), size: 188416 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.7811
+C:\Windows\System32\ole32.dll:ole32.dll (00007FF8DA820000), size: 1228800 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.7844
+C:\Windows\System32\msvcrt.dll:msvcrt.dll (00007FF8DAD10000), size: 647168 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 7.0.19041.7802
+C:\Windows\System32\RPCRT4.dll:RPCRT4.dll (00007FF8DA6F0000), size: 1204224 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.7844
+C:\Windows\System32\win32u.dll:win32u.dll (00007FF8D9E20000), size: 139264 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.7844
+C:\Windows\System32\combase.dll:combase.dll (00007FF8DB830000), size: 3493888 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.7811
+C:\Windows\System32\USER32.dll:USER32.dll (00007FF8DA980000), size: 1708032 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.7802
+C:\Windows\System32\GDI32.dll:GDI32.dll (00007FF8DACE0000), size: 176128 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.7417
+C:\Windows\System32\gdi32full.dll:gdi32full.dll (00007FF8D9D00000), size: 1163264 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.7844
+C:\Windows\System32\SHLWAPI.dll:SHLWAPI.dll (00007FF8DB7D0000), size: 372736 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.7811
+C:\Windows\System32\msvcp_win.dll:msvcp_win.dll (00007FF8D9A50000), size: 643072 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.7802
+C:\Windows\System32\SETUPAPI.dll:SETUPAPI.dll (00007FF8DB260000), size: 4657152 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.7725
+C:\Windows\System32\cfgmgr32.dll:cfgmgr32.dll (00007FF8DA390000), size: 319488 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.3996
+C:\Windows\System32\bcrypt.dll:bcrypt.dll (00007FF8D9CD0000), size: 159744 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.7802
+C:\Windows\SYSTEM32\Secur32.dll:Secur32.dll (00007FF8C1C10000), size: 49152 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.3636
+C:\Windows\System32\shcore.dll:shcore.dll (00007FF8DB1A0000), size: 708608 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.7811
+C:\Windows\System32\SHELL32.dll:SHELL32.dll (00007FF8DBC10000), size: 7802880 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.7844
+C:\Windows\System32\OLEAUT32.dll:OLEAUT32.dll (00007FF8DA5F0000), size: 880640 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.7844
+C:\GameDev\SpaceProjectPICO\SpaceProgram\SmallWonders\Builds\B11-Desktop\DSTORAGE.dll:DSTORAGE.dll (00007FF869290000), size: 217088 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 1.3.2506.2501
+C:\Windows\System32\IMM32.dll:IMM32.dll (00007FF8DA950000), size: 192512 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.6157
+C:\Windows\System32\ADVAPI32.dll:ADVAPI32.dll (00007FF8DABB0000), size: 733184 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.7844
+C:\Windows\System32\sechost.dll:sechost.dll (00007FF8DADB0000), size: 671744 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.7844
+C:\Windows\System32\WS2_32.dll:WS2_32.dll (00007FF8DBB90000), size: 471040 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.7802
+C:\Windows\SYSTEM32\VERSION.dll:VERSION.dll (00007FF8D4BA0000), size: 40960 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.3636
+C:\Windows\SYSTEM32\OPENGL32.dll:OPENGL32.dll (00007FF840110000), size: 1216512 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.7844
+C:\Windows\SYSTEM32\WINMM.dll:WINMM.dll (00007FF8C9A10000), size: 159744 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.3636
+C:\Windows\SYSTEM32\IPHLPAPI.DLL:IPHLPAPI.DLL (00007FF8D8DF0000), size: 241664 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.7548
+C:\Windows\SYSTEM32\WINHTTP.dll:WINHTTP.dll (00007FF8D2E30000), size: 1097728 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.7844
+C:\Windows\SYSTEM32\HID.DLL:HID.DLL (00007FF8D8180000), size: 53248 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.3636
+C:\Windows\SYSTEM32\UIAutomationCore.DLL:UIAutomationCore.DLL (00007FF896400000), size: 3096576 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 7.2.19041.7663
+C:\Windows\SYSTEM32\d3d11.dll:d3d11.dll (00007FF8D7F10000), size: 2506752 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.7663
+C:\Windows\SYSTEM32\dxgi.dll:dxgi.dll (00007FF8D8240000), size: 1007616 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.7844
+C:\Windows\SYSTEM32\GLU32.dll:GLU32.dll (00007FF8D5040000), size: 180224 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.3636
+C:\Windows\SYSTEM32\PROPSYS.dll:PROPSYS.dll (00007FF8D5C90000), size: 1024000 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 7.0.19041.7844
+C:\Windows\SYSTEM32\SSPICLI.DLL:SSPICLI.DLL (00007FF8D9920000), size: 241664 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.7811
+C:\Windows\SYSTEM32\kernel.appcore.dll:kernel.appcore.dll (00007FF8D8220000), size: 73728 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.3758
+C:\Windows\System32\bcryptPrimitives.dll:bcryptPrimitives.dll (00007FF8DA000000), size: 532480 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.7802
+C:\Windows\system32\uxtheme.dll:uxtheme.dll (00007FF8D6370000), size: 647168 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.7725
+C:\Windows\System32\clbcatq.dll:clbcatq.dll (00007FF8DB010000), size: 724992 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 2001.12.10941.16384
+C:\Windows\system32\wbem\wbemprox.dll:wbemprox.dll (00007FF8CF950000), size: 69632 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.7844
+C:\Windows\SYSTEM32\wbemcomn.dll:wbemcomn.dll (00007FF8CF8B0000), size: 602112 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.7844
+C:\Windows\system32\wbem\wbemsvc.dll:wbemsvc.dll (00007FF8CC090000), size: 81920 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.7844
+C:\Windows\system32\wbem\fastprox.dll:fastprox.dll (00007FF8CBE30000), size: 1089536 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.7811
+C:\Windows\SYSTEM32\amsi.dll:amsi.dll (00007FF8CAB90000), size: 126976 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.4355
+C:\Windows\SYSTEM32\USERENV.dll:USERENV.dll (00007FF8D98F0000), size: 188416 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.7663
+C:\Windows\SYSTEM32\profapi.dll:profapi.dll (00007FF8D9970000), size: 151552 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.7663
+C:\ProgramData\Microsoft\Windows Defender\Platform\4.18.26100.4-0\MpOav.dll:MpOav.dll (00007FF8CAAD0000), size: 675840 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 4.18.26100.4
+C:\GameDev\SpaceProjectPICO\SpaceProgram\SmallWonders\Builds\B11-Desktop\WinPixEventRuntime.dll:WinPixEventRuntime.dll (00007FF873330000), size: 57344 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 1.0.2403.8001
+C:\Windows\SYSTEM32\VCRUNTIME140_1.dll:VCRUNTIME140_1.dll (00007FF8BDC80000), size: 49152 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 14.51.36247.0
+C:\Windows\SYSTEM32\MSVCP140.dll:MSVCP140.dll (00007FF8BDBA0000), size: 643072 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 14.51.36247.0
+C:\Windows\SYSTEM32\VCRUNTIME140.dll:VCRUNTIME140.dll (00007FF8BE390000), size: 180224 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 14.51.36247.0
+C:\GameDev\SpaceProjectPICO\SpaceProgram\SmallWonders\Builds\B11-Desktop\MonoBleedingEdge\EmbedRuntime\mono-2.0-bdwgc.dll:mono-2.0-bdwgc.dll (00007FFFE66D0000), size: 10895360 (result: 0), SymType: '-deferred-', PDB: ''
+C:\Windows\system32\mswsock.dll:mswsock.dll (00007FF8D9150000), size: 434176 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.7844
+C:\Windows\System32\NSI.dll:NSI.dll (00007FF8DB250000), size: 32768 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.7802
+C:\Windows\SYSTEM32\dhcpcsvc6.DLL:dhcpcsvc6.DLL (00007FF8D4F80000), size: 94208 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.7844
+C:\Windows\SYSTEM32\dhcpcsvc.DLL:dhcpcsvc.DLL (00007FF8D4F60000), size: 118784 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.7844
+C:\Windows\SYSTEM32\DNSAPI.dll:DNSAPI.dll (00007FF8D8E30000), size: 831488 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.7844
+C:\Windows\SYSTEM32\windows.storage.dll:windows.storage.dll (00007FF8D7760000), size: 8044544 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.7844
+C:\Windows\SYSTEM32\Wldp.dll:Wldp.dll (00007FF8D9470000), size: 176128 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.7811
+C:\GameDev\SpaceProjectPICO\SpaceProgram\SmallWonders\Builds\B11-Desktop\SmallWonders_Data\Plugins\x86_64\PicoAmbisonicDecoder.dll:PicoAmbisonicDecoder.dll (00007FF857860000), size: 2908160 (result: 0), SymType: '-deferred-', PDB: ''
+C:\GameDev\SpaceProjectPICO\SpaceProgram\SmallWonders\Builds\B11-Desktop\SmallWonders_Data\Plugins\x86_64\PicoAudioRouter.dll:PicoAudioRouter.dll (00007FF871670000), size: 36864 (result: 0), SymType: '-deferred-', PDB: ''
+C:\Windows\System32\MSCTF.dll:MSCTF.dll (00007FF8DA3E0000), size: 1138688 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.7844
+C:\Windows\SYSTEM32\d3d12.dll:d3d12.dll (00007FF8C8A30000), size: 151552 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.7291
+C:\GameDev\SpaceProjectPICO\SpaceProgram\SmallWonders\Builds\B11-Desktop\D3D12\D3D12Core.dll:D3D12Core.dll (00007FF82BCC0000), size: 4780032 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 1.618.1.0
+C:\Windows\SYSTEM32\dxcore.dll:dxcore.dll (00007FF8CC1A0000), size: 241664 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.5794
+C:\Windows\System32\DriverStore\FileRepository\nvmdi.inf_amd64_76ea542a708ef59e\nvldumdx.dll:nvldumdx.dll (00007FF8CAE70000), size: 856064 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 32.0.16.2147
+C:\Windows\SYSTEM32\msasn1.dll:msasn1.dll (00007FF8D9600000), size: 73728 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.7802
+C:\Windows\SYSTEM32\cryptnet.dll:cryptnet.dll (00007FF8D28A0000), size: 200704 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.3636
+C:\Windows\SYSTEM32\cryptbase.dll:cryptbase.dll (00007FF8D9350000), size: 49152 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.7802
+C:\Windows\SYSTEM32\drvstore.dll:drvstore.dll (00007FF8D1800000), size: 1347584 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.7811
+C:\Windows\SYSTEM32\devobj.dll:devobj.dll (00007FF8D97D0000), size: 208896 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.5794
+C:\Windows\System32\wintrust.dll:wintrust.dll (00007FF8D9C50000), size: 475136 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.7811
+C:\Windows\System32\imagehlp.dll:imagehlp.dll (00007FF8DA6D0000), size: 118784 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.3636
+C:\Windows\SYSTEM32\CRYPTSP.dll:CRYPTSP.dll (00007FF8D9330000), size: 98304 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.7802
+C:\Windows\system32\rsaenh.dll:rsaenh.dll (00007FF8D89B0000), size: 229376 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.7548
+C:\Windows\System32\DriverStore\FileRepository\nvmdi.inf_amd64_76ea542a708ef59e\nvgpucomp64.dll:nvgpucomp64.dll (00007FF8B3C90000), size: 115699712 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 32.0.16.2147
+C:\Windows\System32\DriverStore\FileRepository\nvmdi.inf_amd64_76ea542a708ef59e\NvMemMapStoragex.dll:NvMemMapStoragex.dll (00007FF8C8AD0000), size: 1437696 (result: 0), SymType: '-deferred-', PDB: ''
+C:\Windows\SYSTEM32\POWRPROF.dll:POWRPROF.dll (00007FF8D8F10000), size: 307200 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.3636
+C:\Windows\SYSTEM32\UMPDC.dll:UMPDC.dll (00007FF8D8DD0000), size: 73728 (result: 0), SymType: '-deferred-', PDB: ''
+C:\Windows\System32\DriverStore\FileRepository\nvmdi.inf_amd64_76ea542a708ef59e\nvwgf2umx.dll:nvwgf2umx.dll (00007FF8C2E90000), size: 93188096 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 32.0.16.2147
+C:\Windows\system32\nvspcap64.dll:nvspcap64.dll (00007FF8A3290000), size: 1507328 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 11.0.9.585
+C:\Windows\SYSTEM32\ntmarta.dll:ntmarta.dll (00007FF8D8C60000), size: 208896 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.3636
+C:\Windows\System32\DriverStore\FileRepository\nvmdi.inf_amd64_76ea542a708ef59e\nvppex.dll:nvppex.dll (00007FF8A2B60000), size: 7512064 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 32.0.16.2147
+C:\Windows\SYSTEM32\D3DSCache.dll:D3DSCache.dll (00007FFFE04A0000), size: 176128 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.5794
+C:\Windows\SYSTEM32\twinapi.appcore.dll:twinapi.appcore.dll (00007FF8D0C00000), size: 2109440 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.7802
+C:\Windows\SYSTEM32\DirectML.dll:DirectML.dll (00007FF8644D0000), size: 1282048 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 1.0.2007.1310
+C:\Windows\SYSTEM32\Cabinet.dll:Cabinet.dll (00007FF8C99E0000), size: 172032 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 5.0.1.1
+C:\Windows\SYSTEM32\d3d11on12.dll:d3d11on12.dll (00007FF8661F0000), size: 618496 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.5794
+C:\Windows\SYSTEM32\dxilconv.dll:dxilconv.dll (00007FF85B970000), size: 1282048 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.1
+C:\Windows\SYSTEM32\DXGIDebug.dll:DXGIDebug.dll (00007FF8676F0000), size: 356352 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.1
+C:\Windows\System32\MMDevApi.dll:MMDevApi.dll (00007FF8D29F0000), size: 561152 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.7844
+C:\Windows\SYSTEM32\AUDIOSES.DLL:AUDIOSES.DLL (00007FF8D2680000), size: 1576960 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.7811
+C:\Windows\SYSTEM32\resourcepolicyclient.dll:resourcepolicyclient.dll (00007FF8D65D0000), size: 81920 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.4355
+C:\Windows\System32\Windows.Gaming.Input.dll:Windows.Gaming.Input.dll (00007FF8CC0B0000), size: 954368 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.7663
+C:\Windows\SYSTEM32\inputhost.dll:inputhost.dll (00007FF8B0A50000), size: 1388544 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.7802
+C:\Windows\System32\CoreMessaging.dll:CoreMessaging.dll (00007FF8D4780000), size: 991232 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.7811
+C:\Windows\SYSTEM32\wintypes.dll:wintypes.dll (00007FF8D5570000), size: 1404928 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.7811
+C:\Windows\System32\CoreUIComponents.dll:CoreUIComponents.dll (00007FF8D4420000), size: 3518464 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.3636
+C:\Windows\System32\Windows.Gaming.UI.GameBar.dll:Windows.Gaming.UI.GameBar.dll (00007FF8A4730000), size: 110592 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.4355
+C:\Windows\System32\WININET.dll:WININET.dll (00007FF8BF6D0000), size: 5083136 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 11.0.19041.7844
+C:\Windows\System32\appresolver.dll:appresolver.dll (00007FF8A4550000), size: 606208 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.7844
+C:\Windows\System32\Bcp47Langs.dll:Bcp47Langs.dll (00007FF8BCC30000), size: 372736 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.5794
+C:\Windows\System32\SLC.dll:SLC.dll (00007FF8D84D0000), size: 167936 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.3636
+C:\Windows\System32\sppc.dll:sppc.dll (00007FF8D84A0000), size: 151552 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.3636
+C:\Windows\SYSTEM32\dcomp.dll:dcomp.dll (00007FF8D3E90000), size: 1986560 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.7811
+C:\Windows\SYSTEM32\textinputframework.dll:textinputframework.dll (00007FF89B890000), size: 1019904 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.7844
+C:\Windows\System32\OneCoreCommonProxyStub.dll:OneCoreCommonProxyStub.dll (00007FF89E7F0000), size: 520192 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.7811
+C:\Program Files\DisplayFusion\Hooks\AppHook64_1EA05BB7-3093-446D-906A-8E7F7E96E45D.dll:AppHook64_1EA05BB7-3093-446D-906A-8E7F7E96E45D.dll (0000000180000000), size: 479232 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 12.1.1.0
+C:\Windows\WinSxS\amd64_microsoft.windows.common-controls_6595b64144ccf1df_6.0.19041.7811_none_60b518e171f95b40\COMCTL32.dll:COMCTL32.dll (00007FF8BAB60000), size: 2732032 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 6.10.19041.7811
+C:\Windows\SYSTEM32\gpapi.dll:gpapi.dll (00007FF8D91C0000), size: 143360 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.7844
+C:\Windows\SYSTEM32\WINNSI.DLL:WINNSI.DLL (00007FF8D4FC0000), size: 45056 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.7802
+C:\GameDev\SpaceProjectPICO\SpaceProgram\SmallWonders\Builds\B11-Desktop\SmallWonders_Data\Plugins\x86_64\lib_burst_generated.dll:lib_burst_generated.dll (00007FF8655B0000), size: 794624 (result: 0), SymType: '-deferred-', PDB: ''
+C:\Windows\SYSTEM32\sxs.dll:sxs.dll (00007FF8D9840000), size: 663552 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.3636
+C:\Windows\SYSTEM32\TextShaping.dll:TextShaping.dll (00007FF8979C0000), size: 716800 (result: 0), SymType: '-deferred-', PDB: ''
+C:\Windows\SYSTEM32\dbghelp.dll:dbghelp.dll (00007FF8D7550000), size: 2142208 (result: 0), SymType: '-deferred-', PDB: '', fileVersion: 10.0.19041.7811
+
+========== OUTPUTTING STACK TRACE ==================
+
+SymInit: Symbol-SearchPath: '.;C:\GameDev\SpaceProjectPICO\SpaceProgram\SmallWonders\Builds\B11-Desktop;C:/GameDev/SpaceProjectPICO/SpaceProgram/SmallWonders/Builds/B11-Desktop/SmallWonders_Data/Plugins\x86_64;C:/GameDev/SpaceProjectPICO/SpaceProgram/SmallWonders/Builds/B11-Desktop/SmallWonders_Data/Plugins;C:\GameDev\SpaceProjectPICO\SpaceProgram\SmallWonders\Builds\B11-Desktop;C:\Windows;C:\Windows\system32;', symOptions: 534, UserName: 'capta'
+OS-Version: 10.0.0
+C:\GameDev\SpaceProjectPICO\SpaceProgram\SmallWonders\Builds\B11-Desktop\SmallWonders.exe:SmallWonders.exe (00007FF763A60000), size: 679936 (result: 0), SymType: '-exported-', PDB: 'C:\GameDev\SpaceProjectPICO\SpaceProgram\SmallWonders\Builds\B11-Desktop\SmallWonders.exe', fileVersion: 6000.6.12.12134
+C:\Windows\SYSTEM32\ntdll.dll:ntdll.dll (00007FF8DC430000), size: 2068480 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\ntdll.dll', fileVersion: 10.0.19041.7844
+C:\Windows\System32\KERNEL32.DLL:KERNEL32.DLL (00007FF8DB0D0000), size: 794624 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\KERNEL32.DLL', fileVersion: 10.0.19041.7844
+C:\Windows\System32\KERNELBASE.dll:KERNELBASE.dll (00007FF8DA090000), size: 3108864 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\KERNELBASE.dll', fileVersion: 10.0.19041.7844
+C:\Windows\SYSTEM32\apphelp.dll:apphelp.dll (00007FF8D4AE0000), size: 606208 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\apphelp.dll', fileVersion: 10.0.19041.7844
+C:\GameDev\SpaceProjectPICO\SpaceProgram\SmallWonders\Builds\B11-Desktop\UnityPlayer.dll:UnityPlayer.dll (00007FFF268E0000), size: 99786752 (result: 0), SymType: '-exported-', PDB: 'C:\GameDev\SpaceProjectPICO\SpaceProgram\SmallWonders\Builds\B11-Desktop\UnityPlayer.dll', fileVersion: 6000.6.12.12134
+C:\Windows\System32\CRYPT32.dll:CRYPT32.dll (00007FF8D9AF0000), size: 1429504 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\CRYPT32.dll', fileVersion: 10.0.19041.7811
+C:\Windows\System32\ucrtbase.dll:ucrtbase.dll (00007FF8D9F00000), size: 1048576 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\ucrtbase.dll', fileVersion: 10.0.19041.7802
+C:\Windows\SYSTEM32\dwmapi.dll:dwmapi.dll (00007FF8D66D0000), size: 188416 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\dwmapi.dll', fileVersion: 10.0.19041.7811
+C:\Windows\System32\ole32.dll:ole32.dll (00007FF8DA820000), size: 1228800 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\ole32.dll', fileVersion: 10.0.19041.7844
+C:\Windows\System32\msvcrt.dll:msvcrt.dll (00007FF8DAD10000), size: 647168 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\msvcrt.dll', fileVersion: 7.0.19041.7802
+C:\Windows\System32\RPCRT4.dll:RPCRT4.dll (00007FF8DA6F0000), size: 1204224 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\RPCRT4.dll', fileVersion: 10.0.19041.7844
+C:\Windows\System32\win32u.dll:win32u.dll (00007FF8D9E20000), size: 139264 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\win32u.dll', fileVersion: 10.0.19041.7844
+C:\Windows\System32\combase.dll:combase.dll (00007FF8DB830000), size: 3493888 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\combase.dll', fileVersion: 10.0.19041.7811
+C:\Windows\System32\USER32.dll:USER32.dll (00007FF8DA980000), size: 1708032 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\USER32.dll', fileVersion: 10.0.19041.7802
+C:\Windows\System32\GDI32.dll:GDI32.dll (00007FF8DACE0000), size: 176128 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\GDI32.dll', fileVersion: 10.0.19041.7417
+C:\Windows\System32\gdi32full.dll:gdi32full.dll (00007FF8D9D00000), size: 1163264 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\gdi32full.dll', fileVersion: 10.0.19041.7844
+C:\Windows\System32\SHLWAPI.dll:SHLWAPI.dll (00007FF8DB7D0000), size: 372736 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\SHLWAPI.dll', fileVersion: 10.0.19041.7811
+C:\Windows\System32\msvcp_win.dll:msvcp_win.dll (00007FF8D9A50000), size: 643072 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\msvcp_win.dll', fileVersion: 10.0.19041.7802
+C:\Windows\System32\SETUPAPI.dll:SETUPAPI.dll (00007FF8DB260000), size: 4657152 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\SETUPAPI.dll', fileVersion: 10.0.19041.7725
+C:\Windows\System32\cfgmgr32.dll:cfgmgr32.dll (00007FF8DA390000), size: 319488 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\cfgmgr32.dll', fileVersion: 10.0.19041.3996
+C:\Windows\System32\bcrypt.dll:bcrypt.dll (00007FF8D9CD0000), size: 159744 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\bcrypt.dll', fileVersion: 10.0.19041.7802
+C:\Windows\SYSTEM32\Secur32.dll:Secur32.dll (00007FF8C1C10000), size: 49152 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\Secur32.dll', fileVersion: 10.0.19041.3636
+C:\Windows\System32\shcore.dll:shcore.dll (00007FF8DB1A0000), size: 708608 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\shcore.dll', fileVersion: 10.0.19041.7811
+C:\Windows\System32\SHELL32.dll:SHELL32.dll (00007FF8DBC10000), size: 7802880 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\SHELL32.dll', fileVersion: 10.0.19041.7844
+C:\Windows\System32\OLEAUT32.dll:OLEAUT32.dll (00007FF8DA5F0000), size: 880640 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\OLEAUT32.dll', fileVersion: 10.0.19041.7844
+C:\GameDev\SpaceProjectPICO\SpaceProgram\SmallWonders\Builds\B11-Desktop\DSTORAGE.dll:DSTORAGE.dll (00007FF869290000), size: 217088 (result: 0), SymType: '-exported-', PDB: 'C:\GameDev\SpaceProjectPICO\SpaceProgram\SmallWonders\Builds\B11-Desktop\DSTORAGE.dll', fileVersion: 1.3.2506.2501
+C:\Windows\System32\IMM32.dll:IMM32.dll (00007FF8DA950000), size: 192512 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\IMM32.dll', fileVersion: 10.0.19041.6157
+C:\Windows\System32\ADVAPI32.dll:ADVAPI32.dll (00007FF8DABB0000), size: 733184 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\ADVAPI32.dll', fileVersion: 10.0.19041.7844
+C:\Windows\System32\sechost.dll:sechost.dll (00007FF8DADB0000), size: 671744 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\sechost.dll', fileVersion: 10.0.19041.7844
+C:\Windows\System32\WS2_32.dll:WS2_32.dll (00007FF8DBB90000), size: 471040 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\WS2_32.dll', fileVersion: 10.0.19041.7802
+C:\Windows\SYSTEM32\VERSION.dll:VERSION.dll (00007FF8D4BA0000), size: 40960 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\VERSION.dll', fileVersion: 10.0.19041.3636
+C:\Windows\SYSTEM32\OPENGL32.dll:OPENGL32.dll (00007FF840110000), size: 1216512 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\OPENGL32.dll', fileVersion: 10.0.19041.7844
+C:\Windows\SYSTEM32\WINMM.dll:WINMM.dll (00007FF8C9A10000), size: 159744 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\WINMM.dll', fileVersion: 10.0.19041.3636
+C:\Windows\SYSTEM32\IPHLPAPI.DLL:IPHLPAPI.DLL (00007FF8D8DF0000), size: 241664 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\IPHLPAPI.DLL', fileVersion: 10.0.19041.7548
+C:\Windows\SYSTEM32\WINHTTP.dll:WINHTTP.dll (00007FF8D2E30000), size: 1097728 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\WINHTTP.dll', fileVersion: 10.0.19041.7844
+C:\Windows\SYSTEM32\HID.DLL:HID.DLL (00007FF8D8180000), size: 53248 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\HID.DLL', fileVersion: 10.0.19041.3636
+C:\Windows\SYSTEM32\UIAutomationCore.DLL:UIAutomationCore.DLL (00007FF896400000), size: 3096576 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\UIAutomationCore.DLL', fileVersion: 7.2.19041.7663
+C:\Windows\SYSTEM32\d3d11.dll:d3d11.dll (00007FF8D7F10000), size: 2506752 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\d3d11.dll', fileVersion: 10.0.19041.7663
+C:\Windows\SYSTEM32\dxgi.dll:dxgi.dll (00007FF8D8240000), size: 1007616 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\dxgi.dll', fileVersion: 10.0.19041.7844
+C:\Windows\SYSTEM32\GLU32.dll:GLU32.dll (00007FF8D5040000), size: 180224 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\GLU32.dll', fileVersion: 10.0.19041.3636
+C:\Windows\SYSTEM32\PROPSYS.dll:PROPSYS.dll (00007FF8D5C90000), size: 1024000 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\PROPSYS.dll', fileVersion: 7.0.19041.7844
+C:\Windows\SYSTEM32\SSPICLI.DLL:SSPICLI.DLL (00007FF8D9920000), size: 241664 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\SSPICLI.DLL', fileVersion: 10.0.19041.7811
+C:\Windows\SYSTEM32\kernel.appcore.dll:kernel.appcore.dll (00007FF8D8220000), size: 73728 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\kernel.appcore.dll', fileVersion: 10.0.19041.3758
+C:\Windows\System32\bcryptPrimitives.dll:bcryptPrimitives.dll (00007FF8DA000000), size: 532480 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\bcryptPrimitives.dll', fileVersion: 10.0.19041.7802
+C:\Windows\system32\uxtheme.dll:uxtheme.dll (00007FF8D6370000), size: 647168 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\system32\uxtheme.dll', fileVersion: 10.0.19041.7725
+C:\Windows\System32\clbcatq.dll:clbcatq.dll (00007FF8DB010000), size: 724992 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\clbcatq.dll', fileVersion: 2001.12.10941.16384
+C:\Windows\system32\wbem\wbemprox.dll:wbemprox.dll (00007FF8CF950000), size: 69632 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\system32\wbem\wbemprox.dll', fileVersion: 10.0.19041.7844
+C:\Windows\SYSTEM32\wbemcomn.dll:wbemcomn.dll (00007FF8CF8B0000), size: 602112 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\wbemcomn.dll', fileVersion: 10.0.19041.7844
+C:\Windows\system32\wbem\wbemsvc.dll:wbemsvc.dll (00007FF8CC090000), size: 81920 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\system32\wbem\wbemsvc.dll', fileVersion: 10.0.19041.7844
+C:\Windows\system32\wbem\fastprox.dll:fastprox.dll (00007FF8CBE30000), size: 1089536 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\system32\wbem\fastprox.dll', fileVersion: 10.0.19041.7811
+C:\Windows\SYSTEM32\amsi.dll:amsi.dll (00007FF8CAB90000), size: 126976 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\amsi.dll', fileVersion: 10.0.19041.4355
+C:\Windows\SYSTEM32\USERENV.dll:USERENV.dll (00007FF8D98F0000), size: 188416 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\USERENV.dll', fileVersion: 10.0.19041.7663
+C:\Windows\SYSTEM32\profapi.dll:profapi.dll (00007FF8D9970000), size: 151552 (result: 0), SymType: '-nosymbols-', PDB: 'C:\Windows\SYSTEM32\profapi.dll', fileVersion: 10.0.19041.7663
+C:\ProgramData\Microsoft\Windows Defender\Platform\4.18.26100.4-0\MpOav.dll:MpOav.dll (00007FF8CAAD0000), size: 675840 (result: 0), SymType: '-exported-', PDB: 'C:\ProgramData\Microsoft\Windows Defender\Platform\4.18.26100.4-0\MpOav.dll', fileVersion: 4.18.26100.4
+C:\GameDev\SpaceProjectPICO\SpaceProgram\SmallWonders\Builds\B11-Desktop\WinPixEventRuntime.dll:WinPixEventRuntime.dll (00007FF873330000), size: 57344 (result: 0), SymType: '-exported-', PDB: 'C:\GameDev\SpaceProjectPICO\SpaceProgram\SmallWonders\Builds\B11-Desktop\WinPixEventRuntime.dll', fileVersion: 1.0.2403.8001
+C:\Windows\SYSTEM32\VCRUNTIME140_1.dll:VCRUNTIME140_1.dll (00007FF8BDC80000), size: 49152 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\VCRUNTIME140_1.dll', fileVersion: 14.51.36247.0
+C:\Windows\SYSTEM32\MSVCP140.dll:MSVCP140.dll (00007FF8BDBA0000), size: 643072 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\MSVCP140.dll', fileVersion: 14.51.36247.0
+C:\Windows\SYSTEM32\VCRUNTIME140.dll:VCRUNTIME140.dll (00007FF8BE390000), size: 180224 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\VCRUNTIME140.dll', fileVersion: 14.51.36247.0
+C:\GameDev\SpaceProjectPICO\SpaceProgram\SmallWonders\Builds\B11-Desktop\MonoBleedingEdge\EmbedRuntime\mono-2.0-bdwgc.dll:mono-2.0-bdwgc.dll (00007FFFE66D0000), size: 10895360 (result: 0), SymType: '-exported-', PDB: 'C:\GameDev\SpaceProjectPICO\SpaceProgram\SmallWonders\Builds\B11-Desktop\MonoBleedingEdge\EmbedRuntime\mono-2.0-bdwgc.dll'
+C:\Windows\system32\mswsock.dll:mswsock.dll (00007FF8D9150000), size: 434176 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\system32\mswsock.dll', fileVersion: 10.0.19041.7844
+C:\Windows\System32\NSI.dll:NSI.dll (00007FF8DB250000), size: 32768 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\NSI.dll', fileVersion: 10.0.19041.7802
+C:\Windows\SYSTEM32\dhcpcsvc6.DLL:dhcpcsvc6.DLL (00007FF8D4F80000), size: 94208 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\dhcpcsvc6.DLL', fileVersion: 10.0.19041.7844
+C:\Windows\SYSTEM32\dhcpcsvc.DLL:dhcpcsvc.DLL (00007FF8D4F60000), size: 118784 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\dhcpcsvc.DLL', fileVersion: 10.0.19041.7844
+C:\Windows\SYSTEM32\DNSAPI.dll:DNSAPI.dll (00007FF8D8E30000), size: 831488 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\DNSAPI.dll', fileVersion: 10.0.19041.7844
+C:\Windows\SYSTEM32\windows.storage.dll:windows.storage.dll (00007FF8D7760000), size: 8044544 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\windows.storage.dll', fileVersion: 10.0.19041.7844
+C:\Windows\SYSTEM32\Wldp.dll:Wldp.dll (00007FF8D9470000), size: 176128 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\Wldp.dll', fileVersion: 10.0.19041.7811
+C:\GameDev\SpaceProjectPICO\SpaceProgram\SmallWonders\Builds\B11-Desktop\SmallWonders_Data\Plugins\x86_64\PicoAmbisonicDecoder.dll:PicoAmbisonicDecoder.dll (00007FF857860000), size: 2908160 (result: 0), SymType: '-exported-', PDB: 'C:\GameDev\SpaceProjectPICO\SpaceProgram\SmallWonders\Builds\B11-Desktop\SmallWonders_Data\Plugins\x86_64\PicoAmbisonicDecoder.dll'
+C:\GameDev\SpaceProjectPICO\SpaceProgram\SmallWonders\Builds\B11-Desktop\SmallWonders_Data\Plugins\x86_64\PicoAudioRouter.dll:PicoAudioRouter.dll (00007FF871670000), size: 36864 (result: 0), SymType: '-exported-', PDB: 'C:\GameDev\SpaceProjectPICO\SpaceProgram\SmallWonders\Builds\B11-Desktop\SmallWonders_Data\Plugins\x86_64\PicoAudioRouter.dll'
+C:\Windows\System32\MSCTF.dll:MSCTF.dll (00007FF8DA3E0000), size: 1138688 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\MSCTF.dll', fileVersion: 10.0.19041.7844
+C:\Windows\SYSTEM32\d3d12.dll:d3d12.dll (00007FF8C8A30000), size: 151552 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\d3d12.dll', fileVersion: 10.0.19041.7291
+C:\GameDev\SpaceProjectPICO\SpaceProgram\SmallWonders\Builds\B11-Desktop\D3D12\D3D12Core.dll:D3D12Core.dll (00007FF82BCC0000), size: 4780032 (result: 0), SymType: '-exported-', PDB: 'C:\GameDev\SpaceProjectPICO\SpaceProgram\SmallWonders\Builds\B11-Desktop\D3D12\D3D12Core.dll', fileVersion: 1.618.1.0
+C:\Windows\SYSTEM32\dxcore.dll:dxcore.dll (00007FF8CC1A0000), size: 241664 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\dxcore.dll', fileVersion: 10.0.19041.5794
+C:\Windows\System32\DriverStore\FileRepository\nvmdi.inf_amd64_76ea542a708ef59e\nvldumdx.dll:nvldumdx.dll (00007FF8CAE70000), size: 856064 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\DriverStore\FileRepository\nvmdi.inf_amd64_76ea542a708ef59e\nvldumdx.dll', fileVersion: 32.0.16.2147
+C:\Windows\SYSTEM32\msasn1.dll:msasn1.dll (00007FF8D9600000), size: 73728 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\msasn1.dll', fileVersion: 10.0.19041.7802
+C:\Windows\SYSTEM32\cryptnet.dll:cryptnet.dll (00007FF8D28A0000), size: 200704 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\cryptnet.dll', fileVersion: 10.0.19041.3636
+C:\Windows\SYSTEM32\cryptbase.dll:cryptbase.dll (00007FF8D9350000), size: 49152 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\cryptbase.dll', fileVersion: 10.0.19041.7802
+C:\Windows\SYSTEM32\drvstore.dll:drvstore.dll (00007FF8D1800000), size: 1347584 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\drvstore.dll', fileVersion: 10.0.19041.7811
+C:\Windows\SYSTEM32\devobj.dll:devobj.dll (00007FF8D97D0000), size: 208896 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\devobj.dll', fileVersion: 10.0.19041.5794
+C:\Windows\System32\wintrust.dll:wintrust.dll (00007FF8D9C50000), size: 475136 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\wintrust.dll', fileVersion: 10.0.19041.7811
+C:\Windows\System32\imagehlp.dll:imagehlp.dll (00007FF8DA6D0000), size: 118784 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\imagehlp.dll', fileVersion: 10.0.19041.3636
+C:\Windows\SYSTEM32\CRYPTSP.dll:CRYPTSP.dll (00007FF8D9330000), size: 98304 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\CRYPTSP.dll', fileVersion: 10.0.19041.7802
+C:\Windows\system32\rsaenh.dll:rsaenh.dll (00007FF8D89B0000), size: 229376 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\system32\rsaenh.dll', fileVersion: 10.0.19041.7548
+C:\Windows\System32\DriverStore\FileRepository\nvmdi.inf_amd64_76ea542a708ef59e\nvgpucomp64.dll:nvgpucomp64.dll (00007FF8B3C90000), size: 115699712 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\DriverStore\FileRepository\nvmdi.inf_amd64_76ea542a708ef59e\nvgpucomp64.dll', fileVersion: 32.0.16.2147
+C:\Windows\System32\DriverStore\FileRepository\nvmdi.inf_amd64_76ea542a708ef59e\NvMemMapStoragex.dll:NvMemMapStoragex.dll (00007FF8C8AD0000), size: 1437696 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\DriverStore\FileRepository\nvmdi.inf_amd64_76ea542a708ef59e\NvMemMapStoragex.dll'
+C:\Windows\SYSTEM32\POWRPROF.dll:POWRPROF.dll (00007FF8D8F10000), size: 307200 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\POWRPROF.dll', fileVersion: 10.0.19041.3636
+C:\Windows\SYSTEM32\UMPDC.dll:UMPDC.dll (00007FF8D8DD0000), size: 73728 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\UMPDC.dll'
+C:\Windows\System32\DriverStore\FileRepository\nvmdi.inf_amd64_76ea542a708ef59e\nvwgf2umx.dll:nvwgf2umx.dll (00007FF8C2E90000), size: 93188096 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\DriverStore\FileRepository\nvmdi.inf_amd64_76ea542a708ef59e\nvwgf2umx.dll', fileVersion: 32.0.16.2147
+C:\Windows\system32\nvspcap64.dll:nvspcap64.dll (00007FF8A3290000), size: 1507328 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\system32\nvspcap64.dll', fileVersion: 11.0.9.585
+C:\Windows\SYSTEM32\ntmarta.dll:ntmarta.dll (00007FF8D8C60000), size: 208896 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\ntmarta.dll', fileVersion: 10.0.19041.3636
+C:\Windows\System32\DriverStore\FileRepository\nvmdi.inf_amd64_76ea542a708ef59e\nvppex.dll:nvppex.dll (00007FF8A2B60000), size: 7512064 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\DriverStore\FileRepository\nvmdi.inf_amd64_76ea542a708ef59e\nvppex.dll', fileVersion: 32.0.16.2147
+C:\Windows\SYSTEM32\D3DSCache.dll:D3DSCache.dll (00007FFFE04A0000), size: 176128 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\D3DSCache.dll', fileVersion: 10.0.19041.5794
+C:\Windows\SYSTEM32\twinapi.appcore.dll:twinapi.appcore.dll (00007FF8D0C00000), size: 2109440 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\twinapi.appcore.dll', fileVersion: 10.0.19041.7802
+C:\Windows\SYSTEM32\DirectML.dll:DirectML.dll (00007FF8644D0000), size: 1282048 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\DirectML.dll', fileVersion: 1.0.2007.1310
+C:\Windows\SYSTEM32\Cabinet.dll:Cabinet.dll (00007FF8C99E0000), size: 172032 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\Cabinet.dll', fileVersion: 5.0.1.1
+C:\Windows\SYSTEM32\d3d11on12.dll:d3d11on12.dll (00007FF8661F0000), size: 618496 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\d3d11on12.dll', fileVersion: 10.0.19041.5794
+C:\Windows\SYSTEM32\dxilconv.dll:dxilconv.dll (00007FF85B970000), size: 1282048 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\dxilconv.dll', fileVersion: 10.0.19041.1
+C:\Windows\SYSTEM32\DXGIDebug.dll:DXGIDebug.dll (00007FF8676F0000), size: 356352 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\DXGIDebug.dll', fileVersion: 10.0.19041.1
+C:\Windows\System32\MMDevApi.dll:MMDevApi.dll (00007FF8D29F0000), size: 561152 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\MMDevApi.dll', fileVersion: 10.0.19041.7844
+C:\Windows\SYSTEM32\AUDIOSES.DLL:AUDIOSES.DLL (00007FF8D2680000), size: 1576960 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\AUDIOSES.DLL', fileVersion: 10.0.19041.7811
+C:\Windows\SYSTEM32\resourcepolicyclient.dll:resourcepolicyclient.dll (00007FF8D65D0000), size: 81920 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\resourcepolicyclient.dll', fileVersion: 10.0.19041.4355
+C:\Windows\System32\Windows.Gaming.Input.dll:Windows.Gaming.Input.dll (00007FF8CC0B0000), size: 954368 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\Windows.Gaming.Input.dll', fileVersion: 10.0.19041.7663
+C:\Windows\SYSTEM32\inputhost.dll:inputhost.dll (00007FF8B0A50000), size: 1388544 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\inputhost.dll', fileVersion: 10.0.19041.7802
+C:\Windows\System32\CoreMessaging.dll:CoreMessaging.dll (00007FF8D4780000), size: 991232 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\CoreMessaging.dll', fileVersion: 10.0.19041.7811
+C:\Windows\SYSTEM32\wintypes.dll:wintypes.dll (00007FF8D5570000), size: 1404928 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\wintypes.dll', fileVersion: 10.0.19041.7811
+C:\Windows\System32\CoreUIComponents.dll:CoreUIComponents.dll (00007FF8D4420000), size: 3518464 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\CoreUIComponents.dll', fileVersion: 10.0.19041.3636
+C:\Windows\System32\Windows.Gaming.UI.GameBar.dll:Windows.Gaming.UI.GameBar.dll (00007FF8A4730000), size: 110592 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\Windows.Gaming.UI.GameBar.dll', fileVersion: 10.0.19041.4355
+C:\Windows\System32\WININET.dll:WININET.dll (00007FF8BF6D0000), size: 5083136 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\WININET.dll', fileVersion: 11.0.19041.7844
+C:\Windows\System32\appresolver.dll:appresolver.dll (00007FF8A4550000), size: 606208 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\appresolver.dll', fileVersion: 10.0.19041.7844
+C:\Windows\System32\Bcp47Langs.dll:Bcp47Langs.dll (00007FF8BCC30000), size: 372736 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\Bcp47Langs.dll', fileVersion: 10.0.19041.5794
+C:\Windows\System32\SLC.dll:SLC.dll (00007FF8D84D0000), size: 167936 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\SLC.dll', fileVersion: 10.0.19041.3636
+C:\Windows\System32\sppc.dll:sppc.dll (00007FF8D84A0000), size: 151552 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\sppc.dll', fileVersion: 10.0.19041.3636
+C:\Windows\SYSTEM32\dcomp.dll:dcomp.dll (00007FF8D3E90000), size: 1986560 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\dcomp.dll', fileVersion: 10.0.19041.7811
+C:\Windows\SYSTEM32\textinputframework.dll:textinputframework.dll (00007FF89B890000), size: 1019904 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\textinputframework.dll', fileVersion: 10.0.19041.7844
+C:\Windows\System32\OneCoreCommonProxyStub.dll:OneCoreCommonProxyStub.dll (00007FF89E7F0000), size: 520192 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\System32\OneCoreCommonProxyStub.dll', fileVersion: 10.0.19041.7811
+C:\Program Files\DisplayFusion\Hooks\AppHook64_1EA05BB7-3093-446D-906A-8E7F7E96E45D.dll:AppHook64_1EA05BB7-3093-446D-906A-8E7F7E96E45D.dll (0000000180000000), size: 479232 (result: 0), SymType: '-exported-', PDB: 'C:\Program Files\DisplayFusion\Hooks\AppHook64_1EA05BB7-3093-446D-906A-8E7F7E96E45D.dll', fileVersion: 12.1.1.0
+C:\Windows\WinSxS\amd64_microsoft.windows.common-controls_6595b64144ccf1df_6.0.19041.7811_none_60b518e171f95b40\COMCTL32.dll:COMCTL32.dll (00007FF8BAB60000), size: 2732032 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\WinSxS\amd64_microsoft.windows.common-controls_6595b64144ccf1df_6.0.19041.7811_none_60b518e171f95b40\COMCTL32.dll', fileVersion: 6.10.19041.7811
+C:\Windows\SYSTEM32\gpapi.dll:gpapi.dll (00007FF8D91C0000), size: 143360 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\gpapi.dll', fileVersion: 10.0.19041.7844
+C:\Windows\SYSTEM32\WINNSI.DLL:WINNSI.DLL (00007FF8D4FC0000), size: 45056 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\WINNSI.DLL', fileVersion: 10.0.19041.7802
+C:\GameDev\SpaceProjectPICO\SpaceProgram\SmallWonders\Builds\B11-Desktop\SmallWonders_Data\Plugins\x86_64\lib_burst_generated.dll:lib_burst_generated.dll (00007FF8655B0000), size: 794624 (result: 0), SymType: 'PDB', PDB: 'C:/GameDev/SpaceProjectPICO/SpaceProgram/SmallWonders/Builds/B11-Desktop/SmallWonders_Data/Plugins\x86_64\lib_burst_generated.pdb'
+C:\Windows\SYSTEM32\sxs.dll:sxs.dll (00007FF8D9840000), size: 663552 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\sxs.dll', fileVersion: 10.0.19041.3636
+C:\Windows\SYSTEM32\TextShaping.dll:TextShaping.dll (00007FF8979C0000), size: 716800 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\TextShaping.dll'
+C:\Windows\SYSTEM32\dbghelp.dll:dbghelp.dll (00007FF8D7550000), size: 2142208 (result: 0), SymType: '-exported-', PDB: 'C:\Windows\SYSTEM32\dbghelp.dll', fileVersion: 10.0.19041.7811
+  ERROR: SymGetSymFromAddr64, GetLastError: 'Attempt to access invalid address.' (Address: 00007FFF26AD0789)
+0x00007FFF26AD0789 (UnityPlayer) (function-name not available)
+  ERROR: SymGetSymFromAddr64, GetLastError: 'Attempt to access invalid address.' (Address: 00007FFF26ADDA61)
+0x00007FFF26ADDA61 (UnityPlayer) (function-name not available)
+  ERROR: SymGetSymFromAddr64, GetLastError: 'Attempt to access invalid address.' (Address: 00007FFF26B92127)
+0x00007FFF26B92127 (UnityPlayer) (function-name not available)
+0x00007FFF28A8B11E (UnityPlayer) UnityMain
+  ERROR: SymGetSymFromAddr64, GetLastError: 'Attempt to access invalid address.' (Address: 00007FFF284CEF46)
+0x00007FFF284CEF46 (UnityPlayer) (function-name not available)
+  ERROR: SymGetSymFromAddr64, GetLastError: 'Attempt to access invalid address.' (Address: 00007FFF284D2B14)
+0x00007FFF284D2B14 (UnityPlayer) (function-name not available)
+0x00007FF8DA98EF5C (USER32) CallWindowProcW
+0x00007FF8DA98E8CC (USER32) DispatchMessageW
+0x00007FF8DA9A1303 (USER32) SendMessageTimeoutW
+0x00007FF8DC4D1474 (ntdll) KiUserCallbackDispatcher
+0x00007FF8D9E21124 (win32u) NtUserMessageCall
+0x00007FF8DA98CBD5 (USER32) GetWindowTextW
+0x00007FF8DA98C34F (USER32) IsIconic
+0x00007FF8D637DFF2 (uxtheme) GetUserColorPreference
+0x00007FF8D6377092 (uxtheme) Ordinal96
+0x00007FF8D63800E9 (uxtheme) IsCompositionActive
+0x00007FF8D637FB51 (uxtheme) IsCompositionActive
+0x00007FF8DA98C7BE (USER32) GetWindowTextW
+  ERROR: SymGetSymFromAddr64, GetLastError: 'Attempt to access invalid address.' (Address: 00007FFF284D321D)
+0x00007FFF284D321D (UnityPlayer) (function-name not available)
+0x00007FF8DA98EF5C (USER32) CallWindowProcW
+0x00007FF8DA98E8CC (USER32) DispatchMessageW
+0x00007FF8DA9A1303 (USER32) SendMessageTimeoutW
+0x00007FF8DC4D1474 (ntdll) KiUserCallbackDispatcher
+0x00007FF8D9E21124 (win32u) NtUserMessageCall
+0x00007FF8DA98CBD5 (USER32) GetWindowTextW
+0x00007FF8DA98C34F (USER32) IsIconic
+0x00007FF8D637DFF2 (uxtheme) GetUserColorPreference
+0x00007FF8D6376FE7 (uxtheme) Ordinal96
+0x00007FF8D63800E9 (uxtheme) IsCompositionActive
+0x00007FF8D637FB51 (uxtheme) IsCompositionActive
+0x00007FF8DA98C7BE (USER32) GetWindowTextW
+  ERROR: SymGetSymFromAddr64, GetLastError: 'Attempt to access invalid address.' (Address: 00007FFF284D321D)
+0x00007FFF284D321D (UnityPlayer) (function-name not available)
+0x00007FF8DA98EF5C (USER32) CallWindowProcW
+0x00007FF8DA98E684 (USER32) DispatchMessageW
+  ERROR: SymGetSymFromAddr64, GetLastError: 'Attempt to access invalid address.' (Address: 00007FFF2826FF6B)
+0x00007FFF2826FF6B (UnityPlayer) (function-name not available)
+  ERROR: SymGetSymFromAddr64, GetLastError: 'Attempt to access invalid address.' (Address: 00007FFF284D114B)
+0x00007FFF284D114B (UnityPlayer) (function-name not available)
+  ERROR: SymGetSymFromAddr64, GetLastError: 'Attempt to access invalid address.' (Address: 00007FFF284D6666)
+0x00007FFF284D6666 (UnityPlayer) (function-name not available)
+0x00007FFF284D770B (UnityPlayer) UnityMain
+  ERROR: SymGetSymFromAddr64, GetLastError: 'Attempt to access invalid address.' (Address: 00007FF763A611F6)
+0x00007FF763A611F6 (SmallWonders) (function-name not available)
+0x00007FF8DB0E7124 (KERNEL32) BaseThreadInitThunk
+0x00007FF8DC47CC91 (ntdll) RtlUserThreadStart
+
+========== END OF STACKTRACE ===========
+
+A crash has been intercepted by the crash handler. For call stack and other details, see the latest crash report generated in:
+ * C:/Users/capta/AppData/Local/Temp/SpaceProgram/Small Wonders Laboratory/Crashes

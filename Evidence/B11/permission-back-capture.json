@@ -1,0 +1,40 @@
+{
+  "tool_name": "capture.screenshot",
+  "tool_status": "SUCCESS",
+  "summary": "Screenshot saved to C:\\GameDev\\SpaceProjectPICO\\SpaceProgram\\SmallWonders\\Evidence\\B11\\pico-after-permission-back.png",
+  "data": {
+    "success": true,
+    "outPath": "C:\\GameDev\\SpaceProjectPICO\\SpaceProgram\\SmallWonders\\Evidence\\B11\\pico-after-permission-back.png",
+    "result": {
+      "success": true,
+      "outPath": "C:\\GameDev\\SpaceProjectPICO\\SpaceProgram\\SmallWonders\\Evidence\\B11\\pico-after-permission-back.png",
+      "route": "adb"
+    },
+    "artifactPaths": [
+      "C:\\GameDev\\SpaceProjectPICO\\SpaceProgram\\SmallWonders\\Evidence\\B11\\pico-after-permission-back.png"
+    ]
+  },
+  "errors": [],
+  "warnings": [
+    "Warning: regular emulator screenshots can omit spatial app layers. Use --spatial --size 1920x1080 when the spatial application is not visible."
+  ],
+  "resources": [
+    {
+      "resource_id": "C:\\GameDev\\SpaceProjectPICO\\SpaceProgram\\SmallWonders\\Evidence\\B11\\pico-after-permission-back.png",
+      "type": "image/png",
+      "transfer_method": "url",
+      "uri": "file:///C:/GameDev/SpaceProjectPICO/SpaceProgram/SmallWonders/Evidence/B11/pico-after-permission-back.png",
+      "kind": "file",
+      "path": "C:\\GameDev\\SpaceProjectPICO\\SpaceProgram\\SmallWonders\\Evidence\\B11\\pico-after-permission-back.png",
+      "mime": "image/png",
+      "bytes": 166920
+    }
+  ],
+  "meta": {
+    "format": "json",
+    "truncated": false,
+    "budget": {
+      "elapsedMs": 1601
+    }
+  }
+}

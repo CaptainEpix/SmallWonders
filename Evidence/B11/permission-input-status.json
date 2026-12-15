@@ -1,0 +1,30 @@
+{
+  "tool_name": "emulator.input.status",
+  "tool_status": "SUCCESS",
+  "summary": "PICO Emulator input mode is controller_right; online hand is right.",
+  "data": {
+    "uiControlEnabled": true,
+    "mode": "controller_right",
+    "onlineHand": "right",
+    "controllerKeyOpen": false,
+    "capabilities": {
+      "mode": true,
+      "rayTap": true,
+      "rayDrag": true,
+      "syntheticHand": true,
+      "handJoints": true,
+      "gaze": true,
+      "guestResult": false
+    },
+    "inputActive": false,
+    "handActive": false,
+    "gazeActive": false,
+    "guestResultAvailable": false
+  },
+  "errors": [],
+  "resources": [],
+  "meta": {
+    "format": "json",
+    "truncated": false
+  }
+}

@@ -1,6 +1,10 @@
-# Small Wonders — B1.2 handoff, December 11, 2026 (Pacific)
+# Small Wonders — implementation status
 
-**Current status: B1.2 functional verification is complete; stop for owner review.** B0/B1 were accepted by the owner, who authorized spatial integration ahead of Gate D. The same B1 core now runs in separate desktop/PICO scenes. Android IL2CPP builds/installs/runs in the PICO OS 6 bedroom; Windows builds and runs; 14 Unity tests and the headless acceptance suite pass. Actual Android and Windows Mono states replay exactly in headless. Core, desktop source/scene and Cup Toss hashes are unchanged.
+**Current status: B1.1 motivational balance and behavioural readability is complete and was accepted by the owner on December 14, 2026.** Read [the B1.1 handoff](B11-MOTIVATION-AND-READABILITY.md) for behaviour changes, evidence and limitations. B2 and C1 have not begun. The sections below are earlier handoffs, kept as written.
+
+## Historical B1.2 handoff, December 11, 2026 (Pacific)
+
+**Status at that handoff: B1.2 functional verification is complete; stop for owner review.** B0/B1 were accepted by the owner, who authorized spatial integration ahead of Gate D. The same B1 core now runs in separate desktop/PICO scenes. Android IL2CPP builds/installs/runs in the PICO OS 6 bedroom; Windows builds and runs; 14 Unity tests and the headless acceptance suite pass. Actual Android and Windows Mono states replay exactly in headless. Core, desktop source/scene and Cup Toss hashes are unchanged.
 
 Read [B1.2 implementation, commands, evidence and limitations](B12-SPATIAL-SETTLEMENT.md) and [restart checkpoint](B12-CHECKPOINT.md). `Evidence/B12/HANDOFF.json` audits the artifacts/results. Emulator FPS/hardware claims are outside this emulator-only verification; native SDK diagnostics and the two local desktop compatibility repairs are explicitly recorded. B1.1 motivational balancing/readability and B2 have not begun.
 

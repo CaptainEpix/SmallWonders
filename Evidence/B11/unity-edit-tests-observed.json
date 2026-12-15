@@ -1,0 +1,8 @@
+{
+  "source": "Observed Unity Pipeline test status response; full details queried after subsequent Play Mode run had superseded the cached result.",
+  "operationId": "62d98898f07b4b2e8d45c6b367f65058",
+  "status": "completed",
+  "duration": 147.88,
+  "summary": {"total":20,"passed":20,"failed":0,"skipped":0,"inconclusive":0},
+  "results": []
+}
