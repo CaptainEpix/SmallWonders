@@ -29,7 +29,7 @@ namespace SmallWonders.Desktop
             Root=doc.rootVisualElement;Resources.Load<VisualTreeAsset>("Lab").CloneTree(Root);Root.styleSheets.Add(Resources.Load<StyleSheet>("Lab"));
             left=Root.Q("left");right=Root.Q("right");inspector=Root.Q<ScrollView>("inspector");footer=Root.Q<Label>("footer");
             var tools=Root.Q("toolbar");Button(tools,"Pause / resume",TogglePause);Button(tools,"Step",StepOnce);foreach(int speed in new[]{1,4,16}){int value=speed;Button(tools,speed+"×",()=>SetSpeed(value));}Button(tools,"Observe / inspect",ToggleDeveloper);
-            SmallWonders.Presentation.RuntimeProof.Verify(catalog,Path.Combine(Application.persistentDataPath,"B2/Desktop"));
+            SmallWonders.Presentation.RuntimeProof.Verify(catalog,Path.Combine(Application.persistentDataPath,"B21/Desktop"));
             Reset(seed);BuildSidebar();RefreshInspector();ApplyObservationView();
         }
         void OnDestroy(){presentation?.Dispose();}
@@ -58,14 +58,14 @@ namespace SmallWonders.Desktop
         public void Inject(LabCommandKind kind,long target){World.Enqueue(new LabCommand{Sequence=++command,Tick=World.Tick+1,Kind=kind,Target=target});notice="Developer command queued: "+kind;}
         public void Export()
         {
-            try{string dir=Path.Combine(Application.persistentDataPath,"B2/LabExports");Directory.CreateDirectory(dir);string stem=Path.Combine(dir,"seed"+seed+"-tick"+World.Tick);File.WriteAllText(stem+"-state.txt",World.CanonicalState());File.WriteAllLines(stem+"-events.txt",World.Events.Select(e=>e.ToString()).ToArray());if(World.AppliedCommandCount==World.AppliedCommands.Count)File.WriteAllText(stem+"-replay.json",JsonUtility.ToJson(new CommandTrace{CoreVersion=Simulation.CoreVersion,Definitions=catalog.SourceHash,Seed=seed,Ticks=World.Tick,Commands=World.AppliedCommands.ToArray(),ExpectedHash=World.CanonicalHash()},true));notice="Exported diagnostics (not a loadable save): "+stem;}
+            try{string dir=Path.Combine(Application.persistentDataPath,"B21/LabExports");Directory.CreateDirectory(dir);string stem=Path.Combine(dir,"seed"+seed+"-tick"+World.Tick);File.WriteAllText(stem+"-state.txt",World.CanonicalState());File.WriteAllLines(stem+"-events.txt",World.Events.Select(e=>e.ToString()).ToArray());if(World.AppliedCommandCount==World.AppliedCommands.Count)File.WriteAllText(stem+"-replay.json",JsonUtility.ToJson(new CommandTrace{CoreVersion=Simulation.CoreVersion,Definitions=catalog.SourceHash,Seed=seed,Ticks=World.Tick,Commands=World.AppliedCommands.ToArray(),ExpectedHash=World.CanonicalHash()},true));notice="Exported diagnostics (not a loadable save): "+stem;}
             catch(Exception e){notice="Export failed: "+e.Message;}
         }
         void Update()
         {
             if(World==null)return;
             if(!Paused){accumulator+=Time.unscaledDeltaTime*Speed;int steps=0;while(accumulator>=.25&&steps++<8*Speed){World.Step();accumulator-=.25;}}
-            report+=Time.unscaledDeltaTime;if(report>=3){report=0;if(seed==42)SmallWonders.Presentation.RuntimeProof.Export(World,Path.Combine(Application.persistentDataPath,"B2/Desktop"));}
+            report+=Time.unscaledDeltaTime;if(report>=3){report=0;if(seed==42)SmallWonders.Presentation.RuntimeProof.Export(World,Path.Combine(Application.persistentDataPath,"B21/Desktop"));}
             presentation.Draw(Paused?0:Time.unscaledDeltaTime*Speed,Developer,false,false);refresh+=Time.unscaledDeltaTime;if(refresh>.25){refresh=0;RefreshInspector();}
         }
         void RefreshInspector()

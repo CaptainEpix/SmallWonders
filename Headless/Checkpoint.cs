@@ -24,7 +24,7 @@ namespace SmallWonders.Core
         }
         static readonly JsonSerializerOptions Options=LabOptions();
         public sealed record Envelope(int Schema,string Core,string Definitions,string Checksum,string Payload);
-        public sealed record Data(ulong Seed,long Tick,long Next,long Event,long Experience,long Last,long Threat,
+        public sealed record Data(SocialPolicy Policy,ulong Seed,long Tick,long Next,long Event,long Experience,long Last,long Threat,
             int Presence,int Rotation,int Store,int Source,int Initial,int Produced,int Consumed,int Retired,
             int Shelter,int Fallbacks,int Failures,int Rejected,int Projects,int AppliedCount,
             ulong Digest,bool Trace,ulong[] Random,bool[] Blocked,bool[] Beds,Project Project,
@@ -33,7 +33,7 @@ namespace SmallWonders.Core
         Pcg32[] Streams()=>new[]{Choice,Expeditions,Discovery,Demographics,Offline};
         public byte[] SaveLab()
         {
-            var data=new Data(Seed,Tick,NextId,EventSequence,ExperienceSequence,LastCommand,ThreatUntil,
+            var data=new Data(Policy,Seed,Tick,NextId,EventSequence,ExperienceSequence,LastCommand,ThreatUntil,
                 CalmPresenceCell,Rotation,Store,Source,FoodInitial,Produced,Consumed,RetiredFood,Shelter,Fallbacks,
                 PathFailures,RejectedCommands,CompletedProjects,AppliedCommandCount,eventHash,TraceChoices,
                 Streams().SelectMany(r=>new[]{r.State,r.Increment}).ToArray(),Blocked,BedUntidy,Construction,
@@ -49,7 +49,7 @@ namespace SmallWonders.Core
             var d=JsonSerializer.Deserialize<Data>(e.Payload,Options);
             Check(d.People.Length is >=1 and <=8&&d.Tick>=0&&d.Blocked.Length==Grid.Count&&d.Beds.Length==8&&d.Random.Length==10);
             var s=new Simulation(catalog,d.Seed,d.People.Length){
-                Tick=d.Tick,NextId=d.Next,EventSequence=d.Event,ExperienceSequence=d.Experience,LastCommand=d.Last,
+                Policy=d.Policy,Tick=d.Tick,NextId=d.Next,EventSequence=d.Event,ExperienceSequence=d.Experience,LastCommand=d.Last,
                 ThreatUntil=d.Threat,CalmPresenceCell=d.Presence,Rotation=d.Rotation,Store=d.Store,Source=d.Source,
                 FoodInitial=d.Initial,Produced=d.Produced,Consumed=d.Consumed,RetiredFood=d.Retired,Shelter=d.Shelter,
                 Fallbacks=d.Fallbacks,PathFailures=d.Failures,RejectedCommands=d.Rejected,CompletedProjects=d.Projects,
@@ -74,6 +74,8 @@ namespace SmallWonders.Core
             foreach(var a in s.Agents)
             {
                 var life=a.Life;
+                Check(Enum.IsDefined(s.Policy)&&(life.Companion==0||life.Companion!=a.Id&&s.Agent(life.Companion)!=null)
+                    &&(life.RefusedBy==0||life.RefusedBy!=a.Id&&s.Agent(life.RefusedBy)!=null));
                 Check(a.Id==s.Agents.IndexOf(a)+1&&a.Skills.Length==6&&a.Needs.Length==6&&a.Skills.All(k=>k>=0&&k<=1000));
                 Check(life.Memories.Count<=32&&life.Bonds.Length==9&&life.Tastes.Count<=24&&life.Expectations.Count<=48);
                 Check(life.Memories.All(m=>m.Tick>=0&&m.Tick<=s.Tick&&s.Agent(m.Actor)!=null&&m.Id>0&&m.Id<=s.ExperienceSequence));

@@ -34,6 +34,7 @@ namespace SmallWonders.Core
         public Bond[] Bonds=Array.ConvertAll(new int[9],_=>new Bond());
         public int[] InitialSkills, Offset=new int[6], Samples=new int[6], Sum=new int[6];
         public int Familiarity, Safety=500, Affection=500, Reliability=500, CalmTicks;
+        public long Companion,SocialUntil,PauseUntil,RefusedBy,RetryAfter;
         public long NextExposure, LastEvent, Focus, Until, Onset, IntentUntil;
         public string Cause="", Intention="";
         public Affect Mood;
@@ -144,17 +145,17 @@ namespace SmallWonders.Core
             }
             else LastEvent=id;
         }
-        public void Adjust(Score s,Definition d,long target,bool anchor)
+        public void Adjust(Score s,Definition d,long target,bool anchor,string experiment)
         {
             var taste=Find(Tastes,d.Preference);
-            if(taste!=null)s.P=anchor?(s.P+ taste.Value)/2:taste.Value;
+            if(experiment!="taste"&&taste!=null)s.P=anchor?(s.P+ taste.Value)/2:taste.Value;
             var expectation=Find(Expectations,d.Id);
-            if(expectation!=null)
+            if(experiment!="taste"&&expectation!=null)
             {
                 s.P=(s.P+expectation.Value)/2;
                 s.R=Units.Clamp(s.R+Math.Max(0,-expectation.Value)/3);
             }
-            if(d.Family=="Chat"&&target>0&&target<Bonds.Length)
+            if(experiment!="bond"&&d.Family=="Chat"&&target>0&&target<Bonds.Length)
             {
                 var bond=Bonds[target];
                 s.S=Units.Clamp(s.S+Offset[1]+bond.Affinity/2+(bond.Support-500)/4,-1000,1000);

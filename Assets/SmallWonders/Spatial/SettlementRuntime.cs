@@ -23,7 +23,7 @@ namespace SmallWonders.Spatial
         void Start()
         {
             Application.runInBackground=true;
-            directory=Path.Combine(Application.persistentDataPath,"B2");Directory.CreateDirectory(directory);configPath=Path.Combine(directory,"calibration.json");
+            directory=Path.Combine(Application.persistentDataPath,"B21");Directory.CreateDirectory(directory);configPath=Path.Combine(directory,"calibration.json");
             catalog=Catalog.Load(Resources.Load<TextAsset>("actions").text);
             SmallWonders.Presentation.RuntimeProof.Verify(catalog,directory);
             World=new Simulation(catalog,42){TraceChoices=true};
@@ -32,7 +32,7 @@ namespace SmallWonders.Spatial
 #if UNITY_ANDROID && !UNITY_EDITOR
             PXR_Manager.EnableVideoSeeThrough=true;
 #endif
-            UnityEngine.Debug.Log("SW_B2 started: authoritative B2 core "+Simulation.CoreVersion+" config="+catalog.SourceHash+" data="+directory);
+            UnityEngine.Debug.Log("SW_B21 started: authoritative B2.1 core "+Simulation.CoreVersion+" config="+catalog.SourceHash+" data="+directory);
             SaveReport();
         }
         void Update()
@@ -47,8 +47,8 @@ namespace SmallWonders.Spatial
         void ReadCalibration()
         {
             DateTime stamp=File.GetLastWriteTimeUtc(configPath);if(stamp==configStamp)return;
-            try{var next=JsonUtility.FromJson<HabitatCalibration>(File.ReadAllText(configPath));next.Validate();calibration=next;configStamp=stamp;habitat.position=new Vector3(next.x,next.y,next.z);habitat.rotation=Quaternion.Euler(0,next.yaw,0);habitat.localScale=Vector3.one*next.metresPerCell;UnityEngine.Debug.Log("SW_B2 calibration "+JsonUtility.ToJson(next));}
-            catch(ArgumentException e){UnityEngine.Debug.LogWarning("SW_B2 rejected calibration: "+e.Message);}
+            try{var next=JsonUtility.FromJson<HabitatCalibration>(File.ReadAllText(configPath));next.Validate();calibration=next;configStamp=stamp;habitat.position=new Vector3(next.x,next.y,next.z);habitat.rotation=Quaternion.Euler(0,next.yaw,0);habitat.localScale=Vector3.one*next.metresPerCell;UnityEngine.Debug.Log("SW_B21 calibration "+JsonUtility.ToJson(next));}
+            catch(ArgumentException e){UnityEngine.Debug.LogWarning("SW_B21 rejected calibration: "+e.Message);}
         }
         void SaveReport()
         {
@@ -60,7 +60,7 @@ namespace SmallWonders.Spatial
             File.WriteAllText(Path.Combine(directory,"state.txt"),World.CanonicalState());
             SmallWonders.Presentation.RuntimeProof.Export(World,directory);
             File.WriteAllLines(Path.Combine(directory,"events.jsonl"),World.Events.Select(e=>JsonUtility.ToJson(new EventLine{sequence=e.Sequence,tick=e.Tick,kind=e.Kind,actor=e.Actor,target=e.Target,cause=e.Cause,detail=e.Detail})).ToArray());
-            UnityEngine.Debug.Log("SW_B2 tick="+World.Tick+" hash="+result.hash+" population="+result.population+" project="+result.project+" fallback="+result.fallBacks+" xr="+result.xrRunning);
+            UnityEngine.Debug.Log("SW_B21 tick="+World.Tick+" hash="+result.hash+" population="+result.population+" project="+result.project+" fallback="+result.fallBacks+" xr="+result.xrRunning);
         }
         void OnApplicationPause(bool paused){if(paused)SaveReport();}
         void OnApplicationQuit(){SaveReport();}
