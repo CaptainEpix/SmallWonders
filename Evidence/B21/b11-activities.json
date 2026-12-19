@@ -1,0 +1,27 @@
+[
+  {
+    "test": "Practice",
+    "result": "PASS",
+    "detail": "practice relief, interruption, claims, craft only, no material creation"
+  },
+  {
+    "test": "Decoration",
+    "result": "PASS",
+    "detail": "same card ID, commit-only fold, no duplicate input or repeat reward"
+  },
+  {
+    "test": "Bedding",
+    "result": "PASS",
+    "detail": "real bed use creates dirtiness; tending clears only the claimed bed"
+  },
+  {
+    "test": "Company",
+    "result": "PASS",
+    "detail": "communal relaxation requires real company; quiet sitting works alone"
+  },
+  {
+    "test": "BoundedCandidates",
+    "result": "PASS",
+    "detail": "48-candidate cap retains all essential slots; stimulation diminishing, survival unchanged"
+  }
+]
