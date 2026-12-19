@@ -21,7 +21,7 @@ seed=19 practice choices after craft/play 172/114
 seed=20 practice choices after craft/play 143/104
 B08 matched choices 2934/2391 of 20000 each, sight, recovery, memory and local contact passed
 B08 table stress 200 fixture keys, 24 tastes and 48 associations retained. Experiment success +2, failure +1 ingenuity. Irritation recovered, expectation persisted.
-autonomous seed=1 chats=5 asymmetric pairs=2 observed discoveries=2
+autonomous seed=1 chats=5 asymmetric pairs=3 observed discoveries=2
 autonomous seed=2 chats=6 asymmetric pairs=3 observed discoveries=1
 autonomous seed=3 chats=5 asymmetric pairs=3 observed discoveries=1
 autonomous seed=4 chats=4 asymmetric pairs=3 observed discoveries=2
@@ -36,22 +36,22 @@ autonomous seed=12 chats=4 asymmetric pairs=2 observed discoveries=1
 autonomous seed=13 chats=6 asymmetric pairs=3 observed discoveries=1
 autonomous seed=14 chats=5 asymmetric pairs=3 observed discoveries=1
 autonomous seed=15 chats=4 asymmetric pairs=3 observed discoveries=0
-autonomous seed=16 chats=6 asymmetric pairs=5 observed discoveries=1
+autonomous seed=16 chats=6 asymmetric pairs=4 observed discoveries=1
 autonomous seed=17 chats=3 asymmetric pairs=3 observed discoveries=0
 autonomous seed=18 chats=4 asymmetric pairs=3 observed discoveries=2
 autonomous seed=19 chats=2 asymmetric pairs=1 observed discoveries=0
 autonomous seed=20 chats=5 asymmetric pairs=3 observed discoveries=0
 B08 autonomous chats=96 asymmetric pairs=59 observed discoveries=22
-B09 4 agents tick=0 claims=0 bytes=18243
-B09 4 agents tick=4 claims=7 bytes=24543
-B09 4 agents tick=175 claims=7 bytes=27355
-B09 4 agents tick=1200 claims=4 bytes=39268
-B09 4 agents tick=6000 claims=6 bytes=65304
-B09 4 agents tick=12000 claims=7 bytes=69951
-B09 8 agents tick=0 claims=0 bytes=30592
-B09 8 agents tick=4 claims=13 bytes=41784
-B09 8 agents tick=175 claims=13 bytes=49940
-B09 8 agents tick=1200 claims=13 bytes=73795
-B09 8 agents tick=6000 claims=11 bytes=120556
-B09 8 agents tick=12000 claims=14 bytes=130700
+B09 4 agents tick=0 claims=0 bytes=18219
+B09 4 agents tick=4 claims=7 bytes=24519
+B09 4 agents tick=175 claims=7 bytes=27331
+B09 4 agents tick=1200 claims=4 bytes=39244
+B09 4 agents tick=6000 claims=6 bytes=65283
+B09 4 agents tick=12000 claims=4 bytes=68362
+B09 8 agents tick=0 claims=0 bytes=30544
+B09 8 agents tick=4 claims=13 bytes=41736
+B09 8 agents tick=175 claims=13 bytes=49892
+B09 8 agents tick=1200 claims=13 bytes=73750
+B09 8 agents tick=6000 claims=10 bytes=119965
+B09 8 agents tick=12000 claims=13 bytes=131237
 B09 canonical equality, RNG continuation, invalid target and owner, duplicate claims and checksum passed

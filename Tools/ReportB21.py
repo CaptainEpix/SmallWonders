@@ -23,8 +23,13 @@ def metrics(a):
     out.update(mean=a['sum']/576000,low=a['low']/576,below500=a['below500']/576,longestSeconds=a['longest']/4,
         leisure=a['leisure']/576,contacts=a['completed']+a['received'],initPer100=100*a['attempt']/a['decisions'],
         affinitySum=sum(a['affinity']),familiaritySum=sum(a['familiarity']))
+    out['acceptPct']=100*out['accepted']/out['attempt'] if out['attempt'] else 0
+    out['pending']=out['accepted']-out['completed']-out['interrupted']
+    out['meanEpisodeSeconds']=sum(a['spans'])/4/max(1,a['episodes'])
     for f in ['Explore','Experiment','Practice','Chat','Quiet','Relax','Idle','Eat','Rest']:
         out[f]=a['ticks'].get(f,0)/576
+        out[f+'Interruptions']=a['cancels'].get(f,0)
+        out[f+'MeanSeconds']=a['duration'].get(f,0)/4/max(1,a['ends'].get(f,0)+a['cancels'].get(f,0))
     return out
 
 summary=[]

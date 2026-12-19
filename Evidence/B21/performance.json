@@ -7,35 +7,35 @@
     {
       "agents": 4,
       "ticks": 57600,
-      "seconds": 0.9941498,
-      "microsecondsPerTick": 17.25954513888889,
-      "cpuMilliseconds": 1203.125,
-      "cpuMicrosecondsPerTick": 20.887586805555557,
-      "allocatedBytes": 2043159512,
-      "allocatedBytesPerTick": 35471.51930555556,
-      "checkpointBytes": 73958,
+      "seconds": 1.2916728,
+      "microsecondsPerTick": 22.424875,
+      "cpuMilliseconds": 1578.125,
+      "cpuMicrosecondsPerTick": 27.39800347222222,
+      "allocatedBytes": 2043062240,
+      "allocatedBytesPerTick": 35469.830555555556,
+      "checkpointBytes": 73946,
       "episodes": [
         32,
         32,
         32,
         32
       ],
-      "canonicalDiagnosticBytes": 13121,
+      "canonicalDiagnosticBytes": 13189,
       "eventRing": 512,
       "fallback": 0,
-      "hash": "816f7ecd808c8bbdaf9e8510c0ed5c54aeb9eb1648ad1260ba196722de14a894",
-      "workingSetBytes": 46391296
+      "hash": "e73226a4a2924d6e7624fcb2affadb006c691d4cc11bf5b4d064e5c38b6ebb49",
+      "workingSetBytes": 46592000
     },
     {
       "agents": 8,
       "ticks": 57600,
-      "seconds": 2.4227719,
-      "microsecondsPerTick": 42.06201215277778,
-      "cpuMilliseconds": 2375,
-      "cpuMicrosecondsPerTick": 41.232638888888886,
-      "allocatedBytes": 5957841776,
-      "allocatedBytesPerTick": 103434.75305555556,
-      "checkpointBytes": 136403,
+      "seconds": 3.1971406,
+      "microsecondsPerTick": 55.505913194444446,
+      "cpuMilliseconds": 3250,
+      "cpuMicrosecondsPerTick": 56.423611111111114,
+      "allocatedBytes": 5918027192,
+      "allocatedBytesPerTick": 102743.52763888889,
+      "checkpointBytes": 137665,
       "episodes": [
         32,
         32,
@@ -46,11 +46,11 @@
         32,
         32
       ],
-      "canonicalDiagnosticBytes": 24455,
+      "canonicalDiagnosticBytes": 24825,
       "eventRing": 512,
       "fallback": 0,
-      "hash": "476fed383a7d9c9e21edd01952309cefb5122df5b394440967af27c510750464",
-      "workingSetBytes": 51949568
+      "hash": "4474a30b570fdc98015c06bd9530c1f8aa33783404298b7c550bca773418f107",
+      "workingSetBytes": 52068352
     }
   ]
 }

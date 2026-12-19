@@ -1,0 +1,38 @@
+{
+    "tick": 109,
+    "hash": "ed9a7d05ead3317894cb541dca264512182dd014c988b30700862069e45f13b6",
+    "core": "b2.1",
+    "definitions": "5affd8b4dc1bbb9fa685bb76865f2e0fc067a0e12f398a62a433b99b6f294098",
+    "anchor": "{\"x\":0.0,\"y\":0.8500000238418579,\"z\":2.5999999046325684,\"yaw\":0.0,\"metresPerCell\":0.08500000089406967,\"activitySpeed\":1,\"labels\":false,\"frame\":false,\"diagnostics\":false}",
+    "capturedUtc": "2026-12-19T22:14:27.2598860Z",
+    "eyePosition": {
+        "x": 0.0,
+        "y": 1.649999976158142,
+        "z": 0.0
+    },
+    "eyeEuler": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+    },
+    "population": 4,
+    "food": 24,
+    "consumed": 0,
+    "carried": 0,
+    "project": 0,
+    "fallBacks": 0,
+    "agents": [
+        "Pip|31|Explore|Perform|offstage=False",
+        "Tern|107|Practice|Perform|offstage=False",
+        "Moss|101|Relax|Perform|offstage=False",
+        "Wren|103|Play|Perform|offstage=False"
+    ],
+    "completed": [
+        "Pip|",
+        "Tern|Inspect=1",
+        "Moss|",
+        "Wren|Play=1"
+    ],
+    "xrRunning": true,
+    "xrDisplays": 1
+}

@@ -19,7 +19,11 @@ The finished prototype should show that a few tiny people can live recognizable,
 
 Everything runs locally on the headset, with no network dependency and no runtime AI services.
 
-## Current state
+## B2.1 review branch
+
+See the [social opportunity results](Docs/B2.1-results.md) and [technical note](Docs/B2.1-method.md) for the current candidate, build commands and observation paths. The launchers and instructions below refer to the retained B2 baseline. Use its a19ac19 source revision for historical builds. Keep accepted output directories unchanged.
+
+## B2 reference
 
 The [B2 handoff](Docs/B2-results.md) covers the settlement, verification and open issues. Run the local builds with `./Open-Laboratory.ps1` or `./Open-SpatialSettlement.ps1`. Both accept `-ReferenceB11` for comparison.
 

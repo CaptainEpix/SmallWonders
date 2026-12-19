@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="20" result="Passed" total="20" passed="20" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-19 22:16:48Z" end-time="2026-12-19 22:19:35Z" duration="167.2218764">
+  <test-suite type="TestSuite" id="1000" name="Small Wonders Laboratory" fullname="Small Wonders Laboratory" runstate="Runnable" testcasecount="20" result="Passed" start-time="2026-12-19 22:16:48Z" end-time="2026-12-19 22:19:35Z" duration="167.221876" total="20" passed="20" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1005" name="SmallWonders.Spatial.Tests.dll" fullname="C:/GameDev/SpaceProjectPICO/SpaceProgram/SmallWonders/Library/ScriptAssemblies/SmallWonders.Spatial.Tests.dll" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-19 22:16:48Z" end-time="2026-12-19 22:16:48Z" duration="0.084180" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="60640" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1006" name="SmallWonders" fullname="SmallWonders" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-19 22:16:48Z" end-time="2026-12-19 22:16:48Z" duration="0.082867" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1007" name="Spatial" fullname="SmallWonders.Spatial" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-19 22:16:48Z" end-time="2026-12-19 22:16:48Z" duration="0.082172" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1008" name="Tests" fullname="SmallWonders.Spatial.Tests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-19 22:16:48Z" end-time="2026-12-19 22:16:48Z" duration="0.081433" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1001" name="HabitatMappingTests" fullname="SmallWonders.Spatial.Tests.HabitatMappingTests" classname="SmallWonders.Spatial.Tests.HabitatMappingTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-19 22:16:48Z" end-time="2026-12-19 22:16:48Z" duration="0.078919" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1002" name="DefaultPeopleAreEightToTenCentimetres" fullname="SmallWonders.Spatial.Tests.HabitatMappingTests.DefaultPeopleAreEightToTenCentimetres" methodname="DefaultPeopleAreEightToTenCentimetres" classname="SmallWonders.Spatial.Tests.HabitatMappingTests" runstate="Runnable" seed="465225146" result="Passed" start-time="2026-12-19 22:16:48Z" end-time="2026-12-19 22:16:48Z" duration="0.024121" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1003" name="GridAxesMapThroughAnchorYawAndScale" fullname="SmallWonders.Spatial.Tests.HabitatMappingTests.GridAxesMapThroughAnchorYawAndScale" methodname="GridAxesMapThroughAnchorYawAndScale" classname="SmallWonders.Spatial.Tests.HabitatMappingTests" runstate="Runnable" seed="34578616" result="Passed" start-time="2026-12-19 22:16:48Z" end-time="2026-12-19 22:16:48Z" duration="0.012913" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1004" name="InvalidCalibrationIsRejected" fullname="SmallWonders.Spatial.Tests.HabitatMappingTests.InvalidCalibrationIsRejected" methodname="InvalidCalibrationIsRejected" classname="SmallWonders.Spatial.Tests.HabitatMappingTests" runstate="Runnable" seed="742648829" result="Passed" start-time="2026-12-19 22:16:48Z" end-time="2026-12-19 22:16:48Z" duration="0.007071" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+    <test-suite type="Assembly" id="1030" name="SmallWonders.Tests.dll" fullname="C:/GameDev/SpaceProjectPICO/SpaceProgram/SmallWonders/Library/ScriptAssemblies/SmallWonders.Tests.dll" runstate="Runnable" testcasecount="17" result="Passed" start-time="2026-12-19 22:16:48Z" end-time="2026-12-19 22:19:35Z" duration="167.121115" total="17" passed="17" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="60640" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1031" name="SmallWonders" fullname="SmallWonders" runstate="Runnable" testcasecount="17" result="Passed" start-time="2026-12-19 22:16:48Z" end-time="2026-12-19 22:19:35Z" duration="167.119009" total="17" passed="17" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1032" name="Tests" fullname="SmallWonders.Tests" runstate="Runnable" testcasecount="17" result="Passed" start-time="2026-12-19 22:16:48Z" end-time="2026-12-19 22:19:35Z" duration="167.118039" total="17" passed="17" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1009" name="B11BehaviorTests" fullname="SmallWonders.Tests.B11BehaviorTests" classname="SmallWonders.Tests.B11BehaviorTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-19 22:16:48Z" end-time="2026-12-19 22:16:48Z" duration="0.239269" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1012" name="BeddingTasksFollowActualUse" fullname="SmallWonders.Tests.B11BehaviorTests.BeddingTasksFollowActualUse" methodname="BeddingTasksFollowActualUse" classname="SmallWonders.Tests.B11BehaviorTests" runstate="Runnable" seed="1595331111" result="Passed" start-time="2026-12-19 22:16:48Z" end-time="2026-12-19 22:16:48Z" duration="0.109933" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1014" name="CandidateBudgetProtectsSurvival" fullname="SmallWonders.Tests.B11BehaviorTests.CandidateBudgetProtectsSurvival" methodname="CandidateBudgetProtectsSurvival" classname="SmallWonders.Tests.B11BehaviorTests" runstate="Runnable" seed="1749718042" result="Passed" start-time="2026-12-19 22:16:48Z" end-time="2026-12-19 22:16:48Z" duration="0.022225" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1013" name="CommunalAndSolitaryLeisureAreDistinct" fullname="SmallWonders.Tests.B11BehaviorTests.CommunalAndSolitaryLeisureAreDistinct" methodname="CommunalAndSolitaryLeisureAreDistinct" classname="SmallWonders.Tests.B11BehaviorTests" runstate="Runnable" seed="446568535" result="Passed" start-time="2026-12-19 22:16:48Z" end-time="2026-12-19 22:16:48Z" duration="0.091189" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1011" name="DecorationRetainsObjectIdentity" fullname="SmallWonders.Tests.B11BehaviorTests.DecorationRetainsObjectIdentity" methodname="DecorationRetainsObjectIdentity" classname="SmallWonders.Tests.B11BehaviorTests" runstate="Runnable" seed="1244257133" result="Passed" start-time="2026-12-19 22:16:48Z" end-time="2026-12-19 22:16:48Z" duration="0.005656" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1010" name="PracticeTeachesCraftOnCompletion" fullname="SmallWonders.Tests.B11BehaviorTests.PracticeTeachesCraftOnCompletion" methodname="PracticeTeachesCraftOnCompletion" classname="SmallWonders.Tests.B11BehaviorTests" runstate="Runnable" seed="2055816836" result="Passed" start-time="2026-12-19 22:16:48Z" end-time="2026-12-19 22:16:48Z" duration="0.006196" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1015" name="BehaviorTests" fullname="SmallWonders.Tests.BehaviorTests" classname="SmallWonders.Tests.BehaviorTests" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-12-19 22:16:48Z" end-time="2026-12-19 22:19:34Z" duration="165.904626" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1016" name="B01_Replay" fullname="SmallWonders.Tests.BehaviorTests.B01_Replay" methodname="B01_Replay" classname="SmallWonders.Tests.BehaviorTests" runstate="Runnable" seed="344760234" result="Passed" start-time="2026-12-19 22:16:48Z" end-time="2026-12-19 22:16:50Z" duration="1.837016" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[replay hash=348d4fa432ba008bc5468418a49bd12d6d01e1f1f334fb4b8d976fcd962dab3e eventDigest=eb320379f27cb319
+]]></output>
+            </test-case>
+            <test-case id="1017" name="B02_Utility" fullname="SmallWonders.Tests.BehaviorTests.B02_Utility" methodname="B02_Utility" classname="SmallWonders.Tests.BehaviorTests" runstate="Runnable" seed="1873100995" result="Passed" start-time="2026-12-19 22:16:50Z" end-time="2026-12-19 22:16:50Z" duration="0.109304" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[equal-weight n=50000 histogram=10097,9898,9954,9978,10073 U=134 N=2 D=820 V=552 P=0 K=650 C=0 S=0 H=0 R=71 E=917 Q=0
+]]></output>
+            </test-case>
+            <test-case id="1018" name="B03_Emergency" fullname="SmallWonders.Tests.BehaviorTests.B03_Emergency" methodname="B03_Emergency" classname="SmallWonders.Tests.BehaviorTests" runstate="Runnable" seed="1973915107" result="Passed" start-time="2026-12-19 22:16:50Z" end-time="2026-12-19 22:16:50Z" duration="0.170460" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[four-agent critical food/rest contention recovers; forced fallback=1; ordinary commitment preempted
+]]></output>
+            </test-case>
+            <test-case id="1019" name="B04_Claims" fullname="SmallWonders.Tests.BehaviorTests.B04_Claims" methodname="B04_Claims" classname="SmallWonders.Tests.BehaviorTests" runstate="Runnable" seed="1515838075" result="Passed" start-time="2026-12-19 22:16:50Z" end-time="2026-12-19 22:16:51Z" duration="0.010856" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[collision one owner; interrupt/remove/expiry release and retry pass
+]]></output>
+            </test-case>
+            <test-case id="1020" name="B05_Ledger" fullname="SmallWonders.Tests.BehaviorTests.B05_Ledger" methodname="B05_Ledger" classname="SmallWonders.Tests.BehaviorTests" runstate="Runnable" seed="327098" result="Passed" start-time="2026-12-19 22:16:51Z" end-time="2026-12-19 22:16:51Z" duration="0.304929" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[interrupted carry deposits same ID; staged cap dish completes once; food ledger=26=26
+]]></output>
+            </test-case>
+            <test-case id="1021" name="B06_Soak" fullname="SmallWonders.Tests.BehaviorTests.B06_Soak" methodname="B06_Soak" classname="SmallWonders.Tests.BehaviorTests" runstate="Runnable" seed="1293138440" result="Passed" start-time="2026-12-19 22:16:51Z" end-time="2026-12-19 22:19:34Z" duration="163.181117" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[20 seeds x 10 cycles x 4 agents pass, elapsedMs=163176
+]]></output>
+            </test-case>
+            <test-case id="1022" name="B07_Individuality" fullname="SmallWonders.Tests.BehaviorTests.B07_Individuality" methodname="B07_Individuality" classname="SmallWonders.Tests.BehaviorTests" runstate="Runnable" seed="1282932102" result="Passed" start-time="2026-12-19 22:19:34Z" end-time="2026-12-19 22:19:34Z" duration="0.281732" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[20 matched seeds, 1000 choices per profile/seed: explore+experiment high/low=17409/11501; social high/low=2788/0; exact reversal after trait swap. Per seed originalH,originalL,swappedH,swappedL:
+1,884,595,595,884
+2,868,565,565,868
+3,868,589,589,868
+4,875,595,595,875
+5,875,605,605,875
+6,862,594,594,862
+7,866,534,534,866
+8,861,562,562,861
+9,885,555,555,885
+10,855,569,569,855
+11,891,598,598,891
+12,879,580,580,879
+13,842,587,587,842
+14,890,521,521,890
+15,869,532,532,869
+16,878,572,572,878
+17,872,600,600,872
+18,868,578,578,868
+19,855,572,572,855
+20,866,598,598,866
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1023" name="BootstrapTests" fullname="SmallWonders.Tests.BootstrapTests" classname="SmallWonders.Tests.BootstrapTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-19 22:19:34Z" end-time="2026-12-19 22:19:35Z" duration="0.277195" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1024" name="PcgReferenceVector" fullname="SmallWonders.Tests.BootstrapTests.PcgReferenceVector" methodname="PcgReferenceVector" classname="SmallWonders.Tests.BootstrapTests" runstate="Runnable" seed="2072457728" result="Passed" start-time="2026-12-19 22:19:35Z" end-time="2026-12-19 22:19:35Z" duration="0.002132" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1026" name="RejectMalformedDefinition" fullname="SmallWonders.Tests.BootstrapTests.RejectMalformedDefinition" methodname="RejectMalformedDefinition" classname="SmallWonders.Tests.BootstrapTests" runstate="Runnable" seed="164399054" result="Passed" start-time="2026-12-19 22:19:35Z" end-time="2026-12-19 22:19:35Z" duration="0.003470" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1025" name="SmokeReplay" fullname="SmallWonders.Tests.BootstrapTests.SmokeReplay" methodname="SmokeReplay" classname="SmallWonders.Tests.BootstrapTests" runstate="Runnable" seed="49312886" result="Passed" start-time="2026-12-19 22:19:35Z" end-time="2026-12-19 22:19:35Z" duration="0.008136" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1027" name="PresentationTests" fullname="SmallWonders.Tests.PresentationTests" classname="SmallWonders.Tests.PresentationTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-19 22:19:35Z" end-time="2026-12-19 22:19:35Z" duration="0.694274" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1029" name="DebugLayersToggleIndependentlyAndPoseFollowsAuthority" fullname="SmallWonders.Tests.PresentationTests.DebugLayersToggleIndependentlyAndPoseFollowsAuthority" methodname="DebugLayersToggleIndependentlyAndPoseFollowsAuthority" classname="SmallWonders.Tests.PresentationTests" runstate="Runnable" seed="1006315704" result="Passed" start-time="2026-12-19 22:19:35Z" end-time="2026-12-19 22:19:35Z" duration="0.235756" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1028" name="SharedPresentationIsReadOnlyAndPhysicsFree" fullname="SmallWonders.Tests.PresentationTests.SharedPresentationIsReadOnlyAndPhysicsFree" methodname="SharedPresentationIsReadOnlyAndPhysicsFree" classname="SmallWonders.Tests.PresentationTests" runstate="Runnable" seed="738940000" result="Passed" start-time="2026-12-19 22:19:35Z" end-time="2026-12-19 22:19:35Z" duration="0.354718" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Saving results to: C:/Users/capta/AppData/LocalLow/SpaceProgram/Small Wonders Laboratory\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>
