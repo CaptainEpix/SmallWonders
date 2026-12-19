@@ -23,8 +23,8 @@ namespace SmallWonders.Validation
         public static string Practice(Catalog c)
         {
             var s=Fixture(c);var a=s.Agents[0];a.Needs[4]=300;int[] skills=(int[])a.Skills.Clone();int count=s.Items.Count,stock=s.Store+s.Source;
-            var first=Begin(s,a,"practice");s.Step(3);s.Cancel(a,"test interruption");Require(a.Needs[4]<=300,"interrupted practice granted relief");Require(!s.Claims.Exists(x=>x.Actor==a.Id),"practice leaked claims");
-            Finish(s,a,Begin(s,a,"practice"));Require(a.Needs[4]>400,"practice did not satisfy purpose");Require(skills.SequenceEqual(a.Skills),"practice introduced learning/XP");Require(s.Items.Count==count&&s.Store+s.Source==stock,"practice fabricated resources");return "practice relief, interruption, claims, no XP or material creation";
+            var first=Begin(s,a,"practice");s.Step(3);s.Cancel(a,"test interruption");Require(skills.SequenceEqual(a.Skills),"interruption taught skill");Require(a.Needs[4]<=300,"interrupted practice granted relief");Require(!s.Claims.Exists(x=>x.Actor==a.Id),"practice leaked claims");
+            Finish(s,a,Begin(s,a,"practice"));Require(a.Needs[4]>400,"practice did not satisfy purpose");Require(a.Skills[0]>skills[0]&&a.Skills.Skip(1).SequenceEqual(skills.Skip(1)),"practice must teach craft alone");Require(s.Items.Count==count&&s.Store+s.Source==stock,"practice fabricated resources");return "practice relief, interruption, claims, craft only, no material creation";
         }
         public static string Decoration(Catalog c)
         {

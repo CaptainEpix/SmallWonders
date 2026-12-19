@@ -22,7 +22,7 @@ decorate|Decorate|card|120|4|180|collect|beauty|shiny|craft|0|0|300|850|5|40
 tend|Tend|bed|120|4|160|protect|generosity|helping|care|0|450|200|850|-1|0
 relax|Relax|stool|160|3|140|socialize|community|shared|none|0|0|0|1000|5|60
 # B1.1: stimulation relief is the maximum at zero satisfaction, scaled by current deficit.
-# Practice is a hobby, not skill learning. Tend/Decorate require actual untidy/unaltered targets.
+# Practice develops craft on completion. Tend/Decorate require actual untidy/unaltered targets.
 # Policy: rates in integer satisfaction units/minute; weights N,D,V,P,K,C,S,H,R,E,Q
 @rates|20,15,3,10,9,12
 @weights|460,180,140,130,80,250,100,100,220,140,180
@@ -31,4 +31,4 @@ relax|Relax|stool|160|3|140|socialize|community|shared|none|0|0|0|1000|5|60
 @profile|Tern|280,380,650,250,620,450|780,450,650,350,450,450|make,order|security,craftsmanship|800,750|thread,tidy|350,250|adult
 @profile|Moss|420,820,400,450,860,580|480,500,350,760,400,780|protect,socialize|generosity,community|850,750|shared,helping|350,300|adult
 @profile|Wren|620,620,480,860,380,680|400,550,450,600,580,350|collect,play|beauty,independence|800,850|beads,solo|450,200|adult
-quiet-sit|Quiet|stool|160|5|30|order|security|thread|none|0|0|0|1000|-1|0
+quiet-sit|Quiet|stool|160|5|30|order|security|quiet|none|0|0|0|1000|-1|0

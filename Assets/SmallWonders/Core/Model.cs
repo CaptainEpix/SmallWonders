@@ -21,6 +21,7 @@ namespace SmallWonders.Core
         public string Decision="not yet scheduled";
         public bool Offstage;
         public int ExperimentFailures;
+        public Experience Life=new Experience();
         public int CandidateOmitted; // Diagnostic only; not used by future decisions.
     }
     [Serializable] public sealed class Item
@@ -113,6 +114,7 @@ namespace SmallWonders.Core
         public static Agent Create(Catalog catalog,int profile,long id,Pcg32 rng)
         {
             var p=catalog.Profiles[profile%catalog.Profiles.Count];var a=new Agent{Id=id,Name=p.Name+(id>4?" "+id:""),Cell=82+(int)(id%4),Traits=(int[])p.Traits.Clone(),Skills=(int[])p.Skills.Clone(),Drives=(string[])p.Drives.Clone(),Values=(string[])p.Values.Clone(),ValueWeights=(int[])p.ValueWeights.Clone(),PreferenceTags=(string[])p.Preferences.Clone(),PreferenceWeights=(int[])p.PreferenceWeights.Clone()};
+            a.Life.InitialSkills=(int[])a.Skills.Clone();
             for(int i=0;i<6;i++)a.Needs[i]=650+rng.Below(251);
             foreach(string k in new[]{"eat","sharedmeal","nap","sleep","refuge","observe","explore","inspect","admire","play","chat","gather","maintain","deliver","assemble","expedition","idle","practice","decorate","tend","relax","quiet-sit"})a.KnownUses.Add(k);
             for(long k=100;k<=114;k++)a.Perceived.Add(k);return a;

@@ -21,13 +21,13 @@ Everything runs locally on the headset, with no network dependency and no runtim
 
 ## Current state
 
-The PICO client runs a working early build of the settlement:
+The [B2 handoff](Docs/B2-results.md) covers the settlement, verification and open issues. Run the local builds with `./Open-Laboratory.ps1` or `./Open-SpatialSettlement.ps1`. Both accept `-ReferenceB11` for comparison.
 
 - **Autonomous simulation.** Four inhabitants with distinct temperaments live in one shared settlement. They eat, rest, explore, socialize, play, gather and carry materials, go on expeditions and build together. They also practise crafts, decorate, tidy their beds, relax in company or sit quietly alone. Everything they do is their own decision.
 - **Mixed-reality placement.** The settlement sits on a real surface seen through passthrough. Its position, rotation and scale are set by manual calibration (the default is a footprint of about 1.4 × 1.0 m, with inhabitants about 9 cm tall). The app doesn't detect surfaces or anchor them yet.
 - **Deterministic core.** The simulation is engine-independent C# that steps in fixed 250 ms ticks. Given the same seed and commands, it produces the same state on the headset as off it. On every launch, the app replays its built-in checks against known results before it starts the live settlement.
 - **Readable, early visuals.** Inhabitants are simple jointed figures whose poses follow what they're really doing: walking, sleeping, eating, carrying, crafting or building. Their home is made from oversized household objects, such as matchbox beds, thread-spool stools and cardboard shelters. Materials and animation aren't final. Name labels, a footprint frame and diagnostics are available as overlays and are off by default.
-- **Observation only.** You can watch the settlement but not interact with it yet. Hand interaction, communication, learning, relationships, saving and offline time aren't implemented.
+- **Observation only.** You can watch the settlement but not interact with it yet. Practice, observations and conversations shape individual skills, preferences, expectations and bonds within a session. Inspect an inhabitant in the desktop lab to see these changes. Player interaction, production saves and offline time remain deferred.
 
 The client has been verified in the PICO emulator, but not yet on a physical headset.
 
@@ -39,7 +39,7 @@ The client has been verified in the PICO emulator, but not yet on a physical hea
 | PICO SDK | PICO XR 6.3.2 and SpatialAdapter 6.3.0, pinned to SDK commit `a4010e7` |
 | XR | XR Management 4.6.1, XR Interaction Toolkit 3.6.1, XR Hands 1.7.3 |
 | Android | ARM64, IL2CPP, OpenGL ES 3, API 29 minimum and API 36 target |
-| Package ID | `com.spaceprogram.smallwonders.b11` (version 0.2.0) |
+| Package ID | `com.spaceprogram.smallwonders.b2` (version 0.3.0) |
 
 ## Project layout
 
@@ -57,12 +57,12 @@ The client has been verified in the PICO emulator, but not yet on a physical hea
 ## Building for PICO
 
 1. Open the project in Unity 6000.6.12f1 with Android build support installed.
-2. Close the Editor and build with the Unity CLI. The build method configures the PICO XR loader, passthrough and the Android player settings, then builds `PicoSettlement.unity`. Keep `B11` in the output path, because the method rejects paths without it.
+2. Close the Editor and build with the Unity CLI. The build method configures the PICO XR loader, passthrough and the Android player settings, then builds `PicoSettlement.unity`. Keep `B2` in the output path, because the method rejects paths without it.
 
    ```powershell
-   unity build . --target Android --execute-method SmallWonders.Spatial.Editor.B11Build.BuildAndroid --output Builds/PicoB11/SmallWonders-B11.apk --android-export-type apk
+   unity build . --target Android --execute-method SmallWonders.Spatial.Editor.B2Build.BuildAndroid --output Builds/PicoB2/SmallWonders-B2.apk --android-export-type apk
    ```
-3. Install the APK on a PICO device or the PICO emulator and launch `com.spaceprogram.smallwonders.b11`. If it asks for hand-tracking permission, you can decline: the app doesn't use hand input yet.
+3. Install the APK on a PICO device or the PICO emulator and launch `com.spaceprogram.smallwonders.b2`. If it asks for hand-tracking permission, you can decline: the app doesn't use hand input yet.
 
 > The project depends on a locally patched copy of the SpatialAdapter package for Unity 6.6 compatibility. Because that copy contains vendor binaries, it isn't committed. A fresh clone resolves the upstream package from `Packages/manifest.json` instead, so it may need the same compatibility fixes before it compiles.
 
@@ -72,4 +72,5 @@ To run the simulation checks without Unity, using only the .NET SDK:
 
 ```powershell
 dotnet run --project Headless\SmallWonders.Headless.csproj -c Release -- all
+dotnet run --project Headless -c Release -- b2
 ```

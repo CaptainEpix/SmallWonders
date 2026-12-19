@@ -1,0 +1,13 @@
+{
+  "core": "b2.0",
+  "config": "5affd8b4dc1bbb9fa685bb76865f2e0fc067a0e12f398a62a433b99b6f294098",
+  "runtime": "10.0.14",
+  "results": [
+    {
+      "test": "B01",
+      "result": "PASS",
+      "milliseconds": 855.9098,
+      "detail": "replay hash=0b7005143579825216c0907a55a72a40d2f5b3b4efaac1e87f5e29b1d8105e97 eventDigest=e2f5b75b668803f1"
+    }
+  ]
+}

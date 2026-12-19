@@ -1,0 +1,44 @@
+{"sequence":1,"tick":1,"actor":1,"target":5031,"cause":10002,"kind":"Reserved","detail":"explore"}
+{"sequence":2,"tick":1,"actor":1,"target":5031,"cause":0,"kind":"Decision","detail":"categorical draw=13409 T=90 explore:5031 U=148 N=2 D=820 V=552 P=0 K=650 C=0 S=0 H=0 R=71 E=817 Q=0"}
+{"sequence":3,"tick":2,"actor":2,"target":105,"cause":10003,"kind":"Reserved","detail":"inspect"}
+{"sequence":4,"tick":2,"actor":2,"target":105,"cause":0,"kind":"Decision","detail":"categorical draw=12027 T=90 inspect:105 U=193 N=2 D=650 V=484 P=350 K=650 C=0 S=0 H=0 R=69 E=542 Q=0"}
+{"sequence":5,"tick":3,"actor":3,"target":113,"cause":10004,"kind":"Reserved","detail":"relax"}
+{"sequence":6,"tick":3,"actor":3,"target":113,"cause":0,"kind":"Decision","detail":"categorical draw=20468 T=90 relax:113 U=143 N=22 D=300 V=469 P=350 K=0 C=0 S=640 H=0 R=0 E=692 Q=0"}
+{"sequence":7,"tick":4,"actor":4,"target":104,"cause":10005,"kind":"Reserved","detail":"play"}
+{"sequence":8,"tick":4,"actor":4,"target":104,"cause":0,"kind":"Decision","detail":"categorical draw=7805 T=90 play:104 U=258 N=4 D=860 V=515 P=450 K=580 C=0 S=0 H=0 R=0 E=542 Q=0"}
+{"sequence":9,"tick":6,"actor":3,"target":113,"cause":10004,"kind":"Perform","detail":"relax"}
+{"sequence":10,"tick":13,"actor":2,"target":105,"cause":10003,"kind":"Perform","detail":"inspect"}
+{"sequence":11,"tick":15,"actor":4,"target":104,"cause":10005,"kind":"Perform","detail":"play"}
+{"sequence":12,"tick":34,"actor":1,"target":5031,"cause":10002,"kind":"Perform","detail":"explore"}
+{"sequence":13,"tick":96,"actor":2,"target":105,"cause":10003,"kind":"Outcome","detail":"inspect succeeded"}
+{"sequence":14,"tick":96,"actor":2,"target":105,"cause":10003,"kind":"Complete","detail":"inspect"}
+{"sequence":15,"tick":98,"actor":2,"target":112,"cause":10006,"kind":"Reserved","detail":"practice"}
+{"sequence":16,"tick":98,"actor":2,"target":112,"cause":0,"kind":"Decision","detail":"categorical draw=17345 T=90 practice:112 U=259 N=16 D=300 V=484 P=195 K=780 C=0 S=0 H=1000 R=0 E=408 Q=0"}
+{"sequence":17,"tick":100,"actor":4,"target":104,"cause":10005,"kind":"Outcome","detail":"play succeeded"}
+{"sequence":18,"tick":100,"actor":4,"target":104,"cause":10005,"kind":"Complete","detail":"play"}
+{"sequence":19,"tick":100,"actor":4,"target":108,"cause":10007,"kind":"Reserved","detail":"admire"}
+{"sequence":20,"tick":100,"actor":4,"target":108,"cause":0,"kind":"Decision","detail":"categorical draw=12718 T=90 admire:108 U=91 N=4 D=860 V=485 P=0 K=0 C=0 S=0 H=0 R=0 E=525 Q=333"}
+{"sequence":21,"tick":103,"actor":4,"target":108,"cause":10007,"kind":"Perform","detail":"admire"}
+{"sequence":22,"tick":105,"actor":2,"target":112,"cause":10006,"kind":"Perform","detail":"practice"}
+{"sequence":23,"tick":117,"actor":1,"target":5031,"cause":10002,"kind":"Outcome","detail":"explore succeeded"}
+{"sequence":24,"tick":117,"actor":1,"target":5031,"cause":10002,"kind":"Complete","detail":"explore"}
+{"sequence":25,"tick":117,"actor":1,"target":109,"cause":10008,"kind":"Reserved","detail":"expedition"}
+{"sequence":26,"tick":117,"actor":1,"target":109,"cause":0,"kind":"Decision","detail":"categorical draw=2475 T=90 expedition:109 U=242 N=50 D=820 V=552 P=37 K=650 C=0 S=0 H=1000 R=106 E=1000 Q=0"}
+{"sequence":27,"tick":134,"actor":1,"target":109,"cause":10008,"kind":"Perform","detail":"expedition"}
+{"sequence":28,"tick":134,"actor":1,"target":109,"cause":10008,"kind":"Departed","detail":"stored outcome=spool"}
+{"sequence":29,"tick":165,"actor":3,"target":113,"cause":10004,"kind":"Outcome","detail":"relax succeeded"}
+{"sequence":30,"tick":165,"actor":3,"target":113,"cause":10004,"kind":"Complete","detail":"relax"}
+{"sequence":31,"tick":167,"actor":3,"target":1002,"cause":10010,"kind":"Reserved","detail":"tend"}
+{"sequence":32,"tick":167,"actor":3,"target":1002,"cause":0,"kind":"Decision","detail":"categorical draw=9381 T=90 tend:1002 U=189 N=12 D=300 V=531 P=300 K=780 C=141 S=0 H=0 R=0 E=575 Q=0"}
+{"sequence":33,"tick":168,"actor":2,"target":112,"cause":10006,"kind":"Practiced","detail":"thread craft"}
+{"sequence":34,"tick":168,"actor":2,"target":112,"cause":10006,"kind":"Outcome","detail":"practice succeeded"}
+{"sequence":35,"tick":168,"actor":2,"target":112,"cause":10006,"kind":"Complete","detail":"practice"}
+{"sequence":36,"tick":170,"actor":2,"target":101,"cause":10011,"kind":"Reserved","detail":"eat"}
+{"sequence":37,"tick":170,"actor":2,"target":101,"cause":0,"kind":"Decision","detail":"categorical draw=27216 T=90 eat:101 U=45 N=94 D=0 V=516 P=0 K=0 C=0 S=0 H=0 R=0 E=500 Q=0"}
+{"sequence":38,"tick":174,"actor":3,"target":1002,"cause":10010,"kind":"Perform","detail":"tend"}
+{"sequence":39,"tick":195,"actor":2,"target":101,"cause":10011,"kind":"Perform","detail":"eat"}
+{"sequence":40,"tick":222,"actor":4,"target":108,"cause":10007,"kind":"Outcome","detail":"admire succeeded"}
+{"sequence":41,"tick":222,"actor":4,"target":108,"cause":10007,"kind":"Complete","detail":"admire"}
+{"sequence":42,"tick":224,"actor":4,"target":104,"cause":10012,"kind":"Reserved","detail":"play"}
+{"sequence":43,"tick":224,"actor":4,"target":104,"cause":0,"kind":"Decision","detail":"categorical draw=5900 T=90 play:104 U=112 N=4 D=860 V=515 P=144 K=581 C=0 S=0 H=0 R=0 E=442 Q=667"}
+{"sequence":44,"tick":227,"actor":4,"target":104,"cause":10012,"kind":"Perform","detail":"play"}

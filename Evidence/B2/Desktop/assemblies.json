@@ -1,0 +1,22 @@
+[
+  {
+    "Hash": "84253E15DDA4F4A0D8FBC3FBCF0FE95C51D05555FDAA9CA1EF1E91C7C517D980",
+    "Path": "C:\\GameDev\\SpaceProjectPICO\\SpaceProgram\\SmallWonders\\Builds\\B2-Desktop\\SmallWonders_Data\\Managed\\SmallWonders.Core.dll"
+  },
+  {
+    "Hash": "4CD0D70495035D2DA585C3E4B5769DF5252780ADE71AF16B8AA10EEBB9488E3A",
+    "Path": "C:\\GameDev\\SpaceProjectPICO\\SpaceProgram\\SmallWonders\\Builds\\B2-Desktop\\SmallWonders_Data\\Managed\\SmallWonders.Desktop.dll"
+  },
+  {
+    "Hash": "23031B6866B3C5E901AE8244BB44A3EDD0E1822AC38EF5381BD6A27F7E890609",
+    "Path": "C:\\GameDev\\SpaceProjectPICO\\SpaceProgram\\SmallWonders\\Builds\\B2-Desktop\\SmallWonders_Data\\Managed\\SmallWonders.Presentation.dll"
+  },
+  {
+    "Hash": "007ECC5B4169D6324CB64A720423EA819FCED0CBFB8C507EE84FAD637AFAAFE5",
+    "Path": "C:\\GameDev\\SpaceProjectPICO\\SpaceProgram\\SmallWonders\\Builds\\B2-Desktop\\SmallWonders_Data\\Managed\\SmallWonders.Spatial.dll"
+  },
+  {
+    "Hash": "6FD1A96107A7D5E4773330B578EC97A34B98694392C4BC1AF6C6B143F4D04B8B",
+    "Path": "C:\\GameDev\\SpaceProjectPICO\\SpaceProgram\\SmallWonders\\Builds\\B2-Desktop\\SmallWonders_Data\\Managed\\SmallWonders.Validation.dll"
+  }
+]

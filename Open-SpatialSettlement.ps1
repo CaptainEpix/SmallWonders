@@ -1,8 +1,9 @@
-param([string]$Device='emulator-5554',[switch]$SkipInstall,[switch]$ReferenceB12)
+param([string]$Device='emulator-5554',[switch]$SkipInstall,[switch]$ReferenceB12,[switch]$ReferenceB11)
 $ErrorActionPreference='Stop'
 . (Join-Path $PSScriptRoot '..\Enter-SpaceProgram.ps1')
 $apk=Join-Path $PSScriptRoot 'Builds\PicoB11\SmallWonders-B11.apk'
 $package='com.spaceprogram.smallwonders.b11'
+if(!$ReferenceB11){$apk=Join-Path $PSScriptRoot 'Builds\PicoB2\SmallWonders-B2.apk';$package='com.spaceprogram.smallwonders.b2'}
 if($ReferenceB12){$apk=Join-Path $PSScriptRoot 'Builds\PicoB12\SmallWonders-B12.apk';$package='com.spaceprogram.smallwonders'}
 if(!(Test-Path -LiteralPath $apk)){throw "Build the selected reference first: $apk"}
 $status=pico-cli emulator status --adb-device $Device --format json | ConvertFrom-Json

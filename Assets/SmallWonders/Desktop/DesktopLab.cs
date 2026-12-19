@@ -29,7 +29,7 @@ namespace SmallWonders.Desktop
             Root=doc.rootVisualElement;Resources.Load<VisualTreeAsset>("Lab").CloneTree(Root);Root.styleSheets.Add(Resources.Load<StyleSheet>("Lab"));
             left=Root.Q("left");right=Root.Q("right");inspector=Root.Q<ScrollView>("inspector");footer=Root.Q<Label>("footer");
             var tools=Root.Q("toolbar");Button(tools,"Pause / resume",TogglePause);Button(tools,"Step",StepOnce);foreach(int speed in new[]{1,4,16}){int value=speed;Button(tools,speed+"×",()=>SetSpeed(value));}Button(tools,"Observe / inspect",ToggleDeveloper);
-            SmallWonders.Presentation.RuntimeProof.Verify(catalog,Path.Combine(Application.persistentDataPath,"B11/Desktop"));
+            SmallWonders.Presentation.RuntimeProof.Verify(catalog,Path.Combine(Application.persistentDataPath,"B2/Desktop"));
             Reset(seed);BuildSidebar();RefreshInspector();ApplyObservationView();
         }
         void OnDestroy(){presentation?.Dispose();}
@@ -58,14 +58,14 @@ namespace SmallWonders.Desktop
         public void Inject(LabCommandKind kind,long target){World.Enqueue(new LabCommand{Sequence=++command,Tick=World.Tick+1,Kind=kind,Target=target});notice="Developer command queued: "+kind;}
         public void Export()
         {
-            try{string dir=Path.Combine(Application.persistentDataPath,"B11/LabExports");Directory.CreateDirectory(dir);string stem=Path.Combine(dir,"seed"+seed+"-tick"+World.Tick);File.WriteAllText(stem+"-state.txt",World.CanonicalState());File.WriteAllLines(stem+"-events.txt",World.Events.Select(e=>e.ToString()).ToArray());if(World.AppliedCommandCount==World.AppliedCommands.Count)File.WriteAllText(stem+"-replay.json",JsonUtility.ToJson(new CommandTrace{CoreVersion=Simulation.CoreVersion,Definitions=catalog.SourceHash,Seed=seed,Ticks=World.Tick,Commands=World.AppliedCommands.ToArray(),ExpectedHash=World.CanonicalHash()},true));notice="Exported diagnostics (not a loadable save): "+stem;}
+            try{string dir=Path.Combine(Application.persistentDataPath,"B2/LabExports");Directory.CreateDirectory(dir);string stem=Path.Combine(dir,"seed"+seed+"-tick"+World.Tick);File.WriteAllText(stem+"-state.txt",World.CanonicalState());File.WriteAllLines(stem+"-events.txt",World.Events.Select(e=>e.ToString()).ToArray());if(World.AppliedCommandCount==World.AppliedCommands.Count)File.WriteAllText(stem+"-replay.json",JsonUtility.ToJson(new CommandTrace{CoreVersion=Simulation.CoreVersion,Definitions=catalog.SourceHash,Seed=seed,Ticks=World.Tick,Commands=World.AppliedCommands.ToArray(),ExpectedHash=World.CanonicalHash()},true));notice="Exported diagnostics (not a loadable save): "+stem;}
             catch(Exception e){notice="Export failed: "+e.Message;}
         }
         void Update()
         {
             if(World==null)return;
             if(!Paused){accumulator+=Time.unscaledDeltaTime*Speed;int steps=0;while(accumulator>=.25&&steps++<8*Speed){World.Step();accumulator-=.25;}}
-            report+=Time.unscaledDeltaTime;if(report>=3){report=0;if(seed==42)SmallWonders.Presentation.RuntimeProof.Export(World,Path.Combine(Application.persistentDataPath,"B11/Desktop"));}
+            report+=Time.unscaledDeltaTime;if(report>=3){report=0;if(seed==42)SmallWonders.Presentation.RuntimeProof.Export(World,Path.Combine(Application.persistentDataPath,"B2/Desktop"));}
             presentation.Draw(Paused?0:Time.unscaledDeltaTime*Speed,Developer,false,false);refresh+=Time.unscaledDeltaTime;if(refresh>.25){refresh=0;RefreshInspector();}
         }
         void RefreshInspector()
@@ -79,11 +79,24 @@ namespace SmallWonders.Desktop
             else {
                 var a=World.Agent(Selected);Header(a.Name.ToUpperInvariant()+" · "+a.Id);Text("Traits adventurous / sociable / inventive / playful / altruistic / assertive\n"+string.Join(" / ",a.Traits.Select(n=>(n/10f).ToString("F0"))));Text("Drives: "+string.Join(", ",a.Drives)+"\nValues: "+string.Join(", ",a.Values)+"\nSkills craft/forage/ingenuity/social/athletics/care\n"+string.Join(" / ",a.Skills.Select(n=>(n/10f).ToString("F0"))));
                 for(int i=0;i<6;i++){int value=a.Needs[i];var bar=new ProgressBar{title=((Need)i)+" "+(value/10f).ToString("F1"),lowValue=0,highValue=1000,value=value};bar.style.marginBottom=4;inspector.Add(bar);}
+                var life=a.Life;
+                Header("EXPERIENCE · PER 1000");
+                Text($"{life.Mood} {life.Intensity}  {life.Cause}  {Math.Max(0,life.Until-World.Tick)/4f:F1}s remaining\nIntention: {(life.Intention==""?"open":life.Intention)}");
+                Text("Skill gains: "+string.Join(" / ",a.Skills.Select((n,i)=>n-life.InitialSkills[i]))+"\nTemperament offsets: "+string.Join(" / ",life.Offset));
+                Text("Profile: "+string.Join(", ",a.PreferenceTags.Select((tag,i)=>tag+" "+a.PreferenceWeights[i])));
+                Text("Learned: "+string.Join(", ",life.Tastes.Select(t=>t.Tag+" "+t.Data.Value)));
+                Text("Expected outcomes (samples): "+string.Join(", ",life.Expectations.Select(t=>t.Tag+" "+t.Data.Value+" ("+t.Data.Count+")")));
+                Text($"Observed clip uses {life.ObservedUses} · learned by watching {life.Discoveries}");
+                Header("OUTGOING BONDS · AFFINITY / FAMILIARITY / SUPPORT");
+                foreach(var peer in World.Agents)if(peer!=a){var bond=life.Bonds[peer.Id];Text($"{peer.Name}  {bond.Affinity} / {bond.Familiarity} / {bond.Support}");}
+                Text($"Giant F/S/A/R  {life.Familiarity} / {life.Safety} / {life.Affection} / {life.Reliability}");
                 Header("CURRENT ACTION");var x=a.Action;Text(x==null?"Idle / choosing":$"{x.Candidate.Def.Id} → {x.Candidate.Target}\n{x.Stage}, remaining {x.Remaining/4f:F1}s\nPath {x.PathIndex}/{x.Candidate.Path.Length}, cell {a.Cell}\n{a.Decision}");Text("Known uses: "+string.Join(", ",a.KnownUses)+"\nPerceived IDs: "+string.Join(", ",a.Perceived));
                 Header("REAL LAST DECISION · INTEGER / 1000");Text("N needs · D drive · V value · P preference · K skill · C communal · S social · H intention · R risk · E effort · Q repeat");
                 foreach(var candidate in a.Candidates.Where(c=>c.Rejection==null).OrderByDescending(c=>c.Score.Utility).Take(5))Text(candidate.Key+"\n"+candidate.Score);
                 Header("REJECTED CANDIDATES");foreach(var candidate in a.Candidates.Where(c=>c.Rejection!=null))Text(candidate.Key+": "+candidate.Rejection);
-                Header("COMPLETED FAMILIES");Text(string.Join(" · ",a.Completions.Select(k=>k.Key+" "+k.Value)));Text("Memories, learning, bonds, affect and signals: deferred to B2/C1. Life clock and offline catch-up: C2.");
+                Header("COMPLETED FAMILIES");Text(string.Join(" · ",a.Completions.Select(k=>k.Key+" "+k.Value)));Header("MEMORIES · VALENCE / STRENGTH");
+                foreach(var e in life.Memories.OrderByDescending(m=>m.Strength(World.Tick)))
+                    Text($"{(e.Highlight?"* ":"")}t{e.Tick} {(e.Witness?"saw ":"")}{World.Agent(e.Actor).Name} · {e.Use} → {e.Target}  {e.Valence} / {e.Strength(World.Tick)}");
             }
         }
         void Header(string text){var label=new Label(text);label.AddToClassList("section");inspector.Add(label);}

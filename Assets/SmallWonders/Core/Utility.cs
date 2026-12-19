@@ -14,8 +14,9 @@ namespace SmallWonders.Core
         // B1.1 stimulation has diminishing returns. Other needs retain their additive contract.
         // Planning and successful execution use this same integer rule; no passive need floor.
         public static int ExpectedRelief(int current,int need,int authored)=>need==5?Units.Mul(authored,1000-current):authored;
-        public static int Skill(Agent a,string skill){int i=Array.IndexOf(new[]{"craft","forage","ingenuity","social","athletics","care"},skill);return i<0?0:a.Skills[i];}
-        public static Score Evaluate(Agent a,Definition d,int travelTicks,int urgency,bool sameIntention=false)
+        public static readonly string[] Skills={"craft","forage","ingenuity","social","athletics","care"};
+        public static int Skill(Agent a,string skill){int i=Array.IndexOf(Skills,skill);return i<0?0:a.Skills[i];}
+        public static Score Evaluate(Agent a,Definition d,int travelTicks,int urgency,bool sameIntention=false,long target=0)
         {
             var s=new Score { N=NeedTerm(a.Needs,d.ReliefNeed,d.ReliefNeed<0?0:ExpectedRelief(a.Needs[d.ReliefNeed],d.ReliefNeed,d.Relief)),K=Skill(a,d.Skill),R=Units.Mul(d.Risk,1000-a.Traits[0]/2),E=Units.Clamp(Units.Div((long)travelTicks*1000,80)+Units.Div((long)d.Ticks*1000,240)),H=sameIntention?1000:0 };
             s.N=Units.Clamp(s.N+NeedTerm(a.Needs,d.SecondaryNeed,d.SecondaryNeed<0?0:ExpectedRelief(a.Needs[d.SecondaryNeed],d.SecondaryNeed,d.SecondaryRelief)));
@@ -31,6 +32,7 @@ namespace SmallWonders.Core
             if(d.Family=="Quiet")s.S=1000-2*a.Traits[1];
             if(d.Family=="Chat")s.E=Units.Mul(s.E,1000-a.Traits[5]/4);
             int repeat=0;foreach(string f in a.Recent)if(f==d.Family)repeat++;s.Q=Math.Min(1000,Units.Div(repeat*1000L,3));
+            a.Life.Adjust(s,d,target,count!=0);
             int[] w=d.Weights;
             s.Utility=Units.Mul(w[0],s.N)+Units.Mul(w[1],s.D)+Units.Mul(w[2],s.V)+Units.Mul(w[3],s.P)+Units.Mul(w[4],s.K)+Units.Mul(w[5],s.C)+Units.Mul(w[6],s.S)+Units.Mul(w[7],s.H)-Units.Mul(w[8],s.R)-Units.Mul(w[9],s.E)-Units.Mul(w[10],s.Q);
             if(d.Family=="Idle")s.Utility=20;

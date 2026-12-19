@@ -41,8 +41,28 @@ namespace SmallWonders.Presentation
                 Vector3 facing=walk?delta:Target(a)-rig.Root.localPosition;facing.y=0;
                 if(pose==HabitatPose.Sleeping)rig.Root.localRotation=Quaternion.identity;
                 else if(facing.sqrMagnitude>.005f)rig.Root.localRotation=Quaternion.LookRotation(facing.normalized,Vector3.up);
-                rig.Apply(pose,walk,clock,(int)a.Id);food[a.Id].SetActive((a.Action?.CarriedFood??0)>0||(a.Action?.Stage==Stage.Perform&&a.Action.Candidate.Def.Family=="Eat"));
-                var label=names[a.Id];label.transform.localPosition=rig.Root.localPosition+Vector3.up*1.35f;label.text=a.Name+"\n"+(a.Action?.Candidate.Def.Id??"considering");Billboard(label);
+                rig.Apply(pose,walk,clock,(int)a.Id);
+                if(pose!=HabitatPose.Sleeping)
+                {
+                    var life=a.Life;
+                    float strength=life.Intensity*.001f;
+                    float nod=Mathf.Sin(clock*5+a.Id);
+                    float pitch=life.Mood==Affect.Sad?23:life.Mood==Affect.Joyful?-12+nod*12:
+                        life.Mood==Affect.Anxious?-16:life.Mood==Affect.Curious?-10:0;
+                    float yaw=life.Mood==Affect.Irritated?nod*22:0;
+                    if(life.Focus!=0&&world.Tick-life.Onset<24&&pose!=HabitatPose.Chatting)
+                    {
+                        var peer=world.Agent(life.Focus);
+                        if(peer!=null&&world.Visible(a,peer.Cell,5))
+                        {
+                            var local=Quaternion.Inverse(rig.Root.localRotation)*(Cell(peer.Cell)-target);
+                            yaw+=Mathf.Clamp(Mathf.Atan2(local.x,local.z)*Mathf.Rad2Deg,-52,52);
+                        }
+                    }
+                    rig.Head.localRotation*=Quaternion.Euler(pitch*strength,yaw*strength,life.Mood==Affect.Curious?16*strength:0);
+                }
+                food[a.Id].SetActive((a.Action?.CarriedFood??0)>0||(a.Action?.Stage==Stage.Perform&&a.Action.Candidate.Def.Family=="Eat"));
+                var label=names[a.Id];label.transform.localPosition=rig.Root.localPosition+Vector3.up*1.35f;label.text=a.Name+"\n"+(a.Action?.Candidate.Def.Id??"considering")+" / "+a.Life.Mood;Billboard(label);
             }
             foreach(var item in world.Items){if(!Objects.ContainsKey(item.Id))Objects.Add(item.Id,new HouseholdModel(geometry,Root,item.Kind,item.Kind+" #"+item.Id));var model=Objects[item.Id];model.Root.gameObject.SetActive(item.Ownership!=Ownership.Retired);model.Root.localRotation=Quaternion.identity;
                 if(item.Ownership==Ownership.CarriedByAgent&&People.TryGetValue(item.Owner,out var owner)){model.Root.position=owner.CarryPoint.position;model.Root.rotation=owner.CarryPoint.rotation;}
