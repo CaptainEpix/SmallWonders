@@ -34,7 +34,8 @@ namespace SmallWonders.Core
         public Bond[] Bonds=Array.ConvertAll(new int[9],_=>new Bond());
         public int[] InitialSkills, Offset=new int[6], Samples=new int[6], Sum=new int[6];
         public int Familiarity, Safety=500, Affection=500, Reliability=500, CalmTicks;
-        public long Companion,SocialUntil,PauseUntil,RefusedBy,RetryAfter;
+        public long Companion,SocialUntil,PauseUntil;
+        public long[] RetryAfter=new long[9];
         public long NextExposure, LastEvent, Focus, Until, Onset, IntentUntil;
         public string Cause="", Intention="";
         public Affect Mood;

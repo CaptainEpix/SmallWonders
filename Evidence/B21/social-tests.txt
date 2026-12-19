@@ -10,6 +10,7 @@ PASS lost sight invalidates opportunity
 PASS recipient cooldown recheck
 PASS directional refusal
 PASS refusal suppression
+PASS second refusal preserves first cooldown
 PASS retry after suppression
 PASS emergency interrupts bilateral claim without reward
 PASS minimum commitment

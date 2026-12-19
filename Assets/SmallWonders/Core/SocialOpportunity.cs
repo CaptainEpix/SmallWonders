@@ -18,8 +18,8 @@ namespace SmallWonders.Core
             foreach(var a in Agents)
             {
                 var l=a.Life;
-                b.Append('|').Append(l.Companion).Append(':').Append(l.SocialUntil).Append(':').Append(l.PauseUntil)
-                    .Append(':').Append(l.RefusedBy).Append(':').Append(l.RetryAfter);
+                b.Append('|').Append(l.Companion).Append(':').Append(l.SocialUntil).Append(':').Append(l.PauseUntil);
+                foreach(long until in l.RetryAfter)b.Append(':').Append(until);
             }
         }
         bool Retains=>Policy==SocialPolicy.Remember||Policy==SocialPolicy.Combined;
@@ -62,9 +62,9 @@ namespace SmallWonders.Core
             var b=Agent(c.Target);
             if(b==null||a==b||b.Emergency>=0&&b.Needs[b.Emergency]<420||a.Offstage||b.Offstage||ThreatUntil>Tick||a.Needs[0]<180||a.Needs[1]<150||
                 Busy(b)||Cooling(a,Tick)||Cooling(b,Tick)||!Visible(a,b.Cell,5)||Grid.Distance(c.Cell,b.Cell)>1||
-                a.Life.RefusedBy==b.Id&&Tick<a.Life.RetryAfter)return false;
+                Tick<a.Life.RetryAfter[b.Id])return false;
             if(Willing(a,b))return true;
-            a.Life.RefusedBy=b.Id;a.Life.RetryAfter=Tick+240;
+            a.Life.RetryAfter[b.Id]=Tick+240;
             a.Life.Companion=0;a.Life.PauseUntil=Tick+240;
             AuditRefusal(a);return false;
         }

@@ -28,8 +28,8 @@ def metrics(a):
     return out
 
 summary=[]
-for group in ['dev','hold']:
-    base=get(group,'b2')
+for group in ['dev','hold','corrected','confirmation']:
+    base=get('dev' if group=='corrected' else group,'b2')
     for folder in sorted((root/group).iterdir()):
         data=get(group,folder.name)
         for name in names:

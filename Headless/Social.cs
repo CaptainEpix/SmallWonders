@@ -94,7 +94,7 @@ namespace SmallWonders.Core
                         r.discoveries=a.Life.Discoveries;r.memories=a.Life.Memories.Count;
                         foreach(var b in s.Agents){r.affinity[b.Id-1]=a.Life.Bonds[b.Id].Affinity;r.familiarity[b.Id-1]=a.Life.Bonds[b.Id].Familiarity;}
                     }
-                    string dir=Path.Combine("Evidence/B21",start==1?"dev":"hold",policy);
+                    string dir=Path.Combine("Evidence/B21",start==31001?"confirmation":start==1&&policy=="OpenIdle"?"corrected":start==1?"dev":"hold",policy);
                     Directory.CreateDirectory(dir);
                     File.WriteAllText(Path.Combine(dir,seed+".json"),JsonSerializer.Serialize(s.rows,new JsonSerializerOptions{IncludeFields=true}));
                 }

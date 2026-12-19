@@ -40,6 +40,9 @@ namespace SmallWonders.Core
             b.Cooldowns["Chat"]=80;Check(!s.TryBegin(a,c),"recipient cooldown recheck");b.Cooldowns.Clear();
             b.Life.Bonds[1].Affinity=-700;Check(!s.TryBegin(a,c),"directional refusal");
             b.Life.Bonds[1].Affinity=0;Check(!s.TryBegin(a,c)&&Find(s,a,"chat",2).Rejection!=null,"refusal suppression");
+            var next=Find(s,a,"chat",3);
+            s.Agent(3).Life.Bonds[1].Affinity=-700;
+            Check(!s.TryBegin(a,next)&&!s.TryBegin(a,c)&&a.Life.RetryAfter[2]==240&&a.Life.RetryAfter[3]==240,"second refusal preserves first cooldown");
             s.Tick=240;Check(s.TryBegin(a,Find(s,a,"chat",2)),"retry after suppression");
             b.Needs[0]=100;s.Step();
             Check(a.Life.Bonds[2].Familiarity==0&&b.Needs[3]==300&&!s.Claims.Exists(x=>x.Actor==1&&x.Resource==10002),"emergency interrupts bilateral claim without reward");

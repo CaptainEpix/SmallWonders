@@ -192,7 +192,7 @@ namespace SmallWonders.Core
             if(d.Family=="Relax"&&!HasCompany(a,cell))c.Rejection="no company at common area";
             if(d.Family=="Experiment"&&(a.KnownUses.Contains("clip-hook")||Grid.Distance(a.Cell,cell)>5))c.Rejection="no perceived unknown use";
             if(d.Family=="Expedition"&&(a.Needs[0]<350||a.Needs[1]<350||Items.Count>=24))c.Rejection="expedition not prudent / storage full";
-            if(d.Family=="Chat") {var other=Agent(target);if(other==null||other.Offstage||Busy(other)||a.Life.RefusedBy==target&&Tick<a.Life.RetryAfter||!LabIgnore("distance")&&!Visible(a,other.Cell,5)||!LabIgnore("bond")&&other.Life.Bonds[a.Id].Affinity < -500||(!LabIgnore("cool")&&other.Cooldowns.TryGetValue("Chat",out long stop)&&stop>Tick)||other.Needs[3]>950||other.Needs[0]<250||other.Needs[1]<250)c.Rejection="recipient unavailable or unwilling";}
+            if(d.Family=="Chat") {var other=Agent(target);if(other==null||other.Offstage||Busy(other)||Tick<a.Life.RetryAfter[target]||!LabIgnore("distance")&&!Visible(a,other.Cell,5)||!LabIgnore("bond")&&other.Life.Bonds[a.Id].Affinity < -500||(!LabIgnore("cool")&&other.Cooldowns.TryGetValue("Chat",out long stop)&&stop>Tick)||other.Needs[3]>950||other.Needs[0]<250||other.Needs[1]<250)c.Rejection="recipient unavailable or unwilling";}
             if(!(d.Family=="Chat"&&LabIgnore("cool"))&&a.Cooldowns.TryGetValue(d.Family,out long until)&&until>Tick)c.Rejection="cooldown";
             foreach(long resource in c.Resources)if(Claims.Exists(x=>x.Resource==resource)&&!(d.Family=="Chat"&&resource==10000+target&&CanLeaveIdle(Agent(target))))c.Rejection="claimed";
             c.Path=Grid.Path(a.Cell,cell,Blocked);if(c.Path==null)c.Rejection="unreachable";

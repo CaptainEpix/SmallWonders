@@ -75,7 +75,7 @@ namespace SmallWonders.Core
             {
                 var life=a.Life;
                 Check(Enum.IsDefined(s.Policy)&&(life.Companion==0||life.Companion!=a.Id&&s.Agent(life.Companion)!=null)
-                    &&(life.RefusedBy==0||life.RefusedBy!=a.Id&&s.Agent(life.RefusedBy)!=null));
+                    &&life.RetryAfter.Length==9&&life.RetryAfter.All(end=>end>=0&&end<=s.Tick+240));
                 Check(a.Id==s.Agents.IndexOf(a)+1&&a.Skills.Length==6&&a.Needs.Length==6&&a.Skills.All(k=>k>=0&&k<=1000));
                 Check(life.Memories.Count<=32&&life.Bonds.Length==9&&life.Tastes.Count<=24&&life.Expectations.Count<=48);
                 Check(life.Memories.All(m=>m.Tick>=0&&m.Tick<=s.Tick&&s.Agent(m.Actor)!=null&&m.Id>0&&m.Id<=s.ExperienceSequence));
