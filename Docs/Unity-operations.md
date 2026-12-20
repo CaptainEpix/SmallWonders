@@ -24,14 +24,22 @@ See Evidence/B22 for the initial untitled hierarchy, Laboratory hierarchy, statu
 
 ## Gate B operational report · December 20, 2026
 
-Production onboarding is configured and usable through the permanent CLI and direct official MCP. The current T3 session still lacks a Unity tool namespace. Host discovery in a new session is the remaining integration check. Start a new Codex session in the same Small Wonders project, check for unity-smallwonders, invoke its editor_status and compare the returned path and version to the configuration above. If absent, check the enabled project entry and restart the agent session after the Editor reports ready. Continue with the absolute CLI while investigating. Do not register globally or change the Qualification Lab. Live Claude verification remains deferred.
+At Gate B reconciliation the permanent CLI and direct official MCP worked, and the existing T3 session still lacked a Unity tool namespace. The follow-up below records the host discovery result.
 
 This review reconfirmed the enabled project-only command and arguments in T3, CLI and Asset Library versions, four installed skill files, Editor and Pipeline versions. Pipeline 1.1.0 supported the required operations. No upgrade or custom adapter was needed. The [official MCP status](../Evidence/GateB/mcp.json) identified the main Editor and the canonical project. The CLI confirmed four Laboratory roots, temporarily selected a different root and [restored the original selection](../Evidence/GateB/selection.json). Play Mode stayed stopped, the scene remained clean and the Git player tree was unchanged. [Console diagnostics](../Evidence/GateB/console.json) showed no compilation failure or current errors. Captured history retains four relay signature warnings and one account timeout. Escalate recurring connectivity failures to Magic Wand with the affected executable and project scope. No procurement, account changes or headset tests took place.
 
 ## Standing policy and continuity
 
-The [owner's operational addendum](Small_Wonders_Unity_Engineering_Operational_Addendum.md) dated 2026-12-19 governs future assignments. It arrived after the B2.2 trials. The production setup above satisfies the configuration requirements we could verify. T3 readback confirmed the project path again at reconciliation. The live host discovery limitation remains. Preserve it as an open check for the next production session. Never force-close a dirty Editor. Report recurring tooling issues in the engineering review for Magic Wand.
+The [owner's operational addendum](Small_Wonders_Unity_Engineering_Operational_Addendum.md) dated 2026-12-19 governs future assignments. It arrived after the B2.2 trials. Never force-close a dirty Editor. Report recurring tooling issues in the engineering review for Magic Wand.
 
 Use section 4 of the addendum for procurement and attribution. Prefer authorized project assets, then suitable owned libraries, verified free sources, bespoke generation for signature work, and finally explicitly approved paid acquisition. Defer and report uncertain terms or cost. No assets were acquired for B2.2.
 
 Carry the addendum and the actual production configuration above into the next planned canonical portability handoff revision. Preserve accepted handoffs unchanged. The workspace AGENTS.md points here.
+
+## Live T3 Codex onboarding check · December 20, 2026
+
+Passed at 14:20 UTC. T3 Codex discovered `unity-smallwonders`, and `editor_status` returned the canonical Small Wonders path above, Main Editor, Unity `6000.6.12f1`, and `ready`. The installed Pipeline package was `1.1.0`.
+
+`scene_get_hierarchy` returned the active `Laboratory` scene with four roots: Lab Camera, Daylight, Habitat and Laboratory. The reversible probe selected Lab Camera, verified it with `gameobject_get_selection`, then cleared it and verified the original empty selection. The hierarchy matched afterward, the scene stayed clean, and Play Mode remained stopped. `console_get` reported zero current errors and no compilation failure. The captured buffer retained five earlier warnings. Git showed a clean `main` tracking `origin/main` immediately before and after the Editor probe.
+
+For repeat verification, use `editor_status` from the discovered project namespace and compare the returned path, version and role to the configuration above. Read the hierarchy, selection and console through the same namespace. Live Claude verification remains deferred.
