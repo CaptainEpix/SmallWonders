@@ -1,0 +1,702 @@
+tick	actor	companion	food	rest	event	partners(id:activity:need:affinity:visible:retry:claimed:filter:utility)
+1	Pip	732	710	749	choose Expedition 109 129	2:free:878:0:1:0::ok:11|3:free:743:0:1:0::ok:8|4:free:895:0:1:0::ok:11
+337	Pip	718	682	728	choose Explore 5115 160	2:Inspect:864:0:0:0:2:claimed:-7|3:Play:869:0:0:0:3:claimed:-13|4:Observe:881:0:0:0:4:claimed:-19
+449	Pip	714	673	721	choose Explore 5143 105	2:Quiet:860:0:0:0:2:claimed:-4|3:Inspect:865:0:0:0:3:claimed:-13|4:Play:877:0:0:0:4:claimed:-1
+528	Wren	873	675	804	choose Chat 3 28	1:Explore:710:0:0:0:1:claimed:7|2:Quiet:856:0:1:0:2:claimed:25|3:free:861:0:1:0::ok:28
+528	Wren	873	675	804	yes Moss	1:Explore:710:0:0:0:1:claimed:7|2:Quiet:856:0:1:0:2:claimed:25|3:free:861:0:1:0::ok:28
+561	Pip	709	664	714	choose Experiment 10017 269	2:Idle:855:0:0:0:2:claimed:-7|3:free:860:0:0:0:4:claimed:-4|4:Chat:872:0:0:0:4:claimed:-7
+610	Wren	870	669	799	complete Moss	1:Experiment:707:0:0:0:1:claimed:7|2:Idle:853:0:1:0:2:claimed:25|3:free:858:0:1:0:4:ok:28
+617	Pip	707	659	711	choose Explore 5185 62	2:Idle:853:0:0:0:2:claimed:-7|3:Idle:1000:0:0:0:3:claimed:-4|4:Explore:1000:0:0:0:4:claimed:-13
+721	Pip	702	650	704	choose Expedition 109 164	2:free:848:0:0:0::recipient unavailable or unwilling:0|3:Relax:995:0:1:0:3:claimed:3|4:Play:995:0:0:0:4:claimed:-6
+1041	Pip	689	624	684	choose Play 104 134	2:Quiet:835:0:0:0:2:claimed:-8|3:Explore:991:0:0:0:3:claimed:1|4:Inspect:982:0:0:0:4:claimed:-5
+1145	Pip	685	615	678	choose Play 104 113	2:Inspect:831:0:1:0:2:claimed:13|3:Relax:987:0:1:0:3:claimed:5|4:Observe:999:0:1:0:4:claimed:13
+1229	Pip	681	608	673	choose Inspect 105 141	2:Quiet:827:0:1:0:2:claimed:16|3:Relax:983:0:1:0:3:claimed:5|4:Experiment:995:0:1:0:4:claimed:10
+1313	Pip	678	601	667	choose Eat 108 37	2:Quiet:824:0:1:0:2:claimed:17|3:Idle:980:0:1:0:3:claimed:6|4:Play:992:0:1:0:4:claimed:14
+1365	Pip	816	1000	664	choose Explore 5180 137	2:Quiet:822:0:1:0:2:claimed:-1|3:Inspect:978:0:1:0:3:claimed:-4|4:Play:990:0:1:0:4:claimed:2
+1469	Pip	811	991	658	choose Explore 5014 89	2:Idle:817:0:0:0:2:claimed:-21|3:Relax:973:0:0:0:3:claimed:-21|4:Play:985:0:0:0:4:claimed:-24
+1597	Pip	806	980	650	choose Expedition 109 232	2:Quiet:812:0:0:0:2:claimed:-35|3:Relax:968:0:0:0:3:claimed:-24|4:Explore:980:0:0:0:4:claimed:-41
+1921	Pip	792	953	629	choose Explore 5127 100	2:Rest:799:0:0:0:2:claimed:-36|3:Idle:954:0:0:0:3:claimed:-16|4:offstage:966:0:0:0:4:claimed:4
+2009	Pip	789	946	624	choose Play 104 149	2:Idle:797:0:0:0:2:claimed:-30|3:Idle:951:0:0:0:3:claimed:-10|4:offstage:963:0:0:0:4:claimed:4
+2109	Pip	785	938	618	choose Explore 5174 14	2:Idle:793:0:0:0:2:claimed:-6|3:Inspect:999:0:1:0:3:claimed:5|4:Idle:959:0:0:0:4:claimed:-18
+2213	Pip	780	929	611	choose Observe 1 43	2:Quiet:788:0:0:0:2:claimed:-14|3:Explore:994:0:0:0:3:claimed:-17|4:Play:954:0:0:0:4:claimed:-17
+2277	Pip	778	924	607	choose Inspect 105 116	2:Quiet:786:0:0:0:2:claimed:-14|3:Idle:992:0:0:0:3:claimed:-17|4:Explore:952:0:1:0:4:claimed:-2
+2377	Pip	773	915	601	choose Idle 1 20	2:Quiet:781:0:0:0:2:claimed:-8|3:Play:987:0:1:0:3:claimed:0|4:Inspect:947:0:0:0:4:claimed:-8
+2425	Pip	771	911	598	choose Expedition 109 139	2:Quiet:779:0:0:0:2:claimed:-8|3:Idle:985:0:1:0:3:claimed:0|4:Inspect:945:0:0:0:4:claimed:-8
+2745	Pip	758	885	578	choose Explore 5141 163	2:Idle:766:0:0:0:2:claimed:-9|3:Idle:995:0:0:0:3:claimed:-12|4:Play:932:0:0:0:4:claimed:-15
+2837	Pip	754	877	572	choose Explore 5164 77	2:Inspect:762:0:1:0:2:claimed:0|3:Relax:991:0:0:0:3:claimed:-3|4:Play:928:0:0:0:4:claimed:-6
+2945	Pip	750	868	565	choose Explore 5191 75	2:Quiet:758:0:1:0:2:claimed:1|3:Explore:987:0:0:0:3:claimed:-20|4:Explore:924:0:0:0:4:claimed:-25
+3053	Pip	745	859	559	choose Idle 1 20	2:Quiet:753:0:0:0:2:claimed:-28|3:Idle:982:0:0:0:3:claimed:-20|4:Inspect:919:0:1:0:4:claimed:6
+3101	Pip	743	855	556	choose Expedition 109 186	2:Idle:751:0:0:0:2:claimed:-27|3:Play:980:0:0:0:3:claimed:-24|4:Inspect:917:0:1:0:4:claimed:7
+3409	Pip	730	829	536	choose Play 104 146	2:Quiet:738:0:0:0:2:claimed:-20|3:Inspect:997:0:0:0:3:claimed:-6|4:offstage:904:0:0:0:4:claimed:11
+3513	Pip	726	821	530	choose Idle 1 20	2:Quiet:734:0:1:0:2:claimed:4|3:Idle:993:0:1:0:3:claimed:12|4:offstage:900:0:0:0:4:claimed:-11
+3561	Pip	724	817	527	choose Explore 5153 100	2:Practice:732:0:1:0:2:claimed:12|3:Relax:991:0:1:0:3:claimed:15|4:offstage:898:0:0:0:4:claimed:-11
+3653	Pip	720	809	521	choose Play 104 110	2:Inspect:728:0:0:0:2:claimed:1|3:Relax:987:0:1:0:3:claimed:9|4:offstage:894:0:0:0:4:claimed:1
+3745	Pip	716	801	515	choose Expedition 109 175	2:Quiet:724:0:1:0:2:claimed:10|3:Explore:998:0:1:0:3:claimed:5|4:Explore:890:0:1:0:4:claimed:7
+4069	Pip	703	774	495	choose Observe 1 31	2:Quiet:711:0:0:0:2:claimed:-18|3:Relax:985:0:0:0:3:claimed:-7|4:Idle:877:0:0:0:4:claimed:-4
+4133	Pip	700	769	491	choose Inspect 105 118	2:Quiet:708:0:0:0:2:claimed:-17|3:Idle:998:0:0:0:3:claimed:-6|4:Play:874:0:0:0:4:claimed:-9
+4233	Pip	696	761	485	choose Idle 1 20	2:Idle:704:0:0:0:2:claimed:0|3:Idle:994:0:1:0:3:claimed:11|4:Play:870:0:1:0:4:claimed:14
+4281	Pip	694	757	482	choose Play 104 125	2:Inspect:702:0:0:0:2:claimed:4|3:Relax:992:0:0:0:3:claimed:4|4:Explore:868:0:0:0:4:claimed:-11
+4369	Pip	690	749	476	choose Expedition 109 77	2:Inspect:698:0:1:0:2:claimed:15|3:Relax:988:0:1:0:3:claimed:7|4:Idle:864:0:0:0:4:claimed:-5
+4693	Pip	677	722	456	choose Idle 1 20	2:Inspect:685:0:0:0:2:claimed:0|3:Relax:975:0:0:0:3:claimed:-23|4:Explore:851:0:1:0:4:claimed:14
+4741	Pip	675	718	453	choose Inspect 105 61	2:Explore:683:0:0:0:2:claimed:-3|3:Relax:973:0:0:0:3:claimed:-3|4:Observe:849:0:1:0:4:claimed:14
+4841	Pip	671	710	447	choose Observe 1 42	2:Quiet:679:0:0:0:2:claimed:4|3:Relax:969:0:1:0:3:claimed:15|4:Play:845:0:1:0:4:claimed:18
+4905	Pip	668	705	443	choose Explore 5105 222	2:Quiet:676:0:0:0:2:claimed:4|3:Inspect:998:0:1:0:3:claimed:18|4:Play:842:0:1:0:4:claimed:18
+4997	Pip	664	697	437	choose Play 10182 103	2:Idle:672:0:1:0:2:claimed:13|3:Idle:994:0:1:0:3:claimed:22|4:Play:838:0:1:0:4:claimed:22
+5097	Pip	660	689	431	choose Explore 5153 152	2:Inspect:668:0:0:0:2:claimed:6|3:Relax:990:0:0:0:3:claimed:3|4:Play:834:0:0:0:4:claimed:0
+5197	Pip	656	680	425	choose Expedition 109 241	2:Quiet:664:0:1:0:2:claimed:17|3:Idle:999:0:1:0:3:claimed:17|4:Play:830:0:1:0:4:claimed:14
+5271	Moss	996	733	474	choose Chat 4 220	1:offstage:653:0:0:0:1:claimed:193|2:Quiet:661:0:1:0:2:claimed:214|4:free:827:61:1:0::ok:220
+5271	Moss	996	733	474	yes Wren	1:offstage:653:0:0:0:1:claimed:193|2:Quiet:661:0:1:0:2:claimed:214|4:free:827:61:1:0::ok:220
+5349	Moss	993	727	469	complete Wren	1:offstage:650:0:0:0:1:claimed:193|2:Play:658:0:1:0:2:claimed:214|4:free:824:61:1:0:3:ok:220
+5513	Pip	643	654	405	choose Rest 1000 54	2:Inspect:651:0:0:0:2:claimed:-1|3:Relax:993:0:0:0:3:claimed:-9|4:free:993:0:0:0::recipient unavailable or unwilling:-1
+5849	Pip	633	634	1000	choose Expedition 109 88	2:Quiet:637:0:1:0:2:claimed:18|3:Rest:993:0:1:0:3:claimed:24|4:Play:994:0:0:0:4:claimed:10
+6185	Pip	619	606	979	choose Play 10273 130	2:Inspect:623:0:0:0:2:claimed:2|3:Play:998:0:0:0:3:claimed:2|4:Rest:980:0:0:0:4:claimed:-18
+6273	Pip	615	599	973	choose Explore 5063 166	2:Maintain:619:0:0:0:2:claimed:-8|3:Play:994:0:0:0:3:claimed:6|4:Rest:978:0:0:0:4:claimed:-14
+6369	Pip	611	591	967	choose Play 104 108	2:Idle:615:0:0:0:2:claimed:0|3:Inspect:990:0:0:0:3:claimed:9|4:Rest:975:0:0:0:4:claimed:0
+6469	Pip	607	583	961	choose Explore 5112 146	2:Quiet:611:0:1:0:2:claimed:24|3:Eat:986:0:1:0:3:claimed:27|4:Rest:972:0:1:0:4:claimed:19
+6577	Pip	603	574	954	choose Explore 5139 85	2:Inspect:606:0:0:0:2:claimed:2|3:Explore:995:0:0:0:3:claimed:-6|4:Inspect:967:0:0:0:4:claimed:-9
+6685	Pip	598	565	948	choose Eat 108 54	2:Play:602:0:1:0:2:claimed:21|3:Relax:991:0:1:0:3:claimed:23|4:Observe:963:0:1:0:4:claimed:23
+6745	Pip	736	1000	944	choose Play 10210 46	2:Idle:599:0:1:0:2:claimed:13|3:Relax:988:0:1:0:3:claimed:16|4:Play:960:0:0:0:4:claimed:-7
+6849	Pip	731	991	937	choose Play 10210 83	2:Quiet:595:0:0:0:2:claimed:-15|3:Play:998:0:0:0:3:claimed:-6|4:Idle:956:0:0:0:4:claimed:-6
+6933	Pip	728	984	932	choose Play 10182 23	2:Quiet:592:0:0:0:2:claimed:-15|3:Play:995:0:0:0:3:claimed:-6|4:Explore:953:0:0:0:4:claimed:-3
+7017	Pip	724	977	927	choose Explore 5057 88	2:Inspect:588:0:0:0:2:claimed:1|3:Relax:991:0:0:0:3:claimed:-2|4:Idle:949:0:0:0:4:claimed:-2
+7125	Pip	720	968	920	choose Observe 1 39	2:Quiet:584:0:0:0:2:claimed:1|3:Inspect:999:0:1:0:3:claimed:9|4:Explore:945:0:0:0:4:claimed:-2
+7189	Pip	717	963	916	choose Explore 5100 161	2:Quiet:581:0:0:0:2:claimed:2|3:Inspect:996:0:1:0:3:claimed:10|4:Play:942:0:1:0:4:claimed:16
+7289	Pip	713	954	910	choose Inspect 105 129	2:Idle:577:0:1:0:2:claimed:19|3:Idle:992:0:0:0:3:claimed:5|4:Play:938:0:0:0:4:claimed:5
+7385	Pip	709	946	904	choose Play 10273 64	2:Play:573:0:1:0:2:claimed:16|3:Explore:988:0:0:0:3:claimed:2|4:Observe:934:0:1:0:4:claimed:16
+7485	Pip	705	938	898	choose Play 10182 84	2:Quiet:569:0:0:0:2:claimed:-1|3:Relax:984:0:0:0:3:claimed:-13|4:Inspect:930:0:0:0:4:claimed:-4
+7569	Pip	701	931	892	choose Explore 5003 61	2:Quiet:565:0:0:0:2:claimed:0|3:Relax:980:0:0:0:3:claimed:-12|4:Play:926:0:0:0:4:claimed:-3
+7693	Pip	696	921	885	choose Explore 5034 120	2:Inspect:560:0:0:0:2:claimed:-14|3:Play:975:0:0:0:3:claimed:-9|4:Explore:921:0:0:0:4:claimed:-14
+7785	Pip	692	913	879	choose Idle 1 20	2:Rest:557:0:1:0:2:claimed:15|3:Idle:971:0:0:0:3:claimed:-5|4:Explore:917:0:0:0:4:claimed:-25
+7833	Pip	690	909	876	choose Play 104 57	2:Rest:556:0:1:0:2:claimed:15|3:Inspect:969:0:0:0:3:claimed:-11|4:Explore:915:0:0:0:4:claimed:-25
+7933	Pip	686	901	870	choose Inspect 105 150	2:Quiet:552:0:1:0:2:claimed:16|3:Idle:965:0:1:0:3:claimed:13|4:Idle:911:0:0:0:4:claimed:-1
+8021	Pip	682	893	864	choose Explore 5116 105	2:Quiet:548:0:1:0:2:claimed:16|3:Idle:961:0:1:0:3:claimed:19|4:Play:907:0:1:0:4:claimed:19
+8125	Pip	678	885	858	choose Play 10273 103	2:Inspect:544:0:0:0:2:claimed:6|3:Relax:957:0:1:0:3:claimed:20|4:Play:903:0:0:0:4:claimed:6
+8233	Pip	674	876	851	choose Explore 5169 103	2:Idle:539:0:0:0:2:claimed:6|3:Relax:952:0:0:0:3:claimed:-9|4:Idle:898:0:0:0:4:claimed:0
+8333	Pip	669	867	845	choose Play 10210 66	2:Idle:535:0:1:0:2:claimed:13|3:Play:948:0:0:0:3:claimed:7|4:Idle:894:0:1:0:4:claimed:13
+8429	Pip	665	859	839	choose Explore 5026 81	2:Idle:531:0:0:0:2:claimed:-4|3:Idle:944:0:0:0:3:claimed:-4|4:Inspect:890:0:0:0:4:claimed:-4
+8541	Pip	661	850	832	choose Play 10182 45	2:Inspect:527:0:1:0:2:claimed:14|3:Relax:940:0:0:0:3:claimed:11|4:Play:886:0:1:0:4:claimed:14
+8649	Pip	656	841	825	choose Observe 1 48	2:Quiet:522:0:0:0:2:claimed:-6|3:Inspect:999:0:0:0:3:claimed:9|4:Play:881:0:0:0:4:claimed:3
+8713	Pip	654	836	821	choose Idle 1 20	2:Quiet:519:0:0:0:2:claimed:-6|3:Inspect:996:0:0:0:3:claimed:9|4:Observe:878:0:0:0:4:claimed:3
+8761	Pip	652	832	818	choose Inspect 105 134	2:Quiet:517:0:0:0:2:claimed:7|3:Explore:994:0:0:0:3:claimed:-7|4:Observe:876:0:0:0:4:claimed:4
+8857	Pip	648	824	812	choose Play 10273 68	2:Quiet:513:0:1:0:2:claimed:21|3:Idle:990:0:0:0:3:claimed:-5|4:Play:872:0:1:0:4:claimed:24
+8957	Pip	643	815	806	choose Explore 5158 183	2:Inspect:509:0:0:0:2:claimed:11|3:Idle:986:0:0:0:3:claimed:-6|4:Play:868:0:0:0:4:claimed:5
+9045	Pip	640	808	800	choose Play 10273 87	2:Idle:506:0:0:0:2:claimed:12|3:Relax:983:0:0:0:3:claimed:9|4:Inspect:865:0:1:0:4:claimed:26
+9129	Pip	636	801	795	choose Inspect 105 76	2:Play:502:0:0:0:2:claimed:6|3:Relax:979:0:0:0:3:claimed:9|4:Inspect:861:0:1:0:4:claimed:26
+9225	Pip	632	793	789	choose Play 10273 63	2:Idle:498:0:1:0:2:claimed:27|3:Play:998:0:1:0:3:claimed:27|4:Explore:857:0:1:0:4:claimed:19
+9325	Pip	628	785	783	choose Explore 5058 157	2:Quiet:494:0:0:0:2:claimed:-2|3:Play:994:0:0:0:3:claimed:7|4:Explore:853:0:0:0:4:claimed:-7
+9429	Pip	624	776	776	choose Play 104 17	2:Inspect:490:0:1:0:2:claimed:25|3:Explore:990:0:0:0:3:claimed:17|4:Idle:849:0:0:0:4:claimed:-6
+9521	Pip	620	768	770	choose Explore 5107 114	2:Quiet:486:0:1:0:2:claimed:20|3:Relax:986:0:1:0:3:claimed:25|4:Observe:845:0:0:0:4:claimed:2
+9617	Pip	616	760	764	choose Explore 5131 97	2:Quiet:482:0:0:0:2:claimed:17|3:Relax:982:0:1:0:3:claimed:28|4:Play:841:0:1:0:4:claimed:25
+9721	Pip	612	752	758	choose Play 10182 45	2:Idle:477:0:1:0:2:claimed:23|3:Tend:997:0:0:0:3:claimed:15|4:Inspect:836:0:0:0:4:claimed:9
+9829	Pip	607	743	751	choose Play 10210 27	2:Inspect:473:0:0:0:2:claimed:16|3:Idle:993:0:0:0:3:claimed:-7|4:Play:832:0:0:0:4:claimed:10
+9913	Pip	604	736	746	choose Explore 5013 37	2:Quiet:469:0:0:0:2:claimed:8|3:Relax:989:0:0:0:3:claimed:14|4:Idle:828:0:0:0:4:claimed:11
+10017	Pip	599	727	739	choose Inspect 105 136	2:Quiet:465:0:0:0:2:claimed:-3|3:Relax:985:0:0:0:3:claimed:8|4:Play:824:0:0:0:4:claimed:11
+10113	Pip	595	719	733	choose Explore 5063 55	2:Explore:461:0:0:0:2:claimed:21|3:Idle:997:0:1:0:3:claimed:29|4:Play:820:0:1:0:4:claimed:32
+10209	Pip	591	711	727	choose Observe 1 39	2:Quiet:457:0:0:0:2:claimed:2|3:Inspect:993:0:0:0:3:claimed:16|4:Inspect:816:0:1:0:4:claimed:25
+10273	Pip	589	706	723	choose Explore 5103 90	2:Quiet:454:0:0:0:2:claimed:2|3:Explore:990:0:0:0:3:claimed:16|4:Inspect:813:0:1:0:4:claimed:25
+10381	Pip	584	697	717	choose Play 10210 112	2:Inspect:450:0:1:0:2:claimed:31|3:Idle:986:0:0:0:3:claimed:14|4:Play:809:0:1:0:4:claimed:31
+10485	Pip	580	688	710	choose Play 10273 148	2:Eat:446:0:0:0:2:claimed:12|3:Relax:982:0:0:0:3:claimed:6|4:Idle:945:0:0:0:4:claimed:9
+10569	Pip	576	681	705	choose Inspect 105 78	2:Idle:442:0:0:0:2:claimed:10|3:Relax:978:0:0:0:3:claimed:7|4:Play:941:0:0:0:4:claimed:10
+10665	Pip	572	673	699	choose Play 10273 64	2:Quiet:438:0:1:0:2:claimed:33|3:Idle:996:0:0:0:3:claimed:22|4:Idle:937:0:1:0:4:claimed:30
+10748	Wren	934	975	733	choose Chat 2 28	1:Play:569:0:0:0:1:claimed:4|2:free:435:0:1:0::ok:28|3:Play:993:55:1:0:3:claimed:34
+10748	Wren	934	975	733	yes Tern	1:Play:569:0:0:0:1:claimed:4|2:free:435:0:1:0::ok:28|3:Play:993:55:1:0:3:claimed:34
+10761	Pip	568	665	693	choose Play 10273 30	2:free:434:0:0:0:4:claimed:20|3:Play:992:0:0:0:3:claimed:17|4:Chat:933:0:0:0:4:claimed:17
+10834	Wren	930	968	727	complete Tern	1:Play:565:0:0:0:1:claimed:4|2:free:431:0:1:0:4:ok:28|3:Inspect:989:55:1:0:3:claimed:34
+10845	Pip	565	658	688	choose Play 10273 29	2:Play:651:0:0:0:2:claimed:18|3:Inspect:989:0:0:0:3:claimed:24|4:Explore:1000:0:0:0:4:claimed:24
+10929	Pip	561	651	682	choose Explore 5075 222	2:Idle:647:0:0:0:2:claimed:18|3:Explore:985:0:0:0:3:claimed:24|4:Explore:996:0:0:0:4:claimed:1
+11029	Pip	557	643	676	choose Explore 5100 160	2:Quiet:643:0:1:0:2:claimed:33|3:Relax:999:0:0:0:3:claimed:22|4:Play:992:0:1:0:4:claimed:31
+11129	Pip	553	634	670	choose Explore 5125 98	2:Quiet:639:0:1:0:2:claimed:31|3:Relax:995:0:1:0:3:claimed:42|4:Play:988:0:1:0:4:claimed:33
+11233	Pip	549	626	663	choose Inspect 105 149	2:Practice:634:0:1:0:2:claimed:37|3:Idle:997:0:0:0:3:claimed:20|4:Idle:983:0:0:0:4:claimed:29
+11325	Pip	545	618	658	choose Explore 5174 50	2:Idle:631:0:1:0:2:claimed:44|3:Idle:994:0:0:0:3:claimed:27|4:Play:980:0:1:0:4:claimed:35
+11425	Pip	541	610	651	choose Play 10182 143	2:Quiet:626:0:0:0:2:claimed:10|3:Inspect:989:0:0:0:3:claimed:24|4:Observe:975:0:0:0:4:claimed:18
+11509	Pip	537	603	646	choose Play 10273 149	2:Quiet:623:0:0:0:2:claimed:8|3:Relax:986:0:0:0:3:claimed:19|4:Play:972:0:0:0:4:claimed:16
+11593	Pip	534	596	641	choose Play 10210 90	2:Inspect:619:0:0:0:2:claimed:23|3:Idle:999:0:0:0:3:claimed:20|4:Play:968:0:0:0:4:claimed:17
+11677	Pip	530	589	636	choose Explore 5070 78	2:Idle:616:0:0:0:2:claimed:24|3:Explore:996:0:0:0:3:claimed:27|4:Inspect:965:0:1:0:4:claimed:44
+11789	Pip	525	579	629	choose Explore 5098 110	2:Quiet:611:0:1:0:2:claimed:37|3:Play:991:0:1:0:3:claimed:39|4:Decorate:960:0:0:0:4:claimed:31
+11885	Pip	521	571	623	choose Eat 100 24	2:Idle:607:0:0:0:2:claimed:31|3:Inspect:987:0:0:0:3:claimed:28|4:Play:956:0:0:0:4:claimed:28
+11945	Pip	519	1000	619	choose Explore 5137 113	2:Idle:605:0:1:0:2:claimed:43|3:Relax:985:0:1:0:3:claimed:43|4:Play:954:0:1:0:4:claimed:46
+12037	Pip	515	993	613	choose Play 10182 70	2:Inspect:601:0:1:0:2:claimed:44|3:Relax:981:0:0:0:3:claimed:36|4:Explore:950:0:0:0:4:claimed:30
+12133	Pip	511	985	607	choose Play 10210 91	2:Quiet:597:0:0:0:2:claimed:19|3:Idle:977:0:0:0:3:claimed:19|4:Play:946:0:0:0:4:claimed:22
+12217	Pip	508	978	602	choose Inspect 105 139	2:Quiet:593:0:0:0:2:claimed:19|3:Idle:973:0:0:0:3:claimed:19|4:Observe:942:0:0:0:4:claimed:22
+12313	Pip	504	970	596	choose Play 10273 71	2:Idle:589:0:0:0:2:claimed:35|3:Relax:969:0:1:0:3:claimed:46|4:Idle:938:0:1:0:4:claimed:43
+12409	Pip	500	962	590	choose Play 10182 31	2:Inspect:585:0:0:0:2:claimed:36|3:Idle:999:0:0:0:3:claimed:33|4:Play:934:0:0:0:4:claimed:24
+12493	Pip	496	955	585	choose Explore 5082 136	2:Idle:582:0:0:0:2:claimed:37|3:Idle:996:0:0:0:3:claimed:34|4:Inspect:931:0:1:0:4:claimed:51
+12609	Pip	491	945	577	choose Play 104 12	2:Quiet:577:0:0:0:2:claimed:34|3:Relax:991:0:1:0:3:claimed:45|4:Idle:926:0:0:0:4:claimed:11
+12701	Pip	487	937	572	choose Inspect 105 102	2:Quiet:573:0:1:0:2:claimed:49|3:Relax:987:0:1:0:3:claimed:49|4:Explore:922:0:0:0:4:claimed:32
+12789	Pip	484	930	566	choose Explore 5156 168	2:Play:570:0:1:0:2:claimed:53|3:Explore:984:0:0:0:3:claimed:33|4:Explore:919:0:0:0:4:claimed:27
+12885	Pip	480	922	560	choose Play 10182 21	2:Inspect:566:0:0:0:2:claimed:39|3:Idle:980:0:0:0:3:claimed:13|4:Play:915:0:0:0:4:claimed:13
+12973	Pip	476	915	555	choose Observe 1 49	2:Idle:562:0:0:0:2:claimed:35|3:Relax:976:0:0:0:3:claimed:38|4:Play:911:0:0:0:4:claimed:29
+13037	Pip	473	909	551	choose Inspect 105 84	2:Idle:559:0:0:0:2:claimed:35|3:Relax:973:0:0:0:3:claimed:38|4:Play:908:0:0:0:4:claimed:29
+13133	Pip	469	901	545	choose Play 10273 62	2:Quiet:555:0:0:0:2:claimed:42|3:Play:998:0:1:0:3:claimed:56|4:Inspect:904:0:0:0:4:claimed:42
+13229	Pip	465	893	539	choose Explore 5074 161	2:Quiet:551:0:0:0:2:claimed:28|3:Inspect:994:0:0:0:3:claimed:37|4:Explore:900:0:1:0:4:claimed:49
+13329	Pip	461	885	532	choose Play 10273 56	2:Quiet:547:0:0:0:2:claimed:44|3:Relax:990:0:1:0:3:claimed:55|4:Play:896:0:1:0:4:claimed:58
+13429	Pip	457	877	526	choose Explore 5124 180	2:Rest:543:0:0:0:2:claimed:25|3:Relax:986:0:0:0:3:claimed:42|4:Observe:892:0:0:0:4:claimed:39
+13521	Pip	453	869	520	choose Inspect 105 98	2:Rest:540:0:0:0:2:claimed:37|3:Explore:997:0:0:0:3:claimed:40|4:Play:888:0:1:0:4:claimed:52
+13609	Pip	450	862	515	choose Observe 1 41	2:Idle:537:0:0:0:2:claimed:47|3:Idle:993:0:0:0:3:claimed:50|4:Play:884:0:1:0:4:claimed:61
+13673	Pip	447	856	511	choose Explore 5185 106	2:Inspect:535:0:1:0:2:claimed:61|3:Idle:991:0:0:0:3:claimed:50|4:Play:882:0:1:0:4:claimed:61
+13773	Pip	443	848	505	choose Play 10273 124	2:Idle:530:0:0:0:2:claimed:45|3:Relax:987:0:1:0:3:claimed:54|4:Explore:878:0:0:0:4:claimed:51
+13869	Pip	439	840	499	choose Play 104 51	2:Quiet:526:0:0:0:2:claimed:28|3:Relax:983:0:0:0:3:claimed:39|4:Inspect:874:0:0:0:4:claimed:42
+13973	Pip	434	831	492	choose Play 10182 58	2:Quiet:522:0:1:0:2:claimed:55|3:Inspect:997:0:1:0:3:claimed:63|4:Idle:869:0:1:0:4:claimed:63
+14073	Pip	430	823	486	choose Inspect 105 84	2:Idle:518:0:0:0:2:claimed:36|3:Play:993:0:0:0:3:claimed:45|4:Explore:865:0:0:0:4:claimed:28
+14169	Pip	426	815	480	choose Explore 5117 167	2:Quiet:514:0:0:0:2:claimed:51|3:Idle:989:0:1:0:3:claimed:65|4:Observe:861:0:0:0:4:claimed:31
+14269	Pip	422	807	474	choose Refuge 102 20	2:Inspect:510:0:0:0:2:claimed:55|3:Explore:985:0:0:0:3:claimed:46|4:Play:857:0:1:0:4:claimed:60
+14317	Pip	420	803	471	choose Explore 5154 160	2:Inspect:508:0:0:0:2:claimed:53|3:Explore:983:0:0:0:3:claimed:56|4:Play:855:0:1:0:4:claimed:59
+14421	Pip	416	794	464	choose Explore 5180 108	2:Idle:503:0:1:0:2:claimed:65|3:Relax:979:0:0:0:3:claimed:51|4:Inspect:851:0:0:0:4:claimed:57
+14521	Pip	412	786	458	choose Play 10273 108	2:Quiet:499:0:0:0:2:claimed:46|3:Relax:974:0:0:0:3:claimed:58|4:Play:846:0:0:0:4:claimed:43
+14629	Pip	407	777	451	choose Play 10273 151	2:Quiet:495:0:0:0:2:claimed:47|3:Rest:970:0:0:0:3:claimed:30|4:Play:842:0:0:0:4:claimed:44
+14713	Pip	404	770	446	choose Play 10182 92	2:Inspect:491:0:0:0:2:claimed:51|3:Rest:968:0:0:0:3:claimed:31|4:Play:838:0:0:0:4:claimed:45
+14797	Pip	400	763	441	choose Inspect 105 137	2:Quiet:488:0:0:0:2:claimed:49|3:Rest:966:0:0:0:3:claimed:32|4:Play:835:0:0:0:4:claimed:46
+14897	Pip	396	754	434	choose Rest 1000 31	2:Play:484:0:1:0:2:claimed:73|3:Tend:963:0:0:0:3:claimed:56|4:Explore:831:0:0:0:4:claimed:59
+15217	Pip	387	736	999	choose Observe 1 68	2:Eat:470:0:1:0:2:claimed:67|3:Inspect:999:0:0:0:3:claimed:55|4:Idle:957:0:1:0:4:claimed:67
+15281	Pip	384	730	995	choose Explore 5011 220	2:Gather:468:0:1:0:2:claimed:75|3:Inspect:997:0:0:0:3:claimed:55|4:Observe:955:0:1:0:4:claimed:67
+15385	Pip	380	722	989	choose Explore 5037 168	2:Play:463:0:0:0:2:claimed:62|3:Explore:992:0:0:0:3:claimed:62|4:Rest:951:0:0:0:4:claimed:59
+15485	Pip	375	713	983	choose Play 10182 96	2:Quiet:459:0:1:0:2:claimed:72|3:Refuge:999:0:1:0:3:claimed:78|4:Rest:948:0:1:0:4:claimed:78
+15601	Pip	371	704	975	choose Inspect 105 86	2:Quiet:454:0:0:0:2:claimed:50|3:Play:994:0:0:0:3:claimed:53|4:Rest:944:0:0:0:4:claimed:45
+15697	Pip	367	696	969	choose Play 10273 129	2:Quiet:450:0:0:0:2:claimed:66|3:Relax:990:0:1:0:3:claimed:77|4:Observe:941:0:0:0:4:claimed:66
+15793	Pip	363	688	963	choose Explore 5139 124	2:Quiet:446:0:0:0:2:claimed:52|3:Relax:986:0:0:0:3:claimed:64|4:Play:937:0:0:0:4:claimed:55
+15885	Pip	359	680	958	choose Play 10210 81	2:Idle:442:0:0:0:2:claimed:65|3:Inspect:998:0:1:0:3:claimed:79|4:Play:933:0:0:0:4:claimed:68
+15977	Pip	355	672	952	choose Inspect 105 86	2:Idle:439:0:0:0:2:claimed:55|3:Explore:995:0:0:0:3:claimed:70|4:Play:930:0:0:0:4:claimed:58
+16073	Pip	351	664	946	choose Idle 1 20	2:Idle:435:0:0:0:2:claimed:71|3:Idle:991:0:0:0:3:claimed:74|4:Inspect:926:0:0:0:4:claimed:71
+16121	Pip	349	660	943	choose Explore 5029 177	2:Quiet:433:0:0:0:2:claimed:71|3:Relax:989:0:1:0:3:claimed:82|4:Inspect:924:0:0:0:4:claimed:71
+16217	Pip	345	652	937	choose Explore 5053 103	2:Quiet:429:0:0:0:2:claimed:54|3:Relax:985:0:0:0:3:claimed:65|4:Observe:920:0:0:0:4:claimed:65
+16321	Pip	341	644	930	choose Inspect 105 90	2:Quiet:424:0:1:0:2:claimed:83|3:Idle:998:0:0:0:3:claimed:72|4:Play:915:0:0:0:4:claimed:75
+16417	Pip	337	636	924	choose Play 10210 123	2:Quiet:420:0:0:0:2:claimed:74|3:Idle:994:0:1:0:3:claimed:85|4:Play:911:0:1:0:4:claimed:88
+16517	Pip	332	627	918	choose Play 10182 156	2:free:416:0:0:0::recipient unavailable or unwilling:75|3:Relax:990:0:0:0:3:claimed:72|4:Explore:907:0:0:0:4:claimed:63
+16601	Pip	329	620	913	choose Play 10182 96	2:Explore:413:0:0:0:2:claimed:79|3:Relax:987:0:0:0:3:claimed:73|4:Play:904:0:0:0:4:claimed:64
+16685	Pip	325	613	908	choose Explore 5170 114	2:Idle:409:0:0:0:2:claimed:80|3:Inspect:998:0:0:0:3:claimed:77|4:Play:900:0:0:0:4:claimed:65
+16781	Pip	321	605	902	choose Eat 108 74	2:Inspect:405:0:0:0:2:claimed:81|3:Explore:994:0:0:0:3:claimed:72|4:Play:896:0:0:0:4:claimed:75
+16841	Pip	459	1000	898	choose Play 10182 4	2:Inspect:403:0:1:0:2:claimed:54|3:Explore:992:0:0:0:3:claimed:43|4:Explore:894:0:1:0:4:claimed:60
+16941	Pip	455	992	892	choose Explore 5042 159	2:free:398:0:0:0::recipient unavailable or unwilling:30|3:Play:987:0:0:0:3:claimed:35|4:Inspect:889:0:0:0:4:claimed:47
+17045	Pip	450	983	885	choose Observe 1 43	2:Play:394:0:1:0:2:claimed:57|3:Relax:983:0:1:0:3:claimed:55|4:Observe:885:0:1:0:4:claimed:57
+17109	Pip	448	978	881	choose Inspect 105 164	2:Quiet:391:0:0:0:2:claimed:43|3:Relax:980:0:1:0:3:claimed:55|4:Play:882:0:1:0:4:claimed:57
+17195	Moss	998	856	856	choose Chat 4 227	1:free:444:0:1:0::ok:216|2:Quiet:388:0:1:0:2:claimed:213|4:free:879:95:1:0::ok:227
+17195	Moss	998	856	856	yes Wren	1:free:444:0:1:0::ok:216|2:Quiet:388:0:1:0:2:claimed:213|4:free:879:95:1:0::ok:227
+17197	Pip	444	971	876	choose Play 10210 128	2:Quiet:388:0:0:0:2:claimed:50|3:Chat:998:0:1:0:3:claimed:61|4:free:879:0:1:0:3:claimed:64
+17273	Moss	995	850	851	complete Wren	1:Play:441:0:0:0:1:ok:216|2:Inspect:385:0:1:0:2:claimed:213|4:free:876:95:1:0:3:ok:227
+17297	Pip	440	962	869	choose Play 10182 96	2:Inspect:384:0:0:0:2:claimed:50|3:Play:999:0:0:0:3:claimed:44|4:Explore:999:0:0:0:4:claimed:38
+17381	Pip	436	955	864	choose Practice 111 75	2:Quiet:380:0:0:0:2:claimed:36|3:Inspect:995:0:0:0:3:claimed:45|4:Observe:995:0:0:0:4:claimed:39
+17469	Pip	433	948	859	choose Explore 5174 171	2:Quiet:376:0:0:0:2:claimed:46|3:Relax:991:0:1:0:3:claimed:58|4:Play:991:0:1:0:4:claimed:60
+17569	Pip	429	940	852	choose Play 10273 93	2:Idle:372:0:0:0:2:claimed:36|3:Relax:987:0:0:0:3:claimed:47|4:Inspect:987:0:0:0:4:claimed:44
+17653	Pip	425	933	847	choose Inspect 105 81	2:Idle:369:0:0:0:2:claimed:34|3:Play:999:0:0:0:3:claimed:42|4:Explore:984:0:0:0:4:claimed:28
+17753	Pip	421	924	841	choose Explore 5053 172	2:Idle:365:0:0:0:2:claimed:55|3:Idle:995:0:1:0:3:claimed:69|4:Play:980:0:1:0:4:claimed:63
+17853	Pip	417	916	835	choose Explore 5078 106	2:Quiet:360:0:1:0:2:claimed:67|3:free:990:0:0:0::recipient unavailable or unwilling:59|4:Play:975:0:0:0:4:claimed:59
+17957	Pip	412	907	828	choose Explore 5104 51	2:Inspect:356:0:0:0:2:claimed:60|3:Relax:986:0:0:0:3:claimed:57|4:Explore:971:0:0:0:4:claimed:48
+18019	Moss	1000	788	804	choose Chat 2 223	1:Explore:410:0:1:0:1:claimed:223|2:free:354:0:1:0::ok:223|4:Observe:969:128:0:0:4:claimed:212
+18019	Moss	1000	788	804	yes Tern	1:Explore:410:0:1:0:1:claimed:223|2:free:354:0:1:0::ok:223|4:Observe:969:128:0:0:4:claimed:212
+18057	Pip	408	899	822	choose Play 10182 125	2:free:352:0:1:0:3:claimed:72|3:Chat:998:0:1:0:3:claimed:75|4:Observe:967:0:0:0:4:claimed:55
+18097	Moss	996	781	799	complete Tern	1:Play:407:0:0:0:1:claimed:223|2:free:350:0:1:0:3:ok:223|4:Play:965:128:1:0:4:claimed:212
+18157	Pip	404	891	816	choose Explore 5154 57	2:Idle:568:0:0:0:2:claimed:59|3:Explore:998:0:0:0:3:claimed:42|4:Play:963:0:0:0:4:claimed:53
+18253	Pip	400	883	810	choose Play 10210 143	2:Quiet:564:0:1:0:2:claimed:68|3:Explore:994:0:0:0:3:claimed:43|4:Play:959:0:1:0:4:claimed:66
+18345	Pip	396	875	804	choose Play 10273 98	2:Quiet:560:0:0:0:2:claimed:58|3:Play:990:0:0:0:3:claimed:49|4:Explore:955:0:0:0:4:claimed:35
+18429	Pip	393	868	799	choose Play 10210 38	2:Inspect:556:0:0:0:2:claimed:62|3:Play:986:0:0:0:3:claimed:50|4:Observe:951:0:0:0:4:claimed:36
+18513	Pip	389	861	793	choose Play 10182 37	2:Quiet:553:0:0:0:2:claimed:59|3:Inspect:983:0:0:0:3:claimed:56|4:Inspect:948:0:1:0:4:claimed:76
+18596	Wren	944	717	816	choose Chat 1 34	1:free:386:0:1:0::ok:34|2:Quiet:549:15:0:0:2:claimed:17|3:Idle:979:75:0:0:3:claimed:17
+18596	Wren	944	717	816	yes Pip	1:free:386:0:1:0::ok:34|2:Quiet:549:15:0:0:2:claimed:17|3:Idle:979:75:0:0:3:claimed:17
+18597	Pip	386	854	788	choose   	2:Quiet:549:0:0:0:2:claimed:60|3:Idle:979:0:0:0:3:claimed:57|4:Chat:944:0:1:0:4:claimed:77
+18601	Pip	386	854	788	choose   	2:Quiet:549:0:0:0:2:claimed:60|3:Idle:979:0:0:0:3:claimed:57|4:Chat:944:0:1:0:4:claimed:80
+18605	Pip	385	853	788	choose   	2:Quiet:549:0:0:0:2:claimed:60|3:Idle:979:0:0:0:3:claimed:57|4:Chat:944:0:1:0:4:claimed:80
+18609	Pip	385	853	787	choose   	2:Quiet:549:0:0:0:2:claimed:60|3:Idle:979:0:0:0:3:claimed:57|4:Chat:944:0:1:0:4:claimed:80
+18613	Pip	385	853	787	choose   	2:Quiet:549:0:0:0:2:claimed:60|3:Idle:979:0:0:0:3:claimed:57|4:Chat:944:0:1:0:4:claimed:80
+18617	Pip	385	852	787	choose   	2:Quiet:549:0:0:0:2:claimed:60|3:Idle:979:0:0:0:3:claimed:57|4:Chat:944:0:1:0:4:claimed:80
+18621	Pip	385	852	787	choose   	2:Quiet:548:0:0:0:2:claimed:60|3:Idle:978:0:0:0:3:claimed:57|4:Chat:943:0:1:0:4:claimed:80
+18625	Pip	385	852	786	choose   	2:Quiet:548:0:0:0:2:claimed:60|3:Idle:978:0:0:0:3:claimed:57|4:Chat:943:0:1:0:4:claimed:80
+18629	Pip	384	851	786	choose   	2:Quiet:548:0:0:0:2:claimed:60|3:Idle:978:0:0:0:3:claimed:57|4:Chat:943:0:1:0:4:claimed:80
+18633	Pip	384	851	786	choose   	2:Quiet:548:0:0:0:2:claimed:60|3:Idle:978:0:0:0:3:claimed:57|4:Chat:943:0:1:0:4:claimed:80
+18637	Pip	384	851	786	choose   	2:Quiet:548:0:0:0:2:claimed:60|3:Idle:978:0:0:0:3:claimed:57|4:Chat:943:0:1:0:4:claimed:80
+18641	Pip	384	850	785	choose   	2:Quiet:548:0:0:0:2:claimed:60|3:Idle:978:0:0:0:3:claimed:57|4:Chat:943:0:1:0:4:claimed:80
+18645	Pip	384	850	785	choose   	2:Quiet:547:0:0:0:2:claimed:60|3:Idle:977:0:0:0:3:claimed:57|4:Chat:942:0:1:0:4:claimed:80
+18649	Pip	384	850	785	choose   	2:Quiet:547:0:0:0:2:claimed:60|3:Idle:977:0:0:0:3:claimed:57|4:Chat:942:0:1:0:4:claimed:80
+18653	Pip	383	849	785	choose   	2:Quiet:547:0:0:0:2:claimed:61|3:Idle:977:0:0:0:3:claimed:58|4:Chat:942:0:1:0:4:claimed:81
+18657	Pip	383	849	784	choose   	2:free:547:0:0:0::claimed:61|3:Idle:977:0:0:0:3:claimed:58|4:Chat:942:0:1:0:4:claimed:81
+18661	Pip	383	849	784	choose   	2:Rest:547:0:0:0:2:claimed:58|3:Idle:977:0:0:0:3:claimed:58|4:Chat:942:0:1:0:4:claimed:81
+18665	Pip	383	848	784	choose   	2:Rest:547:0:0:0:2:claimed:52|3:Idle:977:0:0:0:3:claimed:58|4:Chat:942:0:1:0:4:claimed:81
+18669	Pip	383	848	784	choose   	2:Rest:547:0:0:0:2:claimed:47|3:Idle:976:0:0:0:3:claimed:58|4:Chat:941:0:1:0:4:claimed:81
+18673	Pip	383	848	783	choose   	2:Rest:546:0:0:0:2:claimed:44|3:Idle:976:0:0:0:3:claimed:58|4:Chat:941:0:1:0:4:claimed:81
+18677	Pip	382	847	783	choose   	2:Rest:546:0:0:0:2:claimed:44|3:Idle:976:0:0:0:3:claimed:58|4:Chat:941:0:1:0:4:claimed:81
+18680	Wren	941	710	811	complete Pip	1:free:382:0:1:0:4:ok:34|2:Rest:546:15:0:0:2:claimed:17|3:Idle:976:75:0:0:3:claimed:17
+18681	Pip	602	847	783	choose Inspect 105 148	2:Rest:546:0:0:0:2:claimed:0|3:Idle:976:0:0:0:3:claimed:14|4:Explore:1000:59:1:0:4:claimed:40
+18777	Pip	598	839	777	choose Explore 5117 175	2:Rest:543:0:0:0:2:claimed:21|3:Explore:972:0:0:0:3:claimed:24|4:free:996:59:0:0::recipient unavailable or unwilling:24
+18877	Pip	594	831	771	choose Observe 1 42	2:Inspect:540:0:0:0:2:claimed:18|3:Maintain:968:0:1:0:3:claimed:32|4:free:992:59:0:0::recipient unavailable or unwilling:27
+18941	Pip	591	825	767	choose Explore 5158 159	2:Inspect:537:0:0:0:2:claimed:19|3:Relax:965:0:1:0:3:claimed:28|4:Inspect:989:59:0:0:4:claimed:13
+19045	Pip	587	817	760	choose Play 10182 96	2:Quiet:533:0:0:0:2:claimed:8|3:Relax:961:0:0:0:3:claimed:20|4:Play:985:59:0:0:4:claimed:20
+19129	Pip	584	810	755	choose Play 10182 96	2:Quiet:529:0:0:0:2:claimed:8|3:Inspect:997:0:0:0:3:claimed:23|4:Observe:981:59:0:0:4:claimed:20
+19213	Pip	580	803	750	choose Play 10210 96	2:Idle:526:0:0:0:2:claimed:9|3:Relax:994:0:0:0:3:claimed:21|4:Play:978:59:0:0:4:claimed:21
+19297	Pip	577	796	744	choose Play 10273 36	2:Inspect:522:0:0:0:2:claimed:24|3:Relax:990:0:0:0:3:claimed:21|4:Inspect:974:59:1:0:4:claimed:41
+19381	Pip	573	789	739	choose Explore 5076 173	2:Explore:519:0:0:0:2:claimed:28|3:Idle:987:0:0:0:3:claimed:22|4:Idle:971:59:1:0:4:claimed:42
+19477	Pip	569	781	733	choose Observe 1 43	2:Play:515:0:1:0:2:claimed:34|3:Inspect:983:0:1:0:3:claimed:34|4:Idle:967:59:0:0:4:claimed:29
+19541	Pip	566	775	729	choose Inspect 105 167	2:Eat:512:0:1:0:2:claimed:34|3:Idle:980:0:1:0:3:claimed:34|4:Explore:964:59:0:0:4:claimed:29
+19629	Pip	563	768	724	choose Explore 5138 190	2:Quiet:508:0:1:0:2:claimed:38|3:Play:976:0:1:0:3:claimed:41|4:Gather:960:59:0:0:4:claimed:30
+19721	Pip	559	760	718	choose Explore 5161 100	2:Quiet:504:0:1:0:2:claimed:39|3:Play:973:0:1:0:3:claimed:36|4:Explore:957:59:0:0:4:claimed:34
+19825	Pip	555	752	711	choose Explore 5187 40	2:Quiet:500:0:0:0:2:claimed:13|3:Explore:968:0:0:0:3:claimed:19|4:Play:952:59:0:0:4:claimed:14
+19929	Pip	550	743	705	choose Play 10182 197	2:Inspect:496:0:0:0:2:claimed:32|3:Relax:999:0:0:0:3:claimed:29|4:Observe:948:59:0:0:4:claimed:23
+20021	Pip	546	735	699	choose Play 10273 156	2:Gather:492:0:0:0:2:claimed:-9|3:Relax:995:0:0:0:3:claimed:20|4:Inspect:944:59:0:0:4:claimed:20
+20105	Pip	543	728	694	choose Observe 1 42	2:Idle:488:0:0:0:2:claimed:7|3:Idle:999:0:0:0:3:claimed:21|4:Play:941:59:0:0:4:claimed:16
+20169	Pip	540	723	690	choose Play 10273 97	2:Idle:486:0:0:0:2:claimed:8|3:Idle:996:0:0:0:3:claimed:22|4:Explore:938:59:0:0:4:claimed:17
+20253	Pip	537	716	685	choose Idle 1 20	2:Quiet:482:0:0:0:2:claimed:11|3:Inspect:992:0:0:0:3:claimed:25|4:Explore:934:59:1:0:4:claimed:51
+20301	Pip	535	712	682	choose Inspect 105 143	2:Quiet:480:0:0:0:2:claimed:12|3:Idle:990:0:0:0:3:claimed:26|4:Play:932:59:0:0:4:claimed:23
+20380	Wren	929	569	705	choose Chat 2 27	1:Inspect:531:14:1:0:1:claimed:36|2:free:477:15:1:0::ok:27|3:Relax:987:75:1:0:3:claimed:42
+20380	Wren	929	569	705	yes Tern	1:Inspect:531:14:1:0:1:claimed:36|2:free:477:15:1:0::ok:27|3:Relax:987:75:1:0:3:claimed:42
+20401	Pip	531	704	675	choose Explore 5139 252	2:free:476:0:0:0:4:claimed:32|3:Relax:986:0:1:0:3:claimed:43|4:Chat:928:59:0:0:4:claimed:38
+20470	Wren	925	561	699	complete Tern	1:Explore:528:14:0:0:1:claimed:36|2:free:473:15:1:0:4:ok:27|3:Relax:983:75:1:0:3:claimed:42
+20489	Pip	527	696	670	choose Explore 5161 158	2:Play:692:0:1:0:2:claimed:39|3:Idle:1000:0:1:0:3:claimed:41|4:Eat:1000:59:0:0:4:claimed:16
+20597	Pip	522	687	663	choose Play 10210 109	2:Inspect:688:0:0:0:2:claimed:17|3:Explore:995:0:0:0:3:claimed:11|4:Explore:995:59:0:0:4:claimed:31
+20709	Pip	518	678	656	choose Explore 5024 84	2:Quiet:683:0:0:0:2:claimed:26|3:Play:990:0:0:0:3:claimed:18|4:Inspect:990:59:0:0:4:claimed:26
+20821	Pip	513	669	649	choose Play 10182 110	2:Idle:679:0:0:0:2:claimed:39|3:Inspect:986:0:1:0:3:claimed:42|4:Play:986:59:1:0:4:claimed:45
+20929	Pip	509	660	642	choose Play 10182 100	2:Inspect:674:0:0:0:2:claimed:37|3:Idle:981:0:0:0:3:claimed:31|4:Play:981:59:0:0:4:claimed:34
+21009	Pip	505	653	637	choose Inspect 105 150	2:Quiet:671:0:0:0:2:claimed:29|3:Relax:978:0:0:0:3:claimed:35|4:Explore:978:59:0:0:4:claimed:35
+21105	Pip	501	645	631	choose Explore 5123 139	2:Quiet:667:0:0:0:2:claimed:39|3:Relax:974:0:1:0:3:claimed:50|4:Observe:974:59:0:0:4:claimed:39
+21189	Pip	498	638	626	choose Explore 5144 93	2:Idle:663:0:0:0:2:claimed:39|3:Play:997:0:1:0:3:claimed:47|4:Inspect:970:59:0:0:4:claimed:42
+21297	Pip	493	629	619	choose Play 10273 50	2:Play:659:0:0:0:2:claimed:28|3:Explore:993:0:0:0:3:claimed:23|4:Explore:966:59:0:0:4:claimed:14
+21405	Pip	489	620	613	choose Explore 5006 79	2:free:654:0:0:0::recipient unavailable or unwilling:40|3:Relax:988:0:0:0:3:claimed:37|4:Play:961:59:0:0:4:claimed:31
+21521	Pip	484	610	605	choose Inspect 105 88	2:Quiet:649:0:0:0:2:claimed:42|3:Relax:984:0:0:0:3:claimed:36|4:Play:957:59:0:0:4:claimed:48
+21621	Pip	480	602	599	choose Eat 108 62	2:Quiet:645:0:0:0:2:claimed:42|3:Explore:997:0:1:0:3:claimed:50|4:Play:952:59:1:0:4:claimed:59
+21677	Pip	617	1000	596	choose Explore 5074 65	2:Explore:643:0:1:0:2:claimed:32|3:Inspect:995:0:1:0:3:claimed:26|4:Play:950:59:1:0:4:claimed:35
+21765	Pip	614	993	590	choose Play 10273 127	2:Explore:639:0:1:0:2:claimed:27|3:Play:991:0:1:0:3:claimed:33|4:free:946:59:1:0::ok:30
+21865	Pip	610	985	584	choose Explore 5121 113	2:Quiet:635:0:0:0:2:claimed:16|3:Play:987:0:0:0:3:claimed:13|4:Idle:942:59:0:0:4:claimed:16
+21961	Pip	606	977	578	choose Play 10273 135	2:Quiet:631:0:1:0:2:claimed:37|3:Idle:983:0:1:0:3:claimed:34|4:Observe:938:59:1:0:4:claimed:31
+22057	Pip	602	969	572	choose Play 10210 101	2:Inspect:627:0:0:0:2:claimed:21|3:Relax:979:0:0:0:3:claimed:18|4:Play:934:59:0:0:4:claimed:12
+22137	Pip	598	962	567	choose Explore 5189 119	2:Idle:624:0:0:0:2:claimed:22|3:Relax:976:0:0:0:3:claimed:19|4:Play:931:59:0:0:4:claimed:13
+22229	Pip	594	954	561	choose Observe 1 42	2:Play:620:0:0:0:2:claimed:13|3:Explore:998:0:0:0:3:claimed:13|4:Inspect:927:59:0:0:4:claimed:16
+22293	Pip	592	949	557	choose Inspect 105 148	2:Quiet:617:0:0:0:2:claimed:17|3:Explore:995:0:0:0:3:claimed:-9|4:Observe:924:59:0:0:4:claimed:17
+22393	Pip	588	941	551	choose Idle 1 20	2:Quiet:613:0:1:0:2:claimed:34|3:Play:991:0:1:0:3:claimed:31|4:Idle:920:59:1:0:4:claimed:40
+22441	Pip	586	937	548	choose Explore 5073 190	2:Inspect:611:0:1:0:2:claimed:38|3:Relax:989:0:1:0:3:claimed:35|4:Observe:918:59:1:0:4:claimed:41
+22529	Pip	582	929	542	choose Play 10273 126	2:Idle:607:0:1:0:2:claimed:36|3:Relax:986:0:1:0:3:claimed:39|4:Play:915:59:1:0:4:claimed:45
+22629	Pip	578	921	536	choose Play 10273 162	2:Quiet:603:0:0:0:2:claimed:10|3:Idle:998:0:0:0:3:claimed:22|4:Play:910:59:0:0:4:claimed:16
+22709	Pip	574	914	531	choose Play 10210 103	2:Quiet:600:0:0:0:2:claimed:11|3:Inspect:995:0:0:0:3:claimed:26|4:Explore:907:59:0:0:4:claimed:6
+22789	Pip	571	908	526	choose Play 10210 42	2:Idle:597:0:0:0:2:claimed:11|3:Play:992:0:0:0:3:claimed:20|4:Inspect:904:59:0:0:4:claimed:23
+22869	Pip	568	901	521	choose Play 10182 41	2:Idle:593:0:0:0:2:claimed:12|3:Relax:988:0:0:0:3:claimed:12|4:Inspect:900:59:0:0:4:claimed:24
+22949	Pip	564	894	516	choose Explore 5008 146	2:Quiet:590:0:0:0:2:claimed:25|3:Relax:985:0:0:0:3:claimed:13|4:Play:897:59:0:0:4:claimed:19
+23061	Pip	560	885	509	choose Explore 5036 178	2:Inspect:585:0:0:0:2:claimed:26|3:Explore:980:0:0:0:3:claimed:14|4:Observe:892:59:1:0:4:claimed:40
+23153	Pip	556	877	503	choose Inspect 105 149	2:Idle:581:0:0:0:2:claimed:20|3:free:977:0:0:0::recipient unavailable or unwilling:26|4:Play:889:59:0:0:4:claimed:35
+23253	Pip	552	869	497	choose Explore 5084 120	2:Quiet:577:0:1:0:2:claimed:40|3:Idle:972:0:0:0:3:claimed:14|4:Idle:884:59:1:0:4:claimed:46
+23349	Pip	548	861	491	choose Observe 1 43	2:Play:573:0:1:0:2:claimed:36|3:Relax:968:0:1:0:3:claimed:44|4:Inspect:880:59:0:0:4:claimed:33
+23413	Pip	545	856	487	choose Play 10273 110	2:Play:571:0:1:0:2:claimed:37|3:Relax:966:0:1:0:3:claimed:45|4:Observe:878:59:0:0:4:claimed:34
+23521	Pip	541	847	480	choose Play 10210 160	2:Inspect:566:0:0:0:2:claimed:25|3:Rest:962:0:0:0:3:claimed:5|4:Explore:873:59:0:0:4:claimed:-1
+23601	Pip	537	840	475	choose Explore 5171 118	2:Quiet:563:0:0:0:2:claimed:17|3:Rest:960:0:0:0:3:claimed:6|4:Play:870:59:0:0:4:claimed:23
+23693	Pip	533	832	470	choose Play 10210 86	2:Quiet:559:0:0:0:2:claimed:24|3:Rest:957:0:0:0:3:claimed:13|4:Play:866:59:0:0:4:claimed:30
+23736	Wren	864	733	495	choose Chat 2 30	1:Play:532:14:0:0:1:claimed:6|2:free:557:30:1:0::ok:30|3:Rest:956:75:1:0:3:claimed:32
+23736	Wren	864	733	495	yes Tern	1:Play:532:14:0:0:1:claimed:6|2:free:557:30:1:0::ok:30|3:Rest:956:75:1:0:3:claimed:32
+23781	Pip	530	825	464	choose Inspect 105 145	2:free:555:0:0:0:4:claimed:14|3:Play:954:0:0:0:3:claimed:5|4:Chat:862:59:0:0:4:claimed:14
+23826	Wren	861	726	489	complete Tern	1:Inspect:528:14:0:0:1:claimed:6|2:free:553:30:1:0:4:ok:30|3:Play:952:75:1:0:3:claimed:32
+23881	Pip	526	817	458	choose Explore 5049 162	2:Idle:911:0:0:0:2:claimed:38|3:Relax:950:0:1:0:3:claimed:46|4:Explore:997:59:0:0:4:claimed:21
+23985	Pip	521	808	451	choose Rest 1000 20	2:Gather:907:0:1:0:2:claimed:43|3:Relax:946:0:0:0:3:claimed:35|4:Inspect:993:59:0:0:4:claimed:38
+24293	Pip	512	790	1000	choose Gather 101 133	2:Rest:894:0:1:0:2:claimed:51|3:Relax:998:0:0:0:3:claimed:34|4:Rest:982:59:1:0:4:claimed:57
+24357	Pip	510	785	996	choose Play 10182 114	2:Rest:892:0:1:0:2:claimed:55|3:Relax:995:0:1:0:3:claimed:44|4:Rest:980:59:1:0:4:claimed:55
+24465	Pip	505	776	989	choose Play 10273 101	2:Quiet:889:0:0:0:2:claimed:36|3:Play:991:0:0:0:3:claimed:33|4:Inspect:977:59:0:0:4:claimed:19
+24545	Pip	502	769	984	choose Explore 5023 147	2:Quiet:885:0:0:0:2:claimed:37|3:Explore:987:0:0:0:3:claimed:43|4:Inspect:974:59:0:0:4:claimed:37
+24657	Pip	497	760	977	choose Explore 5051 119	2:Inspect:881:0:0:0:2:claimed:38|3:Relax:983:0:0:0:3:claimed:41|4:Play:969:59:1:0:4:claimed:52
+24749	Pip	493	752	972	choose Observe 1 44	2:Explore:877:0:0:0:2:claimed:41|3:Relax:979:0:0:0:3:claimed:35|4:Play:965:59:0:0:4:claimed:47
+24813	Pip	491	747	968	choose Explore 5090 108	2:Quiet:874:0:1:0:2:claimed:47|3:Inspect:999:0:0:0:3:claimed:32|4:Play:962:59:0:0:4:claimed:47
+24913	Pip	486	738	961	choose Play 10182 73	2:Quiet:870:0:0:0:2:claimed:45|3:Play:995:0:1:0:3:claimed:59|4:Explore:958:59:0:0:4:claimed:36
+25009	Pip	482	730	955	choose Explore 5139 65	2:Inspect:866:0:0:0:2:claimed:43|3:Relax:991:0:0:0:3:claimed:28|4:Maintain:954:59:0:0:4:claimed:20
+25097	Pip	479	723	950	choose Play 10273 146	2:Play:862:0:1:0:2:claimed:50|3:Relax:987:0:0:0:3:claimed:41|4:Explore:951:59:0:0:4:claimed:24
+25185	Pip	475	716	944	choose Play 10210 101	2:Play:859:0:0:0:2:claimed:39|3:Idle:984:0:0:0:3:claimed:30|4:Observe:947:59:0:0:4:claimed:13
+25265	Pip	472	709	939	choose Explore 5011 96	2:Play:855:0:0:0:2:claimed:39|3:Relax:980:0:0:0:3:claimed:42|4:Idle:944:59:0:0:4:claimed:16
+25369	Pip	467	700	933	choose Play 104 16	2:Quiet:851:0:0:0:2:claimed:31|3:Relax:976:0:0:0:3:claimed:43|4:Inspect:939:59:1:0:4:claimed:55
+25465	Pip	463	692	927	choose Explore 5061 117	2:Explore:847:0:1:0:2:claimed:58|3:Idle:997:0:1:0:3:claimed:58|4:Explore:935:59:0:0:4:claimed:53
+25557	Pip	460	685	921	choose Explore 5084 39	2:Inspect:843:0:0:0:2:claimed:51|3:Play:993:0:0:0:3:claimed:51|4:Explore:931:59:0:0:4:claimed:31
+25661	Pip	455	676	915	choose Inspect 105 161	2:Quiet:839:0:0:0:2:claimed:52|3:Relax:989:0:1:0:3:claimed:63|4:Play:927:59:0:0:4:claimed:55
+25753	Pip	451	668	909	choose Play 10182 75	2:Quiet:835:0:1:0:2:claimed:67|3:Relax:985:0:1:0:3:claimed:56|4:Play:923:59:1:0:4:claimed:67
+25853	Pip	447	660	903	choose Observe 1 51	2:Idle:831:0:0:0:2:claimed:48|3:Play:981:0:0:0:3:claimed:45|4:Observe:919:59:0:0:4:claimed:54
+25917	Pip	445	655	899	choose Explore 5174 126	2:Inspect:828:0:0:0:2:claimed:52|3:Relax:978:0:0:0:3:claimed:49|4:Play:916:59:0:0:4:claimed:55
+26005	Pip	441	647	893	choose Play 10210 157	2:Quiet:824:0:0:0:2:claimed:35|3:Relax:975:0:0:0:3:claimed:46|4:Play:913:59:0:0:4:claimed:46
+26089	Pip	437	640	888	choose Explore 5025 82	2:Quiet:821:0:0:0:2:claimed:33|3:Inspect:997:0:0:0:3:claimed:47|4:Idle:909:59:0:0:4:claimed:44
+26201	Pip	433	631	881	choose Play 10182 55	2:Explore:816:0:0:0:2:claimed:57|3:Explore:992:0:0:0:3:claimed:57|4:Play:905:59:1:0:4:claimed:65
+26309	Pip	428	622	874	choose Play 10210 41	2:Inspect:812:0:0:0:2:claimed:49|3:Relax:988:0:0:0:3:claimed:52|4:Inspect:900:59:1:0:4:claimed:72
+26389	Pip	425	615	869	choose Explore 5100 89	2:Play:808:0:0:0:2:claimed:44|3:Relax:985:0:0:0:3:claimed:53|4:Observe:897:59:1:0:4:claimed:73
+26497	Pip	420	606	862	choose Eat 108 77	2:Quiet:804:0:1:0:2:claimed:63|3:Inspect:997:0:0:0:3:claimed:60|4:Play:892:59:0:0:4:claimed:48
+26549	Pip	558	1000	859	choose Inspect 105 165	2:Quiet:802:0:1:0:2:claimed:41|3:Idle:995:0:1:0:3:claimed:38|4:Play:890:59:1:0:4:claimed:41
+26641	Pip	554	992	853	choose Explore 5163 102	2:free:798:0:1:0::ok:47|3:free:991:0:0:0::recipient unavailable or unwilling:33|4:Explore:886:59:0:0:4:claimed:24
+26745	Pip	550	984	847	choose Explore 5189 96	2:Quiet:794:0:0:0:2:claimed:34|3:Idle:987:0:0:0:3:claimed:19|4:Play:882:59:0:0:4:claimed:22
+26849	Pip	546	975	840	choose Observe 1 42	2:Quiet:789:0:0:0:2:claimed:14|3:Explore:982:0:0:0:3:claimed:5|4:Inspect:878:59:0:0:4:claimed:31
+26913	Pip	543	970	836	choose Inspect 105 92	2:Explore:787:0:0:0:2:claimed:0|3:Play:980:0:0:0:3:claimed:17|4:Inspect:875:59:1:0:4:claimed:41
+27013	Pip	539	961	830	choose Play 10273 195	2:Idle:782:0:0:0:2:claimed:24|3:Relax:976:0:1:0:3:claimed:44|4:Explore:871:59:0:0:4:claimed:36
+27109	Pip	535	953	824	choose Play 10273 162	2:Inspect:778:0:0:0:2:claimed:28|3:Relax:972:0:0:0:3:claimed:31|4:Idle:867:59:1:0:4:claimed:45
+27189	Pip	532	947	819	choose Play 10210 102	2:Idle:775:0:0:0:2:claimed:28|3:Idle:998:0:0:0:3:claimed:31|4:Explore:863:59:1:0:4:claimed:48
+27269	Pip	528	940	814	choose Play 10210 42	2:Quiet:772:0:0:0:2:claimed:32|3:Inspect:995:0:0:0:3:claimed:35|4:Play:860:59:0:0:4:claimed:32
+27349	Pip	525	933	809	choose Explore 5148 213	2:Quiet:768:0:0:0:2:claimed:33|3:Idle:992:0:0:0:3:claimed:36|4:Observe:857:59:0:0:4:claimed:33
+27453	Pip	521	925	803	choose Play 104 16	2:free:764:0:0:0::recipient unavailable or unwilling:30|3:Explore:987:0:0:0:3:claimed:19|4:Inspect:852:59:0:0:4:claimed:33
+27549	Pip	517	917	797	choose Observe 1 43	2:Quiet:760:0:1:0:2:claimed:54|3:Idle:983:0:0:0:3:claimed:40|4:Play:848:59:1:0:4:claimed:54
+27613	Pip	514	911	793	choose Idle 1 20	2:Quiet:757:0:1:0:2:claimed:55|3:Relax:981:0:1:0:3:claimed:49|4:Play:846:59:1:0:4:claimed:55
+27661	Pip	512	907	790	choose Idle 1 20	2:Explore:755:0:1:0:2:claimed:44|3:Relax:979:0:1:0:3:claimed:49|4:Idle:844:59:1:0:4:claimed:55
+27709	Pip	510	903	787	choose Inspect 105 172	2:Explore:753:0:1:0:2:claimed:45|3:Relax:977:0:1:0:3:claimed:50|4:Observe:842:59:1:0:4:claimed:56
+27797	Pip	506	896	781	choose Play 10273 140	2:Idle:750:0:0:0:2:claimed:40|3:Play:973:0:1:0:3:claimed:54|4:Explore:838:59:0:0:4:claimed:37
+27893	Pip	502	888	775	choose Explore 5092 236	2:Inspect:746:0:0:0:2:claimed:35|3:Play:969:0:0:0:3:claimed:35|4:Explore:834:59:1:0:4:claimed:52
+27985	Pip	498	880	769	choose Play 10210 139	2:Quiet:742:0:0:0:2:claimed:38|3:Inspect:965:0:1:0:3:claimed:52|4:Inspect:830:59:0:0:4:claimed:41
+28077	Pip	495	873	764	choose Explore 5138 181	2:Quiet:738:0:0:0:2:claimed:27|3:Idle:961:0:0:0:3:claimed:42|4:Play:826:59:0:0:4:claimed:39
+28169	Pip	491	865	758	choose Inspect 105 113	2:Eat:734:0:0:0:2:claimed:25|3:Relax:957:0:0:0:3:claimed:42|4:Play:823:59:1:0:4:claimed:53
+28255	Moss	954	666	721	choose Chat 1 250	1:free:487:0:1:0::ok:250|2:Explore:731:42:0:0:2:claimed:249|4:Observe:819:128:1:0:4:claimed:257
+28255	Moss	954	666	721	yes Pip	1:free:487:0:1:0::ok:250|2:Explore:731:42:0:0:2:claimed:249|4:Observe:819:128:1:0:4:claimed:257
+28257	Pip	487	858	752	choose   	2:Explore:731:0:0:0:2:claimed:31|3:Chat:954:0:1:0:3:claimed:51|4:Observe:819:59:1:0:4:claimed:60
+28261	Pip	487	857	752	choose   	2:Explore:730:0:0:0:2:claimed:31|3:Chat:954:0:1:0:3:claimed:57|4:Observe:819:59:1:0:4:claimed:60
+28265	Pip	487	857	752	choose   	2:Explore:730:0:0:0:2:claimed:31|3:Chat:953:0:1:0:3:claimed:60|4:Observe:819:59:1:0:4:claimed:60
+28269	Pip	487	857	752	choose   	2:Explore:730:0:0:0:2:claimed:31|3:Chat:953:0:1:0:3:claimed:60|4:Observe:818:59:1:0:4:claimed:60
+28273	Pip	486	856	751	choose   	2:Explore:730:0:0:0:2:claimed:31|3:Chat:953:0:1:0:3:claimed:60|4:Observe:818:59:1:0:4:claimed:60
+28277	Pip	486	856	751	choose   	2:Explore:730:0:0:0:2:claimed:31|3:Chat:953:0:1:0:3:claimed:60|4:Observe:818:59:1:0:4:claimed:60
+28281	Pip	486	856	751	choose   	2:Explore:730:0:0:0:2:claimed:31|3:Chat:953:0:1:0:3:claimed:60|4:Observe:818:59:1:0:4:claimed:60
+28285	Pip	486	855	751	choose   	2:Explore:729:0:0:0:2:claimed:31|3:Chat:953:0:1:0:3:claimed:60|4:Observe:818:59:1:0:4:claimed:60
+28289	Pip	486	855	750	choose   	2:Idle:729:0:0:0:2:claimed:31|3:Chat:952:0:1:0:3:claimed:60|4:Observe:818:59:1:0:4:claimed:60
+28293	Pip	486	855	750	choose   	2:Idle:729:0:0:0:2:claimed:31|3:Chat:952:0:1:0:3:claimed:60|4:Idle:817:59:1:0:4:claimed:60
+28297	Pip	485	854	750	choose   	2:Idle:729:0:0:0:2:claimed:31|3:Chat:952:0:1:0:3:claimed:60|4:Idle:817:59:1:0:4:claimed:60
+28301	Pip	485	854	750	choose   	2:Idle:729:0:0:0:2:claimed:31|3:Chat:952:0:1:0:3:claimed:60|4:Idle:817:59:1:0:4:claimed:60
+28305	Pip	485	854	749	choose   	2:Idle:729:0:0:0:2:claimed:31|3:Chat:952:0:1:0:3:claimed:60|4:Idle:817:59:1:0:4:claimed:60
+28309	Pip	485	853	749	choose   	2:Idle:728:0:0:0:2:claimed:31|3:Chat:952:0:1:0:3:claimed:60|4:Idle:817:59:1:0:4:claimed:60
+28313	Pip	485	853	749	choose   	2:Idle:728:0:0:0:2:claimed:31|3:Chat:951:0:1:0:3:claimed:60|4:Idle:817:59:1:0:4:claimed:60
+28317	Pip	485	853	749	choose   	2:Idle:728:0:0:0:2:claimed:31|3:Chat:951:0:1:0:3:claimed:60|4:Idle:816:59:1:0:4:claimed:60
+28321	Pip	484	852	748	choose   	2:Idle:728:0:0:0:2:claimed:32|3:Chat:951:0:1:0:3:claimed:61|4:Idle:816:59:1:0:4:claimed:61
+28325	Pip	484	852	748	choose   	2:Idle:728:0:0:0:2:claimed:32|3:Chat:951:0:1:0:3:claimed:61|4:Idle:816:59:1:0:4:claimed:61
+28329	Pip	484	852	748	choose   	2:Idle:728:0:0:0:2:claimed:32|3:Chat:951:0:1:0:3:claimed:61|4:Idle:816:59:1:0:4:claimed:61
+28333	Pip	484	851	748	choose   	2:Idle:727:0:0:0:2:claimed:32|3:Chat:951:0:1:0:3:claimed:61|4:Idle:816:59:1:0:4:claimed:61
+28337	Pip	484	851	747	choose   	2:Quiet:727:0:0:0:2:claimed:35|3:Chat:950:0:1:0:3:claimed:61|4:Idle:816:59:1:0:4:claimed:61
+28341	Moss	950	659	715	complete Pip	1:free:484:0:1:0:3:ok:250|2:Quiet:727:42:0:0:2:claimed:249|4:Play:815:128:1:0:4:claimed:257
+28341	Pip	704	851	747	choose Explore 5012 112	2:Quiet:727:0:0:0:2:claimed:8|3:free:1000:55:1:0::cooldown:31|4:Play:815:59:1:0:4:claimed:28
+28437	Pip	700	843	741	choose Play 104 72	2:Quiet:723:0:0:0:2:claimed:6|3:free:996:55:0:0::recipient unavailable or unwilling:18|4:Inspect:811:59:0:0:4:claimed:12
+28533	Pip	696	835	735	choose Explore 5060 61	2:Inspect:719:0:1:0:2:claimed:20|3:Eat:992:55:1:0:3:claimed:29|4:Explore:807:59:0:0:4:claimed:9
+28625	Pip	692	827	729	choose Play 10182 72	2:Gather:715:0:0:0:2:claimed:4|3:Relax:996:55:0:0:3:claimed:19|4:Idle:804:59:0:0:4:claimed:-4
+28721	Pip	688	819	723	choose Play 10210 100	2:Idle:711:0:0:0:2:claimed:-4|3:Idle:999:55:0:0:3:claimed:13|4:Play:800:59:0:0:4:claimed:10
+28801	Pip	684	812	718	choose Play 10210 40	2:Quiet:708:0:0:0:2:claimed:11|3:Play:996:55:0:0:3:claimed:11|4:Observe:796:59:0:0:4:claimed:11
+28881	Pip	681	806	713	choose Explore 5147 92	2:Quiet:705:0:0:0:2:claimed:11|3:Play:993:55:0:0:3:claimed:11|4:Inspect:793:59:0:0:4:claimed:17
+28989	Pip	677	797	707	choose Idle 1 20	2:Explore:700:0:0:0:2:claimed:18|3:Relax:988:55:0:0:3:claimed:12|4:Play:788:59:0:0:4:claimed:9
+29037	Pip	675	793	704	choose Explore 5186 106	2:Inspect:698:0:0:0:2:claimed:6|3:Relax:986:55:0:0:3:claimed:12|4:Play:786:59:0:0:4:claimed:9
+29137	Pip	670	784	697	choose Inspect 105 161	2:Idle:694:0:1:0:2:claimed:22|3:Explore:998:55:0:0:3:claimed:13|4:Play:782:59:0:0:4:claimed:19
+29229	Pip	667	777	692	choose Play 10273 81	2:Quiet:690:0:1:0:2:claimed:33|3:Idle:994:55:1:0:3:claimed:27|4:Idle:778:59:1:0:4:claimed:33
+29325	Pip	663	769	686	choose Play 10182 100	2:Idle:686:0:0:0:2:claimed:14|3:Inspect:990:55:0:0:3:claimed:14|4:Play:774:59:0:0:4:claimed:14
+29405	Pip	659	762	681	choose Play 10273 100	2:Idle:683:0:0:0:2:claimed:15|3:Relax:987:55:0:0:3:claimed:18|4:Play:771:59:0:0:4:claimed:15
+29485	Pip	656	755	676	choose Explore 5106 175	2:Inspect:679:0:0:0:2:claimed:18|3:Relax:984:55:0:0:3:claimed:18|4:Observe:768:59:0:0:4:claimed:15
+29581	Pip	652	747	670	choose Inspect 105 120	2:Quiet:675:0:1:0:2:claimed:25|3:Idle:999:55:1:0:3:claimed:39|4:Explore:764:59:1:0:4:claimed:36
+29665	Pip	648	740	664	choose Explore 5151 180	2:Quiet:672:0:1:0:2:claimed:25|3:Play:995:55:1:0:3:claimed:36|4:Explore:760:59:0:0:4:claimed:13
+29757	Pip	645	733	659	choose Play 104 26	2:Explore:668:0:0:0:2:claimed:3|3:Explore:991:55:0:0:3:claimed:17|4:Explore:756:59:0:0:4:claimed:20
+29845	Pip	641	725	653	choose Observe 1 53	2:Rest:665:0:1:0:2:claimed:28|3:Idle:988:55:1:0:3:claimed:29|4:Inspect:753:59:1:0:4:claimed:31
+29909	Pip	638	720	649	choose Play 10210 67	2:Rest:663:0:1:0:2:claimed:29|3:Relax:985:55:1:0:3:claimed:41|4:Play:750:59:1:0:4:claimed:38
+30009	Pip	634	712	643	choose Play 10210 99	2:Inspect:660:0:0:0:2:claimed:15|3:Relax:981:55:0:0:3:claimed:21|4:Play:746:59:0:0:4:claimed:12
+30089	Pip	631	705	638	choose Play 10182 39	2:Quiet:656:0:0:0:2:claimed:7|3:Idle:998:55:0:0:3:claimed:22|4:Eat:743:59:0:0:4:claimed:13
+30169	Pip	627	698	633	choose Inspect 105 154	2:Quiet:653:0:0:0:2:claimed:8|3:Gather:995:55:0:0:3:claimed:-6|4:Play:879:59:0:0:4:claimed:14
+30265	Pip	623	690	627	choose Explore 5109 256	2:Idle:649:0:0:0:2:claimed:23|3:Play:991:55:1:0:3:claimed:34|4:Explore:875:59:0:0:4:claimed:14
+30353	Pip	620	683	621	choose Play 10182 24	2:Quiet:645:0:0:0:2:claimed:20|3:Inspect:987:55:1:0:3:claimed:32|4:Play:872:59:0:0:4:claimed:23
+30441	Pip	616	676	616	choose Explore 5153 178	2:Quiet:642:0:0:0:2:claimed:8|3:Explore:984:55:0:0:3:claimed:-3|4:Inspect:868:59:0:0:4:claimed:20
+30537	Pip	612	668	610	choose Explore 5177 108	2:Inspect:638:0:1:0:2:claimed:32|3:Relax:980:55:0:0:3:claimed:27|4:Inspect:864:59:0:0:4:claimed:27
+30637	Pip	608	659	604	choose Play 10210 44	2:Play:633:0:0:0:2:claimed:5|3:Relax:976:55:0:0:3:claimed:11|4:Idle:860:59:0:0:4:claimed:-1
+30749	Pip	603	650	597	choose Play 10182 97	2:Explore:629:0:0:0:2:claimed:-3|3:Idle:998:55:0:0:3:claimed:20|4:Play:855:59:0:0:4:claimed:17
+30829	Pip	600	643	592	choose Observe 1 54	2:Idle:625:0:0:0:2:claimed:-3|3:Inspect:995:55:0:0:3:claimed:23|4:Play:852:59:0:0:4:claimed:17
+30893	Pip	597	638	588	choose Inspect 105 148	2:Quiet:623:0:0:0:2:claimed:7|3:Relax:992:55:0:0:3:claimed:21|4:Explore:849:59:0:0:4:claimed:18
+30993	Pip	593	630	581	choose Play 104 96	2:Quiet:619:0:0:0:2:claimed:28|3:Relax:988:55:1:0:3:claimed:42|4:Observe:845:59:0:0:4:claimed:25
+31077	Pip	590	623	576	choose Eat 108 54	2:Inspect:615:0:1:0:2:claimed:42|3:Explore:997:55:0:0:3:claimed:22|4:Inspect:841:59:0:0:4:claimed:19
+31129	Pip	727	1000	573	choose Explore 5133 245	2:Quiet:613:0:1:0:2:claimed:22|3:Explore:995:55:0:0:3:claimed:-1|4:Inspect:839:59:0:0:4:claimed:-3
+31221	Pip	724	993	567	choose Maintain 103 68	2:Quiet:609:0:1:0:2:claimed:25|3:Gather:991:55:0:0:3:claimed:11|4:Play:835:59:0:0:4:claimed:14
+31305	Pip	720	986	562	choose Explore 5177 166	2:Idle:606:0:1:0:2:claimed:25|3:Inspect:988:55:1:0:3:claimed:20|4:Play:832:59:1:0:4:claimed:20
+31409	Pip	716	977	555	choose Play 10210 104	2:Inspect:601:0:0:0:2:claimed:-8|3:Play:983:55:0:0:3:claimed:-5|4:Explore:828:59:0:0:4:claimed:-5
+31521	Pip	711	968	548	choose Play 10182 98	2:Idle:597:0:0:0:2:claimed:6|3:Play:979:55:0:0:3:claimed:-2|4:Idle:823:59:0:0:4:claimed:3
+31601	Pip	708	961	543	choose Explore 5059 106	2:Explore:593:0:0:0:2:claimed:9|3:Relax:975:55:0:0:3:claimed:-5|4:Play:820:59:0:0:4:claimed:3
+31705	Pip	703	952	537	choose Play 10182 66	2:Quiet:589:0:1:0:2:claimed:18|3:free:1000:55:0:0::recipient unavailable or unwilling:9|4:Play:815:59:0:0:4:claimed:18
+31805	Pip	699	944	531	choose Inspect 105 155	2:Quiet:585:0:0:0:2:claimed:10|3:Rest:996:55:0:0:3:claimed:-1|4:Inspect:811:59:1:0:4:claimed:30
+31901	Pip	695	936	525	choose Explore 5134 123	2:Quiet:581:0:1:0:2:claimed:24|3:Rest:993:55:0:0:3:claimed:13|4:Explore:807:59:0:0:4:claimed:10
+31997	Pip	691	928	519	choose Play 10210 6	2:Quiet:577:0:1:0:2:claimed:20|3:Explore:990:55:0:0:3:claimed:0|4:Play:803:59:0:0:4:claimed:20
+32097	Pip	687	920	512	choose Explore 5183 105	2:Inspect:573:0:0:0:2:claimed:15|3:Idle:986:55:0:0:3:claimed:-25|4:Explore:799:59:1:0:4:claimed:24
+32201	Pip	683	911	506	choose Play 10182 66	2:Idle:568:0:0:0:2:claimed:12|3:Play:981:55:0:0:3:claimed:15|4:Inspect:795:59:0:0:4:claimed:6
+32301	Pip	679	903	500	choose Play 10210 38	2:Explore:564:0:0:0:2:claimed:13|3:Relax:977:55:0:0:3:claimed:10|4:Observe:790:59:1:0:4:claimed:33
+32381	Pip	675	896	495	choose Explore 5062 115	2:Quiet:561:0:0:0:2:claimed:4|3:Relax:974:55:0:0:3:claimed:10|4:Play:787:59:1:0:4:claimed:27
+32477	Pip	671	888	489	choose Observe 1 45	2:Quiet:557:0:0:0:2:claimed:2|3:Inspect:998:55:0:0:3:claimed:20|4:Play:783:59:0:0:4:claimed:20
+32541	Pip	669	883	485	choose Inspect 105 163	2:Quiet:554:0:0:0:2:claimed:2|3:Idle:995:55:0:0:3:claimed:20|4:Play:780:59:0:0:4:claimed:20
+32633	Pip	665	875	479	choose Explore 5125 127	2:Play:550:0:1:0:2:claimed:26|3:Relax:991:55:0:0:3:claimed:21|4:Inspect:777:59:0:0:4:claimed:15
+32725	Pip	661	867	473	choose Play 10182 86	2:Inspect:546:0:0:0:2:claimed:21|3:Relax:987:55:0:0:3:claimed:15|4:Gather:773:59:0:0:4:claimed:21
+32813	Pip	657	860	468	choose Play 10210 97	2:Quiet:543:0:0:0:2:claimed:4|3:Inspect:984:55:0:0:3:claimed:22|4:Explore:769:59:0:0:4:claimed:5
+32893	Pip	654	853	463	choose Explore 5190 128	2:Quiet:539:0:0:0:2:claimed:4|3:Idle:980:55:0:0:3:claimed:22|4:free:766:59:0:0::recipient unavailable or unwilling:5
+32981	Pip	650	846	457	choose Play 10210 91	2:Idle:536:0:0:0:2:claimed:0|3:Explore:977:55:0:0:3:claimed:3|4:Explore:762:59:0:0:4:claimed:20
+33065	Pip	647	839	452	choose Play 10273 38	2:Inspect:532:0:0:0:2:claimed:15|3:Play:973:55:0:0:3:claimed:7|4:Idle:759:59:0:0:4:claimed:21
+33145	Pip	643	832	447	choose Observe 1 53	2:Quiet:529:0:0:0:2:claimed:6|3:Eat:970:55:0:0:3:claimed:7|4:Rest:756:59:0:0:4:claimed:-2
+33209	Pip	641	827	443	choose Play 10182 37	2:Quiet:526:0:0:0:2:claimed:1|3:Inspect:999:55:0:0:3:claimed:12|4:Rest:754:59:0:0:4:claimed:-2
+33289	Pip	637	820	438	choose Inspect 105 149	2:Quiet:523:0:0:0:2:claimed:2|3:Gather:996:55:0:0:3:claimed:-1|4:Rest:751:59:0:0:4:claimed:-1
+33389	Pip	633	812	432	choose Explore 5122 197	2:Idle:519:0:0:0:2:claimed:23|3:Play:992:55:1:0:3:claimed:34|4:Rest:749:59:0:0:4:claimed:26
+33477	Pip	630	805	426	choose Rest 1000 45	2:Inspect:515:0:1:0:2:claimed:40|3:Relax:988:55:1:0:3:claimed:40|4:Inspect:745:59:0:0:4:claimed:29
+33797	Pip	620	786	1000	choose Explore 5032 185	2:Quiet:502:0:0:0:2:claimed:21|3:Inspect:993:55:0:0:3:claimed:27|4:Play:732:59:1:0:4:claimed:33
+33889	Pip	616	778	994	choose Inspect 105 81	2:Quiet:498:0:0:0:2:claimed:7|3:Play:989:55:0:0:3:claimed:18|4:Observe:728:59:0:0:4:claimed:18
+33997	Pip	612	769	988	choose Play 10273 124	2:Explore:493:0:1:0:2:claimed:31|3:Idle:984:55:1:0:3:claimed:42|4:Play:724:59:1:0:4:claimed:42
+34097	Pip	608	761	981	choose Play 10210 157	2:Inspect:489:0:0:0:2:claimed:26|3:Relax:980:55:0:0:3:claimed:26|4:Play:719:59:0:0:4:claimed:17
+34177	Pip	604	754	976	choose Explore 5127 139	2:Quiet:486:0:0:0:2:claimed:12|3:Relax:977:55:0:0:3:claimed:27|4:Play:716:59:0:0:4:claimed:18
+34261	Pip	601	747	971	choose Play 10210 94	2:Quiet:482:0:0:0:2:claimed:15|3:Inspect:998:55:0:0:3:claimed:33|4:Play:713:59:0:0:4:claimed:21
+34345	Pip	597	740	966	choose Play 10182 38	2:Play:479:0:0:0:2:claimed:22|3:Explore:995:55:0:0:3:claimed:-7|4:Observe:709:59:0:0:4:claimed:19
+34425	Pip	594	734	961	choose Explore 5189 185	2:Play:476:0:0:0:2:claimed:22|3:Explore:992:55:0:0:3:claimed:-9|4:Inspect:706:59:1:0:4:claimed:45
+34517	Pip	590	726	955	choose Inspect 105 154	2:free:472:0:0:0::recipient unavailable or unwilling:26|3:Play:988:55:0:0:3:claimed:17|4:Idle:702:59:1:0:4:claimed:38
+34617	Pip	586	718	949	choose Explore 5045 131	2:Quiet:468:0:0:0:2:claimed:30|3:Relax:984:55:1:0:3:claimed:44|4:Eat:698:59:1:0:4:claimed:41
+34709	Pip	582	710	943	choose Play 10182 69	2:Gather:464:0:0:0:2:claimed:22|3:Relax:980:55:0:0:3:claimed:31|4:Explore:834:59:0:0:4:claimed:22
+34805	Pip	578	702	937	choose Explore 5092 122	2:Idle:460:0:0:0:2:claimed:14|3:Inspect:976:55:0:0:3:claimed:34|4:Explore:830:59:0:0:4:claimed:5
+34897	Pip	574	694	931	choose Inspect 105 118	2:Quiet:456:0:0:0:2:claimed:29|3:Play:972:55:1:0:3:claimed:46|4:Observe:826:59:0:0:4:claimed:6
+34981	Pip	571	687	926	choose Play 10182 132	2:Quiet:452:0:0:0:2:claimed:32|3:Relax:968:55:1:0:3:claimed:46|4:Inspect:823:59:0:0:4:claimed:29
+35077	Pip	567	679	920	choose Play 10182 98	2:Inspect:448:0:0:0:2:claimed:33|3:Relax:964:55:0:0:3:claimed:33|4:Play:819:59:0:0:4:claimed:30
+35157	Pip	564	673	915	choose Explore 5180 94	2:Explore:445:0:0:0:2:claimed:17|3:Explore:998:55:0:0:3:claimed:31|4:Explore:815:59:0:0:4:claimed:40
+35265	Pip	559	664	908	choose Inspect 105 83	2:Quiet:441:0:0:0:2:claimed:38|3:free:994:55:0:0::recipient unavailable or unwilling:26|4:Play:811:59:0:0:4:claimed:26
+35369	Pip	555	655	902	choose Play 10210 74	2:Quiet:436:0:1:0:2:claimed:41|3:Relax:989:55:1:0:3:claimed:55|4:Explore:806:59:1:0:4:claimed:52
+35465	Pip	551	647	896	choose Explore 5065 139	2:Rest:432:0:0:0:2:claimed:9|3:Idle:999:55:0:0:3:claimed:35|4:Play:802:59:0:0:4:claimed:32
+35581	Pip	546	637	889	choose Explore 5094 93	2:Rest:429:0:1:0:2:claimed:44|3:Play:994:55:0:0:3:claimed:33|4:Idle:798:59:0:0:4:claimed:33
+35689	Pip	541	628	882	choose Play 10182 85	2:Inspect:425:0:1:0:2:claimed:43|3:Relax:990:55:0:0:3:claimed:43|4:Play:793:59:1:0:4:claimed:46
+35777	Pip	538	621	876	choose Explore 5143 82	2:Quiet:421:0:0:0:2:claimed:23|3:Relax:986:55:0:0:3:claimed:38|4:Play:789:59:0:0:4:claimed:35
+35857	Pip	534	614	871	choose Play 10182 99	2:Quiet:418:0:0:0:2:claimed:24|3:Idle:998:55:0:0:3:claimed:39|4:Inspect:786:59:0:0:4:claimed:36
+35937	Pip	531	608	866	choose Inspect 105 156	2:Play:414:0:0:0:2:claimed:33|3:Idle:995:55:0:0:3:claimed:39|4:Observe:783:59:0:0:4:claimed:36
+36033	Pip	527	600	860	choose Play 10273 80	2:Idle:410:0:1:0:2:claimed:48|3:Relax:991:55:1:0:3:claimed:54|4:Explore:779:59:1:0:4:claimed:60
+36129	Pip	523	592	854	choose Eat 108 50	2:Inspect:406:0:0:0:2:claimed:41|3:Idle:999:55:0:0:3:claimed:41|4:Play:775:59:0:0:4:claimed:38
+36197	Pip	660	1000	850	choose Gather 101 110	2:Explore:404:0:0:0:2:claimed:22|3:Inspect:996:55:1:0:3:claimed:36|4:Play:772:59:1:0:4:claimed:36
+36273	Pip	657	994	845	choose Explore 5075 183	2:Idle:400:0:0:0:2:claimed:22|3:Play:993:55:1:0:3:claimed:30|4:Inspect:769:59:1:0:4:claimed:30
+36365	Pip	653	986	840	choose Play 10210 71	2:Quiet:397:0:0:0:2:claimed:16|3:Relax:989:55:1:0:3:claimed:30|4:Observe:765:59:1:0:4:claimed:33
+36461	Pip	649	978	834	choose Play 10273 99	2:Quiet:393:0:0:0:2:claimed:5|3:Relax:985:55:0:0:3:claimed:20|4:Play:761:59:0:0:4:claimed:17
+36541	Pip	646	971	829	choose Explore 5142 198	2:Idle:389:0:0:0:2:claimed:6|3:Idle:998:55:0:0:3:claimed:21|4:Explore:758:59:0:0:4:claimed:12
+36625	Pip	642	964	823	choose Play 10273 95	2:Quiet:386:0:0:0:2:claimed:21|3:Inspect:995:55:0:0:3:claimed:27|4:Explore:754:59:0:0:4:claimed:15
+36709	Pip	639	957	818	choose Play 10210 39	2:Quiet:382:0:0:0:2:claimed:19|3:Explore:991:55:0:0:3:claimed:-1|4:Explore:751:59:0:0:4:claimed:-10
+36789	Pip	636	951	813	choose Explore 5012 103	2:Play:379:0:0:0:2:claimed:16|3:Explore:988:55:0:0:3:claimed:-10|4:Inspect:747:59:0:0:4:claimed:8
+36893	Pip	631	942	807	choose Observe 1 45	2:Play:375:0:0:0:2:claimed:20|3:Relax:984:55:0:0:3:claimed:20|4:Idle:743:59:0:0:4:claimed:29
+36957	Pip	629	937	803	choose Explore 5054 111	2:Inspect:372:0:0:0:2:claimed:20|3:Relax:981:55:0:0:3:claimed:20|4:Play:740:59:0:0:4:claimed:23
+37057	Pip	624	928	796	choose Play 10182 49	2:Eat:368:0:1:0:2:claimed:32|3:Inspect:997:55:0:0:3:claimed:27|4:Play:736:59:1:0:4:claimed:38
+37165	Pip	620	919	790	choose Play 10210 38	2:Idle:363:0:0:0:2:claimed:-8|3:Idle:992:55:0:0:3:claimed:27|4:Play:732:59:0:0:4:claimed:15
+37245	Pip	617	913	785	choose Explore 5126 135	2:Quiet:360:0:0:0:2:claimed:9|3:Relax:989:55:0:0:3:claimed:24|4:Explore:728:59:0:0:4:claimed:10
+37329	Pip	613	906	779	choose Play 10273 90	2:Quiet:356:0:0:0:2:claimed:16|3:Relax:986:55:0:0:3:claimed:31|4:Observe:725:59:0:0:4:claimed:16
+37413	Pip	610	899	774	choose Inspect 105 157	2:Quiet:353:0:0:0:2:claimed:22|3:Eat:982:55:0:0:3:claimed:22|4:Play:721:59:0:0:4:claimed:16
+37509	Pip	606	891	768	choose Observe 1 54	2:Quiet:349:0:1:0:2:claimed:37|3:Explore:997:55:1:0:3:claimed:37|4:Maintain:717:59:0:0:4:claimed:32
+37573	Pip	603	885	764	choose Explore 5016 150	2:Gather:346:0:0:0:2:claimed:15|3:Relax:994:55:1:0:3:claimed:41|4:Maintain:715:59:0:0:4:claimed:30
+37685	Pip	598	876	757	choose Explore 5044 96	2:Explore:342:0:0:0:2:claimed:11|3:Relax:990:55:0:0:3:claimed:11|4:Play:710:59:0:0:4:claimed:19
+37793	Pip	594	867	750	choose Play 10273 125	2:Idle:337:0:1:0:2:claimed:36|3:Idle:997:55:0:0:3:claimed:31|4:Play:705:59:0:0:4:claimed:34
+37893	Pip	590	859	744	choose Play 10182 98	2:Idle:333:0:0:0:2:claimed:23|3:Rest:994:55:0:0:3:claimed:6|4:Inspect:701:59:0:0:4:claimed:26
+37973	Pip	586	852	739	choose Inspect 105 97	2:Play:330:0:0:0:2:claimed:18|3:Rest:992:55:0:0:3:claimed:7|4:Explore:698:59:0:0:4:claimed:1
+38069	Pip	582	844	733	choose Play 10273 74	2:Quiet:326:0:0:0:2:claimed:31|3:Rest:989:55:0:0:3:claimed:28|4:Observe:694:59:0:0:4:claimed:22
+38165	Pip	578	836	727	choose Observe 1 63	2:Quiet:322:0:0:0:2:claimed:16|3:Idle:986:55:0:0:3:claimed:8|4:Play:690:59:0:0:4:claimed:22
+38229	Pip	576	831	723	choose Explore 5180 152	2:Inspect:319:0:0:0:2:claimed:32|3:Explore:983:55:0:0:3:claimed:6|4:Play:687:59:0:0:4:claimed:23
+38337	Pip	571	822	716	choose Inspect 105 83	2:Quiet:314:0:0:0:2:claimed:35|3:Idle:979:55:0:0:3:claimed:23|4:Play:683:59:0:0:4:claimed:23
+38441	Pip	567	813	710	choose Play 10182 74	2:free:310:0:1:0::ok:39|3:Relax:974:55:1:0:3:claimed:53|4:Play:678:59:1:0:4:claimed:44
+38537	Pip	563	805	704	choose Play 10210 99	2:Explore:306:0:0:0:2:claimed:22|3:Relax:970:55:0:0:3:claimed:34|4:Inspect:674:59:0:0:4:claimed:31
+38617	Pip	559	798	699	choose Play 10273 39	2:Idle:303:0:0:0:2:claimed:23|3:Tend:997:55:0:0:3:claimed:21|4:Observe:671:59:0:0:4:claimed:32
+38697	Pip	556	792	694	choose Play 10273 38	2:Inspect:299:0:0:0:2:claimed:29|3:Play:994:55:0:0:3:claimed:26|4:Idle:668:59:0:0:4:claimed:32
+38777	Pip	553	785	689	choose Explore 5125 191	2:Quiet:296:0:0:0:2:claimed:20|3:Inspect:990:55:0:0:3:claimed:32|4:Play:664:59:0:0:4:claimed:26
+38865	Pip	549	778	683	choose Inspect 105 107	2:Quiet:292:0:0:0:2:claimed:30|3:Idle:987:55:0:0:3:claimed:42|4:Explore:661:59:0:0:4:claimed:36
+38957	Pip	545	770	678	choose Play 10210 12	2:Quiet:289:0:1:0:2:claimed:45|3:Relax:983:55:0:0:3:claimed:40|4:Play:657:59:1:0:4:claimed:48
+39053	Pip	541	762	672	choose Play 10210 35	2:Quiet:285:0:0:0:2:claimed:34|3:Relax:979:55:0:0:3:claimed:25|4:Explore:653:59:0:0:4:claimed:25
+39133	Pip	538	755	667	choose Play 10273 34	2:Inspect:281:0:0:0:2:claimed:38|3:Idle:999:55:0:0:3:claimed:26|4:Play:650:59:0:0:4:claimed:29
+39213	Pip	535	749	662	choose Observe 1 63	2:Play:278:0:0:0:2:claimed:33|3:Idle:996:55:0:0:3:claimed:27|4:Observe:646:59:0:0:4:claimed:30
+39277	Pip	532	743	658	choose Explore 5058 167	2:Play:275:0:0:0:2:claimed:33|3:Explore:993:55:0:0:3:claimed:36|4:Eat:644:59:0:0:4:claimed:30
+39377	Pip	528	735	651	choose Explore 5083 171	2:Gather:271:0:0:0:2:claimed:37|3:Play:989:55:1:0:3:claimed:49|4:Inspect:779:59:1:0:4:claimed:49
+39477	Pip	524	727	645	choose Inspect 105 160	2:Quiet:267:0:0:0:2:claimed:41|3:Explore:985:55:0:0:3:claimed:44|4:Play:775:59:0:0:4:claimed:27
+39573	Pip	520	719	639	choose Play 10182 65	2:Quiet:263:0:1:0:2:claimed:59|3:Idle:981:55:0:0:3:claimed:45|4:Play:771:59:1:0:4:claimed:59
+39673	Pip	515	710	633	choose Play 10210 92	2:Idle:259:0:0:0:2:claimed:40|3:Relax:977:55:0:0:3:claimed:43|4:Play:767:59:0:0:4:claimed:40
+39753	Pip	512	704	628	choose Play 10210 93	2:Inspect:255:0:0:0:2:claimed:43|3:Relax:974:55:0:0:3:claimed:43|4:Explore:764:59:0:0:4:claimed:37
+39815	Moss	998	810	895	choose Chat 4 234	1:Play:510:51:0:0:1:claimed:212|2:Idle:253:42:1:0:2:claimed:232|4:free:761:128:1:0::ok:234
+39815	Moss	998	810	895	yes Wren	1:Play:510:51:0:0:1:claimed:212|2:Idle:253:42:1:0:2:claimed:232|4:free:761:128:1:0::ok:234
+39833	Pip	509	697	623	choose Observe 1 54	2:Play:252:0:0:0:2:claimed:38|3:Chat:997:55:0:0:3:claimed:41|4:free:760:59:0:0:3:claimed:38
+39895	Moss	995	803	890	complete Wren	1:Observe:506:51:0:0:1:claimed:212|2:Play:250:42:1:0:2:claimed:232|4:free:758:128:1:0:3:ok:234
+39897	Pip	506	692	619	choose Explore 5021 143	2:Play:249:0:0:0:2:claimed:39|3:Relax:1000:55:0:0:3:claimed:45|4:Idle:978:59:0:0:4:claimed:39
+40013	Pip	501	682	612	choose Explore 5050 186	2:Quiet:245:0:1:0:2:claimed:52|3:Relax:995:55:0:0:3:claimed:43|4:Explore:973:59:0:0:4:claimed:26
+40105	Pip	497	674	606	choose Explore 5073 117	2:Quiet:241:0:0:0:2:claimed:50|3:Inspect:991:55:0:0:3:claimed:38|4:Inspect:969:59:0:0:4:claimed:18
+40201	Pip	493	666	600	choose Play 10210 58	2:Inspect:237:0:1:0:2:claimed:58|3:Play:987:55:1:0:3:claimed:67|4:Idle:965:59:0:0:4:claimed:41
+40301	Pip	489	658	594	choose Explore 5122 64	2:Idle:233:0:0:0:2:claimed:47|3:Explore:983:55:0:0:3:claimed:47|4:Play:961:59:0:0:4:claimed:44
+40393	Pip	485	650	588	choose Play 10273 133	2:Explore:229:0:1:0:2:claimed:56|3:Inspect:979:55:1:0:3:claimed:62|4:Play:957:59:1:0:4:claimed:62
+40485	Pip	482	643	582	choose Play 10182 95	2:Quiet:225:0:0:0:2:claimed:46|3:Inspect:975:55:0:0:3:claimed:52|4:Play:953:59:0:0:4:claimed:46
+40565	Pip	478	636	577	choose Play 10182 35	2:Quiet:222:0:0:0:2:claimed:47|3:Idle:972:55:0:0:3:claimed:53|4:Play:950:59:0:0:4:claimed:47
+40645	Pip	475	629	572	choose Observe 1 54	2:Inspect:218:0:0:0:2:claimed:51|3:Relax:968:55:0:0:3:claimed:51|4:Play:947:59:0:0:4:claimed:48
+40709	Pip	472	624	568	choose Explore 5032 129	2:Inspect:216:0:0:0:2:claimed:51|3:Relax:966:55:0:0:3:claimed:51|4:Play:944:59:0:0:4:claimed:48
+40833	Pip	467	614	560	choose Idle 1 20	2:Play:210:0:0:0:2:claimed:37|3:Inspect:997:55:0:0:3:claimed:35|4:Inspect:939:59:0:0:4:claimed:15
+40881	Pip	465	610	557	choose Explore 5075 158	2:Quiet:208:0:0:0:2:claimed:36|3:Explore:995:55:0:0:3:claimed:18|4:Inspect:937:59:0:0:4:claimed:16
+40989	Pip	461	601	551	choose Explore 5102 119	2:Quiet:204:0:1:0:2:claimed:62|3:Play:990:55:1:0:3:claimed:68|4:Idle:932:59:0:0:4:claimed:54
+41085	Pip	457	593	545	choose Inspect 105 167	2:Rest:201:0:1:0:2:claimed:66|3:Relax:986:55:1:0:3:claimed:75|4:Explore:928:59:0:0:4:claimed:55
+41177	Pip	453	585	539	choose Play 104 212	2:Quiet:198:0:0:0:2:claimed:59|3:Relax:982:55:1:0:3:claimed:65|4:Observe:924:59:0:0:4:claimed:56
+41261	Pip	449	578	534	choose Play 10273 125	2:Quiet:195:0:1:0:2:claimed:74|3:Idle:979:55:1:0:3:claimed:66|4:Observe:921:59:0:0:4:claimed:63
+41361	Pip	445	570	527	choose Eat 108 73	2:Idle:190:0:0:0:2:claimed:55|3:free:975:55:0:0::recipient unavailable or unwilling:55|4:Idle:917:59:0:0:4:claimed:38
+41429	Pip	582	1000	523	choose Explore 5020 112	2:Inspect:188:0:1:0:2:claimed:46|3:Relax:972:55:1:0:3:claimed:52|4:Play:914:59:1:0:4:claimed:49
+41529	Pip	578	992	517	choose Inspect 105 89	2:Explore:183:0:0:0:2:claimed:15|3:Gather:968:55:0:0:3:claimed:29|4:Explore:910:59:0:0:4:claimed:9
+41629	Pip	574	983	511	choose Explore 5070 188	2:Idle:179:0:0:0:2:claimed:36|3:Relax:963:55:1:0:3:claimed:47|4:Play:906:59:1:0:4:claimed:50
+41717	Pip	570	976	505	choose Play 104 91	2:Quiet:316:0:1:0:2:claimed:45|3:Relax:960:55:1:0:3:claimed:43|4:Inspect:902:59:1:0:4:claimed:45
+41801	Pip	567	969	500	choose Play 10273 59	2:Quiet:312:0:1:0:2:claimed:40|3:Gather:999:55:0:0:3:claimed:37|4:Explore:898:59:0:0:4:claimed:37
+41905	Pip	562	960	493	choose Explore 5139 128	2:Quiet:308:0:0:0:2:claimed:20|3:Eat:995:55:0:0:3:claimed:26|4:Play:894:59:0:0:4:claimed:26
+41993	Pip	559	953	488	choose Gather 101 96	2:Quiet:304:0:0:0:2:claimed:33|3:Explore:996:55:0:0:3:claimed:33|4:Rest:891:59:0:0:4:claimed:33
+42081	Pip	555	946	482	choose Play 10273 52	2:Play:300:0:1:0:2:claimed:44|3:Inspect:993:55:1:0:3:claimed:47|4:Rest:888:59:1:0:4:claimed:53
+42189	Pip	551	937	476	choose Play 10182 38	2:Inspect:296:0:0:0:2:claimed:36|3:Relax:988:55:0:0:3:claimed:24|4:Play:884:59:0:0:4:claimed:27
+42269	Pip	547	930	471	choose Explore 5038 149	2:Explore:293:0:0:0:2:claimed:22|3:Relax:985:55:0:0:3:claimed:25|4:Observe:881:59:0:0:4:claimed:28
+42381	Pip	543	921	464	choose Inspect 105 160	2:Idle:288:0:0:0:2:claimed:41|3:free:980:55:0:0::recipient unavailable or unwilling:44|4:Inspect:876:59:0:0:4:claimed:18
+42477	Pip	539	913	458	choose Play 10182 71	2:Quiet:284:0:0:0:2:claimed:39|3:Relax:976:55:1:0:3:claimed:53|4:Play:872:59:1:0:4:claimed:56
+42577	Pip	534	904	451	choose Explore 5115 156	2:Quiet:280:0:0:0:2:claimed:25|3:Relax:972:55:0:0:3:claimed:40|4:Play:868:59:0:0:4:claimed:37
+42685	Pip	530	895	445	choose Rest 1000 31	2:Quiet:275:0:1:0:2:claimed:52|3:free:996:55:0:0::recipient unavailable or unwilling:41|4:Explore:863:59:0:0:4:claimed:35
+42997	Pip	521	877	1000	choose Observe 1 64	2:Play:262:0:0:0:2:claimed:42|3:Relax:983:55:0:0:3:claimed:48|4:Explore:850:59:0:0:4:claimed:45
+43061	Pip	518	872	996	choose Explore 5044 111	2:Idle:260:0:0:0:2:claimed:43|3:Relax:981:55:0:0:3:claimed:43|4:Play:848:59:0:0:4:claimed:46
+43161	Pip	514	863	990	choose Inspect 105 108	2:Explore:255:0:1:0:2:claimed:52|3:Relax:977:55:0:0:3:claimed:47|4:Play:844:59:0:0:4:claimed:44
+43253	Pip	510	856	984	choose Play 10182 125	2:Quiet:252:0:1:0:2:claimed:56|3:Idle:997:55:1:0:3:claimed:59|4:Play:840:59:1:0:4:claimed:56
+43353	Pip	506	847	978	choose Explore 5117 104	2:Quiet:247:0:0:0:2:claimed:43|3:free:993:55:0:0::recipient unavailable or unwilling:49|4:Observe:836:59:0:0:4:claimed:43
+43457	Pip	502	839	971	choose Play 10182 120	2:Inspect:243:0:0:0:2:claimed:50|3:Relax:988:55:1:0:3:claimed:56|4:Inspect:831:59:0:0:4:claimed:38
+43561	Pip	497	830	965	choose Play 10182 100	2:Quiet:239:0:0:0:2:claimed:33|3:Relax:984:55:0:0:3:claimed:48|4:Explore:827:59:0:0:4:claimed:54
+43641	Pip	494	823	960	choose Explore 5189 125	2:Quiet:235:0:0:0:2:claimed:33|3:Play:981:55:0:0:3:claimed:45|4:Explore:824:59:0:0:4:claimed:34
+43733	Pip	490	816	954	choose Play 10182 29	2:Maintain:232:0:0:0:2:claimed:25|3:Explore:977:55:0:0:3:claimed:42|4:Play:820:59:0:0:4:claimed:36
+43821	Pip	486	808	949	choose Play 10182 39	2:Gather:228:0:0:0:2:claimed:11|3:Refuge:973:55:0:0:3:claimed:26|4:Play:816:59:0:0:4:claimed:35
+43901	Pip	483	802	944	choose Explore 5062 115	2:Inspect:225:0:0:0:2:claimed:38|3:Relax:970:55:0:0:3:claimed:44|4:Observe:813:59:0:0:4:claimed:36
+43997	Pip	479	794	938	choose Explore 5086 108	2:Play:221:0:0:0:2:claimed:51|3:Relax:966:55:0:0:3:claimed:51|4:Inspect:809:59:1:0:4:claimed:60
+44097	Pip	475	785	931	choose Observe 1 45	2:Quiet:216:0:1:0:2:claimed:60|3:Inspect:997:55:1:0:3:claimed:61|4:Play:805:59:1:0:4:claimed:66
+44161	Pip	472	780	927	choose Inspect 105 171	2:Quiet:214:0:1:0:2:claimed:60|3:Explore:994:55:0:0:3:claimed:58|4:Play:802:59:1:0:4:claimed:66
+44249	Pip	469	773	922	choose Play 10210 71	2:Quiet:210:0:1:0:2:claimed:59|3:Explore:990:55:0:0:3:claimed:50|4:Explore:798:59:0:0:4:claimed:56
+44349	Pip	464	764	916	choose Play 10273 97	2:Quiet:206:0:0:0:2:claimed:39|3:Play:986:55:0:0:3:claimed:51|4:Explore:794:59:0:0:4:claimed:45
+44429	Pip	461	758	911	choose Idle 1 20	2:Explore:203:0:0:0:2:claimed:43|3:Play:983:55:0:0:3:claimed:52|4:Observe:791:59:0:0:4:claimed:46
+44477	Pip	459	754	908	choose Explore 5014 170	2:Explore:201:0:0:0:2:claimed:43|3:Play:981:55:0:0:3:claimed:52|4:Observe:789:59:0:0:4:claimed:46
+44577	Pip	455	745	901	choose Play 10273 65	2:Inspect:196:0:0:0:2:claimed:53|3:Relax:977:55:0:0:3:claimed:47|4:Play:785:59:0:0:4:claimed:50
+44677	Pip	451	737	895	choose Play 10273 37	2:Play:192:0:0:0:2:claimed:45|3:Idle:999:55:0:0:3:claimed:57|4:Inspect:780:59:0:0:4:claimed:54
+44757	Pip	447	730	890	choose Play 10182 36	2:Play:189:0:0:0:2:claimed:46|3:Idle:996:55:0:0:3:claimed:58|4:Explore:777:59:0:0:4:claimed:49
+44837	Pip	444	724	885	choose Explore 5104 169	2:free:186:0:0:0::recipient unavailable or unwilling:47|3:Inspect:993:55:0:0:3:claimed:62|4:Observe:774:59:0:0:4:claimed:50
+44937	Pip	440	715	879	choose Observe 1 46	2:Quiet:181:0:1:0:2:claimed:76|3:Relax:989:55:1:0:3:claimed:73|4:Play:770:59:1:0:4:claimed:76
+45001	Pip	437	710	875	choose Inspect 105 175	2:Quiet:179:0:1:0:2:claimed:77|3:Relax:986:55:1:0:3:claimed:74|4:Play:767:59:1:0:4:claimed:77
+45089	Pip	434	703	869	choose Explore 5167 183	2:Explore:175:0:0:0:2:claimed:57|3:Explore:997:55:0:0:3:claimed:54|4:Play:763:59:1:0:4:claimed:77
+45185	Pip	430	695	863	choose Play 10182 67	2:Inspect:171:0:0:0:2:claimed:56|3:Idle:993:55:0:0:3:claimed:53|4:Play:759:59:1:0:4:claimed:71
+45281	Pip	426	687	857	choose Play 10210 95	2:Quiet:167:0:0:0:2:claimed:53|3:Relax:989:55:0:0:3:claimed:45|4:Inspect:755:59:1:0:4:claimed:79
+45361	Pip	422	680	852	choose Play 10182 95	2:Quiet:164:0:0:0:2:claimed:54|3:Relax:986:55:0:0:3:claimed:46|4:Observe:752:59:1:0:4:claimed:80
+45441	Pip	419	673	847	choose Play 10273 36	2:Idle:160:0:0:0:2:claimed:55|3:Idle:983:55:0:0:3:claimed:47|4:Play:749:59:0:0:4:claimed:58
+45521	Pip	416	667	842	choose Explore 5083 142	2:Refuge:157:0:0:0:2:claimed:39|3:Relax:979:55:0:0:3:claimed:59|4:Play:745:59:0:0:4:claimed:56
+45637	Pip	411	657	835	choose Play 104 21	2:Quiet:152:0:1:0:2:claimed:77|3:Relax:974:55:0:0:3:claimed:69|4:Explore:740:59:0:0:4:claimed:69
+45725	Pip	407	650	830	choose Observe 1 46	2:Quiet:149:0:1:0:2:claimed:78|3:Inspect:997:55:1:0:3:claimed:78|4:Explore:737:59:0:0:4:claimed:58
+45789	Pip	404	644	826	choose Inspect 105 176	2:Play:146:0:1:0:2:claimed:82|3:Explore:994:55:0:0:3:claimed:71|4:Explore:734:59:0:0:4:claimed:59
+45877	Pip	401	637	820	choose Idle 1 20	2:Idle:142:0:1:0:2:claimed:83|3:Relax:990:55:1:0:3:claimed:89|4:Observe:730:59:0:0:4:claimed:66
+45925	Pip	399	633	817	choose Explore 5184 180	2:Inspect:140:0:1:0:2:claimed:83|3:Relax:988:55:1:0:3:claimed:89|4:Play:728:59:1:0:4:claimed:78
+46021	Pip	395	625	811	choose Play 10273 125	2:Eat:136:0:0:0:2:claimed:71|3:Inspect:999:55:0:0:3:claimed:74|4:Observe:724:59:0:0:4:claimed:74
+46117	Pip	391	617	805	choose Inspect 105 91	2:free:132:0:0:0::recipient unavailable or unwilling:54|3:Idle:995:55:0:0:3:claimed:68|4:Gather:720:59:0:0:4:claimed:36
+46217	Pip	387	609	799	choose Play 10273 130	2:Quiet:128:0:1:0:2:claimed:83|3:Explore:999:55:1:0:3:claimed:92|4:Inspect:716:59:0:0:4:claimed:75
+46313	Pip	383	601	793	choose Explore 5089 171	2:Inspect:124:0:0:0:2:claimed:73|3:Gather:995:55:1:0:3:claimed:84|4:Play:712:59:0:0:4:claimed:70
+46413	Pip	378	592	787	choose Eat 108 99	2:Explore:120:0:0:0:2:claimed:77|3:Play:991:55:1:0:3:claimed:91|4:Explore:708:59:0:0:4:claimed:68
+46465	Pip	516	1000	783	choose Inspect 105 116	2:Explore:118:0:1:0:2:claimed:52|3:Play:989:55:1:0:3:claimed:61|4:Explore:706:59:0:0:4:claimed:44
+46550	Tern	114	957	654	choose Chat 1 120	1:free:513:0:1:0::ok:120|3:Relax:985:50:1:0:3:claimed:120|4:Play:702:114:1:0:4:claimed:132
+46550	Tern	114	957	654	yes Pip	1:free:513:0:1:0::ok:120|3:Relax:985:50:1:0:3:claimed:120|4:Play:702:114:1:0:4:claimed:132
+46553	Pip	513	993	778	choose   	2:Chat:114:0:1:0:2:claimed:56|3:Relax:985:55:1:0:3:claimed:65|4:Play:702:59:1:0:4:claimed:62
+46557	Pip	512	992	778	choose   	2:Chat:114:0:1:0:2:claimed:62|3:Relax:985:55:1:0:3:claimed:65|4:Play:702:59:1:0:4:claimed:62
+46561	Pip	512	992	777	choose   	2:Chat:114:0:1:0:2:claimed:62|3:Relax:985:55:1:0:3:claimed:65|4:Play:702:59:1:0:4:claimed:62
+46565	Pip	512	992	777	choose   	2:Chat:114:0:1:0:2:claimed:62|3:Relax:985:55:1:0:3:claimed:65|4:Play:702:59:1:0:4:claimed:62
+46569	Pip	512	991	777	choose   	2:Chat:113:0:1:0:2:claimed:62|3:Relax:985:55:1:0:3:claimed:65|4:Play:702:59:1:0:4:claimed:62
+46573	Pip	512	991	777	choose   	2:Chat:113:0:1:0:2:claimed:62|3:Relax:984:55:1:0:3:claimed:65|4:Play:701:59:1:0:4:claimed:62
+46577	Pip	512	991	776	choose   	2:Chat:113:0:1:0:2:claimed:62|3:Relax:984:55:1:0:3:claimed:65|4:Play:701:59:1:0:4:claimed:62
+46581	Pip	511	990	776	choose   	2:Chat:113:0:1:0:2:claimed:63|3:Relax:984:55:1:0:3:claimed:66|4:Play:701:59:1:0:4:claimed:63
+46585	Pip	511	990	776	choose   	2:Chat:113:0:1:0:2:claimed:63|3:Relax:984:55:1:0:3:claimed:66|4:Play:701:59:1:0:4:claimed:63
+46589	Pip	511	990	776	choose   	2:Chat:113:0:1:0:2:claimed:63|3:Relax:984:55:1:0:3:claimed:66|4:Play:701:59:1:0:4:claimed:63
+46593	Pip	511	989	775	choose   	2:Chat:112:0:1:0:2:claimed:63|3:Relax:984:55:1:0:3:claimed:66|4:Play:701:59:1:0:4:claimed:63
+46597	Pip	511	989	775	choose   	2:Chat:112:0:1:0:2:claimed:63|3:Relax:983:55:1:0:3:claimed:66|4:Play:700:59:1:0:4:claimed:63
+46601	Pip	511	989	775	choose   	2:Chat:112:0:1:0:2:claimed:63|3:Relax:983:55:1:0:3:claimed:66|4:Play:700:59:1:0:4:claimed:63
+46605	Pip	510	988	775	choose   	2:Chat:112:0:1:0:2:claimed:63|3:Relax:983:55:1:0:3:claimed:66|4:Play:700:59:1:0:4:claimed:63
+46609	Pip	510	988	774	choose   	2:Chat:112:0:1:0:2:claimed:63|3:Relax:983:55:1:0:3:claimed:66|4:Play:700:59:1:0:4:claimed:63
+46613	Pip	510	988	774	choose   	2:Chat:112:0:1:0:2:claimed:63|3:Relax:983:55:1:0:3:claimed:66|4:Play:700:59:1:0:4:claimed:63
+46617	Pip	510	987	774	choose   	2:Chat:111:0:1:0:2:claimed:63|3:Relax:983:55:1:0:3:claimed:66|4:Play:700:59:1:0:4:claimed:63
+46621	Pip	510	987	774	choose   	2:Chat:111:0:1:0:2:claimed:63|3:Relax:982:55:1:0:3:claimed:66|4:Play:699:59:1:0:4:claimed:63
+46625	Pip	510	987	773	choose   	2:Chat:111:0:1:0:2:claimed:63|3:Relax:982:55:1:0:3:claimed:66|4:Play:699:59:1:0:4:claimed:63
+46629	Pip	509	986	773	choose   	2:Chat:111:0:1:0:2:claimed:63|3:Relax:982:55:1:0:3:claimed:66|4:Observe:699:59:1:0:4:claimed:63
+46633	Pip	509	986	773	choose   	2:Chat:111:0:1:0:2:claimed:63|3:Relax:982:55:1:0:3:claimed:66|4:Observe:699:59:1:0:4:claimed:63
+46637	Pip	509	986	773	choose   	2:Chat:111:0:1:0:2:claimed:63|3:Relax:982:55:1:0:3:claimed:66|4:Observe:699:59:1:0:4:claimed:63
+46641	Pip	509	985	772	choose   	2:Chat:110:0:1:0:2:claimed:63|3:Relax:982:55:1:0:3:claimed:66|4:Observe:699:59:1:0:4:claimed:63
+46644	Tern	110	949	648	complete Pip	1:free:509:0:1:0:2:ok:120|3:Relax:981:50:1:0:3:claimed:120|4:Observe:698:114:1:0:4:claimed:132
+46645	Pip	729	985	772	choose Explore 5172 177	2:free:330:55:1:0::cooldown:35|3:Relax:981:55:1:0:3:claimed:35|4:Observe:698:59:1:0:4:claimed:32
+46741	Pip	725	977	766	choose Play 10210 145	2:Play:326:55:0:0:2:claimed:10|3:Rest:999:55:0:0:3:claimed:2|4:Explore:694:59:0:0:4:claimed:4
+46829	Pip	721	970	761	choose Inspect 105 90	2:Quiet:323:55:0:0:2:claimed:10|3:Rest:996:55:0:0:3:claimed:-7|4:Inspect:691:59:1:0:4:claimed:33
+46929	Pip	717	961	754	choose Play 10210 132	2:Quiet:318:55:1:0:2:claimed:31|3:Rest:993:55:0:0:3:claimed:20|4:Play:687:59:1:0:4:claimed:34
+47025	Pip	713	953	748	choose Play 10273 98	2:Inspect:314:55:0:0:2:claimed:20|3:Idle:990:55:0:0:3:claimed:0|4:Play:683:59:0:0:4:claimed:14
+47105	Pip	710	947	743	choose Explore 5095 195	2:Explore:311:55:0:0:2:claimed:11|3:Relax:987:55:0:0:3:claimed:17|4:Play:679:59:0:0:4:claimed:14
+47193	Pip	706	939	738	choose Observe 1 47	2:Quiet:307:55:0:0:2:claimed:8|3:Relax:983:55:0:0:3:claimed:20|4:Play:676:59:0:0:4:claimed:23
+47257	Pip	703	934	734	choose Play 10210 27	2:Quiet:305:55:0:0:2:claimed:8|3:Inspect:1000:55:0:0:3:claimed:23|4:Play:673:59:0:0:4:claimed:23
+47345	Pip	700	927	728	choose Explore 5155 188	2:Rest:301:55:0:0:2:claimed:-2|3:Idle:996:55:0:0:3:claimed:21|4:Play:669:59:0:0:4:claimed:15
+47437	Pip	696	919	723	choose Play 10210 27	2:Rest:298:55:0:0:2:claimed:12|3:Relax:992:55:1:0:3:claimed:27|4:Explore:665:59:0:0:4:claimed:6
+47525	Pip	692	912	717	choose Idle 1 20	2:Play:295:55:0:0:2:claimed:10|3:Relax:989:55:0:0:3:claimed:19|4:Inspect:662:59:0:0:4:claimed:16
+47573	Pip	690	908	714	choose Play 10273 97	2:Play:293:55:0:0:2:claimed:10|3:Explore:999:55:0:0:3:claimed:19|4:Inspect:660:59:0:0:4:claimed:16
+47653	Pip	687	901	709	choose Explore 5040 160	2:Inspect:290:55:0:0:2:claimed:17|3:Play:995:55:0:0:3:claimed:11|4:Explore:656:59:0:0:4:claimed:8
+47761	Pip	682	892	702	choose Observe 1 56	2:Quiet:286:55:0:0:2:claimed:23|3:Explore:991:55:0:0:3:claimed:23|4:Rest:653:59:1:0:4:claimed:29
+47825	Pip	680	887	698	choose Inspect 105 167	2:Quiet:283:55:0:0:2:claimed:23|3:Explore:988:55:0:0:3:claimed:23|4:Rest:651:59:1:0:4:claimed:29
+47917	Pip	676	879	693	choose Play 10273 70	2:Explore:279:55:0:0:2:claimed:12|3:Play:984:55:1:0:3:claimed:38|4:Rest:648:59:0:0:4:claimed:24
+48017	Pip	672	871	686	choose Play 104 65	2:Idle:275:55:0:0:2:claimed:10|3:Inspect:980:55:0:0:3:claimed:19|4:Observe:645:59:0:0:4:claimed:-1
+48117	Pip	667	862	680	choose Play 10182 5	2:Quiet:271:55:1:0:2:claimed:42|3:Idle:976:55:1:0:3:claimed:39|4:Idle:641:59:0:0:4:claimed:25
+48217	Pip	663	854	674	choose Explore 5181 160	2:Gather:267:55:0:0:2:claimed:20|3:Relax:972:55:0:0:3:claimed:11|4:Play:777:59:0:0:4:claimed:14
+48325	Pip	659	845	667	choose Refuge 102 12	2:Inspect:262:55:0:0:2:claimed:12|3:free:1000:55:1:0::recipient unavailable or unwilling:33|4:Play:772:59:0:0:4:claimed:24
+48381	Pip	656	840	664	choose Observe 1 47	2:Inspect:260:55:1:0:2:claimed:33|3:Explore:998:55:1:0:3:claimed:38|4:Play:770:59:1:0:4:claimed:38
+48445	Pip	654	835	660	choose Inspect 105 164	2:Quiet:257:55:0:0:2:claimed:30|3:Explore:995:55:0:0:3:claimed:30|4:Play:767:59:1:0:4:claimed:38
+48537	Pip	650	827	654	choose Explore 5069 194	2:Quiet:253:55:1:0:2:claimed:39|3:Play:991:55:1:0:3:claimed:42|4:Explore:763:59:0:0:4:claimed:28
+48629	Pip	646	820	648	choose Play 10182 108	2:Explore:249:55:1:0:2:claimed:37|3:Inspect:988:55:1:0:3:claimed:35|4:Inspect:760:59:0:0:4:claimed:9
+48737	Pip	642	811	641	choose Explore 5119 115	2:Idle:245:55:0:0:2:claimed:14|3:Relax:983:55:0:0:3:claimed:14|4:Play:755:59:0:0:4:claimed:23
+48837	Pip	637	802	635	choose Play 10182 126	2:Inspect:241:55:1:0:2:claimed:38|3:Play:999:55:1:0:3:claimed:44|4:Observe:751:59:1:0:4:claimed:38
+48937	Pip	633	794	629	choose Play 10182 99	2:Quiet:237:55:0:0:2:claimed:28|3:Inspect:995:55:0:0:3:claimed:31|4:Explore:747:59:0:0:4:claimed:11
+49017	Pip	630	787	624	choose Explore 5189 128	2:Quiet:233:55:0:0:2:claimed:28|3:Explore:991:55:0:0:3:claimed:16|4:Play:743:59:0:0:4:claimed:19
+49109	Pip	626	780	618	choose Play 10182 28	2:Play:229:55:0:0:2:claimed:23|3:Idle:988:55:0:0:3:claimed:15|4:Explore:740:59:0:0:4:claimed:9
+49197	Pip	622	772	613	choose Play 10182 38	2:Quiet:226:55:0:0:2:claimed:23|3:Idle:984:55:0:0:3:claimed:12|4:Inspect:736:59:0:0:4:claimed:26
+49277	Pip	619	766	608	choose Explore 5062 118	2:Quiet:222:55:0:0:2:claimed:23|3:Play:981:55:0:0:3:claimed:15|4:Idle:733:59:0:0:4:claimed:26
+49373	Pip	615	758	602	choose Explore 5086 110	2:Play:218:55:0:0:2:claimed:33|3:Relax:977:55:0:0:3:claimed:30|4:Idle:729:59:0:0:4:claimed:33
+49473	Pip	611	749	595	choose Explore 5111 48	2:Inspect:214:55:1:0:2:claimed:44|3:Relax:972:55:1:0:3:claimed:41|4:Play:724:59:1:0:4:claimed:44
+49573	Pip	607	741	589	choose Play 10273 89	2:Explore:210:55:1:0:2:claimed:42|3:Inspect:997:55:1:0:3:claimed:40|4:Play:720:59:0:0:4:claimed:34
+49657	Pip	603	734	584	choose Explore 5157 71	2:Idle:207:55:1:0:2:claimed:49|3:Explore:994:55:0:0:3:claimed:20|4:Play:717:59:0:0:4:claimed:29
+49745	Pip	600	727	578	choose Inspect 105 162	2:Quiet:203:55:0:0:2:claimed:35|3:Idle:990:55:0:0:3:claimed:23|4:Play:713:59:0:0:4:claimed:32
+49841	Pip	596	719	572	choose Play 10182 137	2:Quiet:199:55:1:0:2:claimed:47|3:Play:986:55:1:0:3:claimed:44|4:Explore:709:59:1:0:4:claimed:50
+49937	Pip	592	711	566	choose Play 10182 98	2:Inspect:195:55:0:0:2:claimed:37|3:Explore:982:55:0:0:3:claimed:20|4:Inspect:705:59:1:0:4:claimed:51
+50017	Pip	588	704	561	choose Play 10273 38	2:Maintain:192:55:0:0:2:claimed:17|3:Relax:979:55:0:0:3:claimed:22|4:Observe:702:59:1:0:4:claimed:51
+50097	Pip	585	697	556	choose Explore 5075 172	2:Quiet:188:55:0:0:2:claimed:35|3:Relax:975:55:0:0:3:claimed:23|4:Explore:698:59:0:0:4:claimed:32
+50193	Pip	581	689	550	choose Explore 5099 106	2:Quiet:184:55:1:0:2:claimed:47|3:Inspect:998:55:1:0:3:claimed:50|4:Play:694:59:1:0:4:claimed:45
+50293	Pip	577	681	544	choose Observe 1 45	2:Inspect:180:55:0:0:2:claimed:39|3:Idle:994:55:0:0:3:claimed:39|4:Play:690:59:1:0:4:claimed:45
+50357	Pip	574	676	540	choose Inspect 105 158	2:Eat:177:55:0:0:2:claimed:43|3:Relax:992:55:0:0:3:claimed:43|4:Play:688:59:1:0:4:claimed:46
+50453	Pip	570	668	534	choose Explore 5164 111	2:Explore:173:55:0:0:2:claimed:41|3:Relax:988:55:1:0:3:claimed:58|4:Refuge:684:59:0:0:4:claimed:41
+50553	Pip	566	659	528	choose Play 104 129	2:Quiet:169:55:1:0:2:claimed:47|3:Inspect:983:55:0:0:3:claimed:32|4:Observe:679:59:0:0:4:claimed:41
+50649	Pip	562	651	522	choose Play 104 158	2:Quiet:165:55:1:0:2:claimed:53|3:Eat:979:55:1:0:3:claimed:56|4:Inspect:675:59:0:0:4:claimed:36
+50729	Pip	559	645	517	choose Play 104 99	2:Gather:162:55:0:0:2:claimed:37|3:Idle:998:55:1:0:3:claimed:57|4:Explore:672:59:1:0:4:claimed:60
+50809	Pip	555	638	512	choose Eat 108 66	2:Idle:159:55:1:0:2:claimed:51|3:Relax:995:55:1:0:3:claimed:60|4:Explore:669:59:0:0:4:claimed:31
+50857	Pip	693	1000	509	choose Explore 5073 189	2:Inspect:157:55:1:0:2:claimed:31|3:Relax:993:55:1:0:3:claimed:40|4:Explore:667:59:0:0:4:claimed:11
+50945	Pip	690	993	503	choose Rest 1003 4	2:Idle:153:55:1:0:2:claimed:40|3:Gather:998:55:0:0:3:claimed:20|4:Play:663:59:1:0:4:claimed:34
+51093	Pip	685	984	844	choose Explore 5132 173	2:Quiet:147:55:1:0:2:claimed:30|3:Play:992:55:1:0:3:claimed:38|4:Inspect:657:59:0:0:4:claimed:27
+51189	Pip	681	976	838	choose Play 10182 60	2:Explore:143:55:0:0:2:claimed:15|3:Explore:988:55:0:0:3:claimed:18|4:Observe:653:59:0:0:4:claimed:21
+51293	Pip	677	967	832	choose Play 10182 99	2:Quiet:138:55:0:0:2:claimed:22|3:Inspect:984:55:0:0:3:claimed:19|4:Explore:649:59:0:0:4:claimed:19
+51373	Pip	674	961	827	choose Play 10182 99	2:Quiet:135:55:0:0:2:claimed:22|3:free:980:55:0:0::recipient unavailable or unwilling:19|4:Explore:645:59:0:0:4:claimed:2
+51453	Pip	670	954	822	choose Play 10182 39	2:Relax:132:55:0:0:2:claimed:23|3:Relax:977:55:0:0:3:claimed:11|4:Play:642:59:0:0:4:claimed:14
+51533	Pip	667	947	817	choose Inspect 105 158	2:Relax:128:55:0:0:2:claimed:23|3:Relax:974:55:0:0:3:claimed:11|4:Explore:639:59:0:0:4:claimed:3
+51629	Pip	663	939	811	choose Explore 5074 202	2:Play:264:55:1:0:2:claimed:41|3:Explore:970:55:0:0:3:claimed:21|4:Observe:635:59:0:0:4:claimed:7
+51713	Pip	659	932	805	choose Explore 5095 182	2:Inspect:261:55:1:0:2:claimed:42|3:Relax:966:55:1:0:3:claimed:39|4:Inspect:631:59:0:0:4:claimed:22
+51805	Pip	656	925	800	choose Explore 5118 105	2:Play:257:55:0:0:2:claimed:31|3:Relax:962:55:0:0:3:claimed:28|4:Observe:627:59:1:0:4:claimed:39
+51909	Pip	651	916	793	choose Play 10182 63	2:Quiet:253:55:1:0:2:claimed:37|3:Idle:996:55:1:0:3:claimed:37|4:Play:623:59:1:0:4:claimed:35
+52009	Pip	647	908	787	choose Explore 5169 56	2:Explore:249:55:0:0:2:claimed:7|3:Relax:992:55:0:0:3:claimed:27|4:Play:619:59:0:0:4:claimed:24
+52105	Pip	643	900	781	choose Play 104 140	2:Inspect:245:55:0:0:2:claimed:10|3:Relax:988:55:1:0:3:claimed:38|4:Explore:615:59:0:0:4:claimed:15
+52197	Pip	639	892	775	choose Play 10273 67	2:Inspect:241:55:1:0:2:claimed:45|3:Idle:999:55:1:0:3:claimed:48|4:Inspect:611:59:0:0:4:claimed:25
+52297	Pip	635	884	769	choose Play 10273 39	2:Quiet:237:55:0:0:2:claimed:16|3:Explore:995:55:0:0:3:claimed:28|4:Explore:607:59:1:0:4:claimed:39
+52377	Pip	632	877	764	choose Inspect 105 160	2:Quiet:233:55:0:0:2:claimed:17|3:Idle:991:55:0:0:3:claimed:29|4:Observe:603:59:1:0:4:claimed:40
+52473	Pip	628	869	758	choose Explore 5093 201	2:Rest:230:55:0:0:2:claimed:29|3:Relax:987:55:1:0:3:claimed:43|4:Play:599:59:1:0:4:claimed:46
+52557	Pip	624	862	753	choose Explore 5114 97	2:Inspect:228:55:1:0:2:claimed:41|3:Relax:984:55:1:0:3:claimed:39|4:Play:596:59:1:0:4:claimed:41
+52665	Pip	620	853	746	choose Observe 1 46	2:Idle:223:55:0:0:2:claimed:21|3:Play:995:55:0:0:3:claimed:27|4:Eat:591:59:0:0:4:claimed:27
+52729	Pip	617	848	742	choose Gather 101 138	2:Idle:220:55:0:0:2:claimed:21|3:Relax:993:55:0:0:3:claimed:30|4:Play:589:59:0:0:4:claimed:27
+52797	Pip	614	842	738	choose Play 10273 113	2:Quiet:218:55:1:0:2:claimed:40|3:Relax:990:55:1:0:3:claimed:40|4:Inspect:586:59:0:0:4:claimed:37
+52905	Pip	610	833	731	choose Play 10210 160	2:Quiet:213:55:0:0:2:claimed:19|3:Inspect:985:55:0:0:3:claimed:34|4:Play:581:59:1:0:4:claimed:42
+52985	Pip	606	826	726	choose Play 10210 100	2:Explore:210:55:0:0:2:claimed:3|3:Explore:982:55:0:0:3:claimed:15|4:Play:578:59:0:0:4:claimed:29
+53065	Pip	603	820	721	choose Explore 5049 135	2:Inspect:206:55:0:0:2:claimed:30|3:Idle:979:55:0:0:3:claimed:16|4:Explore:575:59:1:0:4:claimed:47
+53185	Pip	598	810	713	choose Explore 5079 150	2:Idle:201:55:0:0:2:claimed:28|3:Relax:974:55:0:0:3:claimed:25|4:Play:570:59:0:0:4:claimed:28
+53297	Pip	593	800	706	choose Inspect 105 167	2:Quiet:197:55:0:0:2:claimed:35|3:Relax:969:55:0:0:3:claimed:35|4:Idle:565:59:0:0:4:claimed:38
+53389	Pip	590	793	701	choose Play 10182 14	2:Quiet:193:55:0:0:2:claimed:38|3:Idle:997:55:1:0:3:claimed:49|4:Inspect:561:59:1:0:4:claimed:52
+53489	Pip	585	784	694	choose Explore 5155 125	2:Idle:189:55:0:0:2:claimed:24|3:Inspect:993:55:0:0:3:claimed:39|4:Inspect:557:59:1:0:4:claimed:53
+53581	Pip	582	777	689	choose Explore 5178 44	2:Quiet:185:55:1:0:2:claimed:46|3:Explore:989:55:0:0:3:claimed:25|4:Play:553:59:0:0:4:claimed:43
+53685	Pip	577	768	682	choose Play 10210 110	2:Inspect:181:55:0:0:2:claimed:23|3:Play:985:55:0:0:3:claimed:14|4:Observe:549:59:0:0:4:claimed:23
+53793	Pip	573	759	675	choose Play 10273 100	2:Explore:176:55:0:0:2:claimed:41|3:Idle:980:55:0:0:3:claimed:24|4:Inspect:544:59:1:0:4:claimed:55
+53873	Pip	569	752	670	choose Inspect 105 93	2:Idle:173:55:0:0:2:claimed:42|3:Play:977:55:0:0:3:claimed:25|4:Explore:541:59:0:0:4:claimed:16
+53973	Pip	565	744	664	choose Explore 5084 117	2:Play:169:55:1:0:2:claimed:51|3:Relax:973:55:1:0:3:claimed:54|4:Explore:537:59:1:0:4:claimed:49
+54069	Pip	561	736	658	choose Play 10182 51	2:Inspect:165:55:0:0:2:claimed:43|3:Relax:969:55:0:0:3:claimed:46|4:Idle:533:59:0:0:4:claimed:26
+54177	Pip	557	727	651	choose Play 10182 40	2:Quiet:160:55:0:0:2:claimed:29|3:Inspect:996:55:0:0:3:claimed:44|4:Play:528:59:0:0:4:claimed:38
+54257	Pip	553	720	646	choose Inspect 105 100	2:Quiet:157:55:0:0:2:claimed:29|3:Explore:993:55:0:0:3:claimed:1|4:Inspect:525:59:1:0:4:claimed:58
+54353	Pip	549	712	640	choose Idle 1 20	2:Quiet:153:55:0:0:2:claimed:45|3:Idle:989:55:0:0:3:claimed:22|4:Observe:521:59:0:0:4:claimed:45
+54401	Pip	547	708	637	choose Explore 5191 167	2:Quiet:151:55:0:0:2:claimed:45|3:Relax:987:55:0:0:3:claimed:42|4:Play:519:59:1:0:4:claimed:59
+54501	Pip	543	700	631	choose Play 10273 95	2:Inspect:147:55:0:0:2:claimed:37|3:Relax:983:55:0:0:3:claimed:34|4:Play:515:59:0:0:4:claimed:31
+54585	Pip	540	693	626	choose Explore 5045 167	2:Idle:143:55:0:0:2:claimed:41|3:Play:999:55:0:0:3:claimed:35|4:Inspect:511:59:0:0:4:claimed:35
+54685	Pip	536	685	620	choose Explore 5070 111	2:Explore:139:55:0:0:2:claimed:44|3:Play:995:55:0:0:3:claimed:47|4:Explore:507:59:0:0:4:claimed:32
+54785	Pip	531	676	613	choose Play 10182 113	2:Eat:135:55:1:0:2:claimed:59|3:Idle:991:55:1:0:3:claimed:56|4:Explore:503:59:0:0:4:claimed:25
+54893	Pip	527	667	607	choose Play 10182 100	2:Quiet:270:55:0:0:2:claimed:34|3:Gather:987:55:0:0:3:claimed:17|4:Play:499:59:0:0:4:claimed:43
+54973	Pip	524	661	602	choose Inspect 105 159	2:Quiet:267:55:0:0:2:claimed:35|3:Explore:983:55:0:0:3:claimed:4|4:Observe:495:59:0:0:4:claimed:44
+55069	Pip	520	653	596	choose Play 10210 21	2:Quiet:263:55:1:0:2:claimed:62|3:Eat:979:55:1:0:3:claimed:59|4:Play:491:59:1:0:4:claimed:65
+55165	Pip	516	645	590	choose Observe 1 55	2:Quiet:259:55:0:0:2:claimed:48|3:Inspect:997:55:0:0:3:claimed:45|4:Gather:487:59:0:0:4:claimed:19
+55229	Pip	513	639	586	choose Explore 5014 170	2:Idle:256:55:0:0:2:claimed:49|3:Inspect:995:55:0:0:3:claimed:46|4:Play:485:59:0:0:4:claimed:40
+55329	Pip	509	631	579	choose Idle 1 20	2:Inspect:252:55:0:0:2:claimed:44|3:Rest:991:55:0:0:3:claimed:36|4:Explore:480:59:0:0:4:claimed:41
+55377	Pip	507	627	576	choose Inspect 105 96	2:Idle:250:55:0:0:2:claimed:44|3:Rest:990:55:0:0:3:claimed:36|4:free:478:59:0:0::recipient unavailable or unwilling:41
+55477	Pip	503	619	570	choose Explore 5076 196	2:Explore:246:55:1:0:2:claimed:60|3:Rest:987:55:0:0:3:claimed:54|4:Play:474:59:1:0:4:claimed:68
+55561	Pip	499	612	565	choose Play 10182 134	2:Quiet:242:55:1:0:2:claimed:61|3:free:985:55:0:0::recipient unavailable or unwilling:49|4:Play:471:59:1:0:4:claimed:63
+55657	Pip	495	604	559	choose Play 10210 160	2:Quiet:238:55:0:0:2:claimed:53|3:Inspect:981:55:0:0:3:claimed:50|4:Play:467:59:0:0:4:claimed:50
+55737	Pip	492	597	554	choose Explore 5141 137	2:Inspect:235:55:0:0:2:claimed:56|3:Relax:977:55:0:0:3:claimed:53|4:Inspect:463:59:1:0:4:claimed:70
+55821	Pip	488	590	549	choose Inspect 105 106	2:Play:232:55:0:0:2:claimed:57|3:Relax:974:55:0:0:3:claimed:60|4:Explore:460:59:0:0:4:claimed:60
+55913	Pip	484	582	543	choose Play 104 94	2:Practice:228:55:1:0:2:claimed:72|3:Explore:997:55:0:0:3:claimed:46|4:Observe:456:59:1:0:4:claimed:66
+55997	Pip	481	575	538	choose Play 104 41	2:Idle:224:55:1:0:2:claimed:72|3:Idle:994:55:0:0:3:claimed:52|4:Explore:453:59:1:0:4:claimed:64
+56077	Pip	478	569	533	choose Observe 1 55	2:Quiet:221:55:1:0:2:claimed:76|3:Idle:990:55:0:0:3:claimed:53|4:Observe:449:59:1:0:4:claimed:65
+56141	Pip	475	563	529	choose Explore 5050 171	2:Quiet:218:55:1:0:2:claimed:77|3:Play:988:55:1:0:3:claimed:74|4:Inspect:447:59:1:0:4:claimed:66
+56241	Pip	471	555	522	choose Eat 108 90	2:Maintain:214:55:1:0:2:claimed:69|3:Play:983:55:0:0:3:claimed:61|4:Inspect:442:59:0:0:4:claimed:29
+56305	Pip	608	1000	518	choose Explore 5091 189	2:Quiet:211:55:1:0:2:claimed:46|3:Relax:981:55:1:0:3:claimed:46|4:Rest:440:59:1:0:4:claimed:46
+56393	Pip	604	992	513	choose Inspect 105 183	2:Quiet:208:55:0:0:2:claimed:36|3:Relax:977:55:1:0:3:claimed:47|4:Rest:438:59:0:0:4:claimed:36
+56477	Pip	601	985	508	choose Play 10210 140	2:Gather:204:55:0:0:2:claimed:39|3:Explore:999:55:0:0:3:claimed:39|4:Rest:435:59:0:0:4:claimed:36
+56573	Pip	597	977	502	choose Play 10210 161	2:Play:200:55:0:0:2:claimed:28|3:Idle:995:55:0:0:3:claimed:37|4:Rest:433:59:0:0:4:claimed:17
+56653	Pip	594	971	497	choose Explore 5178 88	2:Play:197:55:0:0:2:claimed:25|3:Inspect:991:55:0:0:3:claimed:37|4:Idle:429:59:0:0:4:claimed:17
+56765	Pip	589	961	490	choose Play 10273 53	2:Quiet:192:55:0:0:2:claimed:35|3:Explore:987:55:0:0:3:claimed:15|4:Play:425:59:0:0:4:claimed:21
+56873	Pip	584	952	483	choose Play 10210 42	2:Quiet:188:55:0:0:2:claimed:19|3:Relax:982:55:0:0:3:claimed:30|4:Explore:420:59:1:0:4:claimed:50
+56953	Pip	581	946	478	choose Explore 5061 172	2:Quiet:184:55:0:0:2:claimed:20|3:free:979:55:0:0::recipient unavailable or unwilling:31|4:Inspect:417:59:0:0:4:claimed:40
+57053	Pip	577	937	472	choose Explore 5086 112	2:Quiet:180:55:0:0:2:claimed:28|3:Play:975:55:0:0:3:claimed:43|4:Eat:413:59:0:0:4:claimed:43
+57153	Pip	573	929	465	choose Gather 101 128	2:Explore:176:55:0:0:2:claimed:32|3:Inspect:970:55:1:0:3:claimed:52|4:Play:409:59:1:0:4:claimed:52
+57179	Moss	969	835	899	choose Chat 4 265	1:Gather:572:51:0:0:1:claimed:238|2:Explore:175:42:0:0:2:claimed:243|4:free:408:159:1:0::ok:265
+57179	Moss	969	835	899	yes Wren	1:Gather:572:51:0:0:1:claimed:238|2:Explore:175:42:0:0:2:claimed:243|4:free:408:159:1:0::ok:265
+57225	Pip	570	923	461	choose Play 104 93	2:Idle:173:55:0:0:2:claimed:30|3:Chat:967:55:1:0:3:claimed:53|4:free:406:59:1:0:3:claimed:56
+57259	Moss	966	829	894	complete Wren	1:Play:568:51:1:0:1:claimed:238|2:Inspect:172:42:1:0:2:claimed:243|4:free:404:159:1:0:3:ok:265
+57309	Pip	566	916	456	choose Rest 1000 26	2:Inspect:170:55:1:0:2:claimed:50|3:Relax:998:55:1:0:3:claimed:53|4:Observe:622:59:1:0:4:claimed:56

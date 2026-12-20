@@ -19,6 +19,7 @@ class Program
             if(args.Length==0||args[0]=="b0")return 0;
             Directory.CreateDirectory(EvidenceRoot);
             if(args[0]=="b21"){Simulation.SocialTests(cat,EvidenceRoot);return 0;}
+            if(args[0]=="b22"){Simulation.Study(cat,args);return 0;}
             if(args[0]=="social"){Simulation.Study(cat,args);return 0;}
             if(args[0]=="b2"){IdentityTests.Run(cat,EvidenceRoot);return 0;}
             if(args[0]=="goldens"){foreach(int ticks in new[]{1200,6000}){var sim=new Simulation(cat,42);var commands=ticks==6000?new[]{new LabCommand{Sequence=1,Tick=100,Kind=LabCommandKind.Interrupt,Target=1},new LabCommand{Sequence=2,Tick=200,Kind=LabCommandKind.BlockCell,Target=70},new LabCommand{Sequence=3,Tick=500,Kind=LabCommandKind.UnblockCell,Target=70}}:new LabCommand[0];foreach(var c in commands)sim.Enqueue(c);sim.Step(ticks);var trace=new CommandTrace{CoreVersion=Simulation.CoreVersion,Definitions=cat.SourceHash,ExpectedHash=sim.CanonicalHash(),Seed=42,Ticks=ticks,Commands=commands};File.WriteAllText(Path.Combine(EvidenceRoot,"replay-"+ticks+".json"),JsonSerializer.Serialize(trace,new JsonSerializerOptions{IncludeFields=true,WriteIndented=true}));Console.WriteLine(ticks+" "+trace.ExpectedHash);}return 0;}

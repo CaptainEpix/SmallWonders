@@ -1,1 +1,2 @@
 Corrected df1e02d7650a3f526f3697d82cb9289bcc6cbc9f. Clean d643d24 branch point. Development 1..20. Adverse 31008/31019. Sealed holdout 42001..42020.
+Freeze Pause alone before 42001..42020. Existing retry interval 240 -> 960 ticks only after explicit refusal. 226/259 same-direction Moss retries within 960 ticks refused on confirmation. Dev lower refusals, uncertain lost access. No combinations or tuning.
