@@ -66,6 +66,13 @@ namespace SmallWonders.Core
                 "repeated explicit refusal refreshes only one direction");
             var saved=LoadLab(catalog,s.SaveLab());
             Check(saved.Agent(1).Life.RetryAfter[2]==488&&saved.CanonicalHash()==s.CanonicalHash(),"retry restoration");
+            // Guard the player construction path independently of the research runner.
+            var production=new Simulation(catalog,42);
+            var accepted=new Simulation(catalog,42){Policy=SocialPolicy.OpenIdle};
+            Check(production.Policy==SocialPolicy.OpenIdle,"production defaults to corrected OpenIdle");
+            production.Step(6000);accepted.Step(6000);
+            Check(production.CanonicalHash()==accepted.CanonicalHash()&&production.EventDigest==accepted.EventDigest,
+                "default and explicit OpenIdle state and event parity");
             foreach(var mode in new[]{SocialPolicy.OpenIdle,SocialPolicy.Original,SocialPolicy.Combined})
             {
                 var plain=new Simulation(catalog,42){Policy=mode};

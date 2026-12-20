@@ -1,0 +1,23 @@
+{
+  "server": {
+    "name": "unity-mcp",
+    "version": "1.4.0"
+  },
+  "editor": {
+    "status": "ready",
+    "compiling": false,
+    "domainReloadInProgress": false,
+    "codeLoadCount": 1,
+    "autoRefresh": "enabled",
+    "playMode": "stopped",
+    "sceneDirty": false,
+    "foreground": false,
+    "runInBackground": true,
+    "autoTick": false,
+    "lastHeartbeat": "2026-12-20T13:19:48.4610809Z",
+    "projectPath": "C:\\GameDev\\SpaceProjectPICO\\SpaceProgram\\SmallWonders",
+    "unityVersion": "6000.6.12f1",
+    "role": "main",
+    "instanceName": "Main Editor"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "groundTruth": {
+    "sampledUtc": "2026-12-20T13:19:31.8098676Z",
+    "ageMs": 191,
+    "compilationFailed": false,
+    "compiling": false,
+    "consoleErrors": 0,
+    "consoleWarnings": 0,
+    "consoleLogs": 0,
+    "seeded": true
+  },
+  "counts": {
+    "error": 0,
+    "warn": 5,
+    "log": 1
+  },
+  "messages": [
+    "Failed to collect Windows signature for C:\\Users\\capta\\.unity\\relay\\relay_win.exe: Input data cannot be coded as a valid certificate.",
+    "Failed to collect Windows signature for C:\\Users\\capta\\.unity\\relay\\relay_win.exe: Input data cannot be coded as a valid certificate.",
+    "Failed to collect Windows signature for C:\\Users\\capta\\.unity\\relay\\relay_win.exe: Input data cannot be coded as a valid certificate.",
+    "Failed to collect Windows signature for C:\\Users\\capta\\.unity\\relay\\relay_win.exe: Input data cannot be coded as a valid certificate.",
+    "Account API did not become accessible within 30 seconds. This may be due to network issues or editor focus."
+  ]
+}
