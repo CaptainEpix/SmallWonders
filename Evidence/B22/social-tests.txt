@@ -1,0 +1,29 @@
+PASS busy participant
+PASS independent intentions without new claims
+PASS no busy access or reward
+PASS restore active intentions
+PASS intent deterministic continuation
+PASS expires while busy
+PASS available partner earns only optional H
+PASS offstage recheck
+PASS lost sight invalidates opportunity
+PASS recipient cooldown recheck
+PASS directional refusal
+PASS refusal suppression
+PASS second refusal preserves first cooldown
+PASS retry after suppression
+PASS emergency interrupts bilateral claim without reward
+PASS minimum commitment
+PASS idle recipient may decline and keep action
+PASS willing idle recipient
+PASS real completion grants relief and bond
+PASS stale proposal respects deliberate solitude without refusal
+PASS first explicit refusal
+PASS repeated explicit refusal refreshes only one direction
+PASS retry restoration
+PASS bounded episodes OpenIdle
+PASS instrumentation parity OpenIdle
+PASS bounded episodes Original
+PASS instrumentation parity Original
+PASS bounded episodes Combined
+PASS instrumentation parity Combined

@@ -54,11 +54,25 @@ namespace SmallWonders.Core
             var chat=a.Action;
             while(a.Action==chat&&s.Tick<500)s.Step();
             Check(chat.Stage==Stage.Complete&&b.Needs[3]>480&&b.Life.Bonds[1].Familiarity>0,"real completion grants relief and bond");
+            s=Fixture(SocialPolicy.OpenIdle);a=s.Agent(1);b=s.Agent(2);
+            var stale=Find(s,a,"chat",2);
+            Check(s.TryBegin(b,Find(s,b,"quiet-sit"))&&!s.TryBegin(a,stale)&&a.Life.RetryAfter[2]==0,
+                "stale proposal respects deliberate solitude without refusal");
+            s.Cancel(b,"fixture");
+            b.Needs[3]=900;s.TryBegin(b,Find(s,b,"idle"));s.Tick=8;
+            Check(!s.TryBegin(a,Find(s,a,"chat",2))&&a.Life.RetryAfter[2]==248,"first explicit refusal");
+            s.Cancel(b,"fixture");s.Tick=240;s.TryBegin(b,Find(s,b,"idle"));s.Tick=248;
+            Check(!s.TryBegin(a,Find(s,a,"chat",2))&&a.Life.RetryAfter[2]==488&&b.Life.RetryAfter[1]==0,
+                "repeated explicit refusal refreshes only one direction");
+            var saved=LoadLab(catalog,s.SaveLab());
+            Check(saved.Agent(1).Life.RetryAfter[2]==488&&saved.CanonicalHash()==s.CanonicalHash(),"retry restoration");
             foreach(var mode in new[]{SocialPolicy.OpenIdle,SocialPolicy.Original,SocialPolicy.Combined})
             {
                 var plain=new Simulation(catalog,42){Policy=mode};
                 var observed=new Simulation(catalog,42){Policy=mode,rows=Enumerable.Range(0,4).Select(_=>new Row()).ToArray()};
-                plain.Step(6000);observed.Step(6000);
+                observed.BeginAudit(42);
+                for(int i=0;i<6000;i++){plain.Step();observed.Step();observed.IdleAudit();}
+                Check(observed.rows.All(r=>r.social.peak<=32),"bounded episodes "+mode);
                 Check(plain.CanonicalHash()==observed.CanonicalHash()&&plain.EventDigest==observed.EventDigest,"instrumentation parity "+mode);
             }
         }
