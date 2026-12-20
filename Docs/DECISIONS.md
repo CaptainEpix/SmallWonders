@@ -1,5 +1,11 @@
 # Scope and authority
 
+## Current authority · December 20, 2026
+
+The owner accepted Gate B. Follow the [GDD](Design/Small_Wonders_GDD_v0.2.md), [TDD](Design/Small_Wonders_Behavioral_Simulation_TDD_v0.1.md) and [final decision record](Gate-B.md). B2.2 completed diagnosis. Leave experimental policies archived. The [C proposal](Milestone-C.md) awaits authorization. For project scope, tooling, Editor safety and procurement use [Unity operations](Unity-operations.md). Earlier records below describe their original checkpoints.
+
+## Historical B0 and B1
+
 The owner explicitly authorized B0 then B1, conditional on B0 verification. The GDD is design direction; the TDD supplies tunable technical defaults. Document descriptions of B2/C/D/E are future contracts, not authorization to implement them.
 
 Desktop-only Unity 6000.6.12f1; URP template 17.2.6, URP 17.6.0. No cloud link, telemetry, paid assets or XR packages. Minimal bootstrap overrides generic new-project skill defaults. Official project CLI 1.3.0 checked current. Project-scoped Pipeline 1.1.0 supports inspection; global MCP remains pinned to Cup Toss.

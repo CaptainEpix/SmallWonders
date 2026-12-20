@@ -19,9 +19,13 @@ The finished prototype should show that a few tiny people can live recognizable,
 
 Everything runs locally on the headset, with no network dependency and no runtime AI services.
 
-## B2.1 review branch
+## Gate B accepted · December 20, 2026
 
-See the [social opportunity results](Docs/B2.1-results.md) and [technical note](Docs/B2.1-method.md) for the current candidate, build commands and observation paths. The launchers and instructions below refer to the retained B2 baseline. Use its a19ac19 source revision for historical builds. Keep accepted output directories unchanged.
+Production on main uses B2 identity and learning with corrected B2.1 OpenIdle. See the [final report](Docs/Gate-B.md), [retained player instructions](Docs/B2.1-results.md), [Unity operations](Docs/Unity-operations.md) and [Milestone C proposal](Docs/Milestone-C.md). C has not started. The original B2 launchers and build instructions below are historical. Preserve qualified build directories.
+
+### Engineering agents
+
+Read [Unity operations](Docs/Unity-operations.md) and its [standing policy](Docs/Small_Wonders_Unity_Engineering_Operational_Addendum.md) before work. Use project-scoped tools, verify the correct Editor and keep one writer. Protect unsaved changes and verify actual console, artifact and replay results. Keep research policy selection and instrumentation outside players. Never let presentation drive simulation. Use existing authorized assets first. Verify rights, AI restrictions and zero cost before any approved acquisition, dry-run and stage privately, preserve provenance and defer uncertain terms. Require explicit approval for expenditure or new terms. Gate B is accepted. Wait for a separate C assignment.
 
 ## B2 reference
 

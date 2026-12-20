@@ -7,6 +7,14 @@
 **Status:** Prototype design agreed; implementation plan and tuning defaults proposed. Supersedes v0.1.  
 **Working title:** Small Wonders (not cleared for commercial use).
 
+### Owner decision · Gate B accepted December 20, 2026
+
+The household develops individual identities through lived experience. Innate temperament remains distinct from bounded memory, appraisal, learned tastes, aptitudes, emotions and directional relationships. Only actual participation or legitimate observation can supply evidence. The accepted production policy is corrected B2.1 OpenIdle. B2.2 completed the diagnostic phase.
+
+Generic Idle permits an approach after a minimum commitment. Deliberate solitude and named activities remain protected. The recipient independently accepts or declines. A failed willingness check earns neither companionship nor relationship credit. An explicit refusal suppresses retries from that initiator to that recipient for one simulated minute. Only completed shared acts earn completion benefits. An interruption earns none.
+
+Large differences in initiative are acceptable. An inhabitant may prefer solitude, welcome invitations but rarely initiate, or experience periods of loneliness. OpenIdle makes access possible without guaranteeing satisfaction. Do not equalize initiative or compensate particular individuals. Revisit behavior through [expressive habitat observation](../Gate-B.md#deferred-observation-questions). This decision supersedes the original scheduling assumptions below. Milestone C still needs authorization.
+
 **Reading guide:** Design rules and feature scope reflect the owner's decisions through the latest discussion. Exact tuning, fixture data, algorithms, milestone dates and visual details are implementation proposals, not additional approved design decisions. This is a specification, not a tested build. Do not add deferred features without review.
 
 ## 1. Vision

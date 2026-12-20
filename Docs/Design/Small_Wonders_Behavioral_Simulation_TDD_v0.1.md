@@ -4,7 +4,17 @@
 **Date:** December 11, 2026  
 **Companion specification:** `Small_Wonders_GDD_v0.2.md` (December 7, 2026)  
 **Technical baseline:** `FEASIBILITY-STATUS.md` (December 11, 2026)  
-**Status:** Proposed implementation contract for owner review and staged coding-agent execution. No implementation or playtest is claimed.  
+**Status:** Gate B accepted December 20, 2026. Subsequent gates remain proposed.
+### Gate B production contract
+
+Use one engine-independent Core in both players. The accepted B2 experience systems and corrected B2.1 OpenIdle supersede earlier defaults wherever they differ. See [verification and provenance](../Gate-B.md). The B2.2 diagnostic phase is complete.
+
+* Candidate eligibility confers no consent. Recheck current availability, sight, cooldowns, claims, emergency state and willingness at approach. Only generic Idle may yield after minimum commitment. Named actions, including Quiet, Relax, Observe, Play and work, retain their commitment. A decline leaves the current action intact.
+* On explicit refusal set the initiator's retry deadline for that recipient to the current tick plus 240 at 4 Hz. Preserve other partners' deadlines and the reverse direction. Do not infer refusal from lack of eligibility, a failed approach, silence or interruption.
+* Grant social relief and relationship experience only on actual shared completion. Refusal and interruption earn no completion benefits. Only participants and legitimate observers may learn. Never use presentation callbacks as simulation evidence.
+* Initiative may be strongly asymmetric. No quotas or guarantee of need satisfaction. The approved one-minute suppression is fixed for this baseline. Eight ticks of initial Idle commitment, interest thresholds, utility cutoffs, score weights and relief amounts are versioned implementation parameters, subject to later review. No tuning is authorized.
+* Player construction defaults to OpenIdle. Research variants remain archived, with no player selector. Headless measurement, policy comparisons and checkpoint tools stay outside Unity. Preserve deterministic state and event parity when observing.
+
 **Immediate objective:** Establish a convincing artificial-life game on the desktop before requiring a webcam or doing further PICO integration.
 
 ---

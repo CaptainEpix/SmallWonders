@@ -1,6 +1,6 @@
 # Small Wonders — implementation status
 
-**Current status: B1.1 motivational balance and behavioural readability is complete and was accepted by the owner on December 14, 2026.** Read [the B1.1 handoff](B11-MOTIVATION-AND-READABILITY.md) for behaviour changes, evidence and limitations. B2 and C1 have not begun. The sections below are earlier handoffs, kept as written.
+**Gate B accepted December 20, 2026.** B2 individual experience, corrected B2.1 OpenIdle and B2.2 diagnostics are complete on main. No B2.3. Review [the final baseline and observation backlog](Gate-B.md) and [Milestone C proposal](Milestone-C.md) before further production work. Earlier handoffs and their next-step language are historical.
 
 ## Known issues
 
