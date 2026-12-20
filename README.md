@@ -78,3 +78,5 @@ To run the simulation checks without Unity, using only the .NET SDK:
 dotnet run --project Headless\SmallWonders.Headless.csproj -c Release -- all
 dotnet run --project Headless -c Release -- b2
 ```
+
+See [Unity engineering operations](Docs/Unity-operations.md) for the canonical Editor, agent configuration and asset policy.

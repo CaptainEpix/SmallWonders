@@ -1,0 +1,56 @@
+{
+  "machine": "SMUGBLES",
+  "os": "Microsoft Windows NT 10.0.19045.0",
+  "runtime": "10.0.14",
+  "logicalProcessors": 16,
+  "results": [
+    {
+      "agents": 4,
+      "ticks": 57600,
+      "seconds": 1.1320301,
+      "microsecondsPerTick": 19.65330034722222,
+      "cpuMilliseconds": 1312.5,
+      "cpuMicrosecondsPerTick": 22.786458333333332,
+      "allocatedBytes": 2042655792,
+      "allocatedBytesPerTick": 35462.77416666667,
+      "checkpointBytes": 73946,
+      "episodes": [
+        32,
+        32,
+        32,
+        32
+      ],
+      "canonicalDiagnosticBytes": 13189,
+      "eventRing": 512,
+      "fallback": 0,
+      "hash": "e73226a4a2924d6e7624fcb2affadb006c691d4cc11bf5b4d064e5c38b6ebb49",
+      "workingSetBytes": 46854144
+    },
+    {
+      "agents": 8,
+      "ticks": 57600,
+      "seconds": 2.7954832,
+      "microsecondsPerTick": 48.532694444444445,
+      "cpuMilliseconds": 2859.375,
+      "cpuMicrosecondsPerTick": 49.641927083333336,
+      "allocatedBytes": 5918027192,
+      "allocatedBytesPerTick": 102743.52763888889,
+      "checkpointBytes": 137665,
+      "episodes": [
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32
+      ],
+      "canonicalDiagnosticBytes": 24825,
+      "eventRing": 512,
+      "fallback": 0,
+      "hash": "4474a30b570fdc98015c06bd9530c1f8aa33783404298b7c550bca773418f107",
+      "workingSetBytes": 52330496
+    }
+  ]
+}
