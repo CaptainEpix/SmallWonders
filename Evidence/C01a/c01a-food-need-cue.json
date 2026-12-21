@@ -1,0 +1,28 @@
+{
+  "core": "b2.1",
+  "projection": "c01a-diagnostic-1",
+  "config": "5affd8b4dc1bbb9fa685bb76865f2e0fc067a0e12f398a62a433b99b6f294098",
+  "runtime": "10.0.14",
+  "results": [
+    {
+      "test": "Positive",
+      "result": "PASS",
+      "detail": "first cue 170|2|10011|eat|101|Source|Reserved|639/650|ordinary|since 170 resident Tern \u2192 food source #101; 2-cycle cue-ticks=576 distinct=10 digest=254cee8db6bb6c9d"
+    },
+    {
+      "test": "Negative",
+      "result": "PASS",
+      "detail": "rejected: no current action, current action is not Eat, no food need, invalid referent, invalid referent, invalid referent, Eat action ended (Complete), stale referent version, referent empty, resident offstage"
+    },
+    {
+      "test": "Clearing",
+      "result": "PASS",
+      "detail": "first cue cleared by Complete at tick 242; interrupt cleared (no current action); shortage cleared (referent empty); 2426 cue-ticks re-verified, 43 cues started, 43 cleared, 0 live at run end"
+    },
+    {
+      "test": "Parity",
+      "result": "PASS",
+      "detail": "6000 ticks, observed cue-ticks=324, hash=387b49af12171a4e1665ee741ab2dcf91e0c746742ee0474b6f318481f66a210 eventDigest=83d3d5f5e45a2a7d"
+    }
+  ]
+}

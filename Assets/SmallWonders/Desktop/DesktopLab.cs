@@ -19,6 +19,12 @@ namespace SmallWonders.Desktop
         VisualElement left,right;ScrollView inspector;Label footer;TextField seedField;
         readonly List<Button> agentButtons=new List<Button>();
         SmallWonders.Presentation.SettlementPresentation presentation;
+        // SW-C01a: read-only diagnostic food-need projection, shown only in inspect mode. Not a request.
+        SmallWonders.Presentation.FoodNeedCueView foodCues;
+        public SmallWonders.Presentation.FoodNeedCueView FoodCues=>foodCues;
+        public bool FoodCuesEnabled { get; private set; }=true;
+        public bool FoodCuesShown=>Developer&&FoodCuesEnabled;
+        public bool FoodCueVisible(long resident)=>foodCues!=null&&foodCues.Root.gameObject.activeInHierarchy&&foodCues.Visible(resident);
         int observationView;
         string tab="Agent",notice="No player input needed. All inhabitants choose their own work.";
         void Start()
@@ -32,7 +38,8 @@ namespace SmallWonders.Desktop
             SmallWonders.Presentation.RuntimeProof.Verify(catalog,Path.Combine(Application.persistentDataPath,"B21/Desktop"));
             Reset(seed);BuildSidebar();RefreshInspector();ApplyObservationView();
         }
-        void OnDestroy(){presentation?.Dispose();}
+        void OnDestroy(){foodCues?.Dispose();presentation?.Dispose();}
+        public void ToggleFoodCues(){FoodCuesEnabled=!FoodCuesEnabled;foodCues?.Draw(0,FoodCuesShown);RefreshInspector();}
         public void TogglePause(){Paused=!Paused;}
         public void SetSpeed(int value){if(value==1||value==4||value==16)Speed=value;}
         public void StepOnce(){Paused=true;World.Step();RefreshInspector();}
@@ -41,7 +48,8 @@ namespace SmallWonders.Desktop
         public void Reset(ulong value)
         {
             seed=value;World=new Simulation(catalog,seed){TraceChoices=true};command=0;accumulator=0;
-            presentation?.Dispose();presentation=new SmallWonders.Presentation.SettlementPresentation(World,transform,Camera.main,false);
+            foodCues?.Dispose();presentation?.Dispose();presentation=new SmallWonders.Presentation.SettlementPresentation(World,transform,Camera.main,false);
+            foodCues=new SmallWonders.Presentation.FoodNeedCueView(World,presentation,Camera.main);
             notice="New disposable scenario; seed "+seed+". No production save modified.";
         }
         void BuildSidebar()
@@ -53,6 +61,7 @@ namespace SmallWonders.Desktop
             if(!Developer)return;
             left.Add(Styled("DISPOSABLE SCENARIO","section"));seedField=new TextField("Seed"){value=seed.ToString()};left.Add(seedField);Button(left,"Reset from seed",()=>{if(ulong.TryParse(seedField.value,out ulong value))Reset(value);else notice="Enter an unsigned seed.";});
             Button(left,"Interrupt selected",()=>Inject(LabCommandKind.Interrupt,Selected));Button(left,"Force food shortage",()=>Inject(LabCommandKind.Shortage,0));Button(left,"Brief threat",()=>Inject(LabCommandKind.Threat,0));Button(left,"Export diagnostics",Export);
+            Button(left,"Food-need cue (diagnostic) on/off",ToggleFoodCues);
             var tabs=new VisualElement();tabs.AddToClassList("row");left.Add(tabs);foreach(string t in new[]{"Agent","World","Trace"}){string v=t;Button(tabs,t,()=>{tab=v;RefreshInspector();});}
         }
         public void Inject(LabCommandKind kind,long target){World.Enqueue(new LabCommand{Sequence=++command,Tick=World.Tick+1,Kind=kind,Target=target});notice="Developer command queued: "+kind;}
@@ -66,7 +75,7 @@ namespace SmallWonders.Desktop
             if(World==null)return;
             if(!Paused){accumulator+=Time.unscaledDeltaTime*Speed;int steps=0;while(accumulator>=.25&&steps++<8*Speed){World.Step();accumulator-=.25;}}
             report+=Time.unscaledDeltaTime;if(report>=3){report=0;if(seed==42)SmallWonders.Presentation.RuntimeProof.Export(World,Path.Combine(Application.persistentDataPath,"B21/Desktop"));}
-            presentation.Draw(Paused?0:Time.unscaledDeltaTime*Speed,Developer,false,false);refresh+=Time.unscaledDeltaTime;if(refresh>.25){refresh=0;RefreshInspector();}
+            presentation.Draw(Paused?0:Time.unscaledDeltaTime*Speed,Developer,false,false);foodCues.Draw(Paused?0:Time.unscaledDeltaTime*Speed,FoodCuesShown);refresh+=Time.unscaledDeltaTime;if(refresh>.25){refresh=0;RefreshInspector();}
         }
         void RefreshInspector()
         {
@@ -74,7 +83,7 @@ namespace SmallWonders.Desktop
             footer.text=$"seed {seed}  •  tick {World.Tick:N0}  •  activity {World.Tick/240.0:F1} min  •  {Speed}× {(Paused?"PAUSED":"RUNNING")}  •  food {World.Store}+{World.Source}  •  project {(World.Construction.Stage==3?"complete":"stage "+World.Construction.Stage)}";
             for(int i=0;i<agentButtons.Count;i++){var a=World.Agents[i];agentButtons[i].text=a.Name+" · "+(a.Action?.Candidate.Def.Family??"Considering")+"\n"+(a.Offstage?"On expedition":a.Action?.Stage.ToString()??"Idle");agentButtons[i].EnableInClassList("selected",a.Id==Selected);}
             if(!Developer)return;inspector.Clear();
-            if(tab=="World"){Header("COMMUNITY");Text($"Seed {seed} | Core {Simulation.CoreVersion}\nDefinition {catalog.SourceHash.Substring(0,16)}\nTick {World.Tick} | hash {World.CanonicalHash().Substring(0,16)}\nFood initial {World.FoodInitial} + produced {World.Produced} = stock {World.Store+World.Source} + carried {World.CarriedFood} + consumed {World.Consumed} + retired {World.RetiredFood}\nShelter {World.Shelter/10f:F1}% | protected fallbacks {World.Fallbacks}\nProject: cap dish/table, stage {World.Construction.Stage}, work {World.Construction.Progress}/{World.Construction.RequiredWork}\nContributors: {string.Join(",",World.Construction.Contributors)}");Header("TASK OPPORTUNITIES");foreach(var t in World.Tasks)Text($"{t.Id} {t.Kind} urgency {t.Urgency} claim {t.Claim} valid {t.Valid}");Header("OWNERSHIP / CLAIMS");foreach(var o in World.Items)Text($"{o.Id} {o.Kind}: {o.Ownership} owner {o.Owner} cell {o.Cell}");foreach(var c in World.Claims)Text($"resource {c.Resource} → action {c.Action} actor {c.Actor}, TTL {c.Expires-World.Tick}");Header("RECENT EXPEDITIONS");foreach(var t in World.Trips)Text($"{t.Actor}: {t.Departure}→{t.Return} {t.Outcome}, committed {t.Committed}, cancelled {t.Cancelled}");}
+            if(tab=="World"){Header("COMMUNITY");Text($"Seed {seed} | Core {Simulation.CoreVersion}\nDefinition {catalog.SourceHash.Substring(0,16)}\nTick {World.Tick} | hash {World.CanonicalHash().Substring(0,16)}\nFood initial {World.FoodInitial} + produced {World.Produced} = stock {World.Store+World.Source} + carried {World.CarriedFood} + consumed {World.Consumed} + retired {World.RetiredFood}\nShelter {World.Shelter/10f:F1}% | protected fallbacks {World.Fallbacks}\nProject: cap dish/table, stage {World.Construction.Stage}, work {World.Construction.Progress}/{World.Construction.RequiredWork}\nContributors: {string.Join(",",World.Construction.Contributors)}");Header("TASK OPPORTUNITIES");foreach(var t in World.Tasks)Text($"{t.Id} {t.Kind} urgency {t.Urgency} claim {t.Claim} valid {t.Valid}");Header("OWNERSHIP / CLAIMS");foreach(var o in World.Items)Text($"{o.Id} {o.Kind}: {o.Ownership} owner {o.Owner} cell {o.Cell}");foreach(var c in World.Claims)Text($"resource {c.Resource} → action {c.Action} actor {c.Actor}, TTL {c.Expires-World.Tick}");Header("FOOD-NEED CUES · DIAGNOSTIC, NOT REQUESTS");Text(FoodCuesShown?"Projection "+FoodNeedProjection.Version+". Shows an existing food need and the referent of the resident's own Eat action. No request, response, credit or Core effect.":"Hidden.");if(FoodCuesShown)foreach(var cue in FoodNeedProjection.Observe(World))Text($"{cue.ResidentName} → {cue.ReferentName} #{cue.Referent} · {cue.Phase} · nourishment {cue.Nourishment/10f:F1}% ≤ {cue.Ceiling/10f:F1}% · {(cue.Critical?"critical":"ordinary")} · since tick {cue.Since}");Header("RECENT EXPEDITIONS");foreach(var t in World.Trips)Text($"{t.Actor}: {t.Departure}→{t.Return} {t.Outcome}, committed {t.Committed}, cancelled {t.Cancelled}");}
             else if(tab=="Trace"){Header("EVENT TRACE · BOUNDED TO 512");Text(notice);foreach(var e in World.Events.Skip(Math.Max(0,World.Events.Count-60)).Reverse())Text(e.ToString());}
             else {
                 var a=World.Agent(Selected);Header(a.Name.ToUpperInvariant()+" · "+a.Id);Text("Traits adventurous / sociable / inventive / playful / altruistic / assertive\n"+string.Join(" / ",a.Traits.Select(n=>(n/10f).ToString("F0"))));Text("Drives: "+string.Join(", ",a.Drives)+"\nValues: "+string.Join(", ",a.Values)+"\nSkills craft/forage/ingenuity/social/athletics/care\n"+string.Join(" / ",a.Skills.Select(n=>(n/10f).ToString("F0"))));
@@ -90,6 +99,7 @@ namespace SmallWonders.Desktop
                 Header("OUTGOING BONDS · AFFINITY / FAMILIARITY / SUPPORT");
                 foreach(var peer in World.Agents)if(peer!=a){var bond=life.Bonds[peer.Id];Text($"{peer.Name}  {bond.Affinity} / {bond.Familiarity} / {bond.Support}");}
                 Text($"Giant F/S/A/R  {life.Familiarity} / {life.Safety} / {life.Affection} / {life.Reliability}");
+                Header("FOOD-NEED CUE · DIAGNOSTIC, NOT A REQUEST");var foodCue=FoodNeedProjection.For(World,a,out string noCue);Text(!FoodCuesShown?"Hidden.":foodCue==null?"None: "+noCue:$"→ {foodCue.ReferentName} #{foodCue.Referent} ({foodCue.Phase}), nourishment {foodCue.Nourishment/10f:F1}% ≤ {foodCue.Ceiling/10f:F1}%, action {foodCue.Action} since tick {foodCue.Since}{(foodCue.Critical?", critical":"")}");
                 Header("CURRENT ACTION");var x=a.Action;Text(x==null?"Idle / choosing":$"{x.Candidate.Def.Id} → {x.Candidate.Target}\n{x.Stage}, remaining {x.Remaining/4f:F1}s\nPath {x.PathIndex}/{x.Candidate.Path.Length}, cell {a.Cell}\n{a.Decision}");Text("Known uses: "+string.Join(", ",a.KnownUses)+"\nPerceived IDs: "+string.Join(", ",a.Perceived));
                 Header("REAL LAST DECISION · INTEGER / 1000");Text("N needs · D drive · V value · P preference · K skill · C communal · S social · H intention · R risk · E effort · Q repeat");
                 foreach(var candidate in a.Candidates.Where(c=>c.Rejection==null).OrderByDescending(c=>c.Score.Utility).Take(5))Text(candidate.Key+"\n"+candidate.Score);
