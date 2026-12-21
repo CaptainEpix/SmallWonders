@@ -1,0 +1,46 @@
+SW-C01a readable resident food-need cue: verification record, December 21, 2026
+Branch c01a-food-need-cue from main 54e974443dfc5ad9acb21433e17a48b0127bf23e. Core b2.1, definitions 5affd8b4dc1bbb9f.
+Handoff v1.9: Tools/verify_v19.py run in private staging, 796/796 manifest entries verified, 0 unlisted files.
+Zip SHA-256 b0c3d751aa4ae07a546f05853cf068a35e64bc1d183961d3cb5815646dd0e89a. Not imported into the project.
+
+HEADLESS (.NET 10.0.14, SMALL_WONDERS_EVIDENCE set to a private scratch directory)
+dotnet build Headless -c Release                          0 warnings, 0 errors
+dotnet run --project Headless -c Release -- c01a          4/4 PASS (c01a-food-need-cue.json)
+  Positive  first cue tick 170, Tern (2) -> food source #101, action 10011, 639/650, pinned; 2-cycle digest 254cee8db6bb6c9d, 10 cues
+  Negative  no action, non-Eat, no need (651/650), missing, non-food and unbuilt-dish referents, completed action,
+            stale referent version, empty referent and offstage resident all produce no cue; 650/650 boundary cues
+  Clearing  first cue clears at tick 242 in the same tick as Core's Complete for action 10011; lab interrupt clears it;
+            food shortage clears a cue whose action still exists (referent empty); 4 seeds x 2 cycles: 2426 cue-ticks
+            re-verified against live authority, 43 cues started, 43 cleared
+  Parity    observer on every tick vs off, seed 42, 5 tick-stamped commands (interrupt, block, unblock, shortage, threat),
+            6000 ticks: canonical hash 387b49af12171a4e... and event digest 83d3d5f5e45a2a7d identical; RNG states identical;
+            hash unchanged across each sampled observation
+-- all                                                     B01-B07 PASS; B01 replay hash 348d4fa432ba008b... eventDigest
+                                                          eb320379f27cb319, identical to the pre-change baseline run
+-- b11                                                     5/5 PASS
+-- b2                                                      B09 identity PASS; identity.txt byte-identical to baseline run
+-- b21                                                     31/31 PASS (b21-social-tests.txt)
+-- replay Evidence/B21/{Android,Desktop}/live-replay.json, replay-1200.json, replay-6000.json   4/4 PASS, exact committed hashes
+
+UNITY 6000.6.12f1 (CLI 1.4.0, batch mode, Windows Mono Editor)
+unity test . --mode EditMode                              25/25 PASS (unity-editmode.xml), incl. 5 C01a tests; the pinned
+                                                          cue digest 254cee8db6bb6c9d reproduces under Mono
+unity test . --mode PlayMode                              2/2 PASS (unity-playmode.xml)
+Ordering finding: with the new fixture first named C01aLaboratoryTests, the accepted LaboratoryTests ran second and
+LogAssert.NoUnexpectedReceived caught the external Unity AI MCP relay warning "Failed to collect Windows signature for
+...relay_win.exe" (unity-playmode-ordering-failure.xml, reproduced twice). The unchanged baseline passes
+(unity-playmode-baseline.xml). The warning comes from com.unity.ai.assistant ConnectionValidator when the project MCP
+client attaches; it is not game output. The new fixture is named LaboratoryTestsC01aFoodCue so the accepted test keeps
+its baseline position, and it fails on every log except that exact relay warning. The accepted test is unmodified.
+
+LIVE LABORATORY (interactive Editor via project-scoped unity-smallwonders MCP)
+editor_status: canonical path, 6000.6.12f1, Main Editor, ready, no compilation failure. Laboratory opened, Play entered.
+Paused, Reset(42), stepped: tick 176 Tern Eat/Navigate cue "seeking" -> food source #101 (lab-cue-tick176-seeking.png);
+tick 200 Perform cue "eating" (lab-cue-tick200-eating.png); tick 242 no cue, last event 46|242|Complete|2|101|10011|eat.
+Ran unpaused at 16x to tick 1948: 0 cues at sample, all markers hidden, 0 console errors. Console warnings: the relay
+signature warning (at MCP attach) and the known Account API 30 s timeout. Play stopped, Laboratory scene not dirty, Git
+showed only intended source changes. Editor closed gracefully (it was closed at session start).
+
+NOT VERIFIED: Android IL2CPP build or replay, standalone Windows build, PICO emulator, physical PICO headset. The change
+adds no Core state, RNG draw or event, so existing cross-runtime replay goldens are unaffected; the new projection itself
+was exercised only under .NET and Windows Mono.

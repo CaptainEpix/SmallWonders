@@ -21,7 +21,7 @@ Everything runs locally on the headset, with no network dependency and no runtim
 
 ## Gate B accepted · December 20, 2026
 
-Production on main uses B2 identity and learning with corrected B2.1 OpenIdle. See the [final report](Docs/Gate-B.md), [retained player instructions](Docs/B2.1-results.md), [Unity operations](Docs/Unity-operations.md) and [Milestone C proposal](Docs/Milestone-C.md). C has not started. The original B2 launchers and build instructions below are historical. Preserve qualified build directories.
+Production on main uses B2 identity and learning with corrected B2.1 OpenIdle. See the [final report](Docs/Gate-B.md), [retained player instructions](Docs/B2.1-results.md), [Unity operations](Docs/Unity-operations.md) and [Milestone C proposal](Docs/Milestone-C.md). C1 began on December 21 with [SW-C01a](Docs/Milestone-C.md#c1-progress), a read-only diagnostic food-need cue; daily slices continue only as assigned. The original B2 launchers and build instructions below are historical. Preserve qualified build directories.
 
 ### Engineering agents
 

@@ -2,6 +2,8 @@
 
 **Gate B accepted December 20, 2026.** B2 individual experience, corrected B2.1 OpenIdle and B2.2 diagnostics are complete on main. No B2.3. Review [the final baseline and observation backlog](Gate-B.md) and [Milestone C proposal](Milestone-C.md) before further production work. Earlier handoffs and their next-step language are historical.
 
+**C1 started December 21, 2026 with SW-C01a**, a read-only diagnostic food-need cue in the desktop Laboratory. It is not a request and has no Core effect. See [Milestone C · C1 progress](Milestone-C.md#c1-progress).
+
 ## Known issues
 
 - **The Windows desktop app sometimes crashes while closing.** Seen once each in the B1, B1.2 and final B1.1 builds (December 11–12, 2026), with the same 41-frame stack each time. Another B1.1 run closed cleanly. The crash comes after Unity's normal shutdown messages, and the stack contains only Unity and Windows window-handling code. The cause is unknown. There is no save data to lose. The reports cover only the desktop app, so they don't show whether the PICO app is affected. Evidence: the end of [the B1.1 player log](../Evidence/B11/desktop-player-final.log).

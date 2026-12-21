@@ -30,6 +30,45 @@ Use existing proxy characters for early interaction checks. Renderers, speech an
 * Preserve Gate B regression and fixture evidence, no-player survival, voluntary leisure and unequal initiative. Version changed contracts and establish new deterministic fixtures across .NET, desktop Mono and Android IL2CPP for material shared changes. Verify builds, console, clean mode and live exports. Physical PICO checks remain separate.
 * Observe an unscripted 15–20 minute clean desktop session with only controls and premise explained. Ask what the resident wanted, how refusal was recognized and whether help felt optional. Record examples and misunderstandings. Stop for owner review before extending scope.
 
+## C1 progress
+
+C1 is proceeding in owner-authorized daily slices under the v1.9 metered protocol. Each slice is one tested increment; none of them authorizes the next.
+
+### SW-C01a · readable food-need cue · December 21, 2026
+
+**What it is.** A read-only *diagnostic* projection, not a request. Core b2.1 has no authoritative request or signal episode, so nothing was fabricated. `FoodNeedProjection` (Core assembly, engine-independent, version `c01a-diagnostic-1`) reports a cue for a resident only while all of these hold:
+
+* the resident's own Core-selected Eat action is current and Reserved, Navigate or Perform (shown as *seeking*, then *eating*);
+* Nourishment is at or below that action's authored `maxSatisfaction` (650). *Critical* reuses Core's existing food emergency;
+* the referent is the action's own target, still valid and stocked: food store #100, food source #101 or the built cap dish #108;
+* the resident is onstage.
+
+No new tuning numbers were added. The projection is stateless, so a cue clears in the same tick that the action completes, is interrupted, or its referent becomes empty, stale or invalid. It never writes state, emits events or draws RNG, and Simulation never reads it.
+
+**Laboratory.** `FoodNeedCueView` draws a marker over the resident, a ring on the referent object, a tether between them and the label "food need → referent · DIAGNOSTIC, not a request". It also adds Agent and World inspector sections and a sidebar toggle. It appears only in inspect mode, never in clean observation mode.
+
+**Contract for later C01 request semantics.** A real food request must not be derived from this cue. It needs a Core signal episode carrying sender, receiver (the giant), referent, intent, emitted signal, start tick and expiry (TDD proposal: 20 s). It also needs perception of the giant, one outstanding directed episode per actor, a tick-stamped giant response matched by referent, proximity and timing, and an exactly-once committed outcome. Silence and invalidation are separate from refusal. Until those exist, the cue grants no help, credit, relationship change or learning evidence. `FoodNeedCue.IsRequest` is fixed `false`.
+
+**Evidence.** [Verification record](../Evidence/C01a/verification.txt) covers the following:
+
+* headless `c01a`: positive, negative, clearing and observer-on/off parity checks, with cue digest `254cee8db6bb6c9d` pinned and reproduced under .NET and Unity Mono;
+* B01–B07, B11, B2 identity and B2.1 social checks;
+* all four b2.1 replay goldens reproduce their exact committed hashes;
+* Unity EditMode 25/25 and PlayMode 2/2;
+* live Laboratory captures: [seeking](../Evidence/C01a/lab-cue-tick176-seeking.png) and [eating](../Evidence/C01a/lab-cue-tick200-eating.png).
+
+**Limitations.**
+
+* Diagnostic only. A hungry resident not yet on an Eat action shows no cue, because the observer never chooses a referent of its own.
+* Cues track autonomous eating, so they are brief and sparse at 1× (about 18 s each, 10 per two seed-42 cycles).
+* No player input, offering, transfer, consent or relationship effect exists.
+* Android IL2CPP, standalone and PICO were not run for this slice.
+* Batch PlayMode is sensitive to the external Unity AI MCP relay-signature warning. The accepted Laboratory test fails if it runs late in the session; see the verification record. This is a tooling follow-up, not a game defect.
+
+**Owner review backlog (not scheduled).** Judge readability of label size and tether at the default view. Decide whether a clean-mode, non-diagnostic expression belongs to the real request in D02/D03.
+
+**Next proposed slice (D02 / C01b).** One tick-stamped giant pointer or offer intent routed through the existing command path with stable resident and referent IDs. Cover valid and invalid targets and duplicate-command protection, with no transfer yet.
+
 ## Later checkpoints
 
 **C2 continuity, C04–C08.** Expand object identity and 5–8 recipes, then test save recovery, offline accounting, demographics and succession, coarse calibration and return history with approved portability materials.
