@@ -69,6 +69,62 @@ No new tuning numbers were added. The projection is stateless, so a cue clears i
 
 **Next proposed slice (D02 / C01b).** One tick-stamped giant pointer or offer intent routed through the existing command path with stable resident and referent IDs. Cover valid and invalid targets and duplicate-command protection, with no transfer yet.
 
+### SW-C01b · player pointing and referent identification · December 22, 2026
+
+**What it is.** The first genuine player command. The giant points at an existing habitat object for an intended resident. It is a recorded signal only. Nothing models whether the resident saw it, understood it, agreed or acted. The command keeps five things apart:
+
+* **intention:** the command kind `Point`, the only kind marked as a player command (`Simulation.IsPlayerCommand`). Developer kinds stay inspector injection;
+* **recipient:** a stable resident ID in `Target`;
+* **referent:** a stable object ID in `Referent`, plus the object `ReferentVersion` the player saw;
+* **submission and processing:** submission is `Enqueue`, stamped for the next tick. A reused, past or already-applied sequence is refused there. Processing happens at the stamped tick, in (tick, sequence) order;
+* **validity:** decided by Core at processing. The outcome is one of `Valid`, `UnknownRecipient`, `RecipientOffstage`, `UnknownReferent`, `ReferentUnavailable` (retired), `StaleReferent` (the version changed after the player saw it) or `Duplicate` (the same recipient and referent already pointed validly in that tick).
+
+**Contract `c01b-point-1`.** This is additive: Core stays `b2.1`, and no accepted golden was regenerated.
+
+* `LabCommandKind.Point` is appended to the enum, and `LabCommand` gains `Referent` and `ReferentVersion`.
+* `GiantPoint.cs` holds the authoritative ledger. It keeps the last 64 records plus unbounded totals. Each record holds sequence, tick, recipient, referent, seen version, outcome and the authoritative recipient and referent cells; a carried referent uses its carrier's cell.
+* Processing emits one event, `GiantPoint` or `GiantPointInvalid`, with actor 0 (the giant) and the sequence as cause.
+* The ledger and the referent fields of pending Point commands enter canonical state only once a player has pointed. That keeps no-player state byte-identical to pre-C01b main.
+* The headless lab checkpoint persists the ledger.
+* A point never draws RNG and never touches residents, objects, claims, tasks, needs, relationships, memories, knowledge or food.
+
+**Laboratory.**
+
+* A *GIANT · POINT* section works in clean and inspect modes. With point mode on, clicking a resident chooses the recipient and clicking a habitat object submits the point. The current selection is the default recipient.
+* Picking is screen-space nearest within 40 panel units, using the real UI Toolkit pointer event on the habitat area, with no colliders or physics.
+* `GiantPointView` draws the acknowledgment: a giant fingertip over the referent, blue rings on the referent and on the recipient, and a label.
+    * It shows *pending* until Core processes the point, then the authoritative record for 40 ticks. A double click still reads as a successful point.
+    * Invalid points are red, with a plain reason such as "they are away".
+    * Clean mode shows plain words only; inspect mode adds sequence, tick and outcome, plus World and Agent ledger sections that say "not perception".
+* Visibility depends only on Core state and ticks. Frame time animates the pulse and nothing else.
+* It is deliberately unlike the orange C01a diagnostic cue, which stays inspect-only and is unaffected by points.
+
+**Evidence.** See the [verification record](../Evidence/C01b/verification.txt).
+
+* Headless `c01b` 7/7. No-player hashes are identical to pre-change main for seeds 42 and 7. The pointed-vs-no-player world state, event stream and RNG are identical. The scenario ledger `6a0f526cf3766bae` and hash `afc41ee0…` are pinned and reproduced under Unity Mono.
+* B01–B07, B11, B2 identity, B2.1 social and C01a all match baseline, and the four b2.1 replay goldens are exact. The only difference is lab checkpoints growing by +125 bytes.
+* EditMode 32/32 and PlayMode 3/3.
+* A live Laboratory export replayed in .NET.
+* Captures: [pending](../Evidence/C01b/lab-point-tick169-pending.png), [recorded, inspect](../Evidence/C01b/lab-point-tick170-recorded-inspect.png), [clean](../Evidence/C01b/lab-point-tick170-clean.png) and [offstage recipient](../Evidence/C01b/lab-point-tick171-offstage-clean.png).
+
+**Limitations.**
+
+* No perception, attention, comprehension, response, signal episode, consent, credit or learning. Future request matching must read this ledger and add those as separate Core stages.
+* Pointing at residents, beds and the project (non-object referents) is not supported. Only items 100–114 are referents.
+* Duplicate detection covers the same tick only, within the retained 64-record ledger.
+* A lower sequence stamped after an applied higher one is still dropped at processing. This is the existing B1 rule, now tested.
+* The acknowledgment's rings overlap when the recipient stands beside the referent.
+* Live MCP pointer simulation reaches the Game view only while it holds focus, and focus returns to the host after each call. Delivery was observed once but could not be reproduced on demand, so the captures use panel-dispatched pointer events. See [Unity operations](Unity-operations.md).
+* Android IL2CPP, standalone and PICO were not run.
+
+**Owner review backlog (not scheduled).**
+
+* Judge whether a fingertip, rings and a short label read as "the giant pointed".
+* Decide whether the recipient should also be chosen implicitly, by gaze or proximity, for the PICO port.
+* Decide how long the acknowledgment should persist.
+
+**Next proposed slice (D03).** Resident perception of a giant point: a deterministic, bounded check of whether the recipient could have seen it (onstage, awake, line or distance, attention), recorded as a separate stage with *unseen* distinct from *seen but not acted on*. No response, credit or learning yet.
+
 ## Later checkpoints
 
 **C2 continuity, C04–C08.** Expand object identity and 5–8 recipes, then test save recovery, offline accounting, demographics and succession, coarse calibration and return history with approved portability materials.

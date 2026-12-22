@@ -100,6 +100,7 @@ namespace SmallWonders.Core
             {
                 var c=pending[0];pending.RemoveAt(0);if(c.Sequence<=LastCommand){RejectedCommands++;continue;}LastCommand=c.Sequence;
                 AppliedCommandCount++;AppliedCommands.Add(c);if(AppliedCommands.Count>128)AppliedCommands.RemoveAt(0);
+                if(c.Kind==LabCommandKind.Point){ProcessPoint(c);continue;} // SW-C01b player command, GiantPoint.cs
                 var a=Agent(c.Target);var o=Item(c.Target);bool accepted=true;
                 switch(c.Kind)
                 {
@@ -342,6 +343,7 @@ namespace SmallWonders.Core
             var ids=new HashSet<long>();foreach(var a in Agents){if(!ids.Add(a.Id)||a.Cell<0||a.Cell>=Grid.Count)throw new InvalidOperationException("Agent identity/location");foreach(int n in a.Needs)if(n<0||n>1000)throw new InvalidOperationException("Need range");}
             foreach(var o in Items){if(!ids.Add(o.Id)||o.Quantity<=0)throw new InvalidOperationException("Object identity");if(o.Ownership==Ownership.CarriedByAgent&&!Agents.Exists(a=>a.Id==o.Owner&&a.Action!=null&&a.Action.Carrying))throw new InvalidOperationException("Orphan carry");if(o.Ownership==Ownership.InstalledInProject&&(o.Owner!=200||Construction.Stage!=3))throw new InvalidOperationException("Installed ownership");}
             var keys=new HashSet<string>(StringComparer.Ordinal);foreach(var t in Tasks)if(!keys.Add(t.Key))throw new InvalidOperationException("Duplicate task");
+            ValidatePoints();
         }
         public string CanonicalState()
         {
@@ -356,8 +358,8 @@ namespace SmallWonders.Core
             foreach(var t in Tasks)b.Append("|t:").Append(t.Id).Append(':').Append(t.Key).Append(':').Append(t.Claim).Append(':').Append(t.Urgency).Append(':').Append(t.Valid);
             b.Append("|project:").Append(Construction.Stage).Append(':').Append(Construction.Progress).Append(':').Append(Construction.WorkResidual).Append(':').Append(Construction.Sponsor);foreach(long id in Construction.Contributors)b.Append(':').Append(id);
             foreach(var t in Trips)b.Append("|trip:").Append(t.Id).Append(':').Append(t.Actor).Append(':').Append(t.Departure).Append(':').Append(t.Return).Append(':').Append(t.Outcome).Append(':').Append(t.Committed).Append(':').Append(t.Cancelled);
-            foreach(var c in pending)b.Append("|cmd:").Append(c.Sequence).Append(':').Append(c.Tick).Append(':').Append(c.Kind).Append(':').Append(c.Target);
-            AppendSocial(b);return b.ToString();
+            foreach(var c in pending){b.Append("|cmd:").Append(c.Sequence).Append(':').Append(c.Tick).Append(':').Append(c.Kind).Append(':').Append(c.Target);if(c.Kind==LabCommandKind.Point)b.Append(':').Append(c.Referent).Append(':').Append(c.ReferentVersion);}
+            AppendSocial(b);AppendPoints(b);return b.ToString();
         }
         public string CanonicalHash()=>Units.Hash(CanonicalState());
     }

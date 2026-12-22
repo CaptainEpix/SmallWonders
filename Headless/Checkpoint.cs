@@ -29,7 +29,7 @@ namespace SmallWonders.Core
             int Shelter,int Fallbacks,int Failures,int Rejected,int Projects,int AppliedCount,
             ulong Digest,bool Trace,ulong[] Random,bool[] Blocked,bool[] Beds,Project Project,
             Agent[] People,Item[] Items,Claim[] Claims,TaskRecord[] Tasks,ExpeditionRecord[] Trips,
-            LabCommand[] Pending,LabCommand[] Applied);
+            LabCommand[] Pending,LabCommand[] Applied,GiantPoint[] Points=null,long PointTotal=0,long PointValid=0);
         Pcg32[] Streams()=>new[]{Choice,Expeditions,Discovery,Demographics,Offline};
         public byte[] SaveLab()
         {
@@ -37,7 +37,8 @@ namespace SmallWonders.Core
                 CalmPresenceCell,Rotation,Store,Source,FoodInitial,Produced,Consumed,RetiredFood,Shelter,Fallbacks,
                 PathFailures,RejectedCommands,CompletedProjects,AppliedCommandCount,eventHash,TraceChoices,
                 Streams().SelectMany(r=>new[]{r.State,r.Increment}).ToArray(),Blocked,BedUntidy,Construction,
-                Agents.ToArray(),Items.ToArray(),Claims.ToArray(),Tasks.ToArray(),Trips.ToArray(),pending.ToArray(),AppliedCommands.ToArray());
+                Agents.ToArray(),Items.ToArray(),Claims.ToArray(),Tasks.ToArray(),Trips.ToArray(),pending.ToArray(),AppliedCommands.ToArray(),
+                Points.ToArray(),PointCount,ValidPointCount);
             var json=JsonSerializer.Serialize(data,Options);
             return JsonSerializer.SerializeToUtf8Bytes(new Envelope(2,CoreVersion,Catalog.SourceHash,Units.Hash(json),json));
         }
@@ -60,6 +61,9 @@ namespace SmallWonders.Core
             s.Agents.Clear();s.Agents.AddRange(d.People);s.Items.Clear();s.Items.AddRange(d.Items);
             s.Claims.AddRange(d.Claims);s.Tasks.Clear();s.Tasks.AddRange(d.Tasks);s.Trips.AddRange(d.Trips);
             s.pending.AddRange(d.Pending);s.AppliedCommands.AddRange(d.Applied);
+            // SW-C01b point ledger; absent in pre-C01b checkpoints.
+            if(d.Points!=null)s.Points.AddRange(d.Points);s.PointCount=d.PointTotal;s.ValidPointCount=d.PointValid;
+            Check(s.Points.Count<=PointLedgerLimit&&s.Points.Count<=s.PointCount&&s.ValidPointCount<=s.PointCount&&s.Points.All(q=>q.Tick<=s.Tick&&Enum.IsDefined(q.Outcome)));
             var p=s.Construction;var q=d.Project;
             Check(q.Id==p.Id&&q.Cell==p.Cell&&q.RequiredWork==p.RequiredWork&&s.Item(q.Component)!=null);
             p.Component=q.Component;p.Sponsor=q.Sponsor;p.Stage=q.Stage;p.Progress=q.Progress;p.WorkResidual=q.WorkResidual;p.Contributors.UnionWith(q.Contributors);

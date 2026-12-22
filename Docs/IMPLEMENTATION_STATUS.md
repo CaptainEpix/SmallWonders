@@ -4,6 +4,8 @@
 
 **C1 started December 21, 2026 with SW-C01a**, a read-only diagnostic food-need cue in the desktop Laboratory. It is not a request and has no Core effect. See [Milestone C · C1 progress](Milestone-C.md#c1-progress).
 
+**SW-C01b, December 22, 2026:** the first player command. The giant points at a habitat object for an intended resident through the existing tick-stamped command path (additive contract `c01b-point-1`, Core still `b2.1`). Core records validity only: no perception, response, relationship, need, learning or resource effect. No-player state is byte-identical to pre-C01b main. See the same section.
+
 ## Known issues
 
 - **The Windows desktop app sometimes crashes while closing.** Seen once each in the B1, B1.2 and final B1.1 builds (December 11–12, 2026), with the same 41-frame stack each time. Another B1.1 run closed cleanly. The crash comes after Unity's normal shutdown messages, and the stack contains only Unity and Windows window-handling code. The cause is unknown. There is no save data to lose. The reports cover only the desktop app, so they don't show whether the PICO app is affected. Evidence: the end of [the B1.1 player log](../Evidence/B11/desktop-player-final.log).

@@ -1,1 +1,1 @@
-{"name":"SmallWonders.PlayTests","references":["SmallWonders.Core","SmallWonders.Desktop"],"optionalUnityReferences":["TestAssemblies"]}
+{"name":"SmallWonders.PlayTests","references":["SmallWonders.Core","SmallWonders.Desktop","SmallWonders.Presentation"],"optionalUnityReferences":["TestAssemblies"]}
