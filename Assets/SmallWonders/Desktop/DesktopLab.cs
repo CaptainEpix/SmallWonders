@@ -25,6 +25,14 @@ namespace SmallWonders.Desktop
         public bool FoodCuesEnabled { get; private set; }=true;
         public bool FoodCuesShown=>Developer&&FoodCuesEnabled;
         public bool FoodCueVisible(long resident)=>foodCues!=null&&foodCues.Root.gameObject.activeInHierarchy&&foodCues.Visible(resident);
+        // SW-C01b: the player's point command. Available in clean and inspect modes; it is a player (giant)
+        // command routed through Simulation.Enqueue, distinct from developer injection and from the C01a cue.
+        SmallWonders.Presentation.GiantPointView pointView;
+        public SmallWonders.Presentation.GiantPointView PointView=>pointView;
+        public bool PointMode { get; private set; }
+        public LabCommand PendingPoint { get; private set; }
+        VisualElement labArea;Label pointStatus;Button pointButton;
+        const float PickRadius=40; // panel units at the 1280x720 reference
         int observationView;
         string tab="Agent",notice="No player input needed. All inhabitants choose their own work.";
         void Start()
@@ -34,29 +42,34 @@ namespace SmallWonders.Desktop
             var panel=ScriptableObject.CreateInstance<PanelSettings>();panel.scaleMode=PanelScaleMode.ScaleWithScreenSize;panel.referenceResolution=new Vector2Int(1280,720);panel.themeStyleSheet=Resources.Load<ThemeStyleSheet>("LabTheme");doc.panelSettings=panel;
             Root=doc.rootVisualElement;Resources.Load<VisualTreeAsset>("Lab").CloneTree(Root);Root.styleSheets.Add(Resources.Load<StyleSheet>("Lab"));
             left=Root.Q("left");right=Root.Q("right");inspector=Root.Q<ScrollView>("inspector");footer=Root.Q<Label>("footer");
+            labArea=Root.Q("lab");labArea.RegisterCallback<PointerDownEvent>(OnPointerDown);
             var tools=Root.Q("toolbar");Button(tools,"Pause / resume",TogglePause);Button(tools,"Step",StepOnce);foreach(int speed in new[]{1,4,16}){int value=speed;Button(tools,speed+"×",()=>SetSpeed(value));}Button(tools,"Observe / inspect",ToggleDeveloper);
             SmallWonders.Presentation.RuntimeProof.Verify(catalog,Path.Combine(Application.persistentDataPath,"B21/Desktop"));
             Reset(seed);BuildSidebar();RefreshInspector();ApplyObservationView();
         }
-        void OnDestroy(){foodCues?.Dispose();presentation?.Dispose();}
+        void OnDestroy(){pointView?.Dispose();foodCues?.Dispose();presentation?.Dispose();}
         public void ToggleFoodCues(){FoodCuesEnabled=!FoodCuesEnabled;foodCues?.Draw(0,FoodCuesShown);RefreshInspector();}
         public void TogglePause(){Paused=!Paused;}
         public void SetSpeed(int value){if(value==1||value==4||value==16)Speed=value;}
         public void StepOnce(){Paused=true;World.Step();RefreshInspector();}
         public void Select(long id){if(World.Agent(id)!=null){Selected=id;RefreshInspector();}}
-        public void ToggleDeveloper(){Developer=!Developer;right.style.display=Developer?DisplayStyle.Flex:DisplayStyle.None;var camera=Camera.main;if(camera)camera.rect=Developer?new Rect(.18f,.07f,.52f,.82f):new Rect(.18f,.07f,.81f,.82f);BuildSidebar();}
+        public void ToggleDeveloper(){Developer=!Developer;right.style.display=Developer?DisplayStyle.Flex:DisplayStyle.None;var camera=Camera.main;if(camera)camera.rect=Developer?new Rect(.18f,.07f,.52f,.82f):new Rect(.18f,.07f,.81f,.82f);BuildSidebar();RefreshInspector();}
         public void Reset(ulong value)
         {
             seed=value;World=new Simulation(catalog,seed){TraceChoices=true};command=0;accumulator=0;
-            foodCues?.Dispose();presentation?.Dispose();presentation=new SmallWonders.Presentation.SettlementPresentation(World,transform,Camera.main,false);
+            pointView?.Dispose();foodCues?.Dispose();presentation?.Dispose();presentation=new SmallWonders.Presentation.SettlementPresentation(World,transform,Camera.main,false);
             foodCues=new SmallWonders.Presentation.FoodNeedCueView(World,presentation,Camera.main);
+            pointView=new SmallWonders.Presentation.GiantPointView(World,presentation,Camera.main);PendingPoint=null;
             notice="New disposable scenario; seed "+seed+". No production save modified.";
         }
         void BuildSidebar()
         {
             left.Clear();agentButtons.Clear();left.Add(Styled("INHABITANTS","section"));
             foreach(var a in World.Agents){long id=a.Id;var b=Button(left,a.Name,()=>Select(id));b.AddToClassList("agent");agentButtons.Add(b);}
-            left.Add(Styled("Observe actions and movement. No jobs are assigned. Giant interaction is deferred to C1.","small"));
+            left.Add(Styled("Observe actions and movement. No jobs are assigned.","small"));
+            left.Add(Styled("GIANT · POINT","section"));pointButton=Button(left,PointLabel(),TogglePointMode);
+            left.Add(Styled("Click a resident to choose whom you mean, then click a habitat object. A point is a signal, not an order: nobody has to notice, understand or act on it.","small"));
+            pointStatus=Styled("","small");left.Add(pointStatus);
             Button(left,"Change observation view",()=>{observationView=(observationView+1)%3;ApplyObservationView();});
             if(!Developer)return;
             left.Add(Styled("DISPOSABLE SCENARIO","section"));seedField=new TextField("Seed"){value=seed.ToString()};left.Add(seedField);Button(left,"Reset from seed",()=>{if(ulong.TryParse(seedField.value,out ulong value))Reset(value);else notice="Enter an unsigned seed.";});
@@ -64,6 +77,44 @@ namespace SmallWonders.Desktop
             Button(left,"Food-need cue (diagnostic) on/off",ToggleFoodCues);
             var tabs=new VisualElement();tabs.AddToClassList("row");left.Add(tabs);foreach(string t in new[]{"Agent","World","Trace"}){string v=t;Button(tabs,t,()=>{tab=v;RefreshInspector();});}
         }
+        string PointLabel()=>PointMode?"Point mode ON · click to stop":"Point at an object";
+        public void TogglePointMode(){PointMode=!PointMode;if(pointButton!=null)pointButton.text=PointLabel();notice=PointMode?"Point mode: click a resident, then a habitat object.":"Point mode off.";RefreshInspector();}
+        void OnPointerDown(PointerDownEvent e){if(e.target!=labArea||e.button!=0)return;if(ClickAt(e.position))e.StopPropagation();}
+        // A click in the habitat view while pointing: a resident chooses the recipient, an object submits a point.
+        public bool ClickAt(Vector2 panelPosition)
+        {
+            if(!PointMode||World==null)return false;
+            long id=Pick(panelPosition,out bool resident);if(id==0){notice="Nothing to point at there.";return false;}
+            if(resident){Select(id);notice="Pointing for "+World.Agent(id).Name+". Now click a habitat object.";return true;}
+            return SubmitPoint(id);
+        }
+        // Tick-stamped like every lab command; carries the object version the player sees now. Core decides validity.
+        public bool SubmitPoint(long referent)
+        {
+            var cmd=new LabCommand{Sequence=++command,Tick=World.Tick+1,Kind=LabCommandKind.Point,Target=Selected,Referent=referent,ReferentVersion=World.Item(referent)?.Version??0};
+            bool ok=World.Enqueue(cmd);if(ok)PendingPoint=cmd;
+            notice=ok?$"Player point #{cmd.Sequence} submitted for tick {cmd.Tick}: {World.Agent(Selected)?.Name} ← {World.Item(referent)?.Kind??"object"} #{referent}.":"Point refused at submission.";
+            RefreshInspector();return ok;
+        }
+        public Vector2? PanelPosition(Vector3 worldPosition)
+        {
+            var eye=Camera.main;if(!eye||Root?.panel==null)return null;var screen=eye.WorldToScreenPoint(worldPosition);if(screen.z<=0)return null;
+            return RuntimePanelUtils.ScreenToPanel(Root.panel,new Vector2(screen.x,Screen.height-screen.y)); // UI Toolkit screen origin is top-left
+        }
+        public Vector2? PanelPositionOf(long id,bool resident)
+        {
+            if(resident){var a=World.Agent(id);return a!=null&&!a.Offstage&&presentation.People.TryGetValue(id,out var rig)?PanelPosition(rig.Root.TransformPoint(Vector3.up*.8f)):null;}
+            var o=World.Item(id);return o!=null&&o.Ownership!=Ownership.Retired&&presentation.Objects.TryGetValue(id,out var model)&&model.Root.gameObject.activeInHierarchy?PanelPosition(model.Root.TransformPoint(Vector3.up*.15f)):null;
+        }
+        // Screen-space nearest target: no colliders or physics. Residents first, then objects, in ID order for ties.
+        public long Pick(Vector2 panelPosition,out bool resident)
+        {
+            long best=0;float bestDistance=PickRadius;resident=false;
+            foreach(var a in World.Agents){var p=PanelPositionOf(a.Id,true);if(p==null)continue;float d=Vector2.Distance(p.Value,panelPosition);if(d<bestDistance){best=a.Id;bestDistance=d;resident=true;}}
+            foreach(var o in World.Items){var p=PanelPositionOf(o.Id,false);if(p==null)continue;float d=Vector2.Distance(p.Value,panelPosition);if(d<bestDistance){best=o.Id;bestDistance=d;resident=false;}}
+            return best;
+        }
+        string PointLine(GiantPoint p)=>$"#{p.Sequence} · tick {p.Tick} · for {World.Agent(p.Recipient)?.Name??"resident #"+p.Recipient} → {World.Item(p.Referent)?.Kind??"object"} #{p.Referent} · {p.Outcome}";
         public void Inject(LabCommandKind kind,long target){World.Enqueue(new LabCommand{Sequence=++command,Tick=World.Tick+1,Kind=kind,Target=target});notice="Developer command queued: "+kind;}
         public void Export()
         {
@@ -75,15 +126,17 @@ namespace SmallWonders.Desktop
             if(World==null)return;
             if(!Paused){accumulator+=Time.unscaledDeltaTime*Speed;int steps=0;while(accumulator>=.25&&steps++<8*Speed){World.Step();accumulator-=.25;}}
             report+=Time.unscaledDeltaTime;if(report>=3){report=0;if(seed==42)SmallWonders.Presentation.RuntimeProof.Export(World,Path.Combine(Application.persistentDataPath,"B21/Desktop"));}
-            presentation.Draw(Paused?0:Time.unscaledDeltaTime*Speed,Developer,false,false);foodCues.Draw(Paused?0:Time.unscaledDeltaTime*Speed,FoodCuesShown);refresh+=Time.unscaledDeltaTime;if(refresh>.25){refresh=0;RefreshInspector();}
+            presentation.Draw(Paused?0:Time.unscaledDeltaTime*Speed,Developer,false,false);foodCues.Draw(Paused?0:Time.unscaledDeltaTime*Speed,FoodCuesShown);
+            if(PendingPoint!=null&&World.Tick>=PendingPoint.Tick)PendingPoint=null;pointView.Draw(Paused?0:Time.unscaledDeltaTime*Speed,PendingPoint,Developer);refresh+=Time.unscaledDeltaTime;if(refresh>.25){refresh=0;RefreshInspector();}
         }
         void RefreshInspector()
         {
             if(World==null||inspector==null)return;
-            footer.text=$"seed {seed}  •  tick {World.Tick:N0}  •  activity {World.Tick/240.0:F1} min  •  {Speed}× {(Paused?"PAUSED":"RUNNING")}  •  food {World.Store}+{World.Source}  •  project {(World.Construction.Stage==3?"complete":"stage "+World.Construction.Stage)}";
+            footer.text=$"seed {seed}  •  tick {World.Tick:N0}  •  activity {World.Tick/240.0:F1} min  •  {Speed}× {(Paused?"PAUSED":"RUNNING")}  •  food {World.Store}+{World.Source}  •  project {(World.Construction.Stage==3?"complete":"stage "+World.Construction.Stage)}{(PointMode?"  •  POINT MODE":"")}";
             for(int i=0;i<agentButtons.Count;i++){var a=World.Agents[i];agentButtons[i].text=a.Name+" · "+(a.Action?.Candidate.Def.Family??"Considering")+"\n"+(a.Offstage?"On expedition":a.Action?.Stage.ToString()??"Idle");agentButtons[i].EnableInClassList("selected",a.Id==Selected);}
+            if(pointStatus!=null){var last=SmallWonders.Presentation.GiantPointView.Acknowledged(World);pointStatus.text=$"For: {World.Agent(Selected)?.Name}"+(PendingPoint!=null?(Developer?$"\nSubmitted #{PendingPoint.Sequence}, waiting for tick {PendingPoint.Tick}":"\nPointing…"):"")+(last==null?"":Developer?"\nLast: "+PointLine(last):$"\nLast: the {World.Item(last.Referent)?.Kind??"object"} for {World.Agent(last.Recipient)?.Name??"someone"}"+(last.Valid?"":" (didn't go through)"));} // clean mode: plain words, no IDs
             if(!Developer)return;inspector.Clear();
-            if(tab=="World"){Header("COMMUNITY");Text($"Seed {seed} | Core {Simulation.CoreVersion}\nDefinition {catalog.SourceHash.Substring(0,16)}\nTick {World.Tick} | hash {World.CanonicalHash().Substring(0,16)}\nFood initial {World.FoodInitial} + produced {World.Produced} = stock {World.Store+World.Source} + carried {World.CarriedFood} + consumed {World.Consumed} + retired {World.RetiredFood}\nShelter {World.Shelter/10f:F1}% | protected fallbacks {World.Fallbacks}\nProject: cap dish/table, stage {World.Construction.Stage}, work {World.Construction.Progress}/{World.Construction.RequiredWork}\nContributors: {string.Join(",",World.Construction.Contributors)}");Header("TASK OPPORTUNITIES");foreach(var t in World.Tasks)Text($"{t.Id} {t.Kind} urgency {t.Urgency} claim {t.Claim} valid {t.Valid}");Header("OWNERSHIP / CLAIMS");foreach(var o in World.Items)Text($"{o.Id} {o.Kind}: {o.Ownership} owner {o.Owner} cell {o.Cell}");foreach(var c in World.Claims)Text($"resource {c.Resource} → action {c.Action} actor {c.Actor}, TTL {c.Expires-World.Tick}");Header("FOOD-NEED CUES · DIAGNOSTIC, NOT REQUESTS");Text(FoodCuesShown?"Projection "+FoodNeedProjection.Version+". Shows an existing food need and the referent of the resident's own Eat action. No request, response, credit or Core effect.":"Hidden.");if(FoodCuesShown)foreach(var cue in FoodNeedProjection.Observe(World))Text($"{cue.ResidentName} → {cue.ReferentName} #{cue.Referent} · {cue.Phase} · nourishment {cue.Nourishment/10f:F1}% ≤ {cue.Ceiling/10f:F1}% · {(cue.Critical?"critical":"ordinary")} · since tick {cue.Since}");Header("RECENT EXPEDITIONS");foreach(var t in World.Trips)Text($"{t.Actor}: {t.Departure}→{t.Return} {t.Outcome}, committed {t.Committed}, cancelled {t.Cancelled}");}
+            if(tab=="World"){Header("COMMUNITY");Text($"Seed {seed} | Core {Simulation.CoreVersion}\nDefinition {catalog.SourceHash.Substring(0,16)}\nTick {World.Tick} | hash {World.CanonicalHash().Substring(0,16)}\nFood initial {World.FoodInitial} + produced {World.Produced} = stock {World.Store+World.Source} + carried {World.CarriedFood} + consumed {World.Consumed} + retired {World.RetiredFood}\nShelter {World.Shelter/10f:F1}% | protected fallbacks {World.Fallbacks}\nProject: cap dish/table, stage {World.Construction.Stage}, work {World.Construction.Progress}/{World.Construction.RequiredWork}\nContributors: {string.Join(",",World.Construction.Contributors)}");Header("TASK OPPORTUNITIES");foreach(var t in World.Tasks)Text($"{t.Id} {t.Kind} urgency {t.Urgency} claim {t.Claim} valid {t.Valid}");Header("OWNERSHIP / CLAIMS");foreach(var o in World.Items)Text($"{o.Id} {o.Kind}: {o.Ownership} owner {o.Owner} cell {o.Cell}");foreach(var c in World.Claims)Text($"resource {c.Resource} → action {c.Action} actor {c.Actor}, TTL {c.Expires-World.Tick}");Header("FOOD-NEED CUES · DIAGNOSTIC, NOT REQUESTS");Text(FoodCuesShown?"Projection "+FoodNeedProjection.Version+". Shows an existing food need and the referent of the resident's own Eat action. No request, response, credit or Core effect.":"Hidden.");if(FoodCuesShown)foreach(var cue in FoodNeedProjection.Observe(World))Text($"{cue.ResidentName} → {cue.ReferentName} #{cue.Referent} · {cue.Phase} · nourishment {cue.Nourishment/10f:F1}% ≤ {cue.Ceiling/10f:F1}% · {(cue.Critical?"critical":"ordinary")} · since tick {cue.Since}");Header("GIANT POINTS · PLAYER COMMANDS");Text($"Contract {Simulation.PointContract} · {World.PointCount} processed, {World.ValidPointCount} valid. Recorded signals only: perception, understanding, consent and response are not modelled, and a point changes no need, relationship, learning or resource.");foreach(var p in World.Points.Skip(Math.Max(0,World.Points.Count-8)).Reverse())Text(PointLine(p));Header("RECENT EXPEDITIONS");foreach(var t in World.Trips)Text($"{t.Actor}: {t.Departure}→{t.Return} {t.Outcome}, committed {t.Committed}, cancelled {t.Cancelled}");}
             else if(tab=="Trace"){Header("EVENT TRACE · BOUNDED TO 512");Text(notice);foreach(var e in World.Events.Skip(Math.Max(0,World.Events.Count-60)).Reverse())Text(e.ToString());}
             else {
                 var a=World.Agent(Selected);Header(a.Name.ToUpperInvariant()+" · "+a.Id);Text("Traits adventurous / sociable / inventive / playful / altruistic / assertive\n"+string.Join(" / ",a.Traits.Select(n=>(n/10f).ToString("F0"))));Text("Drives: "+string.Join(", ",a.Drives)+"\nValues: "+string.Join(", ",a.Values)+"\nSkills craft/forage/ingenuity/social/athletics/care\n"+string.Join(" / ",a.Skills.Select(n=>(n/10f).ToString("F0"))));
@@ -99,6 +152,7 @@ namespace SmallWonders.Desktop
                 Header("OUTGOING BONDS · AFFINITY / FAMILIARITY / SUPPORT");
                 foreach(var peer in World.Agents)if(peer!=a){var bond=life.Bonds[peer.Id];Text($"{peer.Name}  {bond.Affinity} / {bond.Familiarity} / {bond.Support}");}
                 Text($"Giant F/S/A/R  {life.Familiarity} / {life.Safety} / {life.Affection} / {life.Reliability}");
+                Header("PLAYER POINTS FOR THIS RESIDENT · NOT PERCEPTION");var mine=World.Points.Where(q=>q.Recipient==a.Id).ToList();Text(mine.Count==0?"None recorded.":string.Join("\n",mine.Skip(Math.Max(0,mine.Count-3)).Select(PointLine)));
                 Header("FOOD-NEED CUE · DIAGNOSTIC, NOT A REQUEST");var foodCue=FoodNeedProjection.For(World,a,out string noCue);Text(!FoodCuesShown?"Hidden.":foodCue==null?"None: "+noCue:$"→ {foodCue.ReferentName} #{foodCue.Referent} ({foodCue.Phase}), nourishment {foodCue.Nourishment/10f:F1}% ≤ {foodCue.Ceiling/10f:F1}%, action {foodCue.Action} since tick {foodCue.Since}{(foodCue.Critical?", critical":"")}");
                 Header("CURRENT ACTION");var x=a.Action;Text(x==null?"Idle / choosing":$"{x.Candidate.Def.Id} → {x.Candidate.Target}\n{x.Stage}, remaining {x.Remaining/4f:F1}s\nPath {x.PathIndex}/{x.Candidate.Path.Length}, cell {a.Cell}\n{a.Decision}");Text("Known uses: "+string.Join(", ",a.KnownUses)+"\nPerceived IDs: "+string.Join(", ",a.Perceived));
                 Header("REAL LAST DECISION · INTEGER / 1000");Text("N needs · D drive · V value · P preference · K skill · C communal · S social · H intention · R risk · E effort · Q repeat");

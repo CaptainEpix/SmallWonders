@@ -73,10 +73,15 @@ namespace SmallWonders.Core
         public EventRecord(long sequence,long tick,string kind,long actor,long target,long cause,string detail){Sequence=sequence;Tick=tick;Kind=kind;Actor=actor;Target=target;Cause=cause;Detail=detail;}
         public override string ToString()=> $"{Sequence}|{Tick}|{Kind}|{Actor}|{Target}|{Cause}|{Detail}";
     }
-    public enum LabCommandKind { Interrupt, RemoveLooseObject, BlockCell, UnblockCell, Shortage, Threat }
+    // Developer kinds are inspector injection. Point (SW-C01b) is the first player (giant) command; append
+    // new kinds only at the end so serialized traces keep their meaning. See GiantPoint.cs.
+    public enum LabCommandKind { Interrupt, RemoveLooseObject, BlockCell, UnblockCell, Shortage, Threat, Point }
     [Serializable] public sealed class LabCommand
     {
         public long Sequence,Tick,Target; public LabCommandKind Kind;
+        // Point only: Target is the intended recipient resident, Referent the habitat object and
+        // ReferentVersion the object version the player saw when submitting. Zero for developer kinds.
+        public long Referent; public int ReferentVersion;
     }
     [Serializable] public sealed class CommandTrace
     {

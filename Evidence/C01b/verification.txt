@@ -1,0 +1,107 @@
+SW-C01b player pointing and referent identification: verification record, December 22, 2026
+Branch c01b-player-pointing from main 07d16b0b00422e3a63b2840e6d7adbc393a7e483 (PR #1 merge). Core b2.1 unchanged as
+a version string; additive command contract c01b-point-1. Definitions 5affd8b4dc1bbb9f.
+
+PRE-CHANGE BASELINE (same machine, unchanged main, before any edit)
+dotnet run --project Headless -c Release -- all/b11/b2/b21/c01a and the four b2.1 replay goldens, outputs kept in private
+scratch for comparison. No-player canonical hash after 6000 ticks, recorded with the unchanged Core:
+  seed 42  7583aead2576ff4e6e2667656202fe2de1eb2fd3dce36afa857acb902a3ca3d9  events ce2526ada876f96b
+  seed 7   038891cfa2696151ea12ad61af5bbca4c9d2a1621e4de51944ce0609aa1e33e9  events a66bdecd5fce6c8c
+These are pinned in C01bAcceptance.NoPlayerBaseline and reproduce exactly after the change.
+
+HEADLESS (.NET SDK 10.0.402, runtime 10.0.14, Release)
+dotnet build Headless -c Release                          0 warnings, 0 errors
+dotnet run --project Headless -c Release -- c01b          7/7 PASS (c01b-player-point.json)
+  Valid         seq 1 at tick 170, Tern (2) -> spool #105 v0: record 1|170|2|105|v0|Valid|107|90, event GiantPoint
+                actor 0 (giant) target 105 cause 1; Tern's action, needs, giant F/S/A/R and C01a food cue identical to
+                an unpointed twin
+  Invalid       recipients 99/0/-3 -> UnknownRecipient; referents 999 and 2 -> UnknownReferent; seen v1/v-1 ->
+                StaleReferent; developer-removed bead -> ReferentUnavailable; natural staleness: cap #108 changed
+                (carried) at tick 259 after the player saw v0 -> StaleReferent at the carrier's cell; Pip offstage
+                at 135 -> RecipientOffstage; re-pointing at the current version is Valid
+  Duplicates    reused sequence, reused sequence with a new stamp, past stamp and an already-applied sequence are
+                refused at submission (RejectedCommands); a second identical point in the same tick is recorded
+                Duplicate; invalid points never become duplicates; re-pointing next tick is a new Valid signal
+  Ordering      six commands enqueued ascending vs shuffled: identical pending canonical state, ledger, hash and
+                event digest; processing order is (tick stamp, sequence); a lower sequence stamped after an applied
+                higher one is dropped deterministically at processing (existing B1 rule)
+  Replay        19-tick live scenario over 6000 ticks: 27 points (Valid 17, RecipientOffstage 6, UnknownRecipient 1,
+                UnknownReferent 1, StaleReferent 1, Duplicate 1); applied trace replays to identical hash, event
+                digest and ledger; pinned ledger 6a0f526cf3766bae, hash afc41ee0fccc5ce5c7b4038a0733909b817ce5b292383fda54a34ca215d2636e
+  NoSideEffects no-player seeds 42 and 7 reproduce the pre-change hashes and event digests exactly; pointed vs
+                no-player runs (seeds 42, 7): world-only canonical state (canonical state less LastCommand, pending
+                commands and the point ledger) equal at 601 sampled ticks each, every tick's non-point events equal,
+                all five RNG streams, food ledger, needs, skills, known uses, memories and giant F/S/A/R equal;
+                negative control proves the mask still detects a one-unit need change and an affection change
+  PointPersistence  JSON trace (as the Laboratory exports it) replays; a lab checkpoint at tick 3000 with 19 points
+                and 1 pending resumes to the same final hash/digest as an uninterrupted run
+-- all                                                     B01-B07 PASS; B01 hash 348d4fa432ba008b... eventDigest
+                                                          eb320379f27cb319, identical to baseline
+-- b11                                                     5/5 PASS
+-- b2                                                      B09 PASS; identity.txt identical to baseline except that
+                                                          every lab checkpoint is exactly 125 bytes larger (three new,
+                                                          empty ledger fields in the JSON payload); all canonical and
+                                                          identity lines unchanged
+-- b21                                                     social-tests.txt byte-identical to baseline (b21-social-tests.txt)
+-- c01a                                                    4/4 PASS, cue digest 254cee8db6bb6c9d and parity hash
+                                                          387b49af12171a4e... unchanged
+-- replay Evidence/B21/{Android,Desktop}/live-replay.json, replay-1200.json, replay-6000.json   4/4 PASS, exact hashes
+
+UNITY 6000.6.12f1 (CLI 1.4.0, batch mode, Windows Mono Editor, Editor closed for each batch run)
+unity test . --mode EditMode                              32/32 PASS, 147.6 s (unity-editmode.xml): the accepted 25
+                                                          plus 7 C01b tests. The six shared fixtures pass under Mono;
+                                                          presentation parity: GiantPointView drawn every tick vs no
+                                                          presentation, 6000 ticks, identical hash and event digest,
+                                                          view never changes authority, follows the authoritative
+                                                          record (19 pending, 17 valid, 2 invalid acknowledgments),
+                                                          no colliders/rigidbodies; Mono scenario hash equals the
+                                                          pinned .NET hash afc41ee0...
+unity test . --mode PlayMode                              3/3 PASS, 3.9 s (unity-playmode.xml); accepted
+                                                          LaboratoryTests still runs first. LaboratoryTestsC01bPoint
+                                                          sends OS-style pointer events through the live panel (UI
+                                                          Toolkit picks the element under the pointer): click outside
+                                                          point mode does nothing; click on Tern selects the recipient
+                                                          without changing authority; click on the spool submits a
+                                                          tick-stamped Point, shown pending, recorded Valid next tick;
+                                                          acknowledgment survives clean mode while the diagnostic cue
+                                                          does not, and clean-mode status shows no IDs; invalid point;
+                                                          double click -> Valid + Duplicate still reads "you pointed";
+                                                          acknowledgment clears after 40 ticks; the applied trace
+                                                          replayed with no presentation matches hash and digest.
+A first PlayMode/EditMode attempt failed to compile (ambiguous Grid between SmallWonders.Core and UnityEngine in the new
+view); fixed with the same alias SettlementPresentation uses.
+
+LIVE LABORATORY (interactive Editor via project-scoped unity-smallwonders MCP)
+editor_status: canonical path, 6000.6.12f1, Main Editor, ready, not dirty. Laboratory opened, Play entered, paused,
+Reset(42), stepped to tick 169, point mode on.
+Real pointer input: runtime_simulate_pointer clicks (Input System) sent while the Editor was in the background were
+buffered and delivered once the Game view had focus (20:22:23 UTC). A temporary console probe logged three
+pointer-downs at panel (461.56, 307.49) via UIElementsRuntimeUtilityNative.UpdatePanels, the real runtime input path,
+and the Laboratory handler submitted points #2-#4 for Tern at the spool, all stamped tick 171. Processing recorded #2
+Valid and #3, #4 Duplicate. The earlier selection of Tern came from the first buffered click. Reproducing this on
+demand failed three times: focus returned to the host after each call, and Mouse state read the physical cursor
+(pressed False) straight after a simulated down. This revealed that the acknowledgment followed the last record, so a
+double click read as a red failure. Fixed (GiantPointView.Acknowledged prefers the same tick's valid record) and
+covered in EditMode and PlayMode.
+Representative captures use the PlayMode route (OS-style pointer events dispatched through the live panel to the
+element under the pointer, then the real Laboratory handler):
+  lab-point-tick169-pending.png           Tern selected by click, spool clicked: pending fingertip and rings,
+                                          "submitted for tick 170 · not processed yet", POINT MODE in footer
+  lab-point-tick170-recorded-inspect.png  record 1|170|2|105|v0|Valid|107|90 (identical to the headless fixture);
+                                          blue player rings and the orange C01a diagnostic cue shown together and
+                                          distinct; sidebar status
+  lab-point-tick170-clean.png             clean observation: "You pointed at the spool for Tern", no IDs, no cue
+  lab-point-tick171-offstage-clean.png    Pip (on expedition) chosen, spool clicked: RecipientOffstage, red, "they
+                                          are away", no recipient ring
+Live export after 231 ticks (lab-export-seed42-tick231-replay.json, two Point commands, Kind 6 with Referent fields)
+replays in .NET headless: Replay PASS 3af81609951757b2dbd26a37d2bb8d37be33ded7c5dd1b9e2dbf58ff8d5aa66d.
+Ran unpaused at 16x; the acknowledgment cleared after its window. Console: 0 errors. Warnings: Account API 30 s
+timeout (known), PICO SpatialAdapter Exporter asmdef has no scripts (on recompile), one Pipeline
+ObjectDisposedException on an HTTP response during the domain reload (tooling). The Unity AI relay-signature warning
+did not appear in this live session; the PlayMode C01b test exempts only that exact warning, as C01a does. Label
+clipping found in the first live capture was fixed (smaller, wrapped, centred above the fingertip) before the final
+captures. Play stopped, Laboratory not dirty, Editor quit through MCP with nothing saved or discarded.
+
+NOT VERIFIED: Android IL2CPP build or replay, standalone Windows build, PICO emulator, physical PICO headset. The
+change adds no RNG draw and no effect on residents; no-player canonical state is byte-identical, so existing
+cross-runtime goldens are unaffected. Point traces themselves were exercised under .NET and Windows Mono only.
