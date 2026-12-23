@@ -6,6 +6,8 @@
 
 **SW-C01b, December 22, 2026:** the first player command. The giant points at a habitat object for an intended resident through the existing tick-stamped command path (additive contract `c01b-point-1`, Core still `b2.1`). Core records validity only: no perception, response, relationship, need, learning or resource effect. No-player state is byte-identical to pre-C01b main. See the same section.
 
+**SW-C01c, December 23, 2026:** resident perception. Core decides whether the intended recipient noticed a valid point, from presence, sleep, threat or emergency, distance (5 cells, or 3 while engaged) and grid line of sight, over a 2 s held gesture (additive contract `c01c-perceive-1`, Core still `b2.1`). Orientation is deferred. Each outcome is recorded once on the point record with its reason. Noticing implies no comprehension, consent or response, and has no need, relationship, learning, resource or RNG effect. No-player state is still byte-identical. See the same section.
+
 ## Known issues
 
 - **The Windows desktop app sometimes crashes while closing.** Seen once each in the B1, B1.2 and final B1.1 builds (December 11–12, 2026), with the same 41-frame stack each time. Another B1.1 run closed cleanly. The crash comes after Unity's normal shutdown messages, and the stack contains only Unity and Windows window-handling code. The cause is unknown. There is no save data to lose. The reports cover only the desktop app, so they don't show whether the PICO app is affected. Evidence: the end of [the B1.1 player log](../Evidence/B11/desktop-player-final.log).

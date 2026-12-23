@@ -1,0 +1,136 @@
+== sidebar status
+For: Tern
+Last: #2 · tick 183 · for Tern → exit #109 · Valid
+   perception: unnoticed tick 190 · too far away, 16 cells
+
+== Agent tab (Tern)
+TERN · 2
+Traits adventurous / sociable / inventive / playful / altruistic / assertive
+28 / 38 / 65 / 25 / 62 / 45
+Drives: make, order
+Values: security, craftsmanship
+Skills craft/forage/ingenuity/social/athletics/care
+78 / 45 / 65 / 35 / 45 / 45
+Nourishment 63.8
+Rest 79.5
+Security 66.1
+Companionship 87.3
+Purpose 96.9
+Stimulation 72.4
+EXPERIENCE · PER 1000
+Joyful 430  practice  29.8s remaining
+Intention: open
+Skill gains: 1 / 0 / 1 / 0 / 0 / 0
+Temperament offsets: 0 / 0 / 0 / 0 / 0 / 0
+Profile: thread 350, tidy 250
+Learned: thread 79
+Expected outcomes (samples): inspect 41 (1), practice 41 (1)
+Observed clip uses 0 · learned by watching 0
+OUTGOING BONDS · AFFINITY / FAMILIARITY / SUPPORT
+Pip  0 / 0 / 500
+Moss  0 / 0 / 500
+Wren  0 / 0 / 500
+Giant F/S/A/R  0 / 500 / 500 / 500
+PLAYER POINTS FOR THIS RESIDENT · PERCEPTION ONLY
+Attention now: watchful: would notice within 5 cells, in view
+#1 · tick 170 · for Tern → spool #105 · Valid
+   perception: noticed tick 170 · watching, in view, 2 cells
+#2 · tick 183 · for Tern → exit #109 · Valid
+   perception: unnoticed tick 190 · too far away, 16 cells
+FOOD-NEED CUE · DIAGNOSTIC, NOT A REQUEST
+→ food source #101 (seeking), nourishment 63.8% ≤ 65.0%, action 10011 since tick 170
+CURRENT ACTION
+eat → 101
+Navigate, remaining 12.0s
+Path 10/12, cell 37
+categorical draw=27216 T=90
+Known uses: admire, assemble, chat, decorate, deliver, eat, expedition, explore, gather, idle, inspect, maintain, nap, observe, play, practice, quiet-sit, refuge, relax, sharedmeal, sleep, tend
+Perceived IDs: 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114
+REAL LAST DECISION · INTEGER / 1000
+N needs · D drive · V value · P preference · K skill · C communal · S social · H intention · R risk · E effort · Q repeat
+experiment:106
+U=104 N=12 D=650 V=0 P=0 K=651 C=0 S=0 H=0 R=155 E=267 Q=0
+eat:100
+U=69 N=94 D=0 V=516 P=0 K=0 C=0 S=0 H=0 R=0 E=325 Q=0
+quiet-sit:114
+U=51 N=2 D=300 V=516 P=0 K=0 C=0 S=240 H=0 R=0 E=717 Q=0
+eat:101
+U=45 N=94 D=0 V=516 P=0 K=0 C=0 S=0 H=0 R=0 E=500 Q=0
+quiet-sit:113
+U=37 N=2 D=300 V=516 P=0 K=0 C=0 S=240 H=0 R=0 E=817 Q=0
+REJECTED CANDIDATES
+sharedmeal:108: claimed
+nap:1000: need already satisfied
+nap:1001: need already satisfied
+nap:1002: claimed
+nap:1003: need already satisfied
+sleep:1000: need already satisfied
+sleep:1001: need already satisfied
+sleep:1002: claimed
+sleep:1003: need already satisfied
+refuge:102: need already satisfied
+inspect:105: cooldown
+admire:108: claimed
+chat:1: claimed
+chat:3: claimed
+chat:4: claimed
+deliver:200: claimed
+practice:111: cooldown
+practice:112: cooldown
+decorate:107: need already satisfied
+tend:1000: bedding tidy or household priority
+tend:1001: bedding tidy or household priority
+tend:1002: claimed
+tend:1003: bedding tidy or household priority
+COMPLETED FAMILIES
+Inspect 1 · Practice 1
+MEMORIES · VALENCE / STRENGTH
+t96 Tern · inspect → 105  514 / 514
+t168 Tern · practice → 112  513 / 513
+
+== World tab
+COMMUNITY
+Seed 42 | Core b2.1
+Definition 5affd8b4dc1bbb9f
+Tick 191 | hash cea482446d91dfc5
+Food initial 24 + produced 0 = stock 24 + carried 0 + consumed 0 + retired 0
+Shelter 100.0% | protected fallbacks 0
+Project: cap dish/table, stage 0, work 0/48
+Contributors: 
+TASK OPPORTUNITIES
+10000 Deliver urgency 750 claim 0 valid True
+10001 Tend urgency 350 claim 10010 valid True
+OWNERSHIP / CLAIMS
+100 food: AtSlot owner 0 cell 71
+101 source: AtSlot owner 0 cell 34
+102 refuge: AtSlot owner 0 cell 69
+103 shelter: AtSlot owner 0 cell 68
+104 bead: AtSlot owner 0 cell 88
+105 spool: AtSlot owner 0 cell 90
+106 clip: AtSlot owner 0 cell 91
+107 card: AtSlot owner 0 cell 121
+108 cap: AtSlot owner 0 cell 119
+109 exit: AtSlot owner 0 cell 159
+110 matchbox: AtSlot owner 0 cell 70
+111 workbench: AtSlot owner 0 cell 75
+112 workbench: AtSlot owner 0 cell 123
+113 stool: AtSlot owner 0 cell 101
+114 stool: AtSlot owner 0 cell 105
+resource 101 → action 10011 actor 2, TTL 79
+resource 108 → action 10007 actor 4, TTL 69
+resource 1002 → action 10010 actor 3, TTL 76
+resource 10001 → action 10008 actor 1, TTL 66
+resource 10002 → action 10011 actor 2, TTL 79
+resource 10003 → action 10010 actor 3, TTL 76
+resource 10004 → action 10007 actor 4, TTL 69
+FOOD-NEED CUES · DIAGNOSTIC, NOT REQUESTS
+Projection c01a-diagnostic-1. Shows an existing food need and the referent of the resident's own Eat action. No request, response, credit or Core effect.
+Tern → food source #101 · seeking · nourishment 63.8% ≤ 65.0% · ordinary · since tick 170
+GIANT POINTS · PLAYER COMMANDS · RESIDENT PERCEPTION
+Contracts c01b-point-1 + c01c-perceive-1 · 2 processed, 2 valid · noticed 1, unnoticed 1. The recipient may notice a valid point within 8 ticks (range 5, or 3 while engaged; line of sight; awake, onstage, no threat or emergency). Noticing is not understanding, consent or response, and changes no need, relationship, learning or resource.
+#2 · tick 183 · for Tern → exit #109 · Valid
+   perception: unnoticed tick 190 · too far away, 16 cells
+#1 · tick 170 · for Tern → spool #105 · Valid
+   perception: noticed tick 170 · watching, in view, 2 cells
+RECENT EXPEDITIONS
+1: 134→435 spool, committed False, cancelled False

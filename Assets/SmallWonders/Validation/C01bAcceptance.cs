@@ -17,7 +17,13 @@ namespace SmallWonders.Validation
             new[]{"42","7583aead2576ff4e6e2667656202fe2de1eb2fd3dce36afa857acb902a3ca3d9","ce2526ada876f96b"},
             new[]{"7","038891cfa2696151ea12ad61af5bbca4c9d2a1621e4de51944ce0609aa1e33e9","a66bdecd5fce6c8c"}};
         // Pinned scenario outcome (seed 42, 6000 ticks): ledger digest and final canonical hash.
+        // Since SW-C01c the canonical state also carries a separate resident-perception section; ScenarioHash is the
+        // hash of the C01b view (canonical state without that section), so it is the value accepted at C01b, unchanged.
         public static readonly string ScenarioLedger="6a0f526cf3766bae",ScenarioHash="afc41ee0fccc5ce5c7b4038a0733909b817ce5b292383fda54a34ca215d2636e";
+        static bool PerceptionPart(string part)=>part.StartsWith("perceive:",StringComparison.Ordinal)||part.StartsWith("pc:",StringComparison.Ordinal);
+        // Canonical state exactly as C01b defined it: everything except the SW-C01c perception section.
+        public static string C01bView(Simulation s)=>string.Join("|",s.CanonicalState().Split('|').Where(p=>!PerceptionPart(p)));
+        public static string C01bHash(Simulation s)=>Units.Hash(C01bView(s));
 
         // Submit exactly as the Laboratory does: stamped for the next tick, carrying the referent version
         // currently visible to the player.
@@ -173,19 +179,21 @@ namespace SmallWonders.Validation
             var outcomes=live.Points.GroupBy(p=>p.Outcome).OrderBy(g=>g.Key).Select(g=>g.Key+"="+g.Count());
             Require(live.Points.Any(p=>p.Valid)&&live.Points.Any(p=>p.Outcome==PointOutcome.Duplicate)&&live.Points.Any(p=>p.Outcome==PointOutcome.StaleReferent)&&live.Points.Any(p=>p.Outcome==PointOutcome.UnknownRecipient)&&live.Points.Any(p=>p.Outcome==PointOutcome.UnknownReferent),"C01b scenario coverage");
             string ledger=LedgerDigest(live);
-            if(ScenarioLedger!="unpinned")Require(ledger==ScenarioLedger&&live.CanonicalHash()==ScenarioHash,"C01b pinned scenario changed: "+ledger+" "+live.CanonicalHash());
-            return $"{live.PointCount} points ({string.Join(", ",outcomes)}), {trace.Commands.Length} commands; ledger {ledger}; hash {live.CanonicalHash()} events {live.EventDigest}";
+            if(ScenarioLedger!="unpinned")Require(ledger==ScenarioLedger&&C01bHash(live)==ScenarioHash,"C01b pinned scenario changed: "+ledger+" "+C01bHash(live));
+            return $"{live.PointCount} points ({string.Join(", ",outcomes)}), {trace.Commands.Length} commands; ledger {ledger}; C01b-view hash {C01bHash(live)}; full hash {live.CanonicalHash()} events {live.EventDigest}";
         }
 
-        // Canonical state with command bookkeeping removed: LastCommand, pending commands and the point ledger.
+        // Canonical state with command bookkeeping removed: LastCommand, pending commands, the point ledger and
+        // (since SW-C01c) the perception section.
         // Everything else (agents, needs, actions, relationships, memories, knowledge, objects, claims, tasks,
         // food ledger, project, trips, RNG streams, social state) must match the no-player run exactly.
         public static string WorldOnly(Simulation s)
         {
             var parts=s.CanonicalState().Split('|');parts[7]="*";
-            return string.Join("|",parts.Where(p=>!p.StartsWith("points:",StringComparison.Ordinal)&&!p.StartsWith("pt:",StringComparison.Ordinal)&&!p.StartsWith("cmd:",StringComparison.Ordinal)));
+            return string.Join("|",parts.Where(p=>!p.StartsWith("points:",StringComparison.Ordinal)&&!p.StartsWith("pt:",StringComparison.Ordinal)&&!p.StartsWith("cmd:",StringComparison.Ordinal)&&!PerceptionPart(p)));
         }
-        static readonly HashSet<string> PointEvents=new HashSet<string>(StringComparer.Ordinal){"GiantPoint","GiantPointInvalid"};
+        // Point bookkeeping events: the C01b record and, since SW-C01c, the recipient's perception of it.
+        public static readonly HashSet<string> PointEvents=new HashSet<string>(StringComparer.Ordinal){"GiantPoint","GiantPointInvalid","PointNoticed","PointUnnoticed"};
 
         // No-player baseline parity and no unintended effects: no-player runs reproduce the pre-C01b hashes, and
         // the pointed scenario leaves the world, its event stream (less point events) and RNG identical.

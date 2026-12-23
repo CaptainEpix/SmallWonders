@@ -23,8 +23,15 @@ namespace SmallWonders.Core
         // Sequence is the command's monotonic ID; Tick is its stamp, which is also the processing tick.
         public long Sequence,Tick,Recipient,Referent; public int SeenVersion,RecipientCell=-1,ReferentCell=-1;
         public PointOutcome Outcome;
+        // SW-C01c resident perception of this point (PointPerception.cs). Set at processing and resolved at most
+        // once. Kept out of ToString so the C01b record format and ledger digest are unchanged.
+        public PointPerception Perception;
+        public PerceptionReason PerceptionReason;
+        public long PerceivedTick=-1;           // tick the perception outcome was decided; -1 while pending or n/a
+        public int ViewerCell=-1,ViewerDistance=-1; // recipient cell and grid distance to the gesture at that tick
         public bool Valid=>Outcome==PointOutcome.Valid;
         public override string ToString()=>$"{Sequence}|{Tick}|{Recipient}|{Referent}|v{SeenVersion}|{Outcome}|{RecipientCell}|{ReferentCell}";
+        public string PerceptionText=>$"{Sequence}|{Perception}|{PerceptionReason}|{PerceivedTick}|{ViewerCell}|{ViewerDistance}";
     }
     public sealed partial class Simulation
     {
@@ -55,7 +62,9 @@ namespace SmallWonders.Core
         {
             var outcome=ClassifyPoint(c,out int recipientCell,out int referentCell);
             var p=new GiantPoint{Sequence=c.Sequence,Tick=Tick,Recipient=c.Target,Referent=c.Referent,SeenVersion=c.ReferentVersion,RecipientCell=recipientCell,ReferentCell=referentCell,Outcome=outcome};
-            Points.Add(p);if(Points.Count>PointLedgerLimit)Points.RemoveAt(0);
+            // Only a valid point is a gesture a resident could notice. Invalid and Duplicate records never enter perception.
+            p.Perception=p.Valid?PointPerception.Pending:PointPerception.NotApplicable;
+            Points.Add(p);if(Points.Count>PointLedgerLimit)EvictPoint();
             PointCount++;if(p.Valid)ValidPointCount++;
             Emit(p.Valid?"GiantPoint":"GiantPointInvalid",0,c.Referent,c.Sequence,"for "+c.Target+" at "+c.Referent+" v"+c.ReferentVersion+" "+outcome);
         }
@@ -71,6 +80,7 @@ namespace SmallWonders.Core
         {
             if(Points.Count>PointLedgerLimit||ValidPointCount>PointCount||Points.Count>PointCount)throw new InvalidOperationException("Point ledger");
             for(int i=1;i<Points.Count;i++)if(Points[i].Sequence<=Points[i-1].Sequence||Points[i].Tick<Points[i-1].Tick)throw new InvalidOperationException("Point ledger order");
+            ValidatePerception();
         }
     }
 }

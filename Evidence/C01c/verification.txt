@@ -1,0 +1,108 @@
+SW-C01c / D03 resident perception of a giant point: verification record, December 23, 2026
+Branch c01c-resident-perception from main 42abebc09d056bee433a9b52cabb2770b12609e0 (PR #2 merge). Core b2.1 unchanged as a
+version string; additive contract c01c-perceive-1 on top of c01b-point-1. Definitions 5affd8b4dc1bbb9f.
+
+RECEIVING AUDIT
+git: CaptainEpix/SmallWonders, main clean, local main = origin/main = 42abebc. Read README, IMPLEMENTATION_STATUS, Milestone-C
+(C01a, C01b), Unity-operations, operational addendum, DECISIONS, TDD 9.1 and 10, Evidence/C01b/verification.txt. The v1.9 handoff
+package itself is not on disk (C01a recorded verifying it in private staging, not imported); the audit relied on the repository's
+record of it. Gate B, B2.1 OpenIdle, C01a and C01b checks were re-run before and after the change (below).
+
+PRE-CHANGE BASELINE (same machine, unchanged main, headless binary built to private scratch before any edit)
+all, b11, b2, b21, c01a, c01b all PASS; replay of the four B21 goldens exact; C01b live export
+Evidence/C01b/lab-export-seed42-tick231-replay.json Replay PASS 3af81609951757b2dbd26a37d2bb8d37be33ded7c5dd1b9e2dbf58ff8d5aa66d.
+
+MODEL (Core/PointPerception.cs)
+The gesture is the giant's fingertip over the referent, at GiantPoint.ReferentCell as Core recorded it. Only Valid records enter
+perception (Invalid and Duplicate are NotApplicable). Checked once per tick immediately after commands are applied (tick-boundary
+state, before needs/decisions/movement), on the processing tick and the next 7 ticks (PointHoldTicks 8 = 2 s). First passing check
+records Noticed; otherwise the last check records Unnoticed with its reason. Rule order: Away (offstage), Asleep (Rest at Perform),
+Absorbed (threat active or need emergency), TooFar (> 5 cells), Occupied (engaged in a non-Idle, non-Observe action at Perform and
+> 3 cells), Obstructed (existing Visible line of sight through Blocked cells); else Watchful or Glanced. 5 and 3 are TDD 9.1's
+radii, already used by ExperienceOutcome for witnesses. No RNG, no writes outside the ledger and two totals, nothing reads it.
+
+HEADLESS (.NET SDK 10.0.402, runtime 10.0.14, Release)
+dotnet build Headless -c Release                          0 warnings, 0 errors
+dotnet run --project Headless -c Release -- c01c          10/10 PASS (c01c-resident-perception.json)
+  Perceived      Tern (2) -> spool #105 at tick 170: 1|Noticed|Watchful|170|107|2, event PointNoticed actor 2 cause 1; 20 ticks
+                 later still exactly one outcome; world-only state and Tern's mood, intensity, focus, memories and giant F/S/A/R
+                 equal an unpointed twin
+  Constraints    stationary recipient: watchful 5 cells Noticed t+0; 6 cells Unnoticed/TooFar t+7; blocked line
+                 Unnoticed/Obstructed t+7; line cleared at t+3 Noticed/Watchful t+3; cleared after the window stays Unnoticed;
+                 engaged (quiet-sit) 2 cells Noticed/Glanced; engaged 4 cells Unnoticed/Occupied; asleep (nap) 1 cell
+                 Unnoticed/Asleep; threat and food emergency Unnoticed/Absorbed
+  InvalidAndDuplicates  Duplicate, UnknownRecipient, UnknownReferent, StaleReferent -> NotApplicable, no perception event;
+                 valid point perceived once; resubmission refused; re-pointing later is a new record
+  Ordering       six gestures (one offstage) submitted ascending vs shuffled: identical hash, event digest and perception digest;
+                 perception events in sequence order within a tick, one per valid point
+  Stale          recipient departs on expedition mid-window -> Unnoticed/Away, viewer cell -1; referent removed at t+1 with the
+                 line cleared at t+3 -> Noticed once at the recorded cell; offstage recipient / removed referent at processing ->
+                 NotApplicable
+  Bounded        120 points in one tick: ledger 64, 41 still-pending valid records evicted -> Unnoticed/LedgerOverflow;
+                 noticed + unnoticed = valid (45)
+  Replay         C01b scenario: 17 valid -> noticed 11 (Glanced 8, Watchful 3), unnoticed 6 (Occupied 4, TooFar 2); perception
+                 digest 6a4ed124d4f19a92 and hash f05ab0ad781f348601a49458b117ad8abde8f6a3f862e005d1091a8c2c9bd756 pinned;
+                 trace replay exact; C01b view hash afc41ee0... unchanged
+  NoSideEffects  no-player seeds 42 and 7 reproduce the pre-C01b hashes; pointed vs no-player world-only state at 601 samples
+                 and every tick's world events equal, RNG streams, needs, skills, knowledge, memories, F/S/A/R and food ledger equal,
+                 with perception active (seed 42 and 7: 11 noticed, 6 unnoticed); no-player state has no perception section
+  PerceptionPersistence  lab checkpoint saved at +1 and +2 (pending) and +5 and +12 (decided) each resume to 0901976f0fa5929f,
+                 the uninterrupted hash, with exactly one PointNoticed in total (before save + after resume)
+  C01bExportCompatibility  Evidence/C01b live export: C01b view of the replayed state = its recorded 3af81609...; full hash now
+                 a9d0caa6..., perception Noticed/Watchful
+-- c01b                                                    7/7 PASS (c01b-regression.json): ledger 6a0f526cf3766bae and the
+                                                          accepted pinned hash afc41ee0... unchanged, now checked as the C01b
+                                                          view (canonical state less the perception section). Accepted-test
+                                                          adjustments: WorldOnly also strips perception parts; PointNoticed/
+                                                          PointUnnoticed join the point-bookkeeping event set.
+-- all                                                     B01-B07 PASS; B01 348d4fa432ba008b... eventDigest eb320379f27cb319,
+                                                          identical to baseline; soak.csv and cycles.csv byte-identical
+-- b11                                                     5/5 PASS, output byte-identical
+-- b2                                                      B09 PASS; identity.txt identical except every lab checkpoint is
+                                                          exactly 46 bytes larger (two perception totals)
+-- b21                                                     social-tests.txt byte-identical to baseline
+-- c01a                                                    4/4 PASS, output byte-identical (cue digest 254cee8db6bb6c9d)
+-- replay Evidence/B21/{Android,Desktop}/live-replay.json, replay-1200.json, replay-6000.json   4/4 PASS, exact hashes
+
+UNITY 6000.6.12f1 (CLI 1.4.0, batch mode, Windows Mono Editor, Editor closed for each batch run)
+unity test . --mode EditMode                              41/41 PASS, 143.2 s (unity-editmode.xml): accepted 32 plus 9 C01c.
+                                                          All eight shared fixtures pass under Mono; presentation parity over
+                                                          6000 ticks: GiantPointView never changes authority, shown perception
+                                                          and the attention cue follow Core's record every tick, head turned
+                                                          while attending, Mono hash and perception digest equal the pinned
+                                                          .NET values, no colliders/rigidbodies.
+unity test . --mode PlayMode                              4/4 PASS, 10.4 s (unity-playmode.xml); accepted LaboratoryTests, C01a
+                                                          and C01b still pass. C01b's label assertion changed from "not
+                                                          modelled" to "noticing is not understanding". LaboratoryTestsC01c-
+                                                          Perception: panel-dispatched clicks choose Tern and the spool;
+                                                          Noticed/Watchful at 170 with attention cue in inspect and clean
+                                                          modes, no IDs in clean; cue gone after 12 ticks; exit point says
+                                                          nothing while pending, then "Tern didn't notice — <reason>";
+                                                          presentation-disabled replay equal.
+
+LIVE LABORATORY (interactive Editor via project-scoped unity-smallwonders MCP)
+editor_status: canonical path, 6000.6.12f1, Main Editor, ready, not dirty. Opened Laboratory (the Editor had started on an
+untitled scene), entered Play, paused, Reset(42), stepped to 169, point mode on.
+Panel-dispatched OS-style pointer events (synthetic UI events through UI Toolkit picking and the real handler): Tern, then spool.
+  lab-perceive-tick170-noticed-inspect.png   record 1|Noticed|Watchful|170|107|2 (identical to the headless fixture); label
+                                             "Tern noticed", PERCEPTION line; pale attention mark over Tern; C01a cue separate
+  lab-perceive-tick170-noticed-clean.png     clean: "You pointed at the spool for Tern / Tern noticed", no IDs, no cue
+  Exit #109 for Tern at 183: pending TooFar d13, decided 190 Unnoticed/TooFar d16
+  lab-perceive-tick191-unnoticed-clean.png   "Tern didn't notice — too far away"
+  lab-perceive-tick191-unnoticed-inspect.png inspect label is clipped at the left edge of the narrower inspect viewport
+                                             (exit is at the habitat corner); full record in lab-inspector-tick191.txt
+Input System route: runtime_simulate_pointer clicks at screen (1182,707) and (1030,515) after editor_focus were delivered this
+time through the runtime UI input path: Moss selected, point #3 at stool #114 submitted for 192; Moss was tending a bed 5 cells
+away -> Unnoticed/Occupied at 199.
+  lab-perceive-tick199-occupied-clean-inputsystem.png  "Moss didn't notice — busy, and too far to glance over"
+These are synthetic Input System device events, not physical mouse input. No physical mouse verification was performed:
+that needs the owner's hand. OS-level SendInput injection was not attempted (still synthetic, and it would move the
+cursor on the owner's live desktop).
+Live export after 191 ticks (lab-export-seed42-tick191-replay.json, two Point commands) replays in .NET headless:
+Replay PASS cea482446d91dfc51c32dd2d3f32e3f618fcc90129a7633731e866be361c764b (perception included).
+Ran unpaused at 16x to tick 1520; acknowledgment cleared. Console: 0 errors; 1 warning, the known Account API 30 s timeout.
+Relay-signature warning absent. Play stopped, Laboratory not dirty, Editor quit through MCP, nothing saved or discarded.
+
+NOT VERIFIED: Android IL2CPP build or replay, standalone Windows build, PICO emulator, physical PICO headset, physical mouse.
+Perception draws no RNG and no-player canonical state is byte-identical, so existing cross-runtime goldens are unaffected.
+Perception traces were exercised under .NET and Windows Mono only.
