@@ -29,7 +29,7 @@ namespace SmallWonders.Core
             int Shelter,int Fallbacks,int Failures,int Rejected,int Projects,int AppliedCount,
             ulong Digest,bool Trace,ulong[] Random,bool[] Blocked,bool[] Beds,Project Project,
             Agent[] People,Item[] Items,Claim[] Claims,TaskRecord[] Tasks,ExpeditionRecord[] Trips,
-            LabCommand[] Pending,LabCommand[] Applied,GiantPoint[] Points=null,long PointTotal=0,long PointValid=0);
+            LabCommand[] Pending,LabCommand[] Applied,GiantPoint[] Points=null,long PointTotal=0,long PointValid=0,long Noticed=0,long Unnoticed=0);
         Pcg32[] Streams()=>new[]{Choice,Expeditions,Discovery,Demographics,Offline};
         public byte[] SaveLab()
         {
@@ -38,7 +38,7 @@ namespace SmallWonders.Core
                 PathFailures,RejectedCommands,CompletedProjects,AppliedCommandCount,eventHash,TraceChoices,
                 Streams().SelectMany(r=>new[]{r.State,r.Increment}).ToArray(),Blocked,BedUntidy,Construction,
                 Agents.ToArray(),Items.ToArray(),Claims.ToArray(),Tasks.ToArray(),Trips.ToArray(),pending.ToArray(),AppliedCommands.ToArray(),
-                Points.ToArray(),PointCount,ValidPointCount);
+                Points.ToArray(),PointCount,ValidPointCount,PointsNoticed,PointsUnnoticed);
             var json=JsonSerializer.Serialize(data,Options);
             return JsonSerializer.SerializeToUtf8Bytes(new Envelope(2,CoreVersion,Catalog.SourceHash,Units.Hash(json),json));
         }
@@ -63,7 +63,9 @@ namespace SmallWonders.Core
             s.pending.AddRange(d.Pending);s.AppliedCommands.AddRange(d.Applied);
             // SW-C01b point ledger; absent in pre-C01b checkpoints.
             if(d.Points!=null)s.Points.AddRange(d.Points);s.PointCount=d.PointTotal;s.ValidPointCount=d.PointValid;
-            Check(s.Points.Count<=PointLedgerLimit&&s.Points.Count<=s.PointCount&&s.ValidPointCount<=s.PointCount&&s.Points.All(q=>q.Tick<=s.Tick&&Enum.IsDefined(q.Outcome)));
+            // SW-C01c perception totals; pending perception lives on the records themselves and resumes where it stopped.
+            s.PointsNoticed=d.Noticed;s.PointsUnnoticed=d.Unnoticed;
+            Check(s.Points.Count<=PointLedgerLimit&&s.Points.Count<=s.PointCount&&s.ValidPointCount<=s.PointCount&&s.Points.All(q=>q.Tick<=s.Tick&&Enum.IsDefined(q.Outcome)&&Enum.IsDefined(q.Perception)&&Enum.IsDefined(q.PerceptionReason)));
             var p=s.Construction;var q=d.Project;
             Check(q.Id==p.Id&&q.Cell==p.Cell&&q.RequiredWork==p.RequiredWork&&s.Item(q.Component)!=null);
             p.Component=q.Component;p.Sponsor=q.Sponsor;p.Stage=q.Stage;p.Progress=q.Progress;p.WorkResidual=q.WorkResidual;p.Contributors.UnionWith(q.Contributors);

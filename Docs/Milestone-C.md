@@ -125,6 +125,76 @@ No new tuning numbers were added. The projection is stateless, so a cue clears i
 
 **Next proposed slice (D03).** Resident perception of a giant point: a deterministic, bounded check of whether the recipient could have seen it (onstage, awake, line or distance, attention), recorded as a separate stage with *unseen* distinct from *seen but not acted on*. No response, credit or learning yet.
 
+### SW-C01c · resident perception of a giant point · December 23, 2026
+
+**What it is.** A deterministic Core stage that decides whether the intended recipient *noticed* a valid giant point. It keeps six things apart: player intention (the Point command), command validity (C01b), and now perception. Comprehension, willingness and response stay unmodelled, and so do any consequences. Noticing grants no understanding, credit, relationship, need, memory, learning or resource change, and nothing in Simulation reads it.
+
+**Model, contract `c01c-perceive-1`.** It follows the TDD's §9.1 guidance on range and blocker checks. The gesture is the giant's fingertip over the referent, at the cell Core recorded when it processed the point. Only `Valid` records enter perception, so invalid and `Duplicate` records are `NotApplicable`. The check runs once per tick, immediately after commands are applied, so it reads tick-boundary state before needs, decisions and movement. It covers the processing tick and the following ticks while the giant holds the gesture: `PointHoldTicks` = 8, or 2 s, provisional. The first passing check records `Noticed`. Otherwise the last check records `Unnoticed` with that check's reason. A decided record never changes again. The rules apply in this order:
+
+| Factor | Authoritative state reused | Unnoticed reason |
+|---|---|---|
+| Presence | `Agent.Offstage` | `Away` |
+| Sleep | Rest action at Perform, the same rule `Visible` uses | `Asleep` |
+| Competing demand | `ThreatUntil`, `Agent.Emergency` (Core's hard priority) | `Absorbed` |
+| Distance | grid distance ≤ 5, the TDD radius for visible acts | `TooFar` |
+| Attention and current activity | engaged in a non-Idle, non-Observe action at Perform: ≤ 3, the TDD's detailed-observation radius ("labor may glance") | `Occupied` |
+| Obstruction | existing `Visible` line of sight through `Blocked` cells | `Obstructed` |
+
+A noticed record reads `Watchful` (unoccupied) or `Glanced` (engaged). The radii 5 and 3 are the ones `ExperienceOutcome` already uses for witnesses; no new perception distance was invented.
+
+**Deferred factors.**
+
+* **Orientation and facing.** Core has no facing state; presentation facing must not drive simulation.
+* **Bystander perception.** Only the intended recipient is evaluated.
+* **The giant's own body position.** Core has no giant pose; the fingertip is located at the referent.
+* **Graded salience.** Repeated or larger gestures add nothing.
+* **Habitat objects as occluders.** Only `Blocked` cells obstruct.
+* **Perception of the referent changing after the point.** The gesture stays at its recorded cell.
+
+**Records and determinism.**
+
+* Perception lives on each `GiantPoint` record: outcome, reason, decided tick, viewer cell and distance. `ToString` is unchanged, so the C01b ledger digest is unchanged.
+* `PointsNoticed` and `PointsUnnoticed` totals are kept, and Core validates noticed + unnoticed + pending = valid points every tick.
+* A pending record pushed out of the 64-record ledger is first recorded `Unnoticed/LedgerOverflow`, so every valid point is counted exactly once.
+* Perception events `PointNoticed` and `PointUnnoticed` carry the recipient as actor and the sequence as cause.
+* Canonical state appends a separate `perceive:`/`pc:` section once a valid point exists. No-player state stays byte-identical, and the C01b view (canonical state less that section) still hashes to the accepted pin `afc41ee0…`.
+* The headless lab checkpoint persists the totals; pending perception resumes from the records.
+* No RNG is drawn.
+
+**Laboratory.**
+
+* `GiantPointView` adds "Tern noticed" or "Tern didn't notice — too far away" (plain reasons) in clean and inspect modes. While perception is undecided it says nothing.
+* Inspect mode adds `PERCEPTION noticed tick 170 · watching, in view, 2 cells` and "noticing is not understanding, agreeing or acting".
+* For 3 s after a Core `Noticed` record, the recipient's head turns toward the fingertip under a small pale mark. This attention cue is presentation only and follows Core ticks.
+* The Agent inspector shows "Attention now", and the World inspector shows both contracts and the totals.
+
+**Evidence.** See the [verification record](../Evidence/C01c/verification.txt).
+
+* Headless `c01c` 10/10, covering perceived, every supported constraint, invalid and duplicate, ordering, stale participants and referents, bounded ledger, pinned replay, no side effects, checkpoint resume while pending and after decision, and C01b export compatibility.
+* The C01b, B01–B07, B11, B2.1 social, C01a and B21 replay goldens are unchanged. B2 lab checkpoints are exactly 46 bytes larger.
+* EditMode 41/41 and PlayMode 4/4.
+* A live export replayed in .NET.
+* Captures: [noticed, inspect](../Evidence/C01c/lab-perceive-tick170-noticed-inspect.png), [noticed, clean](../Evidence/C01c/lab-perceive-tick170-noticed-clean.png), [unnoticed, clean](../Evidence/C01c/lab-perceive-tick191-unnoticed-clean.png), [unnoticed, inspect](../Evidence/C01c/lab-perceive-tick191-unnoticed-inspect.png) and [occupied, submitted with Input System clicks](../Evidence/C01c/lab-perceive-tick199-occupied-clean-inputsystem.png).
+
+**Limitations.**
+
+* Perception only. There is no comprehension, signal episode, response window, consent, credit or learning.
+* The hold of 8 ticks and the engaged/watchful split (Observe and Idle count as watchful; Quiet, Relax, Eat, Chat and work count as engaged) are provisional.
+* Emergency reads Core's `Emergency` as evaluated in the previous tick.
+* The attention mark is small at the default view, and the head turn is subtle.
+* In inspect mode the label can clip at the narrower viewport's edge for referents near the habitat corner.
+* No physical mouse verification. The Laboratory was driven with panel-dispatched UI events and, this time successfully, with `runtime_simulate_pointer` Input System clicks. Both are synthetic.
+* Android IL2CPP, standalone and PICO were not run.
+
+**Owner review backlog (not scheduled).**
+
+* Judge whether a head turn plus a pale mark reads as "noticed" without implying understanding.
+* Decide whether clean mode should state the reason for not noticing at all.
+* Decide the hold length.
+* Decide whether bystanders should notice.
+
+**Next proposed slice (D04).** Comprehension of a *noticed* point: a deterministic, per-resident interpretation stage that reads only `Noticed` records and ranks plausible meanings from current context, recorded separately, with no willingness, response or learning yet.
+
 ## Later checkpoints
 
 **C2 continuity, C04–C08.** Expand object identity and 5–8 recipes, then test save recovery, offline accounting, demographics and succession, coarse calibration and return history with approved portability materials.

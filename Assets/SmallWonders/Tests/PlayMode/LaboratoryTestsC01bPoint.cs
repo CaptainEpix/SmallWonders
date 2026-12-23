@@ -50,7 +50,7 @@ namespace SmallWonders.Tests
             Assert.AreEqual(GiantPointView.State.Pending,lab.PointView.Shown,"pending acknowledgment");
             lab.StepOnce();yield return null;
             var p=lab.World.LastPoint;Assert.IsTrue(p!=null&&p.Valid&&p.Sequence==cmd.Sequence&&p.Recipient==2&&p.Referent==105&&p.Tick==170,"authoritative record: "+p);
-            Assert.AreEqual(GiantPointView.State.Valid,lab.PointView.Shown);StringAssert.Contains("You pointed at the spool for Tern",lab.PointView.Text);StringAssert.Contains("not modelled",lab.PointView.Text);
+            Assert.AreEqual(GiantPointView.State.Valid,lab.PointView.Shown);StringAssert.Contains("You pointed at the spool for Tern",lab.PointView.Text);StringAssert.Contains("noticing is not understanding",lab.PointView.Text); // SW-C01c: perception is now modelled, nothing beyond it
             Assert.IsTrue(lab.FoodCueVisible(2),"C01a diagnostic cue remains its own overlay");
             lab.ToggleDeveloper();yield return null;
             Assert.AreEqual(GiantPointView.State.Valid,lab.PointView.Shown,"player acknowledgment belongs to clean observation too");

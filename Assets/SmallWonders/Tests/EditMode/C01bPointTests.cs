@@ -38,7 +38,7 @@ namespace SmallWonders.Tests
                     if(i%240==0)Assert.IsTrue(drawn.CanonicalHash()==bare.CanonicalHash()&&drawn.EventDigest==bare.EventDigest,"presentation parity at tick "+drawn.Tick);
                 }
                 Assert.AreEqual(bare.CanonicalHash(),drawn.CanonicalHash());Assert.AreEqual(bare.EventDigest,drawn.EventDigest);
-                Assert.AreEqual(C01bAcceptance.ScenarioHash,drawn.CanonicalHash(),"Mono scenario hash differs from the pinned .NET result");
+                Assert.AreEqual(C01bAcceptance.ScenarioHash,C01bAcceptance.C01bHash(drawn),"Mono scenario hash (C01b view) differs from the pinned .NET result");
                 Assert.IsTrue(pending>0&&valid>0&&invalid>0,"view never showed every state");
                 Assert.IsEmpty(parent.GetComponentsInChildren<Collider>(true));Assert.IsEmpty(parent.GetComponentsInChildren<Rigidbody>(true));
                 points.Dispose();

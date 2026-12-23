@@ -52,3 +52,11 @@ Opened with `unity open .` and `unity status --until-ready`. The Editor-bound `u
 * **`capture_game_view` needs focus.** It timed out once while the Editor was in the background and succeeded after `editor_focus`.
 * **Recompiling during an MCP request** produced one Pipeline `ObjectDisposedException` warning on an HTTP response, and `editor_status` once returned "closed the request without answering". `unity status --until-ready` recovered.
 * The Unity AI relay-signature warning did not appear in this session's live console. Test exemptions remain limited to that exact warning.
+
+## SW-C01c operational notes · December 23, 2026
+
+Opened with `unity open .` and `unity status --until-ready`. The Editor started on an untitled scene, so the Laboratory was opened with `scene_open` before Play. `editor_status` confirmed the canonical path, 6000.6.12f1 and Main Editor. Batch EditMode and PlayMode runs were made with the Editor closed. The Editor-bound `unity-smallwonders` tools appeared in the Claude session while an Editor was connected, including briefly during a batch run, and disappeared when it closed.
+
+* **`runtime_simulate_pointer` delivered on demand this time.** It was called straight after `editor_focus` (`gameViewFocused: true`), in screen pixels with the origin at the bottom left (Game view 2558×1153), computed from `Camera.main.WorldToScreenPoint`. Two clicks selected a resident and submitted a point through the runtime UI input path. These are still synthetic Input System events, not physical input. The C01b focus caveat stands.
+* **`capture_game_view` with `output-path`** wrote directly into `Evidence/C01c` (outside `Assets/`, so no `.meta`).
+* Console: 0 errors; 1 warning, the known Account API timeout. The relay-signature warning was absent. The Editor was quit through MCP with nothing saved or discarded.
