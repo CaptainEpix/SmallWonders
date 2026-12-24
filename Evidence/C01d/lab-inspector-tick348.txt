@@ -1,0 +1,90 @@
+WREN · 4
+Traits adventurous / sociable / inventive / playful / altruistic / assertive
+62 / 62 / 48 / 86 / 38 / 68
+Drives: collect, play
+Values: beauty, independence
+Skills craft/forage/ingenuity/social/athletics/care
+40 / 55 / 45 / 60 / 58 / 35
+EXPERIENCE · PER 1000
+Content 224  play  17.8s remaining
+Intention: open
+Skill gains: 0 / 0 / 0 / 0 / 2 / 0
+Temperament offsets: 0 / 0 / 0 / 0 / 0 / 0
+Profile: beads 450, solo 200
+Learned: beads 66, shiny 28
+Expected outcomes (samples): play 66 (2), admire 28 (1)
+Observed clip uses 0 · learned by watching 0
+OUTGOING BONDS · AFFINITY / FAMILIARITY / SUPPORT
+Pip  0 / 0 / 500
+Tern  0 / 0 / 500
+Moss  0 / 0 / 500
+Giant F/S/A/R  0 / 500 / 500 / 500
+PLAYER POINTS FOR THIS RESIDENT · PERCEPTION AND INTERPRETATION
+Attention now: engaged in assemble: would notice within 3 cells, in view
+#3 · tick 171 · for Wren → cap #108 · Valid
+   perception: noticed tick 171 · glanced up from what they were doing, 1 cells
+   interpretation: FORMED at tick 171
+      selected: about their own activity (admire) with the cap #108
+         because they are doing it now; it suits their drives; they know this use
+      also possible: showing them the cap #108
+         because they know a use for it
+      uncertainty: one reading explains it best, others remain possible
+      context then: doing admire, least satisfied need Companionship 68.0%, knew 1 of 1 objects there
+#5 · tick 348 · for Wren → cap #108 · Valid
+   perception: noticed tick 348 · glanced up from what they were doing, 1 cells
+   interpretation: AMBIGUOUS at tick 348
+      plausible: about their own activity (assemble) with the cap #108
+         because they are doing it now; they know this use
+      plausible: suggesting a use (admire) of the cap #108
+         because it suits their drives; they know this use; they remember it (memory 6)
+      also possible: showing them the cap #108
+         because they know a use for it; they remember it (memory 6)
+      uncertainty: several readings fit equally, none selected
+      context then: doing assemble, least satisfied need Companionship 67.3%, knew 1 of 1 objects there
+FOOD-NEED CUE · DIAGNOSTIC, NOT A REQUEST
+None: current action is not Eat
+CURRENT ACTION
+assemble → 200
+Perform, remaining 2.0s
+Path 0/0, cell 104
+categorical draw=5593 T=90
+Known uses: admire, assemble, chat, decorate, deliver, eat, expedition, explore, gather, idle, inspect, maintain, nap, observe, play, practice, quiet-sit, refuge, relax, sharedmeal, sleep, tend
+Perceived IDs: 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114
+REAL LAST DECISION · INTEGER / 1000
+N needs · D drive · V value · P preference · K skill · C communal · S social · H intention · R risk · E effort · Q repeat
+assemble:200
+U=112 N=48 D=0 V=0 P=0 K=400 C=342 S=0 H=0 R=0 E=200 Q=0
+decorate:107
+U=108 N=32 D=350 V=485 P=28 K=400 C=0 S=0 H=0 R=0 E=525 Q=0
+play:104
+U=58 N=2 D=860 V=515 P=162 K=582 C=0 S=0 H=0 R=0 E=417 Q=1000
+explore:5010
+U=56 N=2 D=620 V=0 P=0 K=582 C=0 S=0 H=0 R=83 E=617 Q=0
+inspect:105
+U=46 N=2 D=480 V=0 P=0 K=450 C=0 S=0 H=0 R=55 E=467 Q=0
+REJECTED CANDIDATES
+eat:100: need already satisfied
+eat:101: need already satisfied
+sharedmeal:108: dish not built
+nap:1000: need already satisfied
+nap:1001: need already satisfied
+nap:1002: need already satisfied
+nap:1003: need already satisfied
+sleep:1000: need already satisfied
+sleep:1001: need already satisfied
+sleep:1002: need already satisfied
+sleep:1003: need already satisfied
+refuge:102: need already satisfied
+chat:1: claimed
+chat:2: claimed
+experiment:106: claimed
+tend:1000: bedding tidy or household priority
+tend:1001: bedding tidy or household priority
+tend:1002: bedding tidy or household priority
+tend:1003: bedding tidy or household priority
+COMPLETED FAMILIES
+Play 3
+MEMORIES · VALENCE / STRENGTH
+t100 Wren · play → 104  525 / 525
+t222 Wren · admire → 108  350 / 350
+t312 Wren · play → 104  337 / 337

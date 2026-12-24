@@ -7,7 +7,7 @@ namespace SmallWonders.Core
     //
     // Perception only. Noticing is not comprehension, agreement, obedience or help: no need, relationship,
     // memory, learning, claim, task, resource or RNG effect exists, and nothing in Simulation reads the outcome.
-    // Later C01 stages (comprehension, willingness, response) must read this record, not recompute it.
+    // Later C01 stages (interpretation since SW-C01d; willingness, response) must read this record, not recompute it.
     //
     // Model (TDD 9.1: "deterministic range + blocker checks suffice"). The gesture is the giant's fingertip held
     // over the referent at the cell Core recorded when it processed the point (GiantPoint.ReferentCell). The

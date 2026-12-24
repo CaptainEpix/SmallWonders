@@ -1,0 +1,49 @@
+{
+    "CoreVersion": "b2.1",
+    "Definitions": "5affd8b4dc1bbb9fa685bb76865f2e0fc067a0e12f398a62a433b99b6f294098",
+    "ExpectedHash": "a391f0db2921381bb1b0662cf29760f1ad4f7c8eb58cb00cbf89b63018d30aac",
+    "Seed": 42,
+    "Ticks": 348,
+    "Commands": [
+        {
+            "Sequence": 1,
+            "Tick": 171,
+            "Target": 2,
+            "Kind": 6,
+            "Referent": 108,
+            "ReferentVersion": 0
+        },
+        {
+            "Sequence": 2,
+            "Tick": 171,
+            "Target": 3,
+            "Kind": 6,
+            "Referent": 108,
+            "ReferentVersion": 0
+        },
+        {
+            "Sequence": 3,
+            "Tick": 171,
+            "Target": 4,
+            "Kind": 6,
+            "Referent": 108,
+            "ReferentVersion": 0
+        },
+        {
+            "Sequence": 4,
+            "Tick": 172,
+            "Target": 3,
+            "Kind": 6,
+            "Referent": 110,
+            "ReferentVersion": 0
+        },
+        {
+            "Sequence": 5,
+            "Tick": 348,
+            "Target": 4,
+            "Kind": 6,
+            "Referent": 108,
+            "ReferentVersion": 2
+        }
+    ]
+}
