@@ -195,6 +195,103 @@ A noticed record reads `Watchful` (unoccupied) or `Glanced` (engaged). The radii
 
 **Next proposed slice (D04).** Comprehension of a *noticed* point: a deterministic, per-resident interpretation stage that reads only `Noticed` records and ranks plausible meanings from current context, recorded separately, with no willingness, response or learning yet.
 
+### SW-C01d · contextual interpretation of a noticed point · December 24, 2026
+
+**What it is.** The first Core stage in which a resident makes something of a gesture. It is interpretation, not translation: the reading comes from the resident's own circumstances and may be wrong, ambiguous or missing. Player intention, command validity (C01b), perception (C01c) and interpretation are now separate records. Willingness, response and consequences remain unmodelled, and nothing in Simulation reads an interpretation.
+
+**No access to the player's meaning.** Core stores no player intention beyond "pointed at this object for this resident". The interpreter does not get even that: `Interpret` receives only the resident and the *cell* under the fingertip. Where two objects share a cell, the resident cannot tell which one was meant. Objects brought back from expeditions all land on the exit cell, so this happens in ordinary play.
+
+**Model, contract `c01d-interpret-1`.** Core considers each object at the indicated cell that the resident knows:
+
+| Meaning | Holds when | Explains the gesture? |
+|---|---|---|
+| `RelevantToActivity` | their current action uses the object, or their own open intention does | yes |
+| `SuggestingUse` | they know a use of it *and* have their own reason: it serves one of their drives, or relieves their least satisfied need | yes |
+| `ShowingObject` | they know a use of it, or remember an experience with it | no, it only means something to them |
+
+| Outcome | Rule |
+|---|---|
+| `Formed` | exactly one leading reading. Readings that explain the gesture lead; `ShowingObject` leads only when there are none |
+| `Ambiguous` | several leading readings. All are recorded and none is selected: no draw and no score breaks the tie |
+| `Unclear` | no reading, because of `NothingThere`, `UnfamiliarObject` or `NoKnownSignificance` |
+
+No confidence number is recorded, because nothing yet justifies one.
+
+**Supported context, all existing authority.**
+
+| Factor | State reused |
+|---|---|
+| Knowledge of the referent | `Agent.Perceived`. A found object starts known only to its finder |
+| Known affordances | `Agent.KnownUses` against the authored action targets, as the object stands now (loose, staged or installed cap; card not yet arranged) |
+| Current activity | `Agent.Action` and the resources it uses |
+| Goals | `Experience.Intention`, while still open |
+| Needs | the least satisfied need, within the use's authored `maxSatisfaction` |
+| Motivations | profile `Drives` |
+| Experience | retained `Memories` about that object. Someone who tried the clip and failed finds it significant; someone who never tried it does not |
+
+**Timing and records.**
+
+* Evaluated once, in the tick the point is noticed, directly after perception and before needs, decisions and movement. Points are read in sequence order. Later changes of context never revise a reading.
+* The record lives on its `GiantPoint`, so it shares that point's sequence, tick and perception. It keeps the candidates with their evidence and the context that was read. At most 8 candidates are kept (the rest are counted), and records leave with the 64-record ledger.
+* Totals `PointsFormed`, `PointsAmbiguous` and `PointsUnclear` must sum to `PointsNoticed`; Core validates this every tick. One event, `PointInterpreted`, is emitted per noticed point.
+* Canonical state appends a separate `interpret:`/`ip:` section once a point has been noticed. No-player state stays byte-identical, and the C01b and C01c views still hash to their accepted pins.
+* The headless lab checkpoint persists the records and totals. A checkpoint holding a noticed point *without* an interpretation (written before C01d) is refused, because its context is gone.
+* No RNG is drawn.
+
+**Representative outcomes.** Unscripted seed 42, tick 171, the same gesture at the loose cap in the same tick:
+
+| Resident | Circumstance | Reading |
+|---|---|---|
+| Tern | drives *make, order*; knows how to deliver it | suggesting they deliver it to the project |
+| Moss | knows a use of it, no reason of their own | showing them the cap |
+| Wren | already admiring it | about their own admiring |
+
+Others, from fixtures: a lonely, orderly Tern at a stool is `Ambiguous` between sitting quietly and relaxing with company; the matchbox is `Unclear` to everyone, because nobody knows a use for it; a spool Pip found is `UnfamiliarObject` to Tern.
+
+**Laboratory.** Inspect mode only. The Agent and World inspectors show whether a point was interpreted, the candidates, the selected one, the evidence, the uncertainty and the context at that moment. The point label adds one `INTERPRETATION` line. Clean observation is unchanged from C01c: it says only whether the resident noticed. The head turn and pale mark are unchanged and no new animation exists.
+
+**Provisional assumptions.**
+
+* A reading that explains the gesture outranks `ShowingObject`.
+* A drive and the least satisfied need count equally as reasons. "Least satisfied" is relative: it applies even when all needs are fairly well met.
+* Not being able to do the suggested thing now (path, claims, stock, cooldown) does not rule out a reading. That belongs to willingness and response.
+* Interpretation takes no time.
+
+**Deferred or unsupported.**
+
+* **Learned conventions.** Core has no `SignalAssociation` table, so the TDD's "posterior × current context fit" ranking has only its context half. Nothing here is a prior or an association.
+* **Repetition.** Pointing twice is two independent readings, not stronger evidence.
+* **Feelings about the giant** (safety, affection, reliability, familiarity), mood, and learned tastes are not read.
+* **Novelty.** An unfamiliar object is `Unclear`. Curiosity about it is not modelled.
+* **Residents, beds and the project site** cannot be pointed at, so they have no readings.
+* **Orientation, bystanders and the giant's pose** stay deferred from C01c.
+
+**Evidence.** See the [verification record](../Evidence/C01d/verification.txt).
+
+* Headless `c01d` 14/14, covering plausible, contrasting, ambiguous and unclear readings, no access to player intention, timing, unnoticed and invalid points, ordering, bounds, a natural survey, pinned replay, no side effects, checkpoint resume and C01c export compatibility.
+* Natural survey, seeds 42 and 7, one cycle each: 2,810 of 4,448 gestures visible to several residents were read differently by them.
+* The C01b and C01c pins, B01–B07, B11, B2.1 social, C01a and B21 replay goldens are unchanged. B2 lab checkpoints are exactly 67 bytes larger.
+* EditMode 54/54 and PlayMode 5/5. `B06_Soak` had timed out in two earlier runs while a desktop file indexer held 4–5 cores; it passed at normal speed, limit unchanged, once that was paused.
+* A live export replayed in .NET.
+* Captures: [Tern](../Evidence/C01d/lab-interpret-tick171-tern-inspect.png), [Moss](../Evidence/C01d/lab-interpret-tick171-moss-inspect.png) and [Wren](../Evidence/C01d/lab-interpret-tick171-wren-inspect.png) reading the same gesture, [the clean view](../Evidence/C01d/lab-interpret-tick171-clean.png), and [an ambiguous reading](../Evidence/C01d/lab-interpret-tick348-wren-ambiguous-inspect.png).
+
+**Limitations.**
+
+* Interpretation only. There is no willingness, response, consent, credit or learning.
+* `ShowingObject` is the most common reading, because knowing any use of an object is enough.
+* The pinned C01b scenario contains no ambiguous case. Ambiguity is covered by fixtures, the natural survey and the live capture.
+* Checkpoints written before C01d that hold a noticed point cannot be loaded.
+* No physical mouse verification. All Laboratory input was synthetic.
+* Android IL2CPP, standalone and PICO were not run.
+
+**Owner review backlog (not scheduled).**
+
+* Judge whether "explaining readings outrank showing" feels right, or whether plain "look at this" should compete.
+* Decide whether an unfamiliar object should invite curiosity rather than `Unclear`.
+* Decide whether interpretation should take a moment, for legibility once a response exists.
+
+**Next proposed slice (D05).** Independent willingness toward a *formed* interpretation: a deterministic Core stage that reads this record and decides whether the resident would be inclined, disinclined or undecided, from competing needs, commitments and feelings about the giant. Recorded with its reasons, with `Ambiguous` and `Unclear` kept distinct from unwilling, and still without any visible response, action or learning.
+
 ## Later checkpoints
 
 **C2 continuity, C04–C08.** Expand object identity and 5–8 recipes, then test save recovery, offline accounting, demographics and succession, coarse calibration and return history with approved portability materials.

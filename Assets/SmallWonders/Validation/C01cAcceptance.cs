@@ -10,8 +10,11 @@ namespace SmallWonders.Validation
     public static class C01cAcceptance
     {
         static void Require(bool v,string message)=>Acceptance.Require(v,message);
-        // Pinned C01b scenario outcome with perception (seed 42, 6000 ticks): perception digest and full canonical hash.
+        // Pinned C01b scenario outcome with perception (seed 42, 6000 ticks): perception digest and C01c-view hash.
+        // Since SW-C01d canonical state also carries an interpretation section; ScenarioHash is the hash without that section,
+        // which is the value accepted at C01c, unchanged.
         public static readonly string ScenarioPerception="6a4ed124d4f19a92",ScenarioHash="f05ab0ad781f348601a49458b117ad8abde8f6a3f862e005d1091a8c2c9bd756";
+        public static string C01cHash(Simulation s)=>Units.Hash(string.Join("|",s.CanonicalState().Split('|').Where(p=>!C01bAcceptance.InterpretationPart(p))));
         const long Tern=2;
         const long Spool=105,Bead=104,Refuge=102,Store=100,Stool=114;
         const int SpoolCell=90,Watch5=170,Watch6=186,LineCell=122,StoolCell=105;
@@ -23,7 +26,7 @@ namespace SmallWonders.Validation
 
         // Puts a resident into a specific authored action at a chosen cell and steps until it performs. Fixture-only
         // control of the world, like the B2 witness fixtures; the perception rules themselves are not bypassed.
-        static Agent Hold(Simulation s,long id,string action,long target=-1,int cell=-1)
+        public static Agent Hold(Simulation s,long id,string action,long target=-1,int cell=-1)
         {
             var a=s.Agent(id);s.Cancel(a,"C01c fixture");if(cell>=0)a.Cell=cell;
             var d=s.Catalog.Actions.Find(x=>x.Id==action);if(d.ReliefNeed>=0&&a.Needs[d.ReliefNeed]>d.MaxSatisfaction)a.Needs[d.ReliefNeed]=d.MaxSatisfaction-150;
@@ -34,10 +37,10 @@ namespace SmallWonders.Validation
             Require(a.Action?.Candidate.Def.Id==action&&a.Action.Stage==Stage.Perform,"C01c fixture "+action+" not performing");
             return a;
         }
-        static Simulation Fresh(Catalog c){var s=new Simulation(c,42);s.Step(12);return s;}
-        static LabCommand Lab(Simulation s,long seq,LabCommandKind kind,long target,int at=1)=>new LabCommand{Sequence=seq,Tick=s.Tick+at,Kind=kind,Target=target};
+        public static Simulation Fresh(Catalog c){var s=new Simulation(c,42);s.Step(12);return s;}
+        public static LabCommand Lab(Simulation s,long seq,LabCommandKind kind,long target,int at=1)=>new LabCommand{Sequence=seq,Tick=s.Tick+at,Kind=kind,Target=target};
         // Steps through the whole hold window and returns the record.
-        static GiantPoint Settle(Simulation s,long sequence){s.Step(Simulation.PointHoldTicks);var p=Find(s,sequence);Require(p!=null,"C01c record missing");return p;}
+        public static GiantPoint Settle(Simulation s,long sequence){s.Step(Simulation.PointHoldTicks);var p=Find(s,sequence);Require(p!=null,"C01c record missing");return p;}
         static void Expect(GiantPoint p,PointPerception perception,PerceptionReason reason,long decided,string label)=>
             Require(p.Perception==perception&&p.PerceptionReason==reason&&p.PerceivedTick==decided,"C01c "+label+": expected "+perception+"/"+reason+"@"+decided+", got "+Line(p));
 
@@ -211,9 +214,9 @@ namespace SmallWonders.Validation
             Require(valid.Any(p=>p.Perception==PointPerception.Noticed)&&valid.Any(p=>p.Perception==PointPerception.Unnoticed),"C01c scenario lacks one perception outcome");
             Require(live.PointsNoticed+live.PointsUnnoticed==live.ValidPointCount,"C01c scenario totals");
             string digest=PerceptionDigest(live);
-            if(ScenarioPerception!="unpinned")Require(digest==ScenarioPerception&&live.CanonicalHash()==ScenarioHash,"C01c pinned scenario changed: "+digest+" "+live.CanonicalHash());
+            if(ScenarioPerception!="unpinned")Require(digest==ScenarioPerception&&C01cHash(live)==ScenarioHash,"C01c pinned scenario changed: "+digest+" "+C01cHash(live));
             var reasons=valid.GroupBy(p=>p.Perception+"/"+p.PerceptionReason).OrderBy(g=>g.Key,StringComparer.Ordinal).Select(g=>g.Key+"="+g.Count());
-            return $"{live.ValidPointCount} valid points: noticed {live.PointsNoticed}, unnoticed {live.PointsUnnoticed} ({string.Join(", ",reasons)}); perception {digest}; hash {live.CanonicalHash()}; C01b view {C01bAcceptance.C01bHash(live).Substring(0,16)} unchanged";
+            return $"{live.ValidPointCount} valid points: noticed {live.PointsNoticed}, unnoticed {live.PointsUnnoticed} ({string.Join(", ",reasons)}); perception {digest}; C01c-view hash {C01cHash(live)}; full hash {live.CanonicalHash()}; C01b view {C01bAcceptance.C01bHash(live).Substring(0,16)} unchanged";
         }
 
         // No-player parity and no unintended effects: the C01b world-only comparison now runs with perception active,

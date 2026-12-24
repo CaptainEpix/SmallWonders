@@ -1,0 +1,80 @@
+{
+  "core": "b2.1",
+  "contract": "c01d-interpret-1",
+  "perceptionContract": "c01c-perceive-1",
+  "pointContract": "c01b-point-1",
+  "config": "5affd8b4dc1bbb9fa685bb76865f2e0fc067a0e12f398a62a433b99b6f294098",
+  "runtime": "10.0.14",
+  "results": [
+    {
+      "test": "Plausible",
+      "result": "PASS",
+      "detail": "unscripted: Tern at tick 170, spool \u2192 ShowingObject@105 [KnownUse, Remembered]; Tern sitting on the stool \u2192 RelevantToActivity/quiet-sit@114 [KnownUse, CurrentAction, Drive]; Pip, planning to practise, workbench \u2192 RelevantToActivity/practice@111 [KnownUse, OpenIntention]; the same plan, expired \u2192 ShowingObject@111 [KnownUse]; hungry Pip, food store \u2192 SuggestingUse/eat@100 [KnownUse, PressingNeed]; Pip not hungry, food store \u2192 ShowingObject@100 [KnownUse]; Wren, who collects, loose cap \u2192 SuggestingUse/admire@108 [KnownUse, Drive]"
+    },
+    {
+      "test": "Circumstances",
+      "result": "PASS",
+      "detail": "stool: Tern (drives make, order) \u2192 SuggestingUse/quiet-sit@114; stool: Moss (protect, socialize) \u2192 SuggestingUse/relax@114; stool: Pip (explore, invent) \u2192 ShowingObject@114; loose cap: Tern \u2192 SuggestingUse/deliver@108; loose cap: Wren (collect, play) \u2192 SuggestingUse/admire@108; stool: Pip, companionship least \u2192 SuggestingUse/relax@114; spool: Tern watching \u2192 ShowingObject@105; spool: Tern inspecting it \u2192 RelevantToActivity/inspect@105; clip: Pip, never tried it \u2192 Unclear/NoKnownSignificance; clip: Pip, remembers a failed attempt \u2192 ShowingObject@106; clip: Pip, has discovered its use \u2192 ShowingObject@106"
+    },
+    {
+      "test": "Ambiguous",
+      "result": "PASS",
+      "detail": "orderly Tern, lonely, stool \u2192 Ambiguous(SuggestingUse/quiet-sit@114 or SuggestingUse/relax@114); protective Moss, hungry, food source \u2192 Ambiguous(SuggestingUse/eat@101 or SuggestingUse/gather@101); sociable Moss sitting alone on the stool \u2192 Ambiguous(RelevantToActivity/quiet-sit@114 or SuggestingUse/relax@114)"
+    },
+    {
+      "test": "Unclear",
+      "result": "PASS",
+      "detail": "Tern, matchbox \u2192 Unclear/NoKnownSignificance; Tern, spool #10021 that Pip brought back \u2192 Unclear/UnfamiliarObject; Pip, who found it \u2192 SuggestingUse/inspect@10021; spool taken away before Tern looked \u2192 Unclear/NothingThere"
+    },
+    {
+      "test": "NoPlayerIntention",
+      "result": "PASS",
+      "detail": "Tern: exit #109 or unfamiliar spool #10021 in the same cell \u2192 ShowingObject@109 either way; command sequence has no influence"
+    },
+    {
+      "test": "Timing",
+      "result": "PASS",
+      "detail": "processed at t (would read ShowingObject@105), noticed at t\u002B3 after a need changed \u2192 SuggestingUse/inspect@105; context changed back, 20 ticks later still SuggestingUse/inspect@105, one event"
+    },
+    {
+      "test": "OnlyNoticed",
+      "result": "PASS",
+      "detail": "Valid/Noticed \u2192 ShowingObject@105 ; Duplicate/NotApplicable \u2192 none ; UnknownRecipient/NotApplicable \u2192 none ; UnknownReferent/NotApplicable \u2192 none ; StaleReferent/NotApplicable \u2192 none ; Valid/Unnoticed \u2192 none"
+    },
+    {
+      "test": "Ordering",
+      "result": "PASS",
+      "detail": "1@14 SuggestingUse/quiet-sit@114 ; 2@14 ShowingObject@105 ; 3@21 Unnoticed ; 4@14 SuggestingUse/deliver@108 ; 5@16 ShowingObject@105"
+    },
+    {
+      "test": "Bounded",
+      "result": "PASS",
+      "detail": "10 objects in one cell: 8 candidates kept, 11 omitted, Ambiguous; 200 points: 78 interpreted, 26 still in the 64-record ledger (formed 68, ambiguous 0, unclear 10)"
+    },
+    {
+      "test": "Natural",
+      "result": "PASS",
+      "detail": "Ambiguous=785, Formed/RelevantToActivity=2345, Formed/ShowingObject=7296, Formed/SuggestingUse=2762, Unclear/NoKnownSignificance=860, Unclear/NothingThere=2; 2810 of 4448 gestures visible to several residents read differently, e.g. seed 42 tick 20, refuge #102: Moss SuggestingUse/refuge@102, Wren ShowingObject@102"
+    },
+    {
+      "test": "Replay",
+      "result": "PASS",
+      "detail": "noticed 11: formed 6, ambiguous 0, unclear 5; t171 Tern ShowingObject@105 ; t201 Moss Unclear/NoKnownSignificance ; t801 Tern Unclear/NoKnownSignificance ; t1001 Moss ShowingObject@100 ; t1401 Wren ShowingObject@105 ; t2601 Moss ShowingObject@105 ; t3001 Wren Unclear/NoKnownSignificance ; t3801 Tern ShowingObject@105 ; t4201 Moss Unclear/NoKnownSignificance ; t4601 Wren ShowingObject@100 ; t5401 Tern Unclear/NoKnownSignificance; digest b8fa88405d87a48a; hash 8c99f17a20028a17eee945f43f115bca1777e71a98019aa1ac104c70f6c057a7; C01b and C01c views unchanged"
+    },
+    {
+      "test": "NoSideEffects",
+      "result": "PASS",
+      "detail": "seed 42 no-player 7583aead2576ff4e = pre-C01b; seed 7 no-player 038891cfa2696151 = pre-C01b; seed 42: 27 points (17 valid), 601 world-state comparisons, every tick\u0027s world events equal; seed 7: 27 points (17 valid), 601 world-state comparisons, every tick\u0027s world events equal; seed 42: formed 6, ambiguous 0, unclear 5; seed 7: formed 9, ambiguous 0, unclear 2; Interpret for every resident and cell writes nothing"
+    },
+    {
+      "test": "InterpretationPersistence",
+      "result": "PASS",
+      "detail": "2|Formed|None|17|observe|0=664|1/1|0|ShowingObject/@105[1]m0|\u002B0; \u002B0: 0 before save, 1 after resume; \u002B1: 0 before save, 1 after resume; \u002B3: 0 before save, 1 after resume; \u002B4: 1 before save, 0 after resume; \u002B5: 1 before save, 0 after resume; \u002B12: 1 before save, 0 after resume; all resume to 55976c836922efff; pre-C01d noticed record refused"
+    },
+    {
+      "test": "C01cExportCompatibility",
+      "result": "PASS",
+      "detail": "Evidence/C01c/lab-export-seed42-tick191-replay.json: C01c view cea482446d91dfc5 reproduced; full hash now eb21cf7f1efdb86d; 1|Formed|None|170||0=639|1/1|0|ShowingObject/@105[33]m1|\u002B0 ; 2|none"
+    }
+  ]
+}

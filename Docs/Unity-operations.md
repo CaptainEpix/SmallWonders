@@ -60,3 +60,13 @@ Opened with `unity open .` and `unity status --until-ready`. The Editor started 
 * **`runtime_simulate_pointer` delivered on demand this time.** It was called straight after `editor_focus` (`gameViewFocused: true`), in screen pixels with the origin at the bottom left (Game view 2558×1153), computed from `Camera.main.WorldToScreenPoint`. Two clicks selected a resident and submitted a point through the runtime UI input path. These are still synthetic Input System events, not physical input. The C01b focus caveat stands.
 * **`capture_game_view` with `output-path`** wrote directly into `Evidence/C01c` (outside `Assets/`, so no `.meta`).
 * Console: 0 errors; 1 warning, the known Account API timeout. The relay-signature warning was absent. The Editor was quit through MCP with nothing saved or discarded.
+
+## SW-C01d operational notes · December 24, 2026
+
+Opened, identified and quit as for SW-C01c. Batch EditMode and PlayMode runs were made with the Editor closed.
+
+* **`runtime_simulate_pointer`: call `editor_focus` before every click.** With one focus call before two clicks, the second click was not delivered. With one before each, both were. These are synthetic Input System events, not physical input.
+* **Wait for compilation before entering Play.** `editor_playmode_start` is refused while scripts compile. Check `editor_status` before running anything that assumes Play has started.
+* **Check background CPU load before a full EditMode run.** `B06_Soak` normally takes about 100 s against NUnit's 180 s limit, so a machine running at half speed fails it. That happened twice while a file indexer held 4–5 cores. Rerun quietly; do not raise the limit.
+* **One batch run hung at startup.** Its Editor used 19 s of CPU in 26 minutes and wrote nothing past the memory settings in `Editor.log`. Cause unknown. It held no scene and the tree was clean, so it was stopped by process ID, and the next run was normal.
+* Console: 0 errors from the project; the known Account API timeout, and a PICO SpatialAdapter Exporter "no scripts" warning on recompile.

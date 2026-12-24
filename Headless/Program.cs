@@ -31,6 +31,7 @@ class Program
             if(args[0]=="c01a"){var results=new List<object>();foreach(var check in new Func<Catalog,string>[]{C01aAcceptance.Positive,C01aAcceptance.Negative,C01aAcceptance.Clearing,C01aAcceptance.Parity}){string detail=check(cat);Console.WriteLine("C01a PASS "+check.Method.Name+": "+detail);results.Add(new{test=check.Method.Name,result="PASS",detail});}File.WriteAllText(Path.Combine(EvidenceRoot,"c01a-food-need-cue.json"),JsonSerializer.Serialize(new{core=Simulation.CoreVersion,projection=FoodNeedProjection.Version,config=cat.SourceHash,runtime=Environment.Version.ToString(),results},new JsonSerializerOptions{WriteIndented=true}));return 0;}
             if(args[0]=="c01b"){var results=new List<object>();foreach(var check in new Func<Catalog,string>[]{C01bAcceptance.Valid,C01bAcceptance.Invalid,C01bAcceptance.Duplicates,C01bAcceptance.Ordering,C01bAcceptance.Replay,C01bAcceptance.NoSideEffects,PointPersistence}){string detail=check(cat);Console.WriteLine("C01b PASS "+check.Method.Name+": "+detail);results.Add(new{test=check.Method.Name,result="PASS",detail});}File.WriteAllText(Path.Combine(EvidenceRoot,"c01b-player-point.json"),JsonSerializer.Serialize(new{core=Simulation.CoreVersion,contract=Simulation.PointContract,config=cat.SourceHash,runtime=Environment.Version.ToString(),results},new JsonSerializerOptions{WriteIndented=true}));return 0;}
             if(args[0]=="c01c"){var results=new List<object>();foreach(var check in new Func<Catalog,string>[]{C01cAcceptance.Perceived,C01cAcceptance.Constraints,C01cAcceptance.InvalidAndDuplicates,C01cAcceptance.Ordering,C01cAcceptance.Stale,C01cAcceptance.Bounded,C01cAcceptance.Replay,C01cAcceptance.NoSideEffects,PerceptionPersistence,C01bExportCompatibility}){string detail=check(cat);Console.WriteLine("C01c PASS "+check.Method.Name+": "+detail);results.Add(new{test=check.Method.Name,result="PASS",detail});}File.WriteAllText(Path.Combine(EvidenceRoot,"c01c-resident-perception.json"),JsonSerializer.Serialize(new{core=Simulation.CoreVersion,contract=Simulation.PerceptionContract,pointContract=Simulation.PointContract,config=cat.SourceHash,runtime=Environment.Version.ToString(),results},new JsonSerializerOptions{WriteIndented=true}));return 0;}
+            if(args[0]=="c01d"){var results=new List<object>();foreach(var check in new Func<Catalog,string>[]{C01dAcceptance.Plausible,C01dAcceptance.Circumstances,C01dAcceptance.Ambiguous,C01dAcceptance.Unclear,C01dAcceptance.NoPlayerIntention,C01dAcceptance.Timing,C01dAcceptance.OnlyNoticed,C01dAcceptance.Ordering,C01dAcceptance.Bounded,C01dAcceptance.Natural,C01dAcceptance.Replay,C01dAcceptance.NoSideEffects,InterpretationPersistence,C01cExportCompatibility}){string detail=check(cat);Console.WriteLine("C01d PASS "+check.Method.Name+": "+detail);results.Add(new{test=check.Method.Name,result="PASS",detail});}File.WriteAllText(Path.Combine(EvidenceRoot,"c01d-gesture-interpretation.json"),JsonSerializer.Serialize(new{core=Simulation.CoreVersion,contract=Simulation.InterpretationContract,perceptionContract=Simulation.PerceptionContract,pointContract=Simulation.PointContract,config=cat.SourceHash,runtime=Environment.Version.ToString(),results},new JsonSerializerOptions{WriteIndented=true}));return 0;}
             if(args[0]=="replay") { var input=JsonSerializer.Deserialize<CommandTrace>(File.ReadAllText(args[1]),new JsonSerializerOptions{IncludeFields=true});if(input.CoreVersion!=Simulation.CoreVersion||input.Definitions!=cat.SourceHash)throw new Exception("Replay core/content version mismatch");var replay=new Simulation(cat,input.Seed);foreach(var command in input.Commands)if(!replay.Enqueue(command))throw new Exception("Invalid replay command");replay.Step(checked((int)input.Ticks));if(replay.CanonicalHash()!=input.ExpectedHash)throw new Exception("Replay hash mismatch "+replay.CanonicalHash());Console.WriteLine("Replay PASS "+replay.CanonicalHash());return 0; }
             var reports=new List<object>();int fails=0;
             for(int i=1;i<=7;i++)
@@ -102,6 +103,41 @@ class Program
         var replay=new Simulation(cat,input.Seed);foreach(var c in input.Commands)if(!replay.Enqueue(c))throw new Exception("C01c export enqueue");replay.Step((int)input.Ticks);
         if(C01bAcceptance.C01bHash(replay)!=input.ExpectedHash)throw new Exception("C01b export C01b-view hash "+C01bAcceptance.C01bHash(replay));
         return $"{file}: C01b view {input.ExpectedHash.Substring(0,16)} reproduced; full hash now {replay.CanonicalHash().Substring(0,16)} with perception "+string.Join(",",replay.Points.Where(p=>p.Valid).Select(p=>p.Perception+"/"+p.PerceptionReason));
+    }
+    // SW-C01d: a lab checkpoint taken before, while and after a point is noticed resumes to the uninterrupted run with exactly
+    // one interpretation, records intact. A checkpoint holding a noticed point without its interpretation (as written before
+    // SW-C01d) is refused rather than interpreted late (.NET only; Checkpoint.cs is headless).
+    static string InterpretationPersistence(Catalog cat)
+    {
+        Simulation Setup()
+        {
+            var s=C01cAcceptance.Fresh(cat);C01cAcceptance.Hold(s,3,"observe",-1,170);
+            s.Enqueue(C01cAcceptance.Lab(s,1,LabCommandKind.BlockCell,122));s.Enqueue(C01bAcceptance.Point(s,2,3,105));s.Enqueue(C01cAcceptance.Lab(s,3,LabCommandKind.UnblockCell,122,4));return s;
+        }
+        int Count(Simulation s)=>s.Events.Count(e=>e.Kind=="PointInterpreted"&&e.Cause==2);
+        var straight=Setup();straight.Step(20);string expected=C01dAcceptance.Line(straight.Points.Find(p=>p.Sequence==2));var notes=new List<string>();
+        if(straight.PointsNoticed!=1||Count(straight)!=1)throw new Exception("C01d checkpoint baseline "+expected);
+        foreach(int saveAfter in new[]{0,1,3,4,5,12})
+        {
+            var part=Setup();part.Step(saveAfter);int before=Count(part);var resumed=Simulation.LoadLab(cat,part.SaveLab());
+            if(resumed.CanonicalState()!=part.CanonicalState())throw new Exception("C01d checkpoint not canonical at +"+saveAfter);
+            resumed.Step(20-saveAfter);int after=Count(resumed);
+            if(resumed.CanonicalHash()!=straight.CanonicalHash()||resumed.EventDigest!=straight.EventDigest||before+after!=1||C01dAcceptance.Line(resumed.Points.Find(p=>p.Sequence==2))!=expected)throw new Exception("C01d checkpoint resume diverged at +"+saveAfter);
+            notes.Add($"+{saveAfter}: {before} before save, {after} after resume");
+        }
+        var old=Setup();old.Step(12);old.Points.Find(p=>p.Sequence==2).Interpretation=null;old.PointsFormed=old.PointsAmbiguous=old.PointsUnclear=0;bool refused=false;
+        try{Simulation.LoadLab(cat,old.SaveLab());}catch(InvalidOperationException){refused=true;}
+        if(!refused)throw new Exception("C01d accepted a noticed point without its interpretation");
+        return expected+"; "+string.Join("; ",notes)+$"; all resume to {straight.CanonicalHash().Substring(0,16)}; pre-C01d noticed record refused";
+    }
+    // The C01c live Laboratory export still replays: its hash equals the C01c view of the replayed state.
+    static string C01cExportCompatibility(Catalog cat)
+    {
+        const string file="Evidence/C01c/lab-export-seed42-tick191-replay.json";
+        var input=JsonSerializer.Deserialize<CommandTrace>(File.ReadAllText(file),new JsonSerializerOptions{IncludeFields=true});
+        var replay=new Simulation(cat,input.Seed);foreach(var c in input.Commands)if(!replay.Enqueue(c))throw new Exception("C01d export enqueue");replay.Step((int)input.Ticks);
+        if(C01cAcceptance.C01cHash(replay)!=input.ExpectedHash)throw new Exception("C01c export C01c-view hash "+C01cAcceptance.C01cHash(replay));
+        return $"{file}: C01c view {input.ExpectedHash.Substring(0,16)} reproduced; full hash now {replay.CanonicalHash().Substring(0,16)}; "+string.Join(" ; ",replay.Points.Select(C01dAcceptance.Line));
     }
     static string Run(Catalog cat) { var c=new ClockContract(); var r=new Pcg32(42,54); for(int i=0;i<1000;i++){c.Step();r.Next();} return new BootstrapSnapshot(c,r,cat.SourceHash).Hash; }
     static void Bench(Catalog cat)

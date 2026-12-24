@@ -1,0 +1,94 @@
+SW-C01d / D04 contextual interpretation of a noticed point: verification record, December 24, 2026
+Branch c01d-gesture-interpretation from main 0888f5448fbc58763259cf81b7326c3b221ca049 (PR #3 merge). Core b2.1 unchanged as a
+version string; additive contract c01d-interpret-1 on top of c01c-perceive-1. Definitions 5affd8b4dc1bbb9f.
+
+RECEIVING AUDIT
+git: CaptainEpix/SmallWonders, main clean, local main = origin/main = 0888f54. Read README, IMPLEMENTATION_STATUS, Milestone-C,
+Unity-operations, operational addendum, DECISIONS, TDD 9-10, GDD 5.5-6, Evidence/C01c/verification.txt. Existing state that could
+serve as context was used as it stands: Perceived, KnownUses, Action, open Intention, needs, Drives, Memories. Core has no
+SignalAssociation table, so learned gesture meaning is not available and was not invented.
+
+PRE-CHANGE BASELINE (same machine, unchanged main, headless binary built to private scratch before any edit)
+all, b11, b2, b21, c01a, c01b, c01c all PASS; the four B21 goldens and the C01c live export replay exactly.
+
+MODEL (Core/PointInterpretation.cs)
+Interpret(resident, cell) receives the resident and the indicated cell only: not the referent, the command or any player
+meaning. Evaluated once, in the tick the point is noticed, after perception and before needs/decisions/movement, in ledger order.
+Per known object at the cell: RelevantToActivity, SuggestingUse, ShowingObject. The first two explain the gesture and outrank the
+third. One leading reading = Formed; several = Ambiguous, none selected; none = Unclear with NothingThere, UnfamiliarObject or
+NoKnownSignificance. No RNG, no score, no confidence number, and nothing in Simulation reads the result.
+
+HEADLESS (.NET SDK 10.0.402, runtime 10.0.14, Release)
+dotnet build Headless -c Release                          0 warnings, 0 errors
+dotnet run --project Headless -c Release -- c01d          14/14 PASS (c01d-gesture-interpretation.json has every outcome)
+  Plausible      seven circumstances, each Formed for its own reason; Tern's memory of the spool is Tern's own (inspected, tick 96)
+  Circumstances  the same gesture read differently by drives, needs, activity and memory (stool, loose cap, spool, clip)
+  Ambiguous      three cases, every leading reading kept, none selected
+  Unclear        matchbox NoKnownSignificance; spool Pip brought back UnfamiliarObject to Tern but meaningful to Pip; spool removed
+                 before the look NothingThere
+  NoPlayerIntention  two different referents in one cell give Tern the identical record; command sequence has no influence
+  Timing         reading formed at the noticing tick from context then; later changes do not revise it; one event
+  OnlyNoticed    Duplicate, UnknownRecipient, UnknownReferent, StaleReferent and Unnoticed points have no interpretation
+  Ordering       gestures submitted ascending vs shuffled: identical state, events and interpretation digest
+  Bounded        10 objects in a cell: 8 candidates kept, the rest counted; 200 points: 78 interpreted, 26 still in the 64-record ledger
+  Natural        seeds 42 and 7, one cycle each: Formed 12,403 (RelevantToActivity 2,345, SuggestingUse 2,762, ShowingObject 7,296),
+                 Ambiguous 785, Unclear 862; 2,810 of 4,448 gestures visible to several residents read differently
+  Replay         C01b scenario: noticed 11 -> formed 6, ambiguous 0, unclear 5; interpretation digest b8fa88405d87a48a and hash
+                 8c99f17a20028a17eee945f43f115bca1777e71a98019aa1ac104c70f6c057a7 pinned; C01b view afc41ee0... and C01c view
+                 f05ab0ad... unchanged
+  NoSideEffects  no-player seeds 42 and 7 reproduce the pre-C01b hashes 7583aead... and 038891cf...; pointed vs no-player world-only
+                 state equal at 601 samples and every tick's world events equal (17 valid points per seed); Interpret for every
+                 resident and cell writes nothing
+  InterpretationPersistence  lab checkpoints saved at +0, 1, 3 (pending) and +4, 5, 12 (interpreted) all resume to 55976c836922efff
+                 with exactly one interpretation in total; a noticed record without one (pre-C01d checkpoint) is refused
+  C01cExportCompatibility    Evidence/C01c live export: its recorded cea48244... reproduced as the C01c view; full hash now eb21cf7f...
+-- c01c                                                    10/10 PASS (c01c-regression.json): perception digest 6a4ed124d4f19a92 and
+                                                          the accepted hash f05ab0ad... unchanged, now checked as the C01c view
+                                                          (canonical state less the interpretation section)
+-- c01b                                                    7/7 PASS (c01b-regression.json): ledger 6a0f526cf3766bae, view afc41ee0...
+Accepted-test adjustments: the C01b and C01c views strip the later section, WorldOnly strips it too, and PointInterpreted joins the
+point-bookkeeping event set. No accepted pin changed value and no assertion was removed.
+-- all                                                     B01-B07 PASS; soak.csv and cycles.csv byte-identical to baseline
+-- b11                                                     PASS, output byte-identical
+-- b2                                                      PASS; every lab checkpoint is exactly 67 bytes larger (three totals)
+-- b21                                                     social-tests.txt byte-identical
+-- c01a                                                    PASS, output byte-identical
+-- replay of the four B21 goldens (Android and Desktop live, 1200, 6000)   4/4 PASS, exact hashes
+
+UNITY 6000.6.12f1 (CLI 1.4.0, batch mode, Windows Mono Editor, Editor closed for each batch run)
+unity test . --mode PlayMode                              5/5 PASS, 6.6 s (unity-playmode.xml); accepted four plus C01d.
+unity test . --mode EditMode                              54/54 PASS, 193.0 s (unity-editmode.xml): accepted 41 plus 13 C01d.
+                                                          Mono reproduces the pinned .NET interpretation digest and hash.
+  Two earlier full runs the same day were 53/54: B06_Soak exceeded NUnit's 180 s limit (196.2 s, then 194.4 s) with its behaviour
+  checks passing. Tests unrelated to pointing were also about 2x slower than on December 23, and a desktop file indexer was
+  measured using 4-5 cores. After the owner paused it, with the same code, B06 took 97.7 s alone, 96.4 s in a
+  full 54/54 run (142.5 s) and 121.7 s in the final one above (102.2 s on December 23). Paired .NET runs of main and branch showed no slowdown (22.9/22.2 s and 22.6/22.3 s). The limit was
+  not changed. A planned B06 run on unchanged main under Mono gave no result: that batch Editor hung during startup (19 s CPU in
+  26 min, before the project loaded) and was stopped. It was not repeated once the branch was back at normal speed.
+
+The final runs followed one wording fix found in review: the ambiguous label counted readings dropped beyond the bound of 8.
+It now says "or more". The headless runner does not compile that file, and the live captures show no such case.
+
+LIVE LABORATORY (interactive Editor via project-scoped unity-smallwonders MCP)
+editor_status: canonical path, 6000.6.12f1, Main Editor, ready, not dirty. Seed 42, paused, five gestures.
+  Tick 171, same cap #108, same tick, three residents:
+  lab-interpret-tick171-tern-inspect.png    Formed: suggesting a use (deliver)
+  lab-interpret-tick171-moss-inspect.png    Formed: showing them the cap
+  lab-interpret-tick171-wren-inspect.png    Formed: about their own activity (admire)
+  lab-interpret-tick171-clean.png           clean mode: "You pointed at the cap for Wren / Wren noticed", no reading shown
+  Tick 172, matchbox for Moss: Unclear/NoKnownSignificance (inspector text only)
+  lab-interpret-tick348-wren-ambiguous-inspect.png   Wren assembling with the cap: Ambiguous (assemble or admire), none selected.
+                                            A strip of the previous frame remains at the viewport edge after the mode toggle.
+  lab-inspector-tick348.txt                 full inspector text for all five records
+Input: all synthetic. Point #1 used runtime_simulate_pointer (Input System events through the runtime UI path); #2-3 used pointer
+events dispatched to the live panel; #4-5 called SubmitPoint directly. NO PHYSICAL MOUSE CHECK was performed.
+Live export (lab-export-seed42-tick348-replay.json, five Point commands) replays in .NET headless:
+Replay PASS a391f0db2921381bb1b0662cf29760f1ad4f7c8eb58cb00cbf89b63018d30aac (interpretation included).
+Ran unpaused at 16x to tick 801; acknowledgment cleared; totals formed 3, ambiguous 1, unclear 1. Console: 0 errors; the known
+Account API timeout (twice) and a PICO SpatialAdapter Exporter asmdef "no scripts" warning on recompile. Earlier in the session one
+of my own script_eval calls ran before Play had started and logged NullReference errors from the eval, not the project.
+Editor quit through MCP, nothing saved or discarded.
+
+NOT VERIFIED: Android IL2CPP build or replay, standalone Windows build, PICO emulator, physical PICO headset, physical mouse.
+Interpretation draws no RNG and no-player canonical state is byte-identical, so existing cross-runtime goldens are unaffected.
+Interpretation traces were exercised under .NET and Windows Mono only.

@@ -29,6 +29,9 @@ namespace SmallWonders.Core
         public PerceptionReason PerceptionReason;
         public long PerceivedTick=-1;           // tick the perception outcome was decided; -1 while pending or n/a
         public int ViewerCell=-1,ViewerDistance=-1; // recipient cell and grid distance to the gesture at that tick
+        // SW-C01d: what the recipient takes the gesture to mean (PointInterpretation.cs). Set once, in the tick it is
+        // noticed; null for every other record. Also kept out of ToString and PerceptionText.
+        public PointInterpretation Interpretation;
         public bool Valid=>Outcome==PointOutcome.Valid;
         public override string ToString()=>$"{Sequence}|{Tick}|{Recipient}|{Referent}|v{SeenVersion}|{Outcome}|{RecipientCell}|{ReferentCell}";
         public string PerceptionText=>$"{Sequence}|{Perception}|{PerceptionReason}|{PerceivedTick}|{ViewerCell}|{ViewerDistance}";
@@ -80,7 +83,7 @@ namespace SmallWonders.Core
         {
             if(Points.Count>PointLedgerLimit||ValidPointCount>PointCount||Points.Count>PointCount)throw new InvalidOperationException("Point ledger");
             for(int i=1;i<Points.Count;i++)if(Points[i].Sequence<=Points[i-1].Sequence||Points[i].Tick<Points[i-1].Tick)throw new InvalidOperationException("Point ledger order");
-            ValidatePerception();
+            ValidatePerception();ValidateInterpretation();
         }
     }
 }

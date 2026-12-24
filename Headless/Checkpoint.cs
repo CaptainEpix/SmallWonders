@@ -29,7 +29,8 @@ namespace SmallWonders.Core
             int Shelter,int Fallbacks,int Failures,int Rejected,int Projects,int AppliedCount,
             ulong Digest,bool Trace,ulong[] Random,bool[] Blocked,bool[] Beds,Project Project,
             Agent[] People,Item[] Items,Claim[] Claims,TaskRecord[] Tasks,ExpeditionRecord[] Trips,
-            LabCommand[] Pending,LabCommand[] Applied,GiantPoint[] Points=null,long PointTotal=0,long PointValid=0,long Noticed=0,long Unnoticed=0);
+            LabCommand[] Pending,LabCommand[] Applied,GiantPoint[] Points=null,long PointTotal=0,long PointValid=0,long Noticed=0,long Unnoticed=0,
+            long Formed=0,long Ambiguous=0,long Unclear=0);
         Pcg32[] Streams()=>new[]{Choice,Expeditions,Discovery,Demographics,Offline};
         public byte[] SaveLab()
         {
@@ -38,7 +39,7 @@ namespace SmallWonders.Core
                 PathFailures,RejectedCommands,CompletedProjects,AppliedCommandCount,eventHash,TraceChoices,
                 Streams().SelectMany(r=>new[]{r.State,r.Increment}).ToArray(),Blocked,BedUntidy,Construction,
                 Agents.ToArray(),Items.ToArray(),Claims.ToArray(),Tasks.ToArray(),Trips.ToArray(),pending.ToArray(),AppliedCommands.ToArray(),
-                Points.ToArray(),PointCount,ValidPointCount,PointsNoticed,PointsUnnoticed);
+                Points.ToArray(),PointCount,ValidPointCount,PointsNoticed,PointsUnnoticed,PointsFormed,PointsAmbiguous,PointsUnclear);
             var json=JsonSerializer.Serialize(data,Options);
             return JsonSerializer.SerializeToUtf8Bytes(new Envelope(2,CoreVersion,Catalog.SourceHash,Units.Hash(json),json));
         }
@@ -65,6 +66,10 @@ namespace SmallWonders.Core
             if(d.Points!=null)s.Points.AddRange(d.Points);s.PointCount=d.PointTotal;s.ValidPointCount=d.PointValid;
             // SW-C01c perception totals; pending perception lives on the records themselves and resumes where it stopped.
             s.PointsNoticed=d.Noticed;s.PointsUnnoticed=d.Unnoticed;
+            // SW-C01d interpretation totals. A noticed point without its interpretation (a checkpoint from before SW-C01d) is
+            // refused by Validate below: its context is gone, so it must not be interpreted late.
+            s.PointsFormed=d.Formed;s.PointsAmbiguous=d.Ambiguous;s.PointsUnclear=d.Unclear;
+            Check(s.Points.All(q=>q.Interpretation==null||Enum.IsDefined(q.Interpretation.Outcome)&&Enum.IsDefined(q.Interpretation.Unclear)&&q.Interpretation.Candidates.All(m=>Enum.IsDefined(m.Meaning)&&m.Use!=null)));
             Check(s.Points.Count<=PointLedgerLimit&&s.Points.Count<=s.PointCount&&s.ValidPointCount<=s.PointCount&&s.Points.All(q=>q.Tick<=s.Tick&&Enum.IsDefined(q.Outcome)&&Enum.IsDefined(q.Perception)&&Enum.IsDefined(q.PerceptionReason)));
             var p=s.Construction;var q=d.Project;
             Check(q.Id==p.Id&&q.Cell==p.Cell&&q.RequiredWork==p.RequiredWork&&s.Item(q.Component)!=null);
