@@ -11,7 +11,7 @@ namespace SmallWonders.Validation
     {
         static void Require(bool v,string message)=>Acceptance.Require(v,message);
         // Pinned C01b scenario outcome with perception (seed 42, 6000 ticks): perception digest and C01c-view hash.
-        // Since SW-C01d canonical state also carries an interpretation section; ScenarioHash is the hash without that section,
+        // Canonical state also carries later sections (SW-C01d interpretation, SW-C01e willingness); ScenarioHash is the hash without them,
         // which is the value accepted at C01c, unchanged.
         public static readonly string ScenarioPerception="6a4ed124d4f19a92",ScenarioHash="f05ab0ad781f348601a49458b117ad8abde8f6a3f862e005d1091a8c2c9bd756";
         public static string C01cHash(Simulation s)=>Units.Hash(string.Join("|",s.CanonicalState().Split('|').Where(p=>!C01bAcceptance.InterpretationPart(p))));

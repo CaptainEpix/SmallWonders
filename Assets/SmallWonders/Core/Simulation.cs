@@ -54,7 +54,7 @@ namespace SmallWonders.Core
         partial void AuditEnd(Agent a,ActionState action,bool completed);
         void StepOne()
         {
-            Tick=checked(Tick+1);ApplyCommands();PerceivePoints();InterpretPoints(); // SW-C01c/d: tick-boundary perception, then interpretation
+            Tick=checked(Tick+1);ApplyCommands();PerceivePoints();InterpretPoints();WeighPoints(); // SW-C01c/d/e: tick-boundary perception, then interpretation, then willingness
             // Heartbeats are renewed only by actually progressing actions; expiry is a terminal interruption.
             for(int i=Claims.Count-1;i>=0;i--)if(Claims[i].Expires<=Tick){long owner=Claims[i].Actor;var a=Agent(owner);if(a?.Action!=null)Cancel(a,"claim expired");else Claims.RemoveAt(i);i=Math.Min(i,Claims.Count);}
             int interval=Units.CycleTicks/Production;
@@ -359,7 +359,7 @@ namespace SmallWonders.Core
             b.Append("|project:").Append(Construction.Stage).Append(':').Append(Construction.Progress).Append(':').Append(Construction.WorkResidual).Append(':').Append(Construction.Sponsor);foreach(long id in Construction.Contributors)b.Append(':').Append(id);
             foreach(var t in Trips)b.Append("|trip:").Append(t.Id).Append(':').Append(t.Actor).Append(':').Append(t.Departure).Append(':').Append(t.Return).Append(':').Append(t.Outcome).Append(':').Append(t.Committed).Append(':').Append(t.Cancelled);
             foreach(var c in pending){b.Append("|cmd:").Append(c.Sequence).Append(':').Append(c.Tick).Append(':').Append(c.Kind).Append(':').Append(c.Target);if(c.Kind==LabCommandKind.Point)b.Append(':').Append(c.Referent).Append(':').Append(c.ReferentVersion);}
-            AppendSocial(b);AppendPoints(b);AppendPerception(b);AppendInterpretation(b);return b.ToString();
+            AppendSocial(b);AppendPoints(b);AppendPerception(b);AppendInterpretation(b);AppendWillingness(b);return b.ToString();
         }
         public string CanonicalHash()=>Units.Hash(CanonicalState());
     }

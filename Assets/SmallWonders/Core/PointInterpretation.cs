@@ -11,7 +11,7 @@ namespace SmallWonders.Core
     // Referent, so where several objects share a cell the resident cannot tell which one the giant meant.
     // An interpretation may be wrong, ambiguous or missing. It is not consent, willingness or a response, and nothing in
     // Simulation reads it: no action, need, affect, relationship, memory, learned association, resource or RNG effect.
-    // Later C01 stages (willingness, response) must read this record, not recompute it.
+    // Later C01 stages (willingness since SW-C01e; response) must read this record, not recompute it.
     //
     // Model. For each object at the indicated cell that this resident knows (Agent.Perceived):
     //   RelevantToActivity  their current action uses that object, or their own open intention does

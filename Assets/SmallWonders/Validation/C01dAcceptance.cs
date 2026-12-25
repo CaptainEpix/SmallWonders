@@ -10,8 +10,11 @@ namespace SmallWonders.Validation
     public static class C01dAcceptance
     {
         static void Require(bool v,string message)=>Acceptance.Require(v,message);
-        // Pinned C01b scenario outcome with interpretation (seed 42, 6000 ticks): interpretation digest and full canonical hash.
+        // Pinned C01b scenario outcome with interpretation (seed 42, 6000 ticks): interpretation digest and C01d-view hash.
+        // Since SW-C01e canonical state also carries a willingness section; ScenarioHash is the hash without that section, which is
+        // the value accepted at C01d, unchanged.
         public static readonly string ScenarioInterpretation="b8fa88405d87a48a",ScenarioHash="8c99f17a20028a17eee945f43f115bca1777e71a98019aa1ac104c70f6c057a7";
+        public static string C01dHash(Simulation s)=>Units.Hash(string.Join("|",s.CanonicalState().Split('|').Where(p=>!C01bAcceptance.WillingnessPart(p))));
         const long Pip=1,Tern=2,Moss=3,Wren=4;
         const long Store=100,Source=101,Refuge=102,Bead=104,Spool=105,Clip=106,Cap=108,Exit=109,Matchbox=110,Stool=114;
         const int LineCell=122,Watch5=170,Neutral=700,Low=300;
@@ -26,13 +29,13 @@ namespace SmallWonders.Validation
 
         // A resident watching from two cells right of the referent, every need level except the one named, no open intention.
         // Only what each case then changes can explain a difference. Fixture-only control, like the C01c fixtures.
-        static Simulation Watching(Catalog c,long resident,long referent,int lowNeed=-1)
+        internal static Simulation Watching(Catalog c,long resident,long referent,int lowNeed=-1)
         {
             var s=C01cAcceptance.Fresh(c);var a=C01cAcceptance.Hold(s,resident,"observe",-1,s.Item(referent).Cell+2);
             Level(a,lowNeed);return s;
         }
-        static void Level(Agent a,int lowNeed){for(int i=0;i<6;i++)a.Needs[i]=i==lowNeed?Low:i==1?Neutral-50:Neutral;a.Life.Intention="";} // rest least by default: no habitat object restores it
-        static PointInterpretation PointAt(Simulation s,long resident,long referent)
+        internal static void Level(Agent a,int lowNeed){for(int i=0;i<6;i++)a.Needs[i]=i==lowNeed?Low:i==1?Neutral-50:Neutral;a.Life.Intention="";} // rest least by default: no habitat object restores it
+        internal static PointInterpretation PointAt(Simulation s,long resident,long referent)
         {
             long seq=s.LastCommand+1;Require(s.Enqueue(C01bAcceptance.Point(s,seq,resident,referent)),"C01d submission");s.Step();
             var p=Find(s,seq);Require(p.Perception==PointPerception.Noticed&&p.Interpretation!=null&&p.Interpretation.Tick==s.Tick,"C01d not noticed and interpreted in the processing tick: "+C01cAcceptance.Line(p));
@@ -128,7 +131,7 @@ namespace SmallWonders.Validation
             return string.Join("; ",notes);
         }
         // First natural expedition that brings something back, seed 42.
-        static Simulation Found(Catalog c,out Agent finder,out Item found)
+        internal static Simulation Found(Catalog c,out Agent finder,out Item found)
         {
             var s=new Simulation(c,42);for(int i=0;i<6*Units.CycleTicks&&s.Items.Count==15;i++)s.Step();
             var item=found=s.Items[s.Items.Count-1];Require(item.Id>114,"C01d no natural find");finder=s.Agents.Find(a=>a.Perceived.Contains(item.Id));
@@ -251,8 +254,8 @@ namespace SmallWonders.Validation
             Require(replay.CanonicalHash()==live.CanonicalHash()&&replay.EventDigest==live.EventDigest&&Digest(replay)==Digest(live),"C01d replay mismatch");
             Require(C01cAcceptance.C01cHash(live)==C01cAcceptance.ScenarioHash&&C01bAcceptance.C01bHash(live)==C01bAcceptance.ScenarioHash,"C01d changed the C01b or C01c view of the scenario");
             string digest=Digest(live);
-            Require(digest==ScenarioInterpretation&&live.CanonicalHash()==ScenarioHash,"C01d pinned scenario changed: "+digest+" "+live.CanonicalHash());
-            return $"noticed {live.PointsNoticed}: formed {live.PointsFormed}, ambiguous {live.PointsAmbiguous}, unclear {live.PointsUnclear}; "+string.Join(" ; ",live.Points.Where(p=>p.Interpretation!=null).Select(p=>$"t{p.PerceivedTick} {live.Agent(p.Recipient).Name} {Short(p.Interpretation)}"))+$"; digest {digest}; hash {live.CanonicalHash()}; C01b and C01c views unchanged";
+            Require(digest==ScenarioInterpretation&&C01dHash(live)==ScenarioHash,"C01d pinned scenario changed: "+digest+" "+C01dHash(live));
+            return $"noticed {live.PointsNoticed}: formed {live.PointsFormed}, ambiguous {live.PointsAmbiguous}, unclear {live.PointsUnclear}; "+string.Join(" ; ",live.Points.Where(p=>p.Interpretation!=null).Select(p=>$"t{p.PerceivedTick} {live.Agent(p.Recipient).Name} {Short(p.Interpretation)}"))+$"; digest {digest}; C01d-view hash {C01dHash(live)}; C01b and C01c views unchanged";
         }
 
         // No-player parity and no unintended effects: the C01b comparison of world state, world events and RNG streams
