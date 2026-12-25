@@ -1,0 +1,43 @@
+{
+  "core": "b2.1",
+  "contract": "c01b-point-1",
+  "config": "5affd8b4dc1bbb9fa685bb76865f2e0fc067a0e12f398a62a433b99b6f294098",
+  "runtime": "10.0.14",
+  "results": [
+    {
+      "test": "Valid",
+      "result": "PASS",
+      "detail": "record 1|170|2|105|v0|Valid|107|90; event 28|170|GiantPoint|0|105|1|for 2 at 105 v0 Valid; food cue 170|2|10011|eat|101|Source|Reserved|639/650|ordinary|since 170 identical to unpointed twin"
+    },
+    {
+      "test": "Invalid",
+      "result": "PASS",
+      "detail": "UnknownRecipient; UnknownRecipient; UnknownRecipient; UnknownReferent; UnknownReferent; StaleReferent; StaleReferent; Retired \u2192 ReferentUnavailable; cap changed at 259 (CarriedByAgent) \u2192 StaleReferent, located at cell 103; Pip offstage at 135 \u2192 RecipientOffstage"
+    },
+    {
+      "test": "Duplicates",
+      "result": "PASS",
+      "detail": "ledger 1|201|2|105|v0|Valid|35|90 ; 2|201|2|105|v0|Duplicate|35|90 ; 3|201|3|105|v0|Valid|70|90 ; 4|201|2|999|v0|UnknownReferent|35|-1 ; 5|201|2|999|v0|UnknownReferent|35|-1 ; 6|202|2|105|v0|Valid|35|90; rejected at submission 4"
+    },
+    {
+      "test": "Ordering",
+      "result": "PASS",
+      "detail": "order 1|301|2|105|v0|Valid|87|90 ; 2|301|3|105|v0|Valid|70|90 ; 3|301|2|105|v0|Duplicate|87|90 ; 4|302|4|113|v0|Valid|104|101 ; 5|305|3|110|v0|Valid|70|70 ; 6|305|3|999|v0|UnknownReferent|70|-1 ; 8|311|2|105|v0|Valid|90|90; seq 7 after seq 8 dropped at processing; hash=65767227de091ba0"
+    },
+    {
+      "test": "Replay",
+      "result": "PASS",
+      "detail": "27 points (Valid=17, UnknownRecipient=1, RecipientOffstage=6, UnknownReferent=1, StaleReferent=1, Duplicate=1), 27 commands; ledger 6a0f526cf3766bae; C01b-view hash afc41ee0fccc5ce5c7b4038a0733909b817ce5b292383fda54a34ca215d2636e; full hash 3ffbc1cda0ec5ccff35ef2bb27295b993fafbad4bd8c7c8871103377c4f57200 events 3bcb2b2c2497d4b2"
+    },
+    {
+      "test": "NoSideEffects",
+      "result": "PASS",
+      "detail": "seed 42 no-player 7583aead2576ff4e = pre-C01b; seed 7 no-player 038891cfa2696151 = pre-C01b; seed 42: 27 points (17 valid), 601 world-state comparisons, every tick\u0027s world events equal; seed 7: 27 points (17 valid), 601 world-state comparisons, every tick\u0027s world events equal"
+    },
+    {
+      "test": "PointPersistence",
+      "result": "PASS",
+      "detail": "JSON trace 27 commands replays 3ffbc1cda0ec5ccf; checkpoint at tick 3000 with 19 points and 1 pending resumes to 8a1a990af22b5764"
+    }
+  ]
+}

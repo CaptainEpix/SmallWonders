@@ -1,0 +1,96 @@
+SW-C01e / D05 independent willingness: verification record, December 25, 2026
+Branch c01e-independent-willingness from main 803ee2b6bb024ef74c527214ddfef0b5dcf33e1d (PR #4 merge). Core b2.1 unchanged as a
+version string; additive contract c01e-willing-1 on top of c01d-interpret-1. Definitions 5affd8b4dc1bbb9f.
+
+RECEIVING AUDIT
+git: CaptainEpix/SmallWonders, main clean, local main = origin/main = 803ee2b. Read README, IMPLEMENTATION_STATUS, Milestone-C,
+Unity-operations, operational addendum, DECISIONS, TDD and GDD passages on willingness, Evidence/C01d/verification.txt and the
+whole Core. Existing authority reused as it stands: needs, Drives, Values, PreferenceTags, Traits with lived Offset, retained
+Memories, current Action, open Intention, valid Tasks, and residents' own social willingness (SocialOpportunity.cs), which
+supplies both need levels (500 and 250). Not read, because nothing in play moves it yet: affection and reliability toward the
+giant (calm presence alone moves familiarity and safety).
+
+PRE-CHANGE BASELINE (same machine, unchanged main, headless binary built to private scratch before any edit)
+all, b11, b2, b21, c01a, c01b, c01c, c01d all PASS.
+
+MODEL (Core/PointWillingness.cs)
+Weigh(resident, interpretation) receives neither the point, the command nor any player meaning. Applies only to a Formed
+SuggestingUse reading; every other reading is recorded NotApplicable with its basis and no motives. Appeal (for/against the act)
+crossed with the moment (free, preoccupied, more urgent need) gives Inclined, Disinclined or Undecided with the deciding grounds;
+relief of the resident's own urgent need comes first. No count, weight, score, draw or confidence number. Once per point, in the
+tick it is interpreted, in ledger order. Feasibility is not consulted. Nothing in Simulation reads the result.
+
+HEADLESS (.NET SDK 10.0.402, Release)
+dotnet build Headless -c Release                          0 warnings, 0 errors
+-- c01e                                                   17/17 PASS (c01e-independent-willingness.json has every outcome)
+  Contrast       same gesture at the spool, same needs: Pip Inclined, Tern Undecided (mixed), Moss Disinclined, Wren Undecided
+                 (indifferent)
+  Circumstances  Wren and the cap: inclined at leisure; undecided while sitting, with other plans, or lonely. Moss and the spool:
+                 disinclined a little bored, undecided very bored, disinclined again with other plans. Pip and the exit: inclined,
+                 then undecided after an unscripted expedition brought back nothing (seed 7, own memory)
+  Urgent         hungry Wren disinclined toward the cap with every liking still on record; hungry Pip inclined to eat; hungry and
+                 tired Pip undecided; peckish Pip indifferent
+  Feasibility    inclined though Core rejects it ("empty", "claimed"); disinclined though Core finds it feasible
+  NotApplicable  ShownSomething (a hungry Pip), OwnActivity (doing it; planning it), AmbiguousMeaning, UnclearMeaning
+  NoPlayerIntention  two referents in one cell give the identical record; command sequence has no influence
+  Timing         weighed at the noticing tick from circumstances then; a later urgent need does not revise it; one event
+  OnlyNoticed    Duplicate, UnknownRecipient, UnknownReferent, StaleReferent and Unnoticed points are never weighed
+  Ordering       ascending vs shuffled submission: identical state, events and digest
+  Bounded        200 points: 78 recorded in the totals, 26 still in the 64-record ledger
+  NoBehaviour    five dispositions followed for 240 ticks each beside an unpointed twin: world, action and intention identical
+  Natural        seeds 42 and 7, one cycle each: Inclined 111, Disinclined 984, Undecided 1,667 (sum 2,762 = C01d's SuggestingUse
+                 count), NotApplicable 11,288; 39 of 131 suggestions read alike by several residents were felt differently.
+                 UrgentRelief, TwoUrgentNeeds and MoreUrgentNeed did not arise unscripted; fixtures only
+  Replay         C01b scenario: 11 noticed, all NotApplicable; digest 7fae100c9a1b4fed, hash
+                 3ffbc1cda0ec5ccff35ef2bb27295b993fafbad4bd8c7c8871103377c4f57200 pinned
+  ReplaySuggestions  second pinned scenario, because the first suggests nothing: 375 points, 160 noticed, inclined 2, disinclined
+                 12, undecided 27, not applicable 119; world equal to a no-player run at 601 samples; events e52364e34831ef76,
+                 hash 5a5676a152517c133826b9f4d1e7aa302e5c4f7cbc85890f50b9183077763b47
+  NoSideEffects  no-player seeds 42 and 7 reproduce the pre-C01b hashes 7583aead... and 038891cf...; pointed vs no-player world
+                 state, events and RNG equal; Weigh for every resident and cell writes nothing
+  WillingnessPersistence  lab checkpoints saved at +0, 1, 3 (pending) and +4, 5, 12 (weighed) all resume to 2d11a7c1e2e1deaf with
+                 exactly one weighing in total; an interpreted record without one (pre-C01e checkpoint) and wrong totals refused
+  C01dExportCompatibility  Evidence/C01d live export: its recorded a391f0db... reproduced as the C01d view
+-- c01d 14/14, c01c 10/10, c01b 7/7                       PASS (c01?-regression.json): accepted pins b8fa8840.../8c99f17a...,
+                                                          6a4ed124.../f05ab0ad..., 6a0f526c.../afc41ee0... unchanged, each now
+                                                          checked as that contract's view (later sections stripped)
+Accepted-test adjustments: the C01b, C01c and C01d views strip the willingness section, WorldOnly strips it too, PointWeighed joins
+the point-bookkeeping event set, and four C01d fixture helpers became internal. No pin changed value; no assertion was removed.
+-- all, b11, b21, c01a                                    PASS; soak.csv, cycles.csv, b11, social-tests and c01a outputs are
+                                                          byte-identical to baseline
+-- b2                                                     PASS; every lab checkpoint is exactly 95 bytes larger (four totals)
+-- replay of four B21 goldens (Android and Desktop live, 1200, 6000)     4/4 PASS, exact hashes
+
+UNITY 6000.6.12f1 (CLI 1.4.0, batch mode, Windows Mono Editor, Editor closed for each batch run)
+unity test . --mode PlayMode                              6/6 PASS, 6.7 s (unity-playmode.xml): accepted five plus C01e.
+unity test . --mode EditMode                              70/70 PASS, 176.9 s (unity-editmode.xml): accepted 54 plus 16 C01e. Mono
+                                                          reproduces both pinned .NET scenarios. Presentation on vs off: identical.
+  These are the final runs. An earlier pair the same day also passed (6/6, 8.1 s; 70/70, 164.6 s, B06_Soak 87.6 s). They were
+  repeated because the live check then led to one presentation change: the inspect label sits one line lower, since the added
+  line had pushed its first line against the top of the view.
+  Resource contention: none seen. In a 5 s sample during the first EditMode run Unity used 1.0 core and the next readable process
+  0.2. The Everything process was running but its CPU time was not readable, so it is not shown to be idle. B06_Soak passed in 103.0 s against the unchanged 180 s limit.
+
+LIVE LABORATORY (interactive Editor via project-scoped unity-smallwonders MCP)
+editor_status: canonical path, 6000.6.12f1, Main Editor, ready, not dirty. Seed 42, paused, six gestures.
+  Tick 3, same stool #113, same tick, three residents:
+  lab-willing-tick3-moss-inspect.png    INCLINED to relax
+  lab-willing-tick3-tern-inspect.png    UNDECIDED to quiet-sit: appeals, but busy inspecting
+  lab-willing-tick3-wren-inspect.png    DISINCLINED to quiet-sit: does not suit their temperament
+  lab-willing-tick3-clean.png           clean mode: "You pointed at the stool for Wren / Wren noticed", nothing else
+  NOTE Moss's sidebar shows "Relax, Reserved" at tick 3. That is not compliance: an unpointed seed 42 run reserves relax:113 at
+  tick 3 as well, and the two worlds then stay identical for the 600 ticks compared.
+  lab-willing-tick169-tern-inspect.png  Tern INCLINED to quiet-sit at stool #114 once free; UNDECIDED at tick 167 while practising.
+                                        A strip of the previous frame remains at the viewport edge after the mode toggle.
+  Tick 170, cap for Moss: NotApplicable/ShownSomething. lab-inspector-tick170.txt has the full wording of all six records.
+Input: all synthetic. Point #1 used runtime_simulate_pointer (Input System events through the runtime UI path); #2-6 called
+SubmitPoint directly. The PlayMode test uses pointer events dispatched to the live panel. NO PHYSICAL MOUSE CHECK was performed.
+Live export (lab-export-seed42-tick170-replay.json, six Point commands) replays in .NET headless:
+Replay PASS eec4554584b3468421bf615ea8a4149375dbb5dd5c127fe6caa8b2f401a5d77f (willingness included).
+Ran unpaused at 16x to tick 223; acknowledgment cleared; totals inclined 2, disinclined 1, undecided 2, not applicable 1.
+Console: 0 errors; the known Account API timeout (twice) and PICO SpatialAdapter Exporter "no scripts" warning. Editor quit through
+MCP, nothing saved or discarded.
+
+NOT VERIFIED: Android IL2CPP build or replay, standalone Windows build, PICO emulator, physical PICO headset, physical mouse.
+Willingness draws no RNG and no-player canonical state is byte-identical, so existing cross-runtime goldens are unaffected.
+Willingness traces were exercised under .NET and Windows Mono only.

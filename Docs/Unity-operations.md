@@ -70,3 +70,12 @@ Opened, identified and quit as for SW-C01c. Batch EditMode and PlayMode runs wer
 * **Check background CPU load before a full EditMode run.** `B06_Soak` normally takes about 100 s against NUnit's 180 s limit, so a machine running at half speed fails it. That happened twice while a file indexer held 4–5 cores. Rerun quietly; do not raise the limit.
 * **One batch run hung at startup.** Its Editor used 19 s of CPU in 26 minutes and wrote nothing past the memory settings in `Editor.log`. Cause unknown. It held no scene and the tree was clean, so it was stopped by process ID, and the next run was normal.
 * Console: 0 errors from the project; the known Account API timeout, and a PICO SpatialAdapter Exporter "no scripts" warning on recompile.
+
+## SW-C01e operational notes · December 25, 2026
+
+Opened, identified and quit as for SW-C01c. Batch PlayMode and EditMode runs were made with the Editor closed.
+
+* **B06_Soak ran at normal speed** (87.6 s and 103.0 s) with no competing load seen in a short sample. No process was paused or stopped. The CPU time of the Everything process is not readable from a normal shell.
+* **`asset refresh` over the CLI can report a network error** when it triggers a script reload. The reload had completed; `unity status --until-ready` and `editor_status` confirmed it.
+* **Scroll the inspector in a second `script_eval`.** Labels have no layout until the frame after `Select`, so an offset computed in the same call is `NaN`.
+* Console: 0 errors; the known Account API timeout and PICO SpatialAdapter Exporter warning.

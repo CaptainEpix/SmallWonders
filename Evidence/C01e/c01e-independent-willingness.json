@@ -1,0 +1,96 @@
+{
+  "core": "b2.1",
+  "contract": "c01e-willing-1",
+  "interpretationContract": "c01d-interpret-1",
+  "perceptionContract": "c01c-perceive-1",
+  "pointContract": "c01b-point-1",
+  "config": "5affd8b4dc1bbb9fa685bb76865f2e0fc067a0e12f398a62a433b99b6f294098",
+  "runtime": "10.0.14",
+  "results": [
+    {
+      "test": "Contrast",
+      "result": "PASS",
+      "detail": "spool, same needs: Pip \u2192 Inclined/OwnReasons inspect [for Drive, Temperament; against None; claims None]; Tern \u2192 Undecided/MixedFeelings inspect [for Value, Preference, Temperament; against Risk; claims None]; Moss \u2192 Disinclined/Unappealing inspect [for None; against Risk; claims None]; Wren \u2192 Undecided/Indifferent inspect [for None; against None; claims None]"
+    },
+    {
+      "test": "Circumstances",
+      "result": "PASS",
+      "detail": "Wren at leisure, cap \u2192 Inclined/OwnReasons admire [for Drive, Value, Temperament; against None; claims None]; Wren, sitting quietly \u2192 Undecided/Preoccupied admire [for Drive, Value, Temperament; against None; claims CurrentActivity]; Wren, planning to practise \u2192 Undecided/Preoccupied admire [for Drive, Value, Temperament; against None; claims OtherIntention]; Wren, lonely \u2192 Undecided/Preoccupied admire [for Drive, Value, Temperament; against None; claims CompetingNeed]; Moss, a little bored, spool \u2192 Disinclined/Unappealing inspect [for None; against Risk; claims None]; Moss, very bored, spool \u2192 Undecided/MixedFeelings inspect [for NeedServed; against Risk; claims None]; Moss, very bored but with other plans, spool \u2192 Disinclined/NotEnoughAppeal inspect [for NeedServed; against Risk; claims OtherIntention]; Pip, exit, never been out \u2192 Inclined/OwnReasons expedition [for Drive, Value, Temperament; against None; claims None]; Pip, exit, after coming home with nothing (seed 7, memory 10) \u2192 Undecided/MixedFeelings expedition [for Drive, Value, Temperament; against BadExperience; claims None]"
+    },
+    {
+      "test": "Urgent",
+      "result": "PASS",
+      "detail": "Wren, urgently hungry, cap \u2192 Disinclined/MoreUrgentNeed admire [for Drive, Value, Temperament; against None; claims UrgentNeed]; Pip, urgently hungry, food store \u2192 Inclined/UrgentRelief eat [for NeedServed; against None; claims None]; Pip, urgently hungry and tired, food store \u2192 Undecided/TwoUrgentNeeds eat [for NeedServed; against None; claims UrgentNeed]; Pip, only peckish, food store \u2192 Undecided/Indifferent eat [for None; against None; claims None]; Wren, hungry but not urgently, cap \u2192 Undecided/Preoccupied admire [for Drive, Value, Temperament; against None; claims CompetingNeed]"
+    },
+    {
+      "test": "Feasibility",
+      "result": "PASS",
+      "detail": "hungry Pip, empty store \u2192 Inclined/OwnReasons eat, but Core: empty; Tern, cap Wren is admiring \u2192 Inclined/OwnReasons deliver, but Core: claimed; Moss, free spool \u2192 Disinclined/Unappealing inspect, though Core finds it feasible"
+    },
+    {
+      "test": "NotApplicable",
+      "result": "PASS",
+      "detail": "hungry Pip shown the stool \u2192 NotApplicable/ShownSomething; Tern, already sitting there \u2192 NotApplicable/OwnActivity; Pip, already planning to practise \u2192 NotApplicable/OwnActivity; lonely Tern, stool: sit or join in? \u2192 NotApplicable/AmbiguousMeaning; Tern, matchbox nobody has a use for \u2192 NotApplicable/UnclearMeaning"
+    },
+    {
+      "test": "NoPlayerIntention",
+      "result": "PASS",
+      "detail": "exit or unfamiliar spool #10021 in the same cell \u2192 Inclined/OwnReasons expedition either way; command sequence has no influence"
+    },
+    {
+      "test": "Timing",
+      "result": "PASS",
+      "detail": "processed at t, noticed at t\u002B3 after a need changed \u2192 Undecided/MixedFeelings inspect; now urgently hungry, 20 ticks later still Undecided/MixedFeelings inspect, one event"
+    },
+    {
+      "test": "OnlyNoticed",
+      "result": "PASS",
+      "detail": "Valid/Noticed \u2192 NotApplicable/ShownSomething ; Duplicate/NotApplicable \u2192 none ; UnknownRecipient/NotApplicable \u2192 none ; UnknownReferent/NotApplicable \u2192 none ; StaleReferent/NotApplicable \u2192 none ; Valid/Unnoticed \u2192 none"
+    },
+    {
+      "test": "Ordering",
+      "result": "PASS",
+      "detail": "1@14 Inclined/OwnReasons quiet-sit ; 2@14 Undecided/MixedFeelings inspect ; 3@21 Unnoticed ; 4@14 NotApplicable/AmbiguousMeaning ; 5@16 Undecided/MixedFeelings inspect"
+    },
+    {
+      "test": "Bounded",
+      "result": "PASS",
+      "detail": "200 points: 78 weighed or not applicable, 26 still in the 64-record ledger (inclined 0, disinclined 11, undecided 22, not applicable 45)"
+    },
+    {
+      "test": "NoBehaviour",
+      "result": "PASS",
+      "detail": "Pip Inclined/OwnReasons inspect; Moss Disinclined/Unappealing inspect; Tern Undecided/MixedFeelings inspect; Wren Disinclined/MoreUrgentNeed admire; Pip Inclined/UrgentRelief eat: 240 ticks each identical to an unpointed twin (world, action, intention)"
+    },
+    {
+      "test": "Natural",
+      "result": "PASS",
+      "detail": "Disinclined/NotEnoughAppeal=954, Disinclined/Unappealing=30, Inclined/OwnReasons=111, NotApplicable/AmbiguousMeaning=785, NotApplicable/OwnActivity=2345, NotApplicable/ShownSomething=7296, NotApplicable/UnclearMeaning=862, Undecided/Indifferent=9, Undecided/MixedFeelings=69, Undecided/Preoccupied=1589; 39 of 131 suggestions read alike by several residents were felt differently, e.g. seed 42 tick 20, quiet-sit@114: Tern Undecided/Preoccupied, Wren Disinclined/Unappealing"
+    },
+    {
+      "test": "Replay",
+      "result": "PASS",
+      "detail": "noticed 11: inclined 0, disinclined 0, undecided 0, not applicable 11; t171 Tern NotApplicable/ShownSomething ; t201 Moss NotApplicable/UnclearMeaning ; t801 Tern NotApplicable/UnclearMeaning ; t1001 Moss NotApplicable/ShownSomething ; t1401 Wren NotApplicable/ShownSomething ; t2601 Moss NotApplicable/ShownSomething ; t3001 Wren NotApplicable/UnclearMeaning ; t3801 Tern NotApplicable/ShownSomething ; t4201 Moss NotApplicable/UnclearMeaning ; t4601 Wren NotApplicable/ShownSomething ; t5401 Tern NotApplicable/UnclearMeaning; digest 7fae100c9a1b4fed; hash 3ffbc1cda0ec5ccff35ef2bb27295b993fafbad4bd8c7c8871103377c4f57200; C01b, C01c and C01d views unchanged"
+    },
+    {
+      "test": "ReplaySuggestions",
+      "result": "PASS",
+      "detail": "375 points, noticed 160: inclined 2, disinclined 12, undecided 27, not applicable 119; world equal to a no-player run at 601 samples; events e52364e34831ef76; hash 5a5676a152517c133826b9f4d1e7aa302e5c4f7cbc85890f50b9183077763b47"
+    },
+    {
+      "test": "NoSideEffects",
+      "result": "PASS",
+      "detail": "seed 42 no-player 7583aead2576ff4e = pre-C01b; seed 7 no-player 038891cfa2696151 = pre-C01b; seed 42: 27 points (17 valid), 601 world-state comparisons, every tick\u0027s world events equal; seed 7: 27 points (17 valid), 601 world-state comparisons, every tick\u0027s world events equal; seed 42: inclined 0, disinclined 0, undecided 0, not applicable 11; seed 7: inclined 0, disinclined 0, undecided 0, not applicable 11; Weigh for every resident and cell (13 suggestions) writes nothing"
+    },
+    {
+      "test": "WillingnessPersistence",
+      "result": "PASS",
+      "detail": "2|Suggestion|Undecided|MixedFeelings|17|inspect@105|\u002B1|-1024|~0|5=300|-1=0|||m0; \u002B0: 0 before save, 1 after resume; \u002B1: 0 before save, 1 after resume; \u002B3: 0 before save, 1 after resume; \u002B4: 1 before save, 0 after resume; \u002B5: 1 before save, 0 after resume; \u002B12: 1 before save, 0 after resume; all resume to 2d11a7c1e2e1deaf; pre-C01e interpreted record and wrong totals refused"
+    },
+    {
+      "test": "C01dExportCompatibility",
+      "result": "PASS",
+      "detail": "Evidence/C01d/lab-export-seed42-tick348-replay.json: C01d view a391f0db2921381b reproduced; full hash now 0e71832b449d0eef; 1|Suggestion|Undecided|Preoccupied|171|deliver@108|\u002B38|-0|~16384|4=970|-1=0|eat||m0 ; 2|ShownSomething|NotApplicable|None|171|@0|\u002B0|-0|~0|-1=0|-1=0|||m0 ; 3|OwnActivity|NotApplicable|None|171|@0|\u002B0|-0|~0|-1=0|-1=0|||m0 ; 4|UnclearMeaning|NotApplicable|None|172|@0|\u002B0|-0|~0|-1=0|-1=0|||m0 ; 5|AmbiguousMeaning|NotApplicable|None|348|@0|\u002B0|-0|~0|-1=0|-1=0|||m0"
+    }
+  ]
+}

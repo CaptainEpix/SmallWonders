@@ -292,6 +292,117 @@ Others, from fixtures: a lonely, orderly Tern at a stool is `Ambiguous` between 
 
 **Next proposed slice (D05).** Independent willingness toward a *formed* interpretation: a deterministic Core stage that reads this record and decides whether the resident would be inclined, disinclined or undecided, from competing needs, commitments and feelings about the giant. Recorded with its reasons, with `Ambiguous` and `Unclear` kept distinct from unwilling, and still without any visible response, action or learning.
 
+### SW-C01e · independent willingness · December 25, 2026
+
+**What it is.** A resident who thinks the giant is suggesting something now has a disposition of their own toward it. It belongs to the resident: nobody is obliged to cooperate, and understanding a suggestion earns nothing. Player intention, command validity (C01b), perception (C01c), interpretation (C01d) and willingness are separate records. A communicated response, action and consequences remain unmodelled, and nothing in Simulation reads a willingness.
+
+**When it applies.** Only a `Formed` interpretation that suggests a use (`SuggestingUse`) is something to be willing about. Every other interpretation is recorded `NotApplicable` with its basis, and nothing is weighed:
+
+| Basis | Meaning |
+|---|---|
+| `Suggestion` | they think a use is suggested. The only basis with a disposition |
+| `ShownSomething` | their attention was drawn to an object; nothing was asked |
+| `OwnActivity` | it is about what they already do or plan. Calling that agreement would credit the giant with their own choice |
+| `AmbiguousMeaning` | several meanings fit, so there is no single thing to be willing about |
+| `UnclearMeaning` | they did not understand it |
+
+**Model, contract `c01e-willing-1`.** Two questions are answered from existing authority, and every reason is recorded.
+
+* **Appeal** is what speaks for and against the act itself, to this resident.
+* **Moment** is what else has a claim on them now.
+
+| | Free | Preoccupied | More urgent need |
+|---|---|---|---|
+| Appealing (reasons for only) | Inclined | Undecided | Disinclined |
+| Mixed, or indifferent (no reasons) | Undecided | Disinclined | Disinclined |
+| Unappealing (reasons against only) | Disinclined | Disinclined | Disinclined |
+
+One rule comes first. An act that relieves their own urgent need is `Inclined` whatever speaks against it, unless their other vital need is urgent too (`Undecided`). Reasons are never counted, weighted or drawn, and no confidence number is recorded. The `Grounds` field names the rule that decided.
+
+| Factor | State reused | Effect |
+|---|---|---|
+| Needs | the need the use relieves, below 500 | for |
+| | that need above the use's authored `maxSatisfaction` | against |
+| | another need below 500 and lower than the one relieved | competing |
+| | nourishment or rest below 250 | urgent |
+| Drives and values | profile `Drives`, `Values` | for |
+| Preferences | profile `PreferenceTags` and weights | for, or against if negative |
+| Temperament | the family and trait pairs `Utility` already scores, with lived offsets, around their midpoint | for; only sociability also counts against |
+| Household | a valid communal task of that kind, for an altruistic resident | for |
+| Risk | authored `Risk`, for a resident who is not adventurous | against |
+| Prior experience | their latest retained memory of that use, good or bad | for or against |
+| Commitments | an activity of their own (not Idle or Observe), or an open intention to do something else | competing |
+
+No new psychological attribute was added. The levels 500 and 250 are the ones residents already use to want or decline each other's company (`SocialOpportunity.cs`).
+
+**Willing is not able.** Path, claims, stock, project stage and cooldown are not consulted. Hungry Pip is inclined to eat from an empty store, and Tern to deliver a cap that Wren is using. Moss is disinclined to inspect a spool that is free and reachable. Feasibility stays with Core's action selection.
+
+**Timing and records.**
+
+* Weighed once, in the tick the interpretation forms, directly after it and before needs, decisions and movement. Points are weighed in sequence order. A decided record never changes.
+* `Weigh` receives only the resident and their own interpretation. It never sees the point, so the player's referent and meaning cannot matter.
+* The record lives on its `GiantPoint` beside the perception and interpretation. It leaves with the 64-record ledger.
+* Totals (inclined, disinclined, undecided, not applicable) must sum to `PointsNoticed`; Core validates this every tick. One `PointWeighed` event is emitted per noticed point.
+* Canonical state appends a separate `willing:`/`pw:` section once a point has been noticed. No-player state stays byte-identical, and the C01b, C01c and C01d views still hash to their accepted pins.
+* The headless lab checkpoint persists the records and totals. A checkpoint holding an interpreted point *without* a willingness (written before C01e) is refused: what the resident felt then cannot be known from their state now.
+* No RNG is drawn.
+
+**Representative outcomes.** The same gesture at the spool with the same needs, all taken to suggest inspecting it (fixture):
+
+| Resident | Disposition | Why |
+|---|---|---|
+| Pip | Inclined | an inventive drive and temperament |
+| Tern | Undecided | values craft and likes thread, but it feels risky |
+| Moss | Disinclined | only the risk speaks to them |
+| Wren | Undecided | no reason either way |
+
+Unscripted seed 42, one gesture at stool #113 in tick 3: Moss is inclined to relax there, Tern would like to sit quietly but is busy (undecided), and Wren is disinclined because sitting alone does not suit them. Moss does go and relax, but they do so with no player as well: the pointed and unpointed worlds stay identical. Tern is undecided about stool #114 at tick 167 while busy, and inclined at tick 169 once free. After coming home from an expedition with nothing, Pip goes from inclined to undecided about another.
+
+**Laboratory.** Inspect mode only. The Agent and World inspectors show applicability, disposition, reasons for and against, competing claims and what is unresolved, under the originating interpretation. The point label adds one `WILLINGNESS` line. Clean observation is unchanged: it says only whether the resident noticed. There is no new animation.
+
+**Provisional assumptions.**
+
+* An urgent vital need elsewhere always means "not now". The other reasons stay on record. Core's social willingness already works this way.
+* Being in the middle of any chosen activity counts as a claim, even a light one such as sitting quietly.
+* One reason against is enough to make an appeal mixed, however many speak for it.
+* `Inclined` and `Disinclined` describe this moment, not a lasting attitude to the giant.
+
+**Reconsideration, not implemented.** A later stage could weigh the *same* interpretation again on an explicit trigger, such as finishing an activity or relieving an urgent need. `Weigh` is pure, so it can be called with the original interpretation and the circumstances then. The result should be a new record with its own tick and trigger, never an edit of the first. It must be bounded, and must not be driven by repeated pointing, or it becomes persuasion.
+
+**Deferred or unsupported.**
+
+* **Feelings about the giant.** Only calm presence moves familiarity and safety, and nothing yet moves affection or reliability. Reading them now would be the simple relationship threshold this slice avoids.
+* **Mood, learned tastes and learned expectations.** Tastes and expectations summarize the same events as the memories that are read, so using both would count them twice.
+* **Repetition and boredom** (`Recent`), secondary needs, drive salience, and competing opportunities a resident has not yet chosen.
+* **Social pressure, or what others would think.**
+
+**Evidence.** See the [verification record](../Evidence/C01e/verification.txt).
+
+* Headless `c01e` 17 checks, covering contrast, changed circumstances, urgent needs, feasibility, non-applicability, no access to player intention, timing, invalid, duplicate and unnoticed points, ordering, bounds, no behaviour change, a natural survey, two pinned replays, no side effects, checkpoint resume and C01d export compatibility.
+* Natural survey, seeds 42 and 7, one cycle each: of 2,762 suggestions, 111 inclined, 984 disinclined, 1,667 undecided.
+* The C01b, C01c and C01d pins, B01–B07, B11, B2.1 social, C01a and B21 replay goldens are unchanged. B2 lab checkpoints are exactly 95 bytes larger.
+* EditMode 70/70 and PlayMode 6/6. `B06_Soak` took 103.0 s against its unchanged 180 s limit.
+* A live export replayed in .NET.
+* Captures: [Moss inclined](../Evidence/C01e/lab-willing-tick3-moss-inspect.png), [Tern undecided](../Evidence/C01e/lab-willing-tick3-tern-inspect.png), [Wren disinclined](../Evidence/C01e/lab-willing-tick3-wren-inspect.png), [the clean view](../Evidence/C01e/lab-willing-tick3-clean.png), and [Tern inclined once free](../Evidence/C01e/lab-willing-tick169-tern-inspect.png).
+
+**Limitations.**
+
+* Willingness only. There is no response, action, consent, credit or learning, and the player cannot tell in clean mode.
+* `Inclined` is uncommon in ordinary play (4% of natural suggestions), because residents are usually busy with something of their own.
+* Urgent hunger or tiredness never coincided with a noticeable suggestion in the natural survey. Those rules are covered by fixtures only.
+* The shared C01b scenario contains no suggestion at all, so a second pinned scenario covers dispositions.
+* Checkpoints written before C01e that hold a noticed point cannot be loaded.
+* No physical mouse verification. All Laboratory input was synthetic.
+* Android IL2CPP, standalone and PICO were not run.
+
+**Owner review backlog (not scheduled).**
+
+* Decide whether a light activity should claim a resident as firmly as work does. This would make `Inclined` more common.
+* Judge whether a single reason against should be enough to make a much-liked suggestion mixed.
+* Decide which feelings about the giant should matter once play can change them.
+
+**Next proposed slice (D06).** Communicated response: a deterministic Core stage that reads this record and decides whether the resident shows anything, and what (interest, declining, puzzlement or nothing), kept distinct from their private disposition. One small readable gesture in clean mode, and still no action, compliance, credit or learning.
+
 ## Later checkpoints
 
 **C2 continuity, C04–C08.** Expand object identity and 5–8 recipes, then test save recovery, offline accounting, demographics and succession, coarse calibration and return history with approved portability materials.

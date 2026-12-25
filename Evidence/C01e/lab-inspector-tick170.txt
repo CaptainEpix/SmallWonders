@@ -1,0 +1,103 @@
+Laboratory seed 42, tick 170, inspector wording of every point record
+
+#1 tick 3 for Tern at stool #113 Valid
+perception: noticed tick 3 · watching, in view, 2 cells
+interpretation: FORMED at tick 3
+   selected: suggesting a use (quiet-sit) of the stool #113
+      because it suits their drives; they know this use
+   also possible: showing them the stool #113
+      because they know a use for it
+   uncertainty: one reading explains it best, others remain possible
+   context then: doing inspect, least satisfied need Nourishment 65.3%, knew 1 of 1 objects there
+willingness: UNDECIDED to quiet-sit (object #113) at tick 3
+   because it appeals, but something else claims them
+   for: serves a drive; fits a value; suits their temperament
+   against: nothing
+   competing: busy with inspect
+   unresolved: whether it is worth leaving what claims them now; whether they could do it now is not considered
+   private: not communicated, and nothing follows from it
+
+#2 tick 3 for Moss at stool #113 Valid
+perception: noticed tick 3 · watching, in view, 1 cells
+interpretation: FORMED at tick 3
+   selected: suggesting a use (relax) of the stool #113
+      because it suits their drives; they know this use
+   also possible: showing them the stool #113
+      because they know a use for it
+   uncertainty: one reading explains it best, others remain possible
+   context then: no current action, least satisfied need Nourishment 66.5%, knew 1 of 1 objects there
+willingness: INCLINED to relax (object #113) at tick 3
+   because it appeals to them, nothing else claims them
+   for: serves a drive; fits a value; a kind of thing they like; suits their temperament
+   against: nothing
+   competing: nothing
+   unresolved: whether they could do it now is not considered
+   private: not communicated, and nothing follows from it
+
+#3 tick 3 for Wren at stool #113 Valid
+perception: noticed tick 3 · watching, in view, 4 cells
+interpretation: FORMED at tick 3
+   selected: suggesting a use (quiet-sit) of the stool #113
+      because it serves their least satisfied need; they know this use
+   also possible: showing them the stool #113
+      because they know a use for it
+   uncertainty: one reading explains it best, others remain possible
+   context then: no current action, least satisfied need Stimulation 67.1%, knew 1 of 1 objects there
+willingness: DISINCLINED to quiet-sit (object #113) at tick 3
+   because only reasons against it
+   for: nothing
+   against: does not suit their temperament
+   competing: nothing
+   unresolved: whether they could do it now is not considered
+   private: not communicated, and nothing follows from it
+
+#4 tick 167 for Tern at stool #114 Valid
+perception: noticed tick 167 · glanced up from what they were doing, 2 cells
+interpretation: FORMED at tick 167
+   selected: suggesting a use (quiet-sit) of the stool #114
+      because it suits their drives; they know this use
+   also possible: showing them the stool #114
+      because they know a use for it
+   uncertainty: one reading explains it best, others remain possible
+   context then: doing practice, least satisfied need Nourishment 64.0%, knew 1 of 1 objects there
+willingness: UNDECIDED to quiet-sit (object #114) at tick 167
+   because it appeals, but something else claims them
+   for: serves a drive; fits a value; suits their temperament
+   against: nothing
+   competing: busy with practice; plans to practice
+   unresolved: whether it is worth leaving what claims them now; whether they could do it now is not considered
+   private: not communicated, and nothing follows from it
+
+#5 tick 169 for Tern at stool #114 Valid
+perception: noticed tick 169 · watching, in view, 2 cells
+interpretation: FORMED at tick 169
+   selected: suggesting a use (quiet-sit) of the stool #114
+      because it suits their drives; they know this use
+   also possible: showing them the stool #114
+      because they know a use for it
+   uncertainty: one reading explains it best, others remain possible
+   context then: no current action, least satisfied need Nourishment 63.9%, knew 1 of 1 objects there
+willingness: INCLINED to quiet-sit (object #114) at tick 169
+   because it appeals to them, nothing else claims them
+   for: serves a drive; fits a value; suits their temperament
+   against: nothing
+   competing: nothing
+   unresolved: whether they could do it now is not considered
+   private: not communicated, and nothing follows from it
+
+#6 tick 170 for Moss at cap #108 Valid
+perception: noticed tick 170 · watching, in view, 4 cells
+interpretation: FORMED at tick 170
+   selected: showing them the cap #108
+      because they know a use for it
+   uncertainty: only one reading, which may still be wrong
+   context then: doing tend, least satisfied need Nourishment 65.1%, knew 1 of 1 objects there
+willingness: NOT APPLICABLE at tick 170
+   they were only shown something; this is not unwillingness
+
+raw: 1|Suggestion|Undecided|Preoccupied|3|quiet-sit@113|+22|-0|~16384|5=709|-1=0|inspect||m0
+     2|Suggestion|Inclined|OwnReasons|3|relax@113|+30|-0|~0|3=736|-1=0|||m0
+     3|Suggestion|Disinclined|Unappealing|3|quiet-sit@113|+0|-512|~0|5=671|-1=0|||m0
+     4|Suggestion|Undecided|Preoccupied|167|quiet-sit@114|+22|-0|~49152|5=719|-1=0|practice|practice|m0
+     5|Suggestion|Inclined|OwnReasons|169|quiet-sit@114|+22|-0|~0|5=725|-1=0|||m0
+     6|ShownSomething|NotApplicable|None|170|@0|+0|-0|~0|-1=0|-1=0|||m0

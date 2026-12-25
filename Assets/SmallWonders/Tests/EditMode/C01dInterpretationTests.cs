@@ -42,7 +42,7 @@ namespace SmallWonders.Tests
                     if(i%240==0)Assert.IsTrue(drawn.CanonicalHash()==bare.CanonicalHash()&&drawn.EventDigest==bare.EventDigest,"presentation parity at tick "+drawn.Tick);
                 }
                 Assert.AreEqual(bare.CanonicalHash(),drawn.CanonicalHash());Assert.AreEqual(bare.EventDigest,drawn.EventDigest);
-                Assert.AreEqual(C01dAcceptance.ScenarioHash,drawn.CanonicalHash(),"Mono scenario hash differs from the pinned .NET result");
+                Assert.AreEqual(C01dAcceptance.ScenarioHash,C01dAcceptance.C01dHash(drawn),"Mono scenario hash (C01d view) differs from the pinned .NET result");
                 Assert.AreEqual(C01dAcceptance.ScenarioInterpretation,C01dAcceptance.Digest(drawn),"Mono interpretation digest differs from the pinned .NET result");
                 Assert.IsTrue(inspected>0&&clean>0,"view never showed an interpreted point in both modes");
                 points.Dispose();

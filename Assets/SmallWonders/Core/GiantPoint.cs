@@ -32,6 +32,9 @@ namespace SmallWonders.Core
         // SW-C01d: what the recipient takes the gesture to mean (PointInterpretation.cs). Set once, in the tick it is
         // noticed; null for every other record. Also kept out of ToString and PerceptionText.
         public PointInterpretation Interpretation;
+        // SW-C01e: the recipient's private disposition toward what they took it to suggest (PointWillingness.cs). Set once, in
+        // the tick it is interpreted; null for every other record. Also kept out of ToString and PerceptionText.
+        public PointWillingness Willingness;
         public bool Valid=>Outcome==PointOutcome.Valid;
         public override string ToString()=>$"{Sequence}|{Tick}|{Recipient}|{Referent}|v{SeenVersion}|{Outcome}|{RecipientCell}|{ReferentCell}";
         public string PerceptionText=>$"{Sequence}|{Perception}|{PerceptionReason}|{PerceivedTick}|{ViewerCell}|{ViewerDistance}";
@@ -83,7 +86,7 @@ namespace SmallWonders.Core
         {
             if(Points.Count>PointLedgerLimit||ValidPointCount>PointCount||Points.Count>PointCount)throw new InvalidOperationException("Point ledger");
             for(int i=1;i<Points.Count;i++)if(Points[i].Sequence<=Points[i-1].Sequence||Points[i].Tick<Points[i-1].Tick)throw new InvalidOperationException("Point ledger order");
-            ValidatePerception();ValidateInterpretation();
+            ValidatePerception();ValidateInterpretation();ValidateWillingness();
         }
     }
 }

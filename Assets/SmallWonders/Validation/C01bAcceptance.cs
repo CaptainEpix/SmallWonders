@@ -21,8 +21,9 @@ namespace SmallWonders.Validation
         // hash of the C01b view (canonical state without that section), so it is the value accepted at C01b, unchanged.
         public static readonly string ScenarioLedger="6a0f526cf3766bae",ScenarioHash="afc41ee0fccc5ce5c7b4038a0733909b817ce5b292383fda54a34ca215d2636e";
         static bool PerceptionPart(string part)=>part.StartsWith("perceive:",StringComparison.Ordinal)||part.StartsWith("pc:",StringComparison.Ordinal)||InterpretationPart(part);
-        public static bool InterpretationPart(string part)=>part.StartsWith("interpret:",StringComparison.Ordinal)||part.StartsWith("ip:",StringComparison.Ordinal);
-        // Canonical state exactly as C01b defined it: everything except the SW-C01c perception and SW-C01d interpretation sections.
+        public static bool InterpretationPart(string part)=>part.StartsWith("interpret:",StringComparison.Ordinal)||part.StartsWith("ip:",StringComparison.Ordinal)||WillingnessPart(part);
+        public static bool WillingnessPart(string part)=>part.StartsWith("willing:",StringComparison.Ordinal)||part.StartsWith("pw:",StringComparison.Ordinal);
+        // Canonical state exactly as C01b defined it: everything except the SW-C01c perception, SW-C01d interpretation and SW-C01e willingness sections.
         public static string C01bView(Simulation s)=>string.Join("|",s.CanonicalState().Split('|').Where(p=>!PerceptionPart(p)));
         public static string C01bHash(Simulation s)=>Units.Hash(C01bView(s));
 
@@ -193,8 +194,8 @@ namespace SmallWonders.Validation
             var parts=s.CanonicalState().Split('|');parts[7]="*";
             return string.Join("|",parts.Where(p=>!p.StartsWith("points:",StringComparison.Ordinal)&&!p.StartsWith("pt:",StringComparison.Ordinal)&&!p.StartsWith("cmd:",StringComparison.Ordinal)&&!PerceptionPart(p)));
         }
-        // Point bookkeeping events: the C01b record and the recipient's perception (SW-C01c) and interpretation (SW-C01d) of it.
-        public static readonly HashSet<string> PointEvents=new HashSet<string>(StringComparer.Ordinal){"GiantPoint","GiantPointInvalid","PointNoticed","PointUnnoticed","PointInterpreted"};
+        // Point bookkeeping events: the C01b record and the recipient's perception (SW-C01c), interpretation (SW-C01d) and willingness (SW-C01e).
+        public static readonly HashSet<string> PointEvents=new HashSet<string>(StringComparer.Ordinal){"GiantPoint","GiantPointInvalid","PointNoticed","PointUnnoticed","PointInterpreted","PointWeighed"};
 
         // No-player baseline parity and no unintended effects: no-player runs reproduce the pre-C01b hashes, and
         // the pointed scenario leaves the world, its event stream (less point events) and RNG identical.
