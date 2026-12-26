@@ -25,7 +25,8 @@ namespace SmallWonders.Presentation
                 "   because "+Ground(w.Grounds),
                 "   for: "+List(w,w.Supporting),"   against: "+List(w,w.Opposing),"   competing: "+List(w,w.Competing),
                 "   unresolved: "+Unresolved(w)+"whether they could do it now is not considered",
-                "   private: not communicated, and nothing follows from it"};
+                "   interruptible then: "+PointResponseText.Interruptible(w.Hold,w.HoldReason,w.Activity),
+                "   private: not communicated by itself, and nothing follows from it"};
             return string.Join("\n",lines);
         }
         static string Unresolved(PointWillingness w)=>w.Disposition!=Disposition.Undecided?"":w.Grounds switch{
@@ -39,7 +40,7 @@ namespace SmallWonders.Presentation
             WillingnessGrounds.TwoUrgentNeeds=>"two needs are urgent at once",WillingnessGrounds.Preoccupied=>"it appeals, but something else claims them",
             WillingnessGrounds.MixedFeelings=>"reasons both ways",WillingnessGrounds.Indifferent=>"no reason either way",
             WillingnessGrounds.MoreUrgentNeed=>"a more urgent need comes first",WillingnessGrounds.NotEnoughAppeal=>"too little appeal to leave what claims them",
-            WillingnessGrounds.Unappealing=>"only reasons against it",_=>"not applicable"};
+            WillingnessGrounds.Unappealing=>"only reasons against it",WillingnessGrounds.MoreImportantActivity=>"what they are doing matters more just now",_=>"not applicable"};
         static string Need(int need,int value)=>need<0?"":$"{((Need)need).ToString().ToLowerInvariant()} {value/10f:F1}%";
         static string List(PointWillingness w,Motive motives)
         {

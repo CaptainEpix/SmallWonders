@@ -15,6 +15,8 @@ namespace SmallWonders.Tests
     // gesture at a stool three dispositions of their own, and later the same resident feels differently once they are free.
     // Inspect mode explains each; clean mode reveals none of it. The run replays identically without presentation. The first
     // point uses synthetic UI Toolkit pointer events through the live panel; the others use the Laboratory's own submission.
+    // SW-C01f (owner-approved correction): Tern is only sitting quietly at tick 3, which no longer counts as being busy, so they
+    // are inclined where C01e recorded Undecided/Preoccupied. Practising at tick 166 is still a claim.
     public class LaboratoryTestsC01eWillingness
     {
         const string RelaySignature="Failed to collect Windows signature for ";
@@ -40,9 +42,9 @@ namespace SmallWonders.Tests
             lab.Select(3);Assert.IsTrue(lab.SubmitPoint(113));lab.Select(4);Assert.IsTrue(lab.SubmitPoint(113));
             lab.StepOnce();yield return null;
             var felt=lab.World.Points.Select(p=>p.Willingness).ToArray();
-            Assert.AreEqual("Undecided/Preoccupied quiet-sit, Inclined/OwnReasons relax, Disinclined/Unappealing quiet-sit",string.Join(", ",felt.Select(w=>w?.Disposition+"/"+w?.Grounds+" "+w?.Use)));
+            Assert.AreEqual("Inclined/OwnReasons quiet-sit, Inclined/OwnReasons relax, Disinclined/Unappealing quiet-sit",string.Join(", ",felt.Select(w=>w?.Disposition+"/"+w?.Grounds+" "+w?.Use)));
             StringAssert.Contains("WILLINGNESS disinclined to quiet-sit: only reasons against it",lab.PointView.Text);StringAssert.Contains("noticing is not understanding",lab.PointView.Text);
-            foreach(var (id,text) in new[]{(2L,"willingness: UNDECIDED to quiet-sit (object #113) at tick 3"),(3L,"willingness: INCLINED to relax (object #113) at tick 3"),(4L,"willingness: DISINCLINED to quiet-sit (object #113) at tick 3")})
+            foreach(var (id,text) in new[]{(2L,"willingness: INCLINED to quiet-sit (object #113) at tick 3"),(3L,"willingness: INCLINED to relax (object #113) at tick 3"),(4L,"willingness: DISINCLINED to quiet-sit (object #113) at tick 3")})
             {lab.Select(id);yield return null;string shown=Shown(lab);StringAssert.Contains(text,shown);foreach(string part in new[]{"interpretation: FORMED at tick 3","   for: ","   against: ","   competing: ","   unresolved: ","private: not communicated"})StringAssert.Contains(part,shown);}
             // Clean observation: the C01c acknowledgment stays, the disposition is nowhere on screen.
             lab.ToggleDeveloper();yield return null;

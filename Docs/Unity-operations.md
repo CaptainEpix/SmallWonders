@@ -79,3 +79,12 @@ Opened, identified and quit as for SW-C01c. Batch PlayMode and EditMode runs wer
 * **`asset refresh` over the CLI can report a network error** when it triggers a script reload. The reload had completed; `unity status --until-ready` and `editor_status` confirmed it.
 * **Scroll the inspector in a second `script_eval`.** Labels have no layout until the frame after `Select`, so an offset computed in the same call is `NaN`.
 * Console: 0 errors; the known Account API timeout and PICO SpatialAdapter Exporter warning.
+
+## SW-C01f operational notes · December 26, 2026
+
+Opened, identified and quit as for SW-C01c. Final batch PlayMode and EditMode runs were made one after the other with the Editor closed.
+
+* **Iterate Laboratory tests in the open Editor.** `test_run` with a name filter and `async-tests`, then `test_status`, takes seconds. A batch PlayMode run took up to four minutes when scripts had to be recompiled and imported.
+* **Confirm Play before scripting a capture.** One scripted pass ran while Play had not started, because of a wrong CLI command name, and wrote six worthless images. They were overwritten. Start Play with the MCP tool and poll until `DesktopLab.World` exists.
+* **Marks near the pointed object need to be drawn in front.** The giant's fingertip hides anything beside the referent. The camera is orthographic, so response cues are moved toward it, which changes what they cover but not where they appear. A perspective or headset view will need another answer.
+* Console: 0 errors. Known warnings: the Account API timeout, the PICO SpatialAdapter Exporter "no scripts" warning and the duplicate PICO Hands descriptor. Also seen: an MCP bridge handshake closed during script reload, and UDP port 56190 unavailable for the Visual Studio integration. Neither touches project code.

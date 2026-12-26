@@ -45,8 +45,10 @@ namespace SmallWonders.Tests
                     if(i%240==0)Assert.IsTrue(drawn.CanonicalHash()==bare.CanonicalHash()&&drawn.EventDigest==bare.EventDigest,"presentation parity at tick "+drawn.Tick);
                 }
                 Assert.AreEqual(bare.CanonicalHash(),drawn.CanonicalHash());Assert.AreEqual(bare.EventDigest,drawn.EventDigest);
-                Assert.AreEqual(C01eAcceptance.SuggestionHash,drawn.CanonicalHash(),"Mono scenario hash differs from the pinned .NET result");
-                Assert.AreEqual(C01eAcceptance.SuggestionEvents,drawn.EventDigest,"Mono event digest differs from the pinned .NET result");
+                // SW-C01f adds a response to the same records, so the full state is pinned there; the C01e pin is checked on the C01e view
+                // by SuggestionsReplayToPinnedDispositions above.
+                Assert.AreEqual(C01fAcceptance.SuggestionHash,drawn.CanonicalHash(),"Mono scenario hash differs from the pinned .NET result");
+                Assert.AreEqual(C01fAcceptance.SuggestionEvents,drawn.EventDigest,"Mono event digest differs from the pinned .NET result");
                 Assert.IsTrue(inspected>0&&clean>0,"view never showed a weighed point in both modes");
                 points.Dispose();
             }

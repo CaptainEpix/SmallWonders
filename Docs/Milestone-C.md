@@ -403,6 +403,152 @@ Unscripted seed 42, one gesture at stool #113 in tick 3: Moss is inclined to rel
 
 **Next proposed slice (D06).** Communicated response: a deterministic Core stage that reads this record and decides whether the resident shows anything, and what (interest, declining, puzzlement or nothing), kept distinct from their private disposition. One small readable gesture in clean mode, and still no action, compliance, credit or learning.
 
+### SW-C01f · communicated response and activity interruptibility · December 26, 2026
+
+**What it is.** Two bounded changes to how a resident takes a giant's point.
+
+1. **Interruptibility.** Sitting around, relaxing or casually looking at things no longer makes a resident busy (owner-approved correction to C01e).
+2. **Communicated response.** After privately weighing a point, the resident decides what, if anything, to let the giant see.
+
+Player intention, command validity, perception, interpretation, private willingness and communicated response are six separate records. A response is a sign and nothing more. Nothing in Simulation reads it: no action, interruption, rescheduling, compliance, credit, relationship, need, resource or knowledge changes.
+
+**Interruptibility model.** The question is what interrupting this resident would cost now. The grade is read from the state behind the activity, never from a table of activity names. The first row that holds applies.
+
+| Grade | Holds when | Effect on willingness |
+|---|---|---|
+| `Critical` | refuge from an active threat; or the activity answers hunger or tiredness below 250 (or still recovering from it) | not now |
+| `Important` | carrying the household's food or component; or a valid communal task with authored urgency of 500 or more | not now |
+| `Costly` | in a conversation, whoever started it; or the activity answers a need below 500; or it is purposeful work | a claim: undecided if it appeals |
+| `Free` | everything else, including idling, observing, and leisure or self-care that no wanting need drives | no claim |
+
+So the same nap is free at rest 60%, costly at 40% and critical at 20%. Restocking is important while the household is short of food and only costly once nobody needs it. A free resident may still be disinclined: interruptible is not willing.
+
+**Willingness, now `c01f-willing-2`.** Same factors and table as C01e, with one change to what counts as a claim. `Free` activities no longer do. `Costly` ones do, as before. `Important` and `Critical` ones make an otherwise appealing suggestion `Disinclined`, with the new grounds `MoreImportantActivity`. Every applicable record keeps the grade and its reason.
+
+**Response model, contract `c01f-respond-1`.** `Respond` receives the resident, their own interpretation, their own willingness and the gesture's cell. It never sees the point, the referent or the player's meaning.
+
+| Situation, in order | What they show |
+|---|---|
+| It would relieve their own urgent need | interest |
+| Something urgent: a critical activity, or a vital need below 250 | nothing |
+| In a conversation | nothing |
+| *Nothing was suggested:* busy | nothing |
+| several meanings fit | uncertainty |
+| not understood | uncertainty, or interest if the object is new and they are inventive |
+| understood | interest if they remember it fondly, else acknowledgment if sociable, else nothing |
+| *Suggestion:* an important activity | disengages |
+| inclined | interest if sociable, else nothing (kept private) |
+| undecided, mixed feelings | uncertainty |
+| undecided otherwise | acknowledgment if sociable, else nothing |
+| disinclined | declines if frank, else acknowledges if sociable, else disengages |
+
+*Sociable* and *frank* are the existing sociable and assertive traits, with lived offsets, around their midpoint. Frank also requires assertiveness to be at least as strong as sociability. No obedience, friendliness or responsiveness statistic was added.
+
+* **Not the private disposition.** Tern can like an idea and show nothing. Moss acknowledges a suggestion they are privately disinclined toward, without agreeing. Ambiguity is shown as uncertainty and never recorded as refusal.
+* **Silence is a decision.** `StaySilent` is a full record with a reason. A point never noticed has no response at all.
+* **Not a reward for repetition.** The same answer at the same place within 120 ticks (30 s) becomes silence (`AlreadyAnswered`). The 30 s follows the TDD's signal cooldown. A changed answer is still shown.
+* **Timing.** Decided once, in the tick the point is weighed, in sequence order, before needs, decisions and movement. One `PointAnswered` event per noticed point.
+* **Bounds.** Records live in the 64-record ledger. Six totals must sum to `PointsNoticed`; Core validates this every tick.
+* **Replay.** No RNG is drawn. Canonical state gains a separate `respond:`/`pr:` section once a point has been noticed, so no-player state stays byte-identical.
+
+**Representative contrasts.** One gesture at stool #113, seed 42, tick 3, unscripted:
+
+| Resident | Privately | Shows | Why |
+|---|---|---|---|
+| Pip | was only shown something | acknowledges | sociable |
+| Tern | inclined to sit quietly | nothing | too reserved to show it |
+| Moss | inclined to relax | interest | it appeals, and they are sociable |
+| Wren | disinclined | declines | frank |
+
+At tick 246 the same stool gets Tern, delivering for the household, to disengage, while Moss acknowledges and Wren shows interest. At tick 272 the cap puzzles Moss, reminds Wren of something good, and gets nothing from Tern. Moss does relax after tick 3, as in C01e, but they do so with no player as well.
+
+**Laboratory.** Small lilac marks above the resident's head, one second after they notice, for four seconds: a still ring (acknowledgment), beads growing toward the place (interest), two beads swaying past each other (uncertainty), an upright bar (declining), beads shrinking away from the place (disengaging). Deliberate silence shows nothing. All cues share one colour, so colour never reads as approval. These are provisional laboratory marks, not a gesture language that residents are born with or that the player should already know.
+
+* **Clean mode** shows the marks, and the label adds only "and gave a sign". It gives no reasons, disposition or name for the sign.
+* **Inspect mode** adds interpretation, willingness with reasons, interruptibility then and now, the response with its reason and the temperament read, and the cue's timing and state.
+* The view depends only on Core records and ticks, and Core never reads it.
+
+**Matched survey.** The C01e method: hypothetical gestures at every object for every resident, every 20 ticks of one activity cycle, seeds 42 and 7. "Before" applies the C01e claim rule to the same recorded motives, so the moments are identical.
+
+| | Count |
+|---|---|
+| Gestures (5,347 to residents who were away) | 42,160 |
+| Noticed | 14,050 |
+| Read as one meaning / ambiguous / not understood | 12,403 / 785 / 862 |
+| Read as a suggestion | 2,762 |
+
+| Of 2,762 suggestions | Before (C01e) | After |
+|---|---|---|
+| Inclined | 111 (4.0%) | 382 (13.8%) |
+| Undecided | 1,667 (60.4%) | 1,651 (59.8%) |
+| Disinclined | 984 (35.6%) | 729 (26.4%) |
+
+*Caused by interruptibility.* 575 of 2,762 changed grounds. All 549 loosened ones were at leisure: 271 undecided became inclined, and 278 disinclined became undecided. The other 26 were delivering or assembling for the household, and are now disinclined because of it (23 of them were undecided).
+
+| Activity | Inclined before → after | Undecided | Disinclined |
+|---|---|---|---|
+| inspect | 0 → 98 | 240 → 221 | 120 → 41 |
+| play | 0 → 55 | 214 → 226 | 235 → 168 |
+| explore | 0 → 47 | 139 → 121 | 73 → 44 |
+| admire | 0 → 28 | 28 → 0 | 0 → 0 |
+| quiet-sit | 0 → 16 | 165 → 149 | 18 → 18 |
+| relax | 0 → 11 | 15 → 103 | 239 → 140 |
+| sharedmeal, eat, refuge | 0 → 16 | 69 → 57 | 10 → 6 |
+| deliver, assemble | 0 → 0 | 23 → 0 | 3 → 26 |
+| idle, observe, nothing | 111 → 111 | 605 → 605 | 182 → 182 |
+| practice, tend, experiment, expedition, conversation, sleep, nap | 0 → 0 | unchanged | unchanged |
+
+*Caused by communication.* C01e had no outward response. Of the 14,050 noticed gestures:
+
+| Shown | Now | With C01e's willingness |
+|---|---|---|
+| Acknowledgment | 5,395 | 5,782 |
+| Interest | 1,916 | 1,694 |
+| Uncertainty | 1,857 | 1,596 |
+| Declining | 212 | 273 |
+| Disengaging | 95 | 132 |
+| Deliberate silence | 4,575 | 4,573 |
+
+Privately disinclined residents (729) acknowledged 380 times, declined 212, disengaged 95 and stayed silent 42. Privately inclined ones (382) showed interest 326 times and stayed silent 56.
+
+Eight further seeds (1–6, 8, 9; 8,455 suggestions) move the same way: inclined 854 to 1,854, undecided 4,900 to 4,949, disinclined 2,701 to 1,652.
+
+**Finding for the owner: plans now claim more than activities.** Of the 1,968 suggestions that still meet a competing claim, 1,632 are held back only by an open intention, the resident's own next plan. Idle residents barely changed for this reason. If plans did not claim, 1,481 of 2,762 would be inclined, 1,085 undecided and 196 disinclined. That is a counterfactual in the survey, not implemented: the approval covered activities, and whether a loose plan should weigh like work is a separate decision.
+
+These are observations of one build's rules, not targets. Nothing was tuned toward them.
+
+**Provisional assumptions.**
+
+* An important activity turns an appealing suggestion into "not now" rather than indecision.
+* Someone being talked to is now as claimed as the one talking. C01e saw no claim on them.
+* The household threshold of 500 is the midpoint of the authored task scale. It includes the shared dish (750–800) and excludes tidying beds (350).
+* An urgent need silences a resident unless the gesture would relieve it.
+* The trait cut-offs make temperament decisive. Tern, neither sociable nor frank, was silent for 3,703 of 4,178 noticed gestures.
+
+**Evidence.** See the [verification record](../Evidence/C01f/verification.txt) and the [survey data](../Evidence/C01f/c01f-survey.json).
+
+* Headless `c01f` 16 checks. C01a–C01e, B01–B07, B11, B2, B2.1 and four replay goldens pass.
+* EditMode 84/84 and PlayMode 7/7. `B06_Soak` took 105.2 s against its unchanged 180 s limit.
+* A live Laboratory export replays in .NET with the same hash.
+* Clean: [tick 11](../Evidence/C01f/lab-response-tick11-clean.png), [tick 252](../Evidence/C01f/lab-response-tick252-clean.png), [tick 278](../Evidence/C01f/lab-response-tick278-clean.png). Inspect: [Wren declines](../Evidence/C01f/lab-response-tick11-wren-inspect.png), [Moss uncertain](../Evidence/C01f/lab-response-tick278-moss-inspect.png), [Tern inclined but silent](../Evidence/C01f/lab-response-tick278-tern-inspector.png), [all records](../Evidence/C01f/lab-inspector-tick278.txt).
+
+**Limitations.**
+
+* Nobody has yet judged whether a person can read the cues. Interest and disengaging both use a trail of beads and differ in direction and growth. Cues of neighbouring residents can overlap, and inspect-mode labels cover some of them.
+* In clean mode a deliberate silence looks the same as a cue not given yet. That is intended, but it may read as a fault.
+* The survey asks what would happen at sampled moments. It submits no points, so repetition never arises in it. Moments 20 ticks apart are correlated, and every object is sampled equally, which no player would do.
+* Mood and feelings about the giant are still not read.
+* Checkpoints written before C01f that hold a noticed point are refused. What the resident would have shown then cannot be known. Old command replays still work, and their C01e view reproduces the accepted hashes. Full hashes and event digests of runs with noticed points have changed.
+* No physical mouse verification; all Laboratory input was synthetic. Android IL2CPP, standalone and PICO were not run.
+
+**Owner review backlog (not scheduled).**
+
+* Decide whether an open intention should claim a resident as firmly as an activity with stakes.
+* Judge the five cues by eye, especially interest against disengaging, and whether silence needs any clean-mode hint.
+* Decide whether very reserved residents should show a little more.
+
+**Next proposed slice (D07).** Integrated communication review: the owner uses the chain from point to sign in clean mode with a real mouse and without reasons on screen, says what each resident seemed to mean, and compares that with the inspector. Settle the backlog above before any behaviour is allowed to follow from a response. Not started.
+
 ## Later checkpoints
 
 **C2 continuity, C04–C08.** Expand object identity and 5–8 recipes, then test save recovery, offline accounting, demographics and succession, coarse calibration and return history with approved portability materials.

@@ -1,0 +1,130 @@
+== Pip · interruptible now: at a cost (doing expedition, work that would be lost)
+#1 tick 3 -> stool #113
+willingness: NOT APPLICABLE at tick 3
+   they were only shown something; this is not unwillingness
+response: ACKNOWLEDGES at tick 3
+   because they saw it and are sociable; nothing was asked
+   interruptible then: freely (doing explore, at leisure)
+   temperament read: sociable 55, assertive 72, inventive 85
+   cue: finished, ticks 7 to 22
+   a sign, not a promise: it starts, stops and changes nothing
+== Tern · interruptible now: hardly, it is important (doing deliver, carrying the household's goods)
+#2 tick 3 -> stool #113
+willingness: INCLINED to quiet-sit (object #113) at tick 3
+   because it appeals to them, nothing else claims them
+   for: serves a drive; fits a value; suits their temperament
+   against: nothing
+   competing: nothing
+   unresolved: whether they could do it now is not considered
+   interruptible then: freely (doing inspect, at leisure)
+   private: not communicated by itself, and nothing follows from it
+response: DELIBERATELY SILENT at tick 3
+   because they have a view of it and are too reserved to show it
+   interruptible then: freely (doing inspect, at leisure)
+   temperament read: sociable 38, assertive 45, inventive 65
+   cue: none, they chose to show nothing
+   a choice, not a missed gesture: it starts, stops and changes nothing
+#7 tick 246 -> stool #113
+willingness: DISINCLINED to quiet-sit (object #113) at tick 246
+   because what they are doing matters more just now
+   for: serves a drive; fits a value; suits their temperament
+   against: nothing
+   competing: busy with deliver
+   unresolved: whether they could do it now is not considered
+   interruptible then: hardly, it is important (doing deliver, which the household needs now)
+   private: not communicated by itself, and nothing follows from it
+response: DISENGAGES at tick 246
+   because what they are doing matters more
+   interruptible then: hardly, it is important (doing deliver, which the household needs now)
+   temperament read: sociable 38, assertive 45, inventive 65
+   cue: finished, ticks 250 to 265
+   a sign, not a promise: it starts, stops and changes nothing
+#8 tick 272 -> cap #108
+willingness: NOT APPLICABLE at tick 272
+   it is about what they already do or plan; this is not unwillingness
+response: DELIBERATELY SILENT at tick 272
+   because they are busy, and nothing they understood was asked of them
+   interruptible then: hardly, it is important (doing deliver, carrying the household's goods)
+   temperament read: sociable 38, assertive 45, inventive 65
+   cue: none, they chose to show nothing
+   a choice, not a missed gesture: it starts, stops and changes nothing
+== Moss · interruptible now: freely (doing idle)
+#3 tick 3 -> stool #113
+willingness: INCLINED to relax (object #113) at tick 3
+   because it appeals to them, nothing else claims them
+   for: serves a drive; fits a value; a kind of thing they like; suits their temperament
+   against: nothing
+   competing: nothing
+   unresolved: whether they could do it now is not considered
+   interruptible then: freely (doing nothing in particular)
+   private: not communicated by itself, and nothing follows from it
+response: SHOWS INTEREST at tick 3
+   because it appeals to them
+   interruptible then: freely (doing nothing in particular)
+   temperament read: sociable 82, assertive 58, inventive 40
+   cue: finished, ticks 7 to 22
+   a sign, not a promise: it starts, stops and changes nothing
+#5 tick 246 -> stool #113
+willingness: UNDECIDED to relax (object #113) at tick 246
+   because it appeals, but something else claims them
+   for: serves a drive; fits a value; a kind of thing they like; suits their temperament; good memory of it (4)
+   against: nothing
+   competing: busy with tend
+   unresolved: whether it is worth leaving what claims them now; whether they could do it now is not considered
+   interruptible then: at a cost (doing tend, work that would be lost)
+   private: not communicated by itself, and nothing follows from it
+response: ACKNOWLEDGES at tick 246
+   because they saw it, and have not made up their mind
+   interruptible then: at a cost (doing tend, work that would be lost)
+   temperament read: sociable 82, assertive 58, inventive 40
+   cue: finished, ticks 250 to 265
+   a sign, not a promise: it starts, stops and changes nothing
+#10 tick 272 -> cap #108
+willingness: NOT APPLICABLE at tick 272
+   they do not understand it; this is not unwillingness
+response: SHOWS UNCERTAINTY at tick 272
+   because they do not understand it
+   interruptible then: freely (doing idle)
+   temperament read: sociable 82, assertive 58, inventive 40
+   cue: showing, ticks 276 to 291
+   a sign, not a promise: it starts, stops and changes nothing
+== Wren · interruptible now: freely (doing play, at leisure)
+#4 tick 3 -> stool #113
+willingness: DISINCLINED to quiet-sit (object #113) at tick 3
+   because only reasons against it
+   for: nothing
+   against: does not suit their temperament
+   competing: nothing
+   unresolved: whether they could do it now is not considered
+   interruptible then: freely (doing nothing in particular)
+   private: not communicated by itself, and nothing follows from it
+response: DECLINES at tick 3
+   because it is not for them now, and they are frank
+   interruptible then: freely (doing nothing in particular)
+   temperament read: sociable 62, assertive 68, inventive 48
+   cue: finished, ticks 7 to 22
+   a sign, not a promise: it starts, stops and changes nothing
+#6 tick 246 -> stool #113
+willingness: INCLINED to relax (object #113) at tick 246
+   because it appeals to them, nothing else claims them
+   for: suits their temperament
+   against: nothing
+   competing: nothing
+   unresolved: whether they could do it now is not considered
+   interruptible then: freely (doing play, at leisure)
+   private: not communicated by itself, and nothing follows from it
+response: SHOWS INTEREST at tick 246
+   because it appeals to them
+   interruptible then: freely (doing play, at leisure)
+   temperament read: sociable 62, assertive 68, inventive 48
+   cue: finished, ticks 250 to 265
+   a sign, not a promise: it starts, stops and changes nothing
+#9 tick 272 -> cap #108
+willingness: NOT APPLICABLE at tick 272
+   they were only shown something; this is not unwillingness
+response: SHOWS INTEREST at tick 272
+   because they remember it fondly (memory 6)
+   interruptible then: freely (doing play, at leisure)
+   temperament read: sociable 62, assertive 68, inventive 48
+   cue: showing, ticks 276 to 291
+   a sign, not a promise: it starts, stops and changes nothing

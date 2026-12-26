@@ -1,0 +1,89 @@
+{
+    "CoreVersion": "b2.1",
+    "Definitions": "5affd8b4dc1bbb9fa685bb76865f2e0fc067a0e12f398a62a433b99b6f294098",
+    "ExpectedHash": "bec55691df0968d4c9ab6f0dc3d84c72a0b693d4126beff0a7bc6e11d80144f0",
+    "Seed": 42,
+    "Ticks": 278,
+    "Commands": [
+        {
+            "Sequence": 1,
+            "Tick": 3,
+            "Target": 1,
+            "Kind": 6,
+            "Referent": 113,
+            "ReferentVersion": 0
+        },
+        {
+            "Sequence": 2,
+            "Tick": 3,
+            "Target": 2,
+            "Kind": 6,
+            "Referent": 113,
+            "ReferentVersion": 0
+        },
+        {
+            "Sequence": 3,
+            "Tick": 3,
+            "Target": 3,
+            "Kind": 6,
+            "Referent": 113,
+            "ReferentVersion": 0
+        },
+        {
+            "Sequence": 4,
+            "Tick": 3,
+            "Target": 4,
+            "Kind": 6,
+            "Referent": 113,
+            "ReferentVersion": 0
+        },
+        {
+            "Sequence": 5,
+            "Tick": 246,
+            "Target": 3,
+            "Kind": 6,
+            "Referent": 113,
+            "ReferentVersion": 0
+        },
+        {
+            "Sequence": 6,
+            "Tick": 246,
+            "Target": 4,
+            "Kind": 6,
+            "Referent": 113,
+            "ReferentVersion": 0
+        },
+        {
+            "Sequence": 7,
+            "Tick": 246,
+            "Target": 2,
+            "Kind": 6,
+            "Referent": 113,
+            "ReferentVersion": 0
+        },
+        {
+            "Sequence": 8,
+            "Tick": 272,
+            "Target": 2,
+            "Kind": 6,
+            "Referent": 108,
+            "ReferentVersion": 1
+        },
+        {
+            "Sequence": 9,
+            "Tick": 272,
+            "Target": 4,
+            "Kind": 6,
+            "Referent": 108,
+            "ReferentVersion": 1
+        },
+        {
+            "Sequence": 10,
+            "Tick": 272,
+            "Target": 3,
+            "Kind": 6,
+            "Referent": 108,
+            "ReferentVersion": 1
+        }
+    ]
+}

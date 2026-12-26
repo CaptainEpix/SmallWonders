@@ -1,0 +1,92 @@
+{
+  "core": "b2.1",
+  "contract": "c01f-respond-1",
+  "willingnessContract": "c01f-willing-2",
+  "interpretationContract": "c01d-interpret-1",
+  "perceptionContract": "c01c-perceive-1",
+  "pointContract": "c01b-point-1",
+  "config": "5affd8b4dc1bbb9fa685bb76865f2e0fc067a0e12f398a62a433b99b6f294098",
+  "runtime": "10.0.14",
+  "results": [
+    {
+      "test": "Grades",
+      "result": "PASS",
+      "detail": "watching \u2192 Free/None; sitting quietly \u2192 Free/Leisure; sitting quietly, starved of stimulation \u2192 Costly/OwnNeed; exploring \u2192 Free/Leisure; napping at rest 60% \u2192 Free/Leisure; napping at rest 40% \u2192 Costly/OwnNeed; napping at rest 20% \u2192 Critical/UrgentNeed; eating at nourishment 60% \u2192 Free/Leisure; eating at nourishment 40% \u2192 Costly/OwnNeed; eating at nourishment 20% \u2192 Critical/UrgentNeed; practising a craft \u2192 Costly/Work; tidying a bed (household task, low urgency) \u2192 Costly/Work; restocking food the household is short of \u2192 Important/HouseholdNeed; the same restocking once nobody needs it \u2192 Costly/Work; carrying that food \u2192 Important/CarryingGoods; talking to Wren \u2192 Costly/Conversation; being talked to by Moss \u2192 Costly/Conversation; in the refuge, no danger \u2192 Free/Leisure; in the refuge from a threat \u2192 Critical/Danger"
+    },
+    {
+      "test": "Availability",
+      "result": "PASS",
+      "detail": "Wren sitting quietly, cap (Free) \u2192 Inclined/OwnReasons admire; Wren practising, cap (Costly) \u2192 Undecided/Preoccupied admire; Wren restocking food the household is short of, cap (Important) \u2192 Disinclined/MoreImportantActivity admire; Wren eating because urgently hungry, cap (Critical) \u2192 Disinclined/MoreUrgentNeed admire; Moss sitting quietly, spool (Free) \u2192 Disinclined/Unappealing inspect; Tern sitting quietly, spool (Free) \u2192 Undecided/MixedFeelings inspect; Wren sitting quietly, cap Pip is using (Free) \u2192 Inclined/OwnReasons admire; but Core: claimed"
+    },
+    {
+      "test": "Answers",
+      "result": "PASS",
+      "detail": "Moss, shown the cap: ShownSomething \u2192 Acknowledge/Sociable; Tern, shown the spool: ShownSomething \u2192 StaySilent/NothingToAnswer; Moss, pointed at the stool they sit on: OwnActivity \u2192 Acknowledge/Sociable; Moss, shown the bead they enjoyed playing with: ShownSomething \u2192 ShowInterest/FondMemory; Tern, lonely, stool: sit or join in?: AmbiguousMeaning \u2192 ShowUncertainty/SeveralMeanings; Tern, matchbox nobody has a use for: UnclearMeaning \u2192 ShowUncertainty/NotUnderstood; Tern, a find they do not know: UnclearMeaning \u2192 ShowInterest/Curious; Pip, spool: Inclined to inspect \u2192 ShowInterest/LikesTheIdea; Tern, stool: Inclined to quiet-sit \u2192 StaySilent/KeptPrivate; Pip, urgently hungry, food store: Inclined to eat \u2192 ShowInterest/RelievesUrgentNeed; Tern, spool: Undecided to inspect \u2192 ShowUncertainty/OfTwoMinds; Wren, lonely, cap: Undecided to admire \u2192 Acknowledge/NotSettled; Wren, stool: Disinclined to quiet-sit \u2192 Decline/Frank; Moss, spool: Disinclined to inspect \u2192 Acknowledge/WithoutAgreeing; Tern, wanting purpose, exit: Disinclined to expedition \u2192 Disengage/Withdraws; Wren, urgently hungry, cap: Disinclined to admire \u2192 StaySilent/Pressed"
+    },
+    {
+      "test": "Differences",
+      "result": "PASS",
+      "detail": "spool, same needs: Pip (sociable 550, assertive 720) Inclined to inspect \u2192 ShowInterest/LikesTheIdea; Tern (sociable 380, assertive 450) Undecided to inspect \u2192 ShowUncertainty/OfTwoMinds; Moss (sociable 820, assertive 580) Disinclined to inspect \u2192 Acknowledge/WithoutAgreeing; Wren (sociable 620, assertive 680) Undecided to inspect \u2192 Acknowledge/NotSettled; a franker Moss, equally disinclined \u2192 Decline/Frank; a shyer one \u2192 Disengage/Withdraws. Pip and the spool: at leisure: Inclined to inspect \u2192 ShowInterest/LikesTheIdea; practising: Undecided to inspect \u2192 Acknowledge/NotSettled; restocking food the household is short of: Disinclined to inspect \u2192 Disengage/BackToActivity; eating because urgently hungry: Disinclined to inspect \u2192 StaySilent/Pressed; while Moss talks to them: Undecided to inspect \u2192 StaySilent/InConversation; practising, shown the stool: ShownSomething \u2192 StaySilent/Occupied"
+    },
+    {
+      "test": "NoPlayerIntention",
+      "result": "PASS",
+      "detail": "exit or unfamiliar spool in the same cell \u2192 ShowInterest/LikesTheIdea either way"
+    },
+    {
+      "test": "Timing",
+      "result": "PASS",
+      "detail": "pending at t to t\u002B2: no record; noticed at t\u002B3 \u2192 Acknowledge/WithoutAgreeing, unchanged 20 ticks later though now urgently hungry, one event; Tern\u0027s deliberate silence is a record: StaySilent/KeptPrivate"
+    },
+    {
+      "test": "OnlyNoticed",
+      "result": "PASS",
+      "detail": "Valid/Noticed \u2192 StaySilent/NothingToAnswer ; Duplicate/NotApplicable \u2192 none ; UnknownRecipient/NotApplicable \u2192 none ; UnknownReferent/NotApplicable \u2192 none ; StaleReferent/NotApplicable \u2192 none ; Valid/Unnoticed \u2192 none"
+    },
+    {
+      "test": "Repeated",
+      "result": "PASS",
+      "detail": "Moss, still relaxing throughout: \u002B0 Acknowledge/WithoutAgreeing; \u002B10 StaySilent/AlreadyAnswered (Acknowledge, #1); \u002B11 ShowUncertainty/OfTwoMinds; \u002B12 Acknowledge/Sociable; \u002B119 StaySilent/AlreadyAnswered (Acknowledge, #1); \u002B120 Acknowledge/WithoutAgreeing"
+    },
+    {
+      "test": "Ordering",
+      "result": "PASS",
+      "detail": "1@14 ShowUncertainty/SeveralMeanings ; 2@14 Acknowledge/WithoutAgreeing ; 3@21 Unnoticed ; 4@14 Acknowledge/NotSettled ; 5@16 StaySilent/AlreadyAnswered"
+    },
+    {
+      "test": "Bounded",
+      "result": "PASS",
+      "detail": "200 points: 78 answered or met with silence, 26 still in the 64-record ledger (StaySilent 41, Acknowledge 18, ShowInterest 7, ShowUncertainty 8, Decline 4, Disengage 0)"
+    },
+    {
+      "test": "NoBehaviour",
+      "result": "PASS",
+      "detail": "Pip ShowInterest/LikesTheIdea; Tern ShowUncertainty/OfTwoMinds; Moss Acknowledge/WithoutAgreeing; Wren Decline/Frank; Tern Disengage/Withdraws; Tern StaySilent/KeptPrivate; Moss Acknowledge/WithoutAgreeing: 240 ticks each identical to an unpointed twin (world, action, intention)"
+    },
+    {
+      "test": "MatchedSurvey",
+      "result": "PASS",
+      "detail": "42160 gestures, 14050 noticed, 2762 suggestions; before Disinclined=984, Inclined=111, Undecided=1667; after Disinclined=729, Inclined=382, Undecided=1651; responses Acknowledge=5395, Decline=212, Disengage=95, ShowInterest=1916, ShowUncertainty=1857, StaySilent=4575"
+    },
+    {
+      "test": "Replay",
+      "result": "PASS",
+      "detail": "C01b scenario, 11 noticed: StaySilent 4, Acknowledge 2, ShowInterest 1, ShowUncertainty 4, Decline 0, Disengage 0; digest 75dc6319a829b37e; hash 6347ed9a1349e836408d3e0321053f854a3674aed5fddf69170fa21a811247f7. Suggestions, 375 points, 160 noticed: StaySilent 49, Acknowledge 58, ShowInterest 39, ShowUncertainty 11, Decline 1, Disengage 2; world equal to a no-player run at 601 samples; events becc7d1579b4aa22; hash fdceb9e90b67fb283c578d9b325eebf92df9de6aaba696932a23a2804a208c31"
+    },
+    {
+      "test": "NoSideEffects",
+      "result": "PASS",
+      "detail": "seed 42 no-player 7583aead2576ff4e = pre-C01b; seed 7 no-player 038891cfa2696151 = pre-C01b; seed 42: 27 points (17 valid), 601 world-state comparisons, every tick\u0027s world events equal; seed 7: 27 points (17 valid), 601 world-state comparisons, every tick\u0027s world events equal; Hold and Respond for every resident and cell (754 communicated) write nothing"
+    },
+    {
+      "test": "ResponsePersistence",
+      "result": "PASS",
+      "detail": "2|Acknowledge|WithoutAgreeing|17|90|observe|Free/None|820/580/400|m0|StaySilent@0 ; 4|StaySilent|AlreadyAnswered|24|90|observe|Free/None|820/580/400|m0|Acknowledge@2; \u002B0: 0 before save, 1 after resume; \u002B1: 0 before save, 1 after resume; \u002B3: 0 before save, 1 after resume; \u002B4: 1 before save, 0 after resume; \u002B5: 1 before save, 0 after resume; \u002B10: 1 before save, 0 after resume; \u002B11: 1 before save, 0 after resume; \u002B12: 1 before save, 0 after resume; all resume to 9cac04b36de7c66f; pre-C01f weighed record and wrong totals refused"
+    },
+    {
+      "test": "C01eExportCompatibility",
+      "result": "PASS",
+      "detail": "Evidence/C01e/lab-export-seed42-tick170-replay.json: C01e view eec4554584b34684 reproduced; full hash now 68650e8651f0cf41; #1 Tern Undecided \u2192 Inclined, StaySilent/KeptPrivate ; #2 Moss Inclined \u2192 Inclined, ShowInterest/LikesTheIdea ; #3 Wren Disinclined \u2192 Disinclined, Decline/Frank ; #4 Tern Undecided \u2192 Undecided, StaySilent/KeptPrivate ; #5 Tern Inclined \u2192 Inclined, StaySilent/KeptPrivate ; #6 Moss NotApplicable \u2192 NotApplicable, StaySilent/Occupied"
+    }
+  ]
+}
