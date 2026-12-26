@@ -9,7 +9,7 @@ namespace SmallWonders.Core
     // Simulation reads it, and it has no action, intention, need, affect, relationship, memory, resource or RNG effect.
     // Weigh receives only the resident and their own interpretation, never the GiantPoint, so neither the player's referent
     // nor their meaning can matter. Feelings about the giant are not read, and there is no obedience or compliance value.
-    // Later C01 stages (response, action) must read this record, not recompute it.
+    // Later C01 stages (response since SW-C01f; action) must read this record, not recompute it.
     //
     // Applicability. Only a Formed SuggestingUse reading suggests that the resident do something. Every other reading is
     // recorded NotApplicable with its basis, so being shown something, being pointed at about one's own activity, not
@@ -18,10 +18,13 @@ namespace SmallWonders.Core
     // Model. Two questions, answered from existing state, with every reason recorded:
     //   appeal: what speaks for and against the act itself, to this resident
     //   moment: what else has a claim on them now
-    //                                       free         preoccupied   more urgent need
+    //                                       free         preoccupied   more important activity, or urgent need
     //   appealing (reasons for only)        Inclined     Undecided     Disinclined
     //   mixed, or indifferent (no reasons)  Undecided    Disinclined   Disinclined
     //   unappealing (reasons against only)  Disinclined  Disinclined   Disinclined
+    // SW-C01f (c01f-willing-2): an activity claims them according to what interrupting it would cost (Interruptibility.cs).
+    // Free leisure is no claim, Costly preoccupies them as every activity did in c01e-willing-1, and Important or Critical
+    // comes first. Being free is not being willing: the appeal is weighed exactly as before.
     // One exception comes first: an act that relieves their own urgent need is Inclined whatever else speaks against it,
     // unless their other vital need is urgent too (Undecided). Reasons are never counted, weighted or drawn.
     //
@@ -50,7 +53,8 @@ namespace SmallWonders.Core
         Indifferent,      // Undecided: no reason either way
         MoreUrgentNeed,   // Disinclined: hunger or tiredness first
         NotEnoughAppeal,  // Disinclined: mixed or indifferent, and something else claims them
-        Unappealing       // Disinclined: only reasons against
+        Unappealing,      // Disinclined: only reasons against
+        MoreImportantActivity // Disinclined: what they are doing matters more just now (SW-C01f)
     }
     [Flags] public enum Motive
     {
@@ -72,7 +76,7 @@ namespace SmallWonders.Core
         // Other claims on them now.
         UrgentNeed=4096,       // hunger or tiredness is urgent and this does not relieve it
         CompetingNeed=8192,    // another wanting need is lower than the one this relieves
-        CurrentActivity=16384, // in the middle of an activity of their own choosing
+        CurrentActivity=16384, // in the middle of something that is not freely interruptible (SW-C01f; any chosen activity before)
         OtherIntention=32768   // an open intention to do something else
     }
     [Serializable] public sealed class PointWillingness
@@ -84,14 +88,15 @@ namespace SmallWonders.Core
         public Motive Supporting,Opposing,Competing;
         public int NeedServed=-1,NeedServedValue; // the need the use relieves, if any
         public int OtherNeed=-1,OtherNeedValue;   // the urgent or competing need, if any
-        public string Activity="",Intention="";   // set when they count as competing
+        public string Activity="",Intention="";   // what they are doing, counted or not (CurrentActivity says which); Intention only when it competes
+        public Interruptibility Hold; public HoldReason HoldReason; // what interrupting it would cost, and why
         public long Memory;                       // Episode.Id behind Good/BadExperience, else 0
         public bool Applicable=>Basis==WillingnessBasis.Suggestion;
-        public override string ToString()=>$"{Basis}|{Disposition}|{Grounds}|{Tick}|{Use}@{Object}|+{(int)Supporting}|-{(int)Opposing}|~{(int)Competing}|{NeedServed}={NeedServedValue}|{OtherNeed}={OtherNeedValue}|{Activity}|{Intention}|m{Memory}";
+        public override string ToString()=>$"{Basis}|{Disposition}|{Grounds}|{Tick}|{Use}@{Object}|+{(int)Supporting}|-{(int)Opposing}|~{(int)Competing}|{NeedServed}={NeedServedValue}|{OtherNeed}={OtherNeedValue}|{Activity}|{Intention}|m{Memory}"+(Applicable?$"|{Hold}/{HoldReason}":"");
     }
     public sealed partial class Simulation
     {
-        public const string WillingnessContract="c01e-willing-1";
+        public const string WillingnessContract="c01f-willing-2";
         // Both levels already decide residents' social willingness (SocialOpportunity.cs): below 500 they want company;
         // below 250 nourishment or rest they decline it. Midpoint is where Utility changes the sign of sociability.
         public const int WantingNeed=500,UrgentVitalNeed=250,TemperamentMidpoint=500;
@@ -149,12 +154,13 @@ namespace SmallWonders.Core
                 if(r.OtherNeed>=0)r.Competing|=Motive.CompetingNeed;
             }
             if(r.OtherNeed>=0)r.OtherNeedValue=a.Needs[r.OtherNeed];
-            // Idle and Observe commit them to nothing, as in Engaged; here walking to a chosen activity counts too.
-            string family=a.Action?.Candidate.Def.Family;
-            if(family!=null&&family!="Idle"&&family!="Observe"){r.Competing|=Motive.CurrentActivity;r.Activity=a.Action.Candidate.Def.Id;}
+            // Walking to a chosen activity counts like doing it.
+            r.Activity=a.Action?.Candidate.Def.Id??"";r.Hold=Hold(a,out r.HoldReason);
+            if(r.Hold!=Interruptibility.Free)r.Competing|=Motive.CurrentActivity;
             if(Tick<a.Life.IntentUntil&&a.Life.Intention!=""&&a.Life.Intention!=d.Id){r.Competing|=Motive.OtherIntention;r.Intention=a.Life.Intention;}
         }
-        static void Settle(PointWillingness r)
+        // The table above, applied to the recorded motives. Public so the matched C01e/C01f comparison uses this very rule.
+        public static void Settle(PointWillingness r)
         {
             void As(Disposition disposition,WillingnessGrounds grounds){r.Disposition=disposition;r.Grounds=grounds;}
             bool urgentElsewhere=(r.Competing&Motive.UrgentNeed)!=0,claimed=r.Competing!=Motive.None;
@@ -163,6 +169,7 @@ namespace SmallWonders.Core
             else if(relieves)As(Disposition.Undecided,WillingnessGrounds.TwoUrgentNeeds);
             else if(urgentElsewhere)As(Disposition.Disinclined,WillingnessGrounds.MoreUrgentNeed);
             else if(repels&&!appeals)As(Disposition.Disinclined,WillingnessGrounds.Unappealing);
+            else if(r.Hold>=Interruptibility.Important)As(Disposition.Disinclined,WillingnessGrounds.MoreImportantActivity);
             else if(appeals&&!repels)As(claimed?Disposition.Undecided:Disposition.Inclined,claimed?WillingnessGrounds.Preoccupied:WillingnessGrounds.OwnReasons);
             else if(claimed)As(Disposition.Disinclined,WillingnessGrounds.NotEnoughAppeal);
             else As(Disposition.Undecided,appeals?WillingnessGrounds.MixedFeelings:WillingnessGrounds.Indifferent);
@@ -192,8 +199,9 @@ namespace SmallWonders.Core
                 if((p.Interpretation!=null)!=(r!=null))throw new InvalidOperationException("Willingness without exactly one interpretation");
                 if(r==null)continue;
                 if(r.Tick!=p.Interpretation.Tick||r.Basis!=BasisOf(p.Interpretation)||r.Applicable!=(r.Disposition!=Disposition.NotApplicable)||r.Applicable!=(r.Grounds!=WillingnessGrounds.None)
-                    ||(r.Applicable?r.Use!=p.Interpretation.Reading.Use||r.Object!=p.Interpretation.Reading.Object:r.Use!=""||r.Object!=0||(r.Supporting|r.Opposing|r.Competing)!=Motive.None))
+                    ||(r.Applicable?r.Use!=p.Interpretation.Reading.Use||r.Object!=p.Interpretation.Reading.Object:r.Use!=""||r.Object!=0||r.Activity!=""||r.Hold!=Interruptibility.Free||(r.Supporting|r.Opposing|r.Competing)!=Motive.None))
                     throw new InvalidOperationException("Willingness record");
+                if((r.Hold!=Interruptibility.Free)!=((r.Competing&Motive.CurrentActivity)!=0))throw new InvalidOperationException("Willingness activity claim");
             }
             if(PointsInclined<0||PointsDisinclined<0||PointsUndecided<0||PointsWithoutSuggestion<0||PointsInclined+PointsDisinclined+PointsUndecided+PointsWithoutSuggestion!=PointsNoticed)throw new InvalidOperationException("Willingness totals");
         }

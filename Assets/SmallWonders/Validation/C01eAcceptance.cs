@@ -10,11 +10,16 @@ namespace SmallWonders.Validation
     public static class C01eAcceptance
     {
         static void Require(bool v,string message)=>Acceptance.Require(v,message);
-        // Pinned C01b scenario outcome with willingness (seed 42, 6000 ticks): willingness digest and full canonical hash.
+        // SW-C01f changed one thing in willingness: which activities claim a resident (contract c01f-willing-2). The values below
+        // are still the ones accepted at C01e. They are now checked against the C01e view: every record with the old claim put
+        // back (any activity but Idle or Observe) and settled by the same table, and no response section. So they show that
+        // nothing else about willingness moved. The outcomes under the new contract are pinned in C01fAcceptance.
+        // Pinned C01b scenario outcome with willingness (seed 42, 6000 ticks): willingness digest and C01e-view hash.
         public static readonly string ScenarioWillingness="7fae100c9a1b4fed",ScenarioHash="3ffbc1cda0ec5ccff35ef2bb27295b993fafbad4bd8c7c8871103377c4f57200";
         // The C01b scenario happens to suggest nothing to anyone, so a second one pins actual dispositions: seed 42, 6000 ticks, a
-        // point every 16 ticks at things residents may have a use for. Rolling event digest and full canonical hash.
-        public static readonly string SuggestionEvents="e52364e34831ef76",SuggestionHash="5a5676a152517c133826b9f4d1e7aa302e5c4f7cbc85890f50b9183077763b47";
+        // point every 16 ticks at things residents may have a use for. C01e-view hash. (C01e also pinned the event digest; events name
+        // dispositions and now include responses, so that pin moved to C01fAcceptance with its new value.)
+        public static readonly string SuggestionHash="5a5676a152517c133826b9f4d1e7aa302e5c4f7cbc85890f50b9183077763b47";
         static readonly long[] Suggestive={Cap,Spool,Stool,Source,Bead,Exit,Bench};
         public static void SubmitSuggestions(Simulation s,ref long sequence)
         {
@@ -28,7 +33,33 @@ namespace SmallWonders.Validation
         static IEnumerable<EventRecord> Events(Simulation s,long sequence)=>s.Events.Where(e=>e.Kind=="PointWeighed"&&e.Cause==sequence);
         static long Total(Simulation s)=>s.PointsInclined+s.PointsDisinclined+s.PointsUndecided+s.PointsWithoutSuggestion;
         public static string Line(GiantPoint p)=>p.Sequence+"|"+(p.Willingness?.ToString()??"none");
-        public static string Digest(Simulation s){ulong h=14695981039346656037UL;foreach(var p in s.Points)foreach(char ch in Line(p)+"\n"){h^=ch;h=unchecked(h*1099511628211UL);}return h.ToString("x16");}
+        public static string Digest(Simulation s)=>Digest(s,Line);
+        static string Digest(Simulation s,Func<GiantPoint,string> line){ulong h=14695981039346656037UL;foreach(var p in s.Points)foreach(char ch in line(p)+"\n"){h^=ch;h=unchecked(h*1099511628211UL);}return h.ToString("x16");}
+        // What c01e-willing-1 made of the same motives: any activity but Idle or Observe was a claim, whatever its stakes.
+        public static PointWillingness AsC01e(PointWillingness w)
+        {
+            if(!w.Applicable)return w;
+            bool claimed=w.Activity!=""&&w.Activity!="idle"&&w.Activity!="observe";
+            var old=new PointWillingness{Basis=w.Basis,Tick=w.Tick,Use=w.Use,Object=w.Object,Supporting=w.Supporting,Opposing=w.Opposing,Competing=claimed?w.Competing|Motive.CurrentActivity:w.Competing&~Motive.CurrentActivity,
+                NeedServed=w.NeedServed,NeedServedValue=w.NeedServedValue,OtherNeed=w.OtherNeed,OtherNeedValue=w.OtherNeedValue,Activity=claimed?w.Activity:"",Intention=w.Intention,Memory=w.Memory};
+            Simulation.Settle(old);return old;
+        }
+        static string AsC01eText(PointWillingness w){string text=AsC01e(w).ToString();return w.Applicable?text.Substring(0,text.LastIndexOf('|')):text;} // C01e records had no interruptibility field
+        // Counts C01e dispositions while a run is live, because the ledger forgets old records and the totals do not. Call after each step.
+        public sealed class C01eTally
+        {
+            readonly long[] n=new long[4]; // by Disposition
+            public void Observe(Simulation s){for(int i=s.Points.Count-1;i>=0&&s.Points[i].Tick>s.Tick-Simulation.PointHoldTicks;i--){var w=s.Points[i].Willingness;if(w?.Tick==s.Tick)n[(int)AsC01e(w).Disposition]++;}}
+            public string View(Simulation s)
+            {
+                var records=new Queue<GiantPoint>(s.Points.Where(p=>p.Willingness!=null));
+                return string.Join("|",s.CanonicalState().Split('|').Where(p=>!C01bAcceptance.ResponsePart(p)).Select(p=>
+                    p.StartsWith("willing:",StringComparison.Ordinal)?$"willing:c01e-willing-1:{n[1]}:{n[2]}:{n[3]}:{n[0]}":
+                    p.StartsWith("pw:",StringComparison.Ordinal)?Record(records.Dequeue()):p));
+            }
+            static string Record(GiantPoint p)=>"pw:"+p.Sequence+":"+AsC01eText(p.Willingness).Replace('|',':');
+            public string Hash(Simulation s)=>Units.Hash(View(s));
+        }
         static string Short(PointWillingness w)=>w.Applicable?w.Disposition+"/"+w.Grounds+" "+w.Use:w.Disposition+"/"+w.Basis;
         static string Why(PointWillingness w)=>$"[for {w.Supporting}; against {w.Opposing}; claims {w.Competing}]";
 
@@ -71,7 +102,11 @@ namespace SmallWonders.Validation
             void Case(string label,PointWillingness w,string expected,Motive present){Expect(w,expected,label);Require(((w.Supporting|w.Opposing|w.Competing)&present)==present,"C01e "+label+" lacks "+present+": "+Why(w));notes.Add(label+" → "+Short(w)+" "+Why(w));}
             Case("Wren at leisure, cap",Ask(Scene(c,Wren,Cap),Wren,Cap),"Inclined/OwnReasons admire",Motive.Drive|Motive.Value|Motive.Temperament);
             var busy=C01cAcceptance.Fresh(c);C01dAcceptance.Level(C01cAcceptance.Hold(busy,Wren,"quiet-sit",Stool),-1);
-            Case("Wren, sitting quietly",Ask(busy,Wren,Cap),"Undecided/Preoccupied admire",Motive.CurrentActivity);
+            // Expected Undecided/Preoccupied until SW-C01f. The owner's correction is exactly this case: sitting around is not being busy.
+            Case("Wren, sitting quietly",Ask(busy,Wren,Cap),"Inclined/OwnReasons admire",Motive.Drive);
+            // The changed circumstance the old case was there to show, now with an activity that has something to lose.
+            var craft=C01cAcceptance.Fresh(c);var maker=C01cAcceptance.Hold(craft,Wren,"practice",Bench);C01dAcceptance.Level(maker,-1);
+            Case("Wren, practising",craft.Weigh(maker,craft.Interpret(maker,craft.Item(Cap).Cell)),"Undecided/Preoccupied admire",Motive.CurrentActivity);
             var plan=Scene(c,Wren,Cap);plan.Agent(Wren).Life.Intention="practice";plan.Agent(Wren).Life.IntentUntil=plan.Tick+720;
             Case("Wren, planning to practise",Ask(plan,Wren,Cap),"Undecided/Preoccupied admire",Motive.OtherIntention);
             Case("Wren, lonely",Ask(Scene(c,Wren,Cap,(Companionship,300)),Wren,Cap),"Undecided/Preoccupied admire",Motive.CompetingNeed);
@@ -266,29 +301,29 @@ namespace SmallWonders.Validation
         // Exact replay of the shared C01b scenario, pinned. Nothing in it is arranged for willingness.
         public static string Replay(Catalog c)
         {
-            var live=C01bAcceptance.RunScenario(c,42,6000);
+            var tally=new C01eTally();var live=C01bAcceptance.RunScenario(c,42,6000,tally.Observe);
             var replay=new Simulation(c,42);foreach(var cmd in live.AppliedCommands)Require(replay.Enqueue(cmd),"C01e replay enqueue");replay.Step((int)live.Tick);
             Require(replay.CanonicalHash()==live.CanonicalHash()&&replay.EventDigest==live.EventDigest&&Digest(replay)==Digest(live),"C01e replay mismatch");
             Require(C01dAcceptance.C01dHash(live)==C01dAcceptance.ScenarioHash&&C01cAcceptance.C01cHash(live)==C01cAcceptance.ScenarioHash&&C01bAcceptance.C01bHash(live)==C01bAcceptance.ScenarioHash,"C01e changed an accepted view of the scenario");
-            string digest=Digest(live);
-            Require(digest==ScenarioWillingness&&live.CanonicalHash()==ScenarioHash,"C01e pinned scenario changed: "+digest+" "+live.CanonicalHash());
-            return $"noticed {live.PointsNoticed}: {Totals(live)}; "+string.Join(" ; ",live.Points.Where(p=>p.Willingness!=null).Select(p=>$"t{p.PerceivedTick} {live.Agent(p.Recipient).Name} {Short(p.Willingness)}"))+$"; digest {digest}; hash {live.CanonicalHash()}; C01b, C01c and C01d views unchanged";
+            string digest=Digest(live,p=>p.Sequence+"|"+(p.Willingness==null?"none":AsC01eText(p.Willingness))),view=tally.Hash(live);
+            Require(digest==ScenarioWillingness&&view==ScenarioHash,"C01e pinned scenario changed: "+digest+" "+view);
+            return $"noticed {live.PointsNoticed}: {Totals(live)}; "+string.Join(" ; ",live.Points.Where(p=>p.Willingness!=null).Select(p=>$"t{p.PerceivedTick} {live.Agent(p.Recipient).Name} {Short(p.Willingness)}"))+$"; digest {digest}; C01e-view hash {view}; full hash {live.CanonicalHash()}; C01b, C01c and C01d views unchanged";
         }
 
         // Exact replay of the suggestion scenario, pinned, with every disposition in it, and the world beside a no-player run.
         public static string ReplaySuggestions(Catalog c)
         {
-            var live=new Simulation(c,42);var alone=new Simulation(c,42);var all=new List<LabCommand>();long seq=0;
+            var live=new Simulation(c,42);var alone=new Simulation(c,42);var all=new List<LabCommand>();long seq=0;var tally=new C01eTally();
             for(int i=0;i<6000;i++)
             {
                 long before=seq;SubmitSuggestions(live,ref seq);if(seq>before)all.Add(C01bAcceptance.Point(live,seq,1+live.Tick/16%4,Suggestive[live.Tick/16/4%Suggestive.Length]));
-                live.Step();alone.Step();if(i%10==0||i==5999)Require(C01bAcceptance.WorldOnly(live)==C01bAcceptance.WorldOnly(alone),"C01e suggestions changed the world at tick "+live.Tick);
+                live.Step();alone.Step();tally.Observe(live);if(i%10==0||i==5999)Require(C01bAcceptance.WorldOnly(live)==C01bAcceptance.WorldOnly(alone),"C01e suggestions changed the world at tick "+live.Tick);
             }
             var replay=new Simulation(c,42);foreach(var cmd in all)Require(replay.Enqueue(cmd),"C01e suggestion replay enqueue");replay.Step(6000);
             Require(replay.CanonicalHash()==live.CanonicalHash()&&replay.EventDigest==live.EventDigest,"C01e suggestion replay mismatch");
             Require(live.PointsInclined>0&&live.PointsDisinclined>0&&live.PointsUndecided>0&&live.PointsWithoutSuggestion>0,"C01e suggestion coverage "+Totals(live));
-            Require(live.EventDigest==SuggestionEvents&&live.CanonicalHash()==SuggestionHash,"C01e pinned suggestions changed: "+live.EventDigest+" "+live.CanonicalHash()+" "+Totals(live));
-            return $"{live.PointCount} points, noticed {live.PointsNoticed}: {Totals(live)}; world equal to a no-player run at 601 samples; events {live.EventDigest}; hash {live.CanonicalHash()}";
+            Require(tally.Hash(live)==SuggestionHash,"C01e pinned suggestions changed: "+tally.Hash(live)+" "+Totals(live));
+            return $"{live.PointCount} points, noticed {live.PointsNoticed}: {Totals(live)}; world equal to a no-player run at 601 samples; C01e-view hash {tally.Hash(live)}; events {live.EventDigest}; full hash {live.CanonicalHash()}";
         }
 
         // No-player parity and no unintended effects, with willingness active; and Weigh itself writes nothing.

@@ -1,0 +1,104 @@
+SW-C01f / D06 communicated response and activity interruptibility: verification record, December 26, 2026
+Branch c01f-communicated-response from main 7bc5a8cd641bd8701179cf80a5d7be35577202c1 (PR #5 merge). Core b2.1 unchanged as a
+version string; willingness contract c01e-willing-1 -> c01f-willing-2; additive contract c01f-respond-1. Definitions
+5affd8b4dc1bbb9f, unchanged.
+
+RECEIVING AUDIT
+git: CaptainEpix/SmallWonders, main clean, local main = origin/main = 7bc5a8c. Read README, IMPLEMENTATION_STATUS, Milestone-C,
+Unity-operations, operational addendum, the GDD and TDD passages on communication, Evidence/C01e/verification.txt and the whole
+Core. Found: C01e counted every activity but Idle and Observe as the same claim (1,589 of 2,762 surveyed suggestions ended
+Undecided/Preoccupied). State that already tells activities apart, reused as it stands: needs and the need an action relieves,
+Emergency, communal Tasks with authored Urgency, carried goods, conversation claims, active threat, authored Purpose and Benefit.
+
+PRE-CHANGE BASELINE (same machine, unchanged main, headless binary built to private scratch before any edit)
+all, b11, b2, b21, c01a, c01b, c01c, c01d, c01e and the four B21 replay goldens all PASS. The Unity suites were not rerun on
+unchanged main; their accepted C01e results were EditMode 70/70 and PlayMode 6/6.
+
+HEADLESS (.NET SDK 10, Release)
+dotnet build Headless -c Release                          0 warnings, 0 errors
+-- c01f                                                   16/16 PASS (c01f-communicated-response.json has every outcome)
+  Grades         19 situations; the same nap, meal or seat is free, costly or critical by the need behind it, and restocking is
+                 important only while the household is short
+  Availability   Wren and the cap: inclined sitting quietly; undecided practising; disinclined restocking, or eating when urgently
+                 hungry. Free is not willing: Moss, sitting quietly, disinclined; Tern, sitting quietly, undecided. Inclined toward
+                 a cap Core reports claimed
+  Answers        every intention and reason reached by fixture
+  Differences    six answers to one spool by temperament; six by one resident's circumstances
+  NoPlayerIntention  two referents in one cell give the identical response
+  Timing         no record while pending; one record and one event in the noticing tick; unchanged by a later urgent need
+  OnlyNoticed    invalid, duplicate, stale and unnoticed points have no response, which is not silence
+  Repeated       same answer, same place: silence until 120 ticks have passed; a changed answer or another place is shown
+  Ordering       shuffled submission gives identical state, events and digest
+  Bounded        200 points: 78 answered or met with silence, 26 still in the 64-record ledger
+  NoBehaviour    seven responses covering all six intentions, 240 ticks each beside an unpointed twin: identical
+  MatchedSurvey  figures below
+  Replay         C01b scenario digest 75dc6319a829b37e, hash 6347ed9a1349e836408d3e0321053f854a3674aed5fddf69170fa21a811247f7.
+                 Suggestion scenario (375 points, 160 noticed): silent 49, acknowledge 58, interest 39, uncertainty 11, decline 1,
+                 disengage 2; events becc7d1579b4aa22, hash fdceb9e90b67fb283c578d9b325eebf92df9de6aaba696932a23a2804a208c31
+  NoSideEffects  no-player seeds 42 and 7 reproduce the pre-C01b hashes 7583aead... and 038891cf...; pointed vs no-player world
+                 state, events and RNG equal; Hold and Respond for every resident and cell write nothing
+  ResponsePersistence  checkpoints at +0, 1, 3 (pending) and +4, 5, 10, 11, 12 (answered) all resume to 9cac04b36de7c66f with one
+                 answer per point in total, including a repeat after loading; a weighed record without a response (pre-C01f
+                 checkpoint) and wrong totals refused
+  C01eExportCompatibility  Evidence/C01e live export: its recorded eec4554584b34684 reproduced as the C01e view
+-- c01f-survey                                            PASS (c01f-survey.json; seeds 42, 7 matched; 1-6, 8, 9 further)
+-- c01e 17/17, c01d 14/14, c01c 10/10, c01b 7/7           PASS (c01?-regression.json); every accepted scenario hash and record
+                                                          digest reproduced as that contract's view
+-- all, b11, b21, c01a                                    PASS; outputs byte-identical to baseline apart from wall-clock times
+-- b2                                                     PASS; every lab checkpoint is exactly 36 bytes larger (six totals)
+-- replay of four B21 goldens (Android and Desktop live, 1200, 6000)     4/4 PASS, exact hashes
+
+ACCEPTED-TEST ADJUSTMENTS
+  Expected change, from the owner's correction: C01e fixture "Wren, sitting quietly" Undecided/Preoccupied -> Inclined/OwnReasons,
+  with "Wren, practising" added to keep the preoccupied case; the C01e PlayMode test's Tern at tick 3 likewise.
+  Views: the C01b to C01d views strip the response section, and the C01e view also rebuilds what c01e-willing-1 would have
+  recorded from the same motives. The accepted c01e hashes 3ffbc1cd... and 5a5676a1... are still asserted, on that view.
+  The C01e suggestion event digest e52364e34831ef76 is NOT preserved: events now include PointAnswered and new dispositions. Its
+  replacement is pinned in C01f. No soak length, time limit or other threshold changed.
+
+MATCHED SURVEY (seeds 42 and 7, one cycle, every 20 ticks, every object, every resident; hypothetical gestures, nothing submitted)
+  42,160 gestures; 14,050 noticed; 12,403 formed, 785 ambiguous, 862 unclear; 2,762 suggestions
+                 before (c01e-willing-1)     after
+  Inclined         111                         382
+  Undecided      1,667                       1,651
+  Disinclined      984                         729
+  The before column reproduces the published C01e survey exactly.
+  From interruptibility: 549 loosened, all at leisure (271 to Inclined, 278 Disinclined to Undecided); 26 tightened, all delivering
+  or assembling for the household.
+  Responses: acknowledge 5,395, interest 1,916, uncertainty 1,857, decline 212, disengage 95, deliberately silent 4,575.
+  Open intentions are the only remaining claim in 1,632 of 1,968 claimed suggestions. Not changed; reported for owner decision.
+  Limits: moments 20 ticks apart are correlated; objects are sampled equally; repetition cannot arise; not gameplay targets.
+
+UNITY 6000.6.12f1 (CLI 1.4.0, batch mode, Windows Mono Editor, Editor closed for each batch run)
+unity test . --mode PlayMode                              7/7 PASS, 8.8 s (unity-playmode.xml): accepted six plus C01f.
+unity test . --mode EditMode                              84/84 PASS, 218.3 s (unity-editmode.xml): accepted 70 plus 14 C01f.
+  Mono reproduces both pinned .NET scenarios. Presentation on vs off: identical, and in 6,000 ticks every cue shown was the one
+  Core's records and tick call for.
+  Earlier today the first batch PlayMode run was 6/7 and one in-Editor rerun also failed, both in the new C01f test itself (a
+  letter-case mistake, then a wrong assumption that Tern still notices the stool at tick 23). No product defect was involved.
+  Resource contention: none material. In a 5 s sample during the EditMode run Unity used 4.2 cores and
+  no other lasting process more than 0.8, on 16 logical CPUs. B06_Soak passed in 105.2 s against the unchanged 180 s limit.
+
+LIVE LABORATORY (interactive Editor via project-scoped unity-smallwonders MCP)
+editor_status: canonical path, 6000.6.12f1, Main Editor, ready, not dirty. Seed 42, paused, ten gestures.
+  lab-response-tick11-clean.png             Pip acknowledges, Moss interest, Wren declines, Tern nothing
+  lab-response-tick11-wren-inspect.png      the same moment with reasons for Wren
+  lab-response-tick252-clean.png            Tern disengages, Moss acknowledges, Wren interest
+  lab-response-tick278-clean.png            Moss uncertain, Wren interest, Tern nothing
+  lab-response-tick278-moss-inspect.png     the same moment with reasons for Moss; a stale strip remains at the viewport edge after
+                                            the mode toggle, as in C01e
+  lab-response-tick278-tern-inspector.png   Tern at tick 3: privately INCLINED, DELIBERATELY SILENT
+  lab-inspector-tick278.txt                 wording of all ten records
+  Changed because of the live check: the inspect label moved down again (its first line was cut off), beads were enlarged, and
+  cues are drawn in front of the giant's fingertip.
+  NOTE Moss relaxes after tick 3. That is not compliance: they do so in the unpointed run too.
+Input: ALL SYNTHETIC. Point #1 used runtime_simulate_pointer (Input System events through the runtime UI path); #2-10 called
+SubmitPoint directly. The PlayMode test uses pointer events dispatched to the live panel. NO PHYSICAL MOUSE CHECK was performed.
+Live export (lab-export-seed42-tick278-replay.json, ten Point commands) replays in .NET headless:
+Replay PASS bec55691df0968d4c9ab6f0dc3d84c72a0b693d4126beff0a7bc6e11d80144f0
+Ran unpaused at 16x to tick 551; label and cues cleared; response totals unchanged at 10.
+Console: 0 errors; warnings listed in Docs/Unity-operations.md. Editor quit through MCP, nothing saved or discarded.
+
+NOT VERIFIED: Android IL2CPP build or replay, standalone Windows build, PICO emulator, physical PICO headset, physical mouse,
+whether a person can read the cues. No RNG is drawn and no-player canonical state is byte-identical, so existing cross-runtime
+goldens are unaffected. Response traces were exercised under .NET and Windows Mono only.

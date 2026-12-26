@@ -16,6 +16,8 @@ namespace SmallWonders.Presentation
     // under a small pale mark. That is attention only: nothing here implies understanding, agreement or a response.
     // SW-C01d: inspect mode adds one line with the resident's interpretation. Clean mode says nothing about it and nothing
     // is animated (SW-C01e adds a second such line for their private willingness), so the player cannot read a resident's mind or mistake noticing for successful communication.
+    // SW-C01f: once the resident's own cue starts (ResidentResponseView), the label adds that they "gave a sign", not which or
+    // why. A deliberate silence leaves the plain "noticed". Inspect mode adds a line with the response and its reason.
     public sealed class GiantPointView : IDisposable
     {
         public enum State { None, Pending, Valid, Invalid }
@@ -99,13 +101,13 @@ namespace SmallWonders.Presentation
             string whoName=who!=null?who.Name:"resident #"+recipient,whatName=what!=null?what.Kind:"object #"+referent;
             string headline=state==State.Pending?$"Pointing at the {whatName} for {whoName}…":state==State.Valid?$"You pointed at the {whatName} for {whoName}":$"Couldn't point at the {whatName} for {whoName}";
             string detail=state==State.Pending?$"PLAYER POINT #{sequence} · submitted for tick {tick}\nnot processed yet":
-                state==State.Valid?$"PLAYER POINT #{sequence} · recorded tick {tick}\nPERCEPTION {Perception(record)}{(record.Interpretation==null?"":"\n"+PointInterpretationText.Summary(world,record)+"\n"+PointWillingnessText.Summary(record))}\nnoticing is not understanding, agreeing or acting":
+                state==State.Valid?$"PLAYER POINT #{sequence} · recorded tick {tick}\nPERCEPTION {Perception(record)}{(record.Interpretation==null?"":"\n"+PointInterpretationText.Summary(world,record)+"\n"+PointWillingnessText.Summary(record)+"\n"+PointResponseText.Summary(record))}\nnoticing is not understanding, agreeing or acting":
                 $"PLAYER POINT #{sequence} · tick {tick} · {outcome}\nnot a valid signal, nothing to notice";
             if(state==State.Invalid&&!details)headline+=" — "+Plain(outcome);
-            if(state==State.Valid&&record.Perception==PointPerception.Noticed)headline+=$"\n{whoName} noticed";
+            if(state==State.Valid&&record.Perception==PointPerception.Noticed)headline+=$"\n{whoName} noticed"+(ResidentResponseView.StateOf(world,record)>=CueState.Showing?" and gave a sign":"");
             if(state==State.Valid&&record.Perception==PointPerception.Unnoticed)headline+=$"\n{whoName} didn't notice"+(details?"":" — "+Reason(record.PerceptionReason));
             label.text=details?headline+"\n"+detail:headline;
-            label.transform.localPosition=end+Vector3.up*(details?2.9f:3.3f);if(eye)label.transform.rotation=eye.transform.rotation; // above the fingertip, centred on the referent; the longer inspect text sits one line lower
+            label.transform.localPosition=end+Vector3.up*(details?2.45f:3.3f);if(eye)label.transform.rotation=eye.transform.rotation; // above the fingertip, centred on the referent; the longer inspect text sits two lines lower
         }
         // Inspect-mode perception line for a valid record.
         public static string Perception(GiantPoint p)=>p.Perception switch{
