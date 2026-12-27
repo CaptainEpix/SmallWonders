@@ -1,5 +1,7 @@
 # Small Wonders — implementation status
 
+**SW-C01g · December 27, 2026.** Integrated communication engineering qualification and [owner playtest](D07-playtest.md). Provisional `c01g-willing-3` distinguishes ordinary follow-ups from need-backed and sponsored plans. Existing activity protection, Core b2.1 and response policy remain in place. No change to action selection or resources. [Daily record, checkpoint limits and proposed next steps](D07-qualification.md) · [Verification](../Evidence/C01g/verification.txt). Owner usability, creative and architect review pending. No D08 authorization.
+
 **Gate B accepted December 20, 2026.** B2 individual experience, corrected B2.1 OpenIdle and B2.2 diagnostics are complete on main. No B2.3. Review [the final baseline and observation backlog](Gate-B.md) and [Milestone C proposal](Milestone-C.md) before further production work. Earlier handoffs and their next-step language are historical.
 
 **C1 started December 21, 2026 with SW-C01a**, a read-only diagnostic food-need cue in the desktop Laboratory. It is not a request and has no Core effect. See [Milestone C · C1 progress](Milestone-C.md#c1-progress).

@@ -1,0 +1,67 @@
+SW-C01g / D07 · 2026-12-27 · Integrated communication qualification
+
+Receiving audit
+CaptainEpix/SmallWonders, C:\GameDev\SpaceProjectPICO\SpaceProgram\SmallWonders. Clean main, origin/main and
+remote HEAD of main at be21fe4fdef456dab4d4894e4ceaf24ec158264a (PR #6). No connected project Editor.
+Reviewed the project README, operations and addendum, implementation status, Gate B and C1 history, GDD and TDD
+communication and autonomy constraints, C01a–f reports, accepted C01f survey, Core and Laboratory contracts.
+Project Unity CLI 1.4.0, Pipeline 1.1.0, Main Editor 6000.6.12f1. Single writer, no packages or assets acquired.
+
+Headless
+Built the unchanged main and D07 separately in Release in scratch, 0 build errors or warnings. Set
+SMALL_WONDERS_EVIDENCE to a separate scratch directory per build. From project root use
+dotnet run --project Headless -c Release -- <suite>
+Both passed all, b11, b2, b21, c01a (4), c01b (7), c01c (10), c01d (14), c01e (17), c01f (16), c01f-survey.
+See base.txt and current.txt for results including B21 social-tests output. D07 adds c01g and c01g-survey.
+D06 survey reproduced by both binaries, identical to Evidence/C01f/c01f-survey.json
+SHA256 60aca41991a0c8e50441e32d1ec15800d16649a8a58243bb55b10cdb8bd37268.
+Replayed the D06 live export with the retained D06 binary, bec55691df0968d4c9ab6f0dc3d84c72a0b693d4126beff0a7bc6e11d80144f0.
+Both binaries passed replay Evidence/B21/<trace>.json
+Android/live-replay   ed9a7d05ead3317894cb541dca264512182dd014c988b30700862069e45f13b6
+Desktop/live-replay   68e631327d129595ff4c44a05402916b3b1c20a1bd887e7beb71a4812c5a4e29
+replay-1200           bd8ceefd480a70621790bc6494269242bbec43f08e74045832b061449aa6faf3
+replay-6000           348d4fa432ba008bc5468418a49bd12d6d01e1f1f334fb4b8d976fcd962dab3e
+This replays old Android input on .NET. No new Android execution. Unchanged main's native suites were read from C01f.
+
+Regression review
+c01g-willing-3 changes canonical noticed-state hashes. C01e projection restores the old universal plan claim
+and its pinned scenarios. C01f survey projects D06. D06 raw pins remain in base.txt. Two C01e practice-plan
+expectations now reflect ordinary plans (Wren inclined and Moss mixed). The D07 375-command replay no longer
+elicits declines or disengagement. Its 160-notice vector is pinned as 50/48/47/15/0/0 and its events and hash
+are pinned across .NET and Mono. Supplemented with the unscripted group on ticks 11 and 252 to retain coverage
+of every visible cue. Early development checks caught these expected changes and a mistaken assumption about
+Moss repeating a sign at tick 4. The corrected test checks a changed sign at 4 and a suppressed repeat at 5.
+c01g also checks causal stage order, same-tick concurrency, missing versus silent, reversed enqueue replay,
+pre-pickup obligation, private stakes, pending/answered restoration and exact continuation through ledger eviction.
+No-player hashes, world twins, event parity, resource accounting and RNG checks passed. No agreement or action
+stage exists. See Docs/D07-qualification.md for findings, limitations and the separate technical key.
+
+Native verification on D07, batch Editor runs serialized
+unity test . --mode PlayMode --output Evidence/C01g/unity-PlayMode.xml --timeout 1200
+8/8 passed, 7.73 s. Synthetic UI Toolkit clicks, no hardware input.
+unity test . --mode EditMode --output Evidence/C01g/unity-EditMode.xml --timeout 1200
+86/86 passed, 194.81 s, B06 soak 91.25 s. Includes 6,000 ticks of presentation parity. XML has trailing spaces trimmed and retains a Unity AI
+bridge handshake warning. No test failures, skips or inconclusive cases.
+
+Windows development build, using the established Laboratory-only builder and a new ignored destination
+unity build . --target StandaloneWindows64 --execute-method SmallWonders.Spatial.Editor.B21Build.BuildDesktop --output Builds/C01g-B21-Desktop/SmallWonders.exe --allow-dirty-build --no-tail --log-file Logs/C01g-Desktop.log --timeout 1800 --format json
+windows-build.json reports success, 0 errors, 12 warnings. Log includes PICO controller missing scripts, immutable
+plugin metadata, shader diagnostics and UAC1001 for Agent.Life (Unity field serialization, not the .NET lab codec).
+Player Core DLL SHA256 5b1a7d0d419622dc09a6d82fe9b7c6dc7f59378e4d5ab928ec24584c1b804d3e.
+Launched the executable in a hidden window. Fresh WindowsPlayer Mono proofs in windows-replay-1200.json and
+windows-replay-6000.json match. A fresh autonomous export at tick 13, windows-live-replay.json, replayed exactly
+in .NET. The player logged D3D12 info queue unavailability and ICU text fallback. No exception observed.
+The hidden process had no visible close handle. Stopped that test PID after checking the executable path.
+This checks native start and simulation. Interaction checks were in the Editor.
+
+Interactive Laboratory
+Project-scoped unity-smallwonders MCP verified one ready main Editor PID 39236 at the exact path and version.
+CLI console cursor 1, clean untitled scene. Opened Laboratory, verified Lab Camera, Daylight, Habitat and Laboratory.
+Observed four autonomous residents at ticks 32 and 105. Reset via StartObservation(true). Four synthetic pointer
+down/up pairs on the live panel for object 113 with programmatic recipient selection. Five further SubmitPoint
+calls. Clean lab-11.png, lab-252.png, lab-278.png and developer lab-inspect.png. Crowding near the finger and
+overlapping developer names remain. Exported lab-replay.json from tick 279. Nine commands replayed exactly
+in .NET, 0d55af5d781a43231307ee7344adebfb1812275d4529a49dbb005f2c9d638494.
+No console errors or compilation failure. One Account API timeout. Stopped Play and quit clean with nothing
+saved or discarded. No qualified build overwritten. Human mouse, human readability, creative approval,
+Android IL2CPP, PICO emulator and hardware remain unverified for D07.

@@ -36,6 +36,33 @@ namespace SmallWonders.Tests
             string all=lab.PointView.Text+"\n"+Shown(lab);
             foreach(string private_ in new[]{"illing","ILLING","nclined","ndecided","competing","temperament","INTERPRET","RESPONSE","response:","silent","declines","nterruptible","acknowledges","uncertainty"})StringAssert.DoesNotContain(private_,all);
         }
+        [UnityTest] public IEnumerator CleanStudyRestartsAndRoutesConcurrentClicks()
+        {
+            yield return SceneManager.LoadSceneAsync("Laboratory");yield return null;
+            var lab=GameObject.Find("Laboratory").GetComponent<DesktopLab>();
+            lab.StartObservation(true);yield return null;
+            Assert.IsTrue(lab.Paused&&lab.PointMode&&!lab.Developer&&lab.World.Tick==2);
+            var hash=lab.World.CanonicalHash();
+            foreach(var a in lab.World.Agents)
+            {
+                lab.Select(a.Id);Click(lab,lab.PanelPositionOf(113,false).Value);yield return null;
+                Assert.AreEqual(a.Id,lab.PendingPoint.Target);
+            }
+            Until(lab,11);yield return null;
+            Assert.AreEqual("Pip Acknowledge, Tern -, Moss ShowInterest, Wren Decline",Cues(lab));Clean(lab);
+            var groups=lab.ResponseView.Root.Cast<Transform>().Where(t=>t.gameObject.activeInHierarchy).ToArray();
+            Assert.AreEqual(3,groups.Length);
+            foreach(var group in groups)foreach(var other in groups.Where(t=>t!=group))
+            {
+                var d=Camera.main.transform.InverseTransformVector(group.position-other.position);
+                Assert.IsTrue(Mathf.Abs(d.x)>=1.09f||Mathf.Abs(d.y)>=.64f,"projected anchors overlap");
+            }
+            lab.StartObservation(true);yield return null;
+            Assert.AreEqual(hash,lab.World.CanonicalHash());Assert.IsNull(lab.PendingPoint);
+            lab.StartObservation(false);
+            Assert.IsTrue(!lab.Paused&&!lab.PointMode&&!lab.Developer&&lab.Speed==1&&lab.World.Tick==0);
+        }
+
         [UnityTest] public IEnumerator LaboratoryShowsAnswersAndKeepsReasonsPrivate()
         {
             logs.Clear();Application.logMessageReceived+=Record;

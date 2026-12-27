@@ -49,6 +49,7 @@ namespace SmallWonders.Desktop
             var tools=Root.Q("toolbar");Button(tools,"Pause / resume",TogglePause);Button(tools,"Step",StepOnce);foreach(int speed in new[]{1,4,16}){int value=speed;Button(tools,speed+"×",()=>SetSpeed(value));}Button(tools,"Observe / inspect",ToggleDeveloper);
             SmallWonders.Presentation.RuntimeProof.Verify(catalog,Path.Combine(Application.persistentDataPath,"B21/Desktop"));
             Reset(seed);BuildSidebar();RefreshInspector();ApplyObservationView();
+            if(!Application.isEditor)ToggleDeveloper();
         }
         void OnDestroy(){responseView?.Dispose();pointView?.Dispose();foodCues?.Dispose();presentation?.Dispose();}
         public void ToggleFoodCues(){FoodCuesEnabled=!FoodCuesEnabled;foodCues?.Draw(0,FoodCuesShown);RefreshInspector();}
@@ -65,6 +66,15 @@ namespace SmallWonders.Desktop
             pointView=new SmallWonders.Presentation.GiantPointView(World,presentation,Camera.main);responseView=new SmallWonders.Presentation.ResidentResponseView(World,presentation,Camera.main);PendingPoint=null;
             notice="New disposable scenario; seed "+seed+". No production save modified.";
         }
+        // Two entry points into the ordinary seed. No pre-submitted gestures or changes to resident state.
+        public void StartObservation(bool diagnostic)
+        {
+            Paused=diagnostic;Speed=1;PointMode=diagnostic;Selected=1;observationView=0;
+            Reset(42);
+            if(diagnostic)World.Step(2);
+            if(Developer)ToggleDeveloper();else BuildSidebar();
+            ApplyObservationView();RefreshInspector();
+        }
         void BuildSidebar()
         {
             left.Clear();agentButtons.Clear();left.Add(Styled("INHABITANTS","section"));
@@ -74,7 +84,13 @@ namespace SmallWonders.Desktop
             left.Add(Styled("Click a resident to choose whom you mean, then click a habitat object. A point is a signal, not an order: nobody has to notice, understand or act on it.","small"));
             pointStatus=Styled("","small");left.Add(pointStatus);
             Button(left,"Change observation view",()=>{observationView=(observationView+1)%3;ApplyObservationView();});
-            if(!Developer)return;
+            if(!Developer)
+            {
+                Button(left,"Restart household",()=>StartObservation(false));
+                Button(left,"Pointing study",()=>StartObservation(true));
+                Button(left,"Export diagnostics",Export);
+                return;
+            }
             left.Add(Styled("DISPOSABLE SCENARIO","section"));seedField=new TextField("Seed"){value=seed.ToString()};left.Add(seedField);Button(left,"Reset from seed",()=>{if(ulong.TryParse(seedField.value,out ulong value))Reset(value);else notice="Enter an unsigned seed.";});
             Button(left,"Interrupt selected",()=>Inject(LabCommandKind.Interrupt,Selected));Button(left,"Force food shortage",()=>Inject(LabCommandKind.Shortage,0));Button(left,"Brief threat",()=>Inject(LabCommandKind.Threat,0));Button(left,"Export diagnostics",Export);
             Button(left,"Food-need cue (diagnostic) on/off",ToggleFoodCues);

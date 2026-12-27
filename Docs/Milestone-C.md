@@ -547,7 +547,11 @@ These are observations of one build's rules, not targets. Nothing was tuned towa
 * Judge the five cues by eye, especially interest against disengaging, and whether silence needs any clean-mode hint.
 * Decide whether very reserved residents should show a little more.
 
-**Next proposed slice (D07).** Integrated communication review: the owner uses the chain from point to sign in clean mode with a real mouse and without reasons on screen, says what each resident seemed to mean, and compares that with the inspector. Settle the backlog above before any behaviour is allowed to follow from a response. Not started.
+**Historical D06 proposal for D07.** Integrated communication review: the owner uses the chain from point to sign in clean mode with a real mouse and without reasons on screen, says what each resident seemed to mean, and compares that with the inspector. Settle the backlog above before any behaviour is allowed to follow from a response. See the D07 result below.
+
+### SW-C01g · December 27 · Integrated communication qualification
+
+The [spoiler-free owner sheet](D07-playtest.md) covers the natural household and reproducible pointing study. [Engineering record and answer key](D07-qualification.md) and [qualification evidence](../Evidence/C01g/verification.txt) are separate. The first integrated qualification preserves a read-only response boundary and tests replay, omission, silence and autonomy. An ordinary future plan no longer automatically preoccupies a resident. Need-backed and sponsored plans still compete. This interpretation is provisional. The next seven increments are suggestions only. Gate C and human acceptance remain open.
 
 ## Later checkpoints
 

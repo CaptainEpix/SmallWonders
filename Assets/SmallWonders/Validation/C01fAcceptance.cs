@@ -10,9 +10,9 @@ namespace SmallWonders.Validation
     public static class C01fAcceptance
     {
         static void Require(bool v,string message)=>Acceptance.Require(v,message);
-        // Pinned outcomes under c01f-willing-2 and c01f-respond-1, seed 42, 6000 ticks: the shared C01b scenario (response digest and
+        // Pinned outcomes under c01g-willing-3 and c01f-respond-1, seed 42, 6000 ticks: the shared C01b scenario (response digest and
         // full canonical hash) and the C01e suggestion scenario (event digest and full canonical hash).
-        public static readonly string ScenarioResponses="75dc6319a829b37e",ScenarioHash="6347ed9a1349e836408d3e0321053f854a3674aed5fddf69170fa21a811247f7",SuggestionEvents="becc7d1579b4aa22",SuggestionHash="fdceb9e90b67fb283c578d9b325eebf92df9de6aaba696932a23a2804a208c31";
+        public static readonly string ScenarioResponses="75dc6319a829b37e",ScenarioHash="2552e7c5d2e06dfb84f4232ea5c3736529a315163aaf9a72d548329ba77994bb",SuggestionEvents="548be4488035578c",SuggestionHash="2803f3594d176878537715074f70795e602a49b56201b68545568c6bd639804b";
         const long Pip=1,Tern=2,Moss=3,Wren=4;
         const long Store=100,Source=101,Spool=105,Cap=108,Exit=109,Matchbox=110,Bench=111,Stool=114;
         const int Nourishment=0,Rest=1,Companionship=3,Purpose=4,Stimulation=5;
@@ -37,7 +37,7 @@ namespace SmallWonders.Validation
             var s=C01cAcceptance.Fresh(c);C01dAcceptance.Level(C01cAcceptance.Hold(s,who,action,target,cell),-1);foreach(var (need,value) in needs)s.Agent(who).Needs[need]=value;return s;
         }
         // The household's store is short, so Core itself asks for food to be gathered, and this resident is on it.
-        static Simulation Hauling(Catalog c,long who,out ActionState action)
+        internal static Simulation Hauling(Catalog c,long who,out ActionState action)
         {
             var s=C01cAcceptance.Fresh(c);int moved=s.Store-1;s.Store-=moved;s.Source+=moved;while(s.Tick%4!=0||!s.Tasks.Exists(t=>t.Kind=="Gather"&&t.Valid))s.Step();
             foreach(var other in s.Agents.Where(x=>x.Id!=who&&x.Action?.Candidate.Def.Family=="Gather").ToList())s.Cancel(other,"C01f fixture");
@@ -316,7 +316,7 @@ namespace SmallWonders.Validation
                 if(i%10==0||i==5999)Require(C01bAcceptance.WorldOnly(suggest)==C01bAcceptance.WorldOnly(alone),"C01f responses changed the world at tick "+suggest.Tick);
             }
             Require(suggest.CanonicalHash()==again.CanonicalHash()&&suggest.EventDigest==again.EventDigest,"C01f suggestions not deterministic");
-            Require(suggest.PointResponses.All(n=>n>0),"C01f suggestion coverage "+Totals(suggest));
+            Require(suggest.PointResponses.SequenceEqual(new long[]{50,48,47,15,0,0}),"D07 suggestion coverage "+Totals(suggest));
             string got=$"{Digest(live)} {live.CanonicalHash()} {suggest.EventDigest} {suggest.CanonicalHash()}";
             Require(got==$"{ScenarioResponses} {ScenarioHash} {SuggestionEvents} {SuggestionHash}","C01f pinned scenarios changed: "+got+" ("+Totals(suggest)+")");
             return $"C01b scenario, {live.PointsNoticed} noticed: {Totals(live)}; digest {Digest(live)}; hash {live.CanonicalHash()}. Suggestions, {suggest.PointCount} points, {suggest.PointsNoticed} noticed: {Totals(suggest)}; world equal to a no-player run at 601 samples; events {suggest.EventDigest}; hash {suggest.CanonicalHash()}";
@@ -341,6 +341,15 @@ namespace SmallWonders.Validation
             public List<string> Examples=new List<string>();
             static SortedDictionary<string,int> New()=>new SortedDictionary<string,int>(StringComparer.Ordinal);
         }
+        // Reconstruct the accepted D06 model on the very same readings, including its unconditional plan claim.
+        public static PointWillingness AsC01f(PointWillingness w)
+        {
+            if(w.Plan!=PlanBasis.Ordinary)return w;
+            var old=new PointWillingness{Basis=w.Basis,Use=w.Use,Activity=w.Activity,Hold=w.Hold,HoldReason=w.HoldReason,
+                Supporting=w.Supporting,Opposing=w.Opposing,Competing=w.Competing|Motive.OtherIntention,Intention=w.Intention,
+                NeedServed=w.NeedServed,NeedServedValue=w.NeedServedValue};
+            Simulation.Settle(old);return old;
+        }
         public static SurveyResult Survey(Catalog c,params ulong[] seeds)
         {
             var r=new SurveyResult{Seeds=string.Join(",",seeds)};var examples=new SortedDictionary<string,string>(StringComparer.Ordinal);
@@ -358,7 +367,7 @@ namespace SmallWonders.Validation
                         {
                             r.Gestures++;if(a.Offstage){r.ToAway++;continue;}
                             if(!Simulation.Noticed(s.Attend(a,o.Cell,out _)))continue;
-                            r.Noticed++;var reading=s.Interpret(a,o.Cell);var w=s.Weigh(a,reading);var shown=s.Respond(a,reading,w,o.Cell);
+                            r.Noticed++;var reading=s.Interpret(a,o.Cell);var w=AsC01f(s.Weigh(a,reading));var shown=s.Respond(a,reading,w,o.Cell);
                             if(reading.Outcome==InterpretationOutcome.Formed)r.Formed++;else if(reading.Outcome==InterpretationOutcome.Ambiguous)r.Ambiguous++;else r.Unclear++;
                             Add(r.Responses,shown.Intent.ToString());Add(r.Reasons,Short(shown));Add(r.ByResident,a.Name+" "+shown.Intent);Add(w.Applicable?r.ResponsesToSuggestions:r.ResponsesToOther,(w.Applicable?w.Disposition.ToString():w.Basis.ToString())+" → "+shown.Intent);
                             var old=C01eAcceptance.AsC01e(w);Add(r.ResponsesUnderC01e,s.Respond(a,reading,old,o.Cell).Intent.ToString());

@@ -42,6 +42,7 @@ namespace SmallWonders.Validation
             bool claimed=w.Activity!=""&&w.Activity!="idle"&&w.Activity!="observe";
             var old=new PointWillingness{Basis=w.Basis,Tick=w.Tick,Use=w.Use,Object=w.Object,Supporting=w.Supporting,Opposing=w.Opposing,Competing=claimed?w.Competing|Motive.CurrentActivity:w.Competing&~Motive.CurrentActivity,
                 NeedServed=w.NeedServed,NeedServedValue=w.NeedServedValue,OtherNeed=w.OtherNeed,OtherNeedValue=w.OtherNeedValue,Activity=claimed?w.Activity:"",Intention=w.Intention,Memory=w.Memory};
+            if(w.Intention!="")old.Competing|=Motive.OtherIntention;
             Simulation.Settle(old);return old;
         }
         static string AsC01eText(PointWillingness w){string text=AsC01e(w).ToString();return w.Applicable?text.Substring(0,text.LastIndexOf('|')):text;} // C01e records had no interruptibility field
@@ -108,12 +109,12 @@ namespace SmallWonders.Validation
             var craft=C01cAcceptance.Fresh(c);var maker=C01cAcceptance.Hold(craft,Wren,"practice",Bench);C01dAcceptance.Level(maker,-1);
             Case("Wren, practising",craft.Weigh(maker,craft.Interpret(maker,craft.Item(Cap).Cell)),"Undecided/Preoccupied admire",Motive.CurrentActivity);
             var plan=Scene(c,Wren,Cap);plan.Agent(Wren).Life.Intention="practice";plan.Agent(Wren).Life.IntentUntil=plan.Tick+720;
-            Case("Wren, planning to practise",Ask(plan,Wren,Cap),"Undecided/Preoccupied admire",Motive.OtherIntention);
+            Case("Wren, planning to practise without a need",Ask(plan,Wren,Cap),"Inclined/OwnReasons admire",Motive.Drive);
             Case("Wren, lonely",Ask(Scene(c,Wren,Cap,(Companionship,300)),Wren,Cap),"Undecided/Preoccupied admire",Motive.CompetingNeed);
             Case("Moss, a little bored, spool",Ask(Scene(c,Moss,Spool,(Stimulation,600)),Moss,Spool),"Disinclined/Unappealing inspect",Motive.Risk);
             Case("Moss, very bored, spool",Ask(Scene(c,Moss,Spool,(Stimulation,300)),Moss,Spool),"Undecided/MixedFeelings inspect",Motive.NeedServed|Motive.Risk);
             var torn=Scene(c,Moss,Spool,(Stimulation,300));torn.Agent(Moss).Life.Intention="practice";torn.Agent(Moss).Life.IntentUntil=torn.Tick+720;
-            Case("Moss, very bored but with other plans, spool",Ask(torn,Moss,Spool),"Disinclined/NotEnoughAppeal inspect",Motive.NeedServed|Motive.Risk|Motive.OtherIntention);
+            Case("Moss, very bored with ordinary plans, spool",Ask(torn,Moss,Spool),"Undecided/MixedFeelings inspect",Motive.NeedServed|Motive.Risk);
             // Lived experience: Pip returns empty-handed from an expedition, unscripted. The exit now speaks to that memory too.
             var before=Ask(AtExit(new Simulation(c,42),12),Pip,Exit);Case("Pip, exit, never been out",before,"Inclined/OwnReasons expedition",Motive.Drive|Motive.Value|Motive.Temperament);
             Simulation failed=null;Episode memory=null;
