@@ -27,6 +27,7 @@ namespace SmallWonders.Presentation
                 "   unresolved: "+Unresolved(w)+"whether they could do it now is not considered",
                 "   interruptible then: "+PointResponseText.Interruptible(w.Hold,w.HoldReason,w.Activity),
                 "   private: not communicated by itself, and nothing follows from it"};
+            if(w.Plan!=PlanBasis.None)lines.Add($"   other plan: {w.Intention} ({w.Plan}, {(w.Plan==PlanBasis.Ordinary?"no claim":"competes")})");
             return string.Join("\n",lines);
         }
         static string Unresolved(PointWillingness w)=>w.Disposition!=Disposition.Undecided?"":w.Grounds switch{

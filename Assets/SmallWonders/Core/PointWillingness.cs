@@ -33,6 +33,8 @@ namespace SmallWonders.Core
     //
     // Timing. Evaluated once, in the tick the interpretation is formed, directly after it: tick-boundary state after
     // commands and before needs, decisions and movement, in ledger (sequence) order. Never revised.
+    // Open follow-ups carry no promise, assignee or strength. Record the evidence at the moment of weighing.
+    public enum PlanBasis { None, Ordinary, WantingNeed, SponsoredTask }
     public enum Disposition { NotApplicable, Inclined, Disinclined, Undecided }
     public enum WillingnessBasis
     {
@@ -77,7 +79,7 @@ namespace SmallWonders.Core
         UrgentNeed=4096,       // hunger or tiredness is urgent and this does not relieve it
         CompetingNeed=8192,    // another wanting need is lower than the one this relieves
         CurrentActivity=16384, // in the middle of something that is not freely interruptible (SW-C01f; any chosen activity before)
-        OtherIntention=32768   // an open intention to do something else
+        OtherIntention=32768   // an open plan backed by a current need or sponsored task
     }
     [Serializable] public sealed class PointWillingness
     {
@@ -88,15 +90,16 @@ namespace SmallWonders.Core
         public Motive Supporting,Opposing,Competing;
         public int NeedServed=-1,NeedServedValue; // the need the use relieves, if any
         public int OtherNeed=-1,OtherNeedValue;   // the urgent or competing need, if any
-        public string Activity="",Intention="";   // what they are doing, counted or not (CurrentActivity says which); Intention only when it competes
+        public string Activity="",Intention="";   // what they are doing, counted or not (CurrentActivity says which); Intention even when an ordinary plan does not compete
+        public PlanBasis Plan;
         public Interruptibility Hold; public HoldReason HoldReason; // what interrupting it would cost, and why
         public long Memory;                       // Episode.Id behind Good/BadExperience, else 0
         public bool Applicable=>Basis==WillingnessBasis.Suggestion;
-        public override string ToString()=>$"{Basis}|{Disposition}|{Grounds}|{Tick}|{Use}@{Object}|+{(int)Supporting}|-{(int)Opposing}|~{(int)Competing}|{NeedServed}={NeedServedValue}|{OtherNeed}={OtherNeedValue}|{Activity}|{Intention}|m{Memory}"+(Applicable?$"|{Hold}/{HoldReason}":"");
+        public override string ToString()=>$"{Basis}|{Disposition}|{Grounds}|{Tick}|{Use}@{Object}|+{(int)Supporting}|-{(int)Opposing}|~{(int)Competing}|{NeedServed}={NeedServedValue}|{OtherNeed}={OtherNeedValue}|{Activity}|{Intention}|m{Memory}"+(Applicable?$"|{Hold}/{HoldReason}":"")+(Plan==PlanBasis.None?"":"|plan="+Plan);
     }
     public sealed partial class Simulation
     {
-        public const string WillingnessContract="c01f-willing-2";
+        public const string WillingnessContract="c01g-willing-3";
         // Both levels already decide residents' social willingness (SocialOpportunity.cs): below 500 they want company;
         // below 250 nourishment or rest they decline it. Midpoint is where Utility changes the sign of sociability.
         public const int WantingNeed=500,UrgentVitalNeed=250,TemperamentMidpoint=500;
@@ -157,7 +160,17 @@ namespace SmallWonders.Core
             // Walking to a chosen activity counts like doing it.
             r.Activity=a.Action?.Candidate.Def.Id??"";r.Hold=Hold(a,out r.HoldReason);
             if(r.Hold!=Interruptibility.Free)r.Competing|=Motive.CurrentActivity;
-            if(Tick<a.Life.IntentUntil&&a.Life.Intention!=""&&a.Life.Intention!=d.Id){r.Competing|=Motive.OtherIntention;r.Intention=a.Life.Intention;}
+            if(Tick>=a.Life.IntentUntil||a.Life.Intention==""||a.Life.Intention==d.Id)return;
+            r.Intention=a.Life.Intention;
+            var plan=Catalog.Actions.Find(x=>x.Id==r.Intention);
+            r.Plan=PlanBasis.Ordinary;
+            // A common opportunity alone assigns nobody. Only the named sponsor has this extra stake.
+            if(plan?.Target=="project"&&Construction.Sponsor==a.Id&&
+                Tasks.Exists(t=>t.Valid&&t.Target==Construction.Id&&t.Kind==plan.Family&&t.Urgency>=HouseholdUrgency))
+                r.Plan=PlanBasis.SponsoredTask;
+            else if(plan!=null&&plan.ReliefNeed>=0&&a.Needs[plan.ReliefNeed]<WantingNeed)
+                r.Plan=PlanBasis.WantingNeed;
+            if(r.Plan!=PlanBasis.Ordinary)r.Competing|=Motive.OtherIntention;
         }
         // The table above, applied to the recorded motives. Public so the matched C01e/C01f comparison uses this very rule.
         public static void Settle(PointWillingness r)
@@ -201,6 +214,9 @@ namespace SmallWonders.Core
                 if(r.Tick!=p.Interpretation.Tick||r.Basis!=BasisOf(p.Interpretation)||r.Applicable!=(r.Disposition!=Disposition.NotApplicable)||r.Applicable!=(r.Grounds!=WillingnessGrounds.None)
                     ||(r.Applicable?r.Use!=p.Interpretation.Reading.Use||r.Object!=p.Interpretation.Reading.Object:r.Use!=""||r.Object!=0||r.Activity!=""||r.Hold!=Interruptibility.Free||(r.Supporting|r.Opposing|r.Competing)!=Motive.None))
                     throw new InvalidOperationException("Willingness record");
+                if((r.Plan==PlanBasis.None)!=(r.Intention=="")||(!r.Applicable&&r.Plan!=PlanBasis.None)||
+                    (r.Plan==PlanBasis.WantingNeed||r.Plan==PlanBasis.SponsoredTask)!=((r.Competing&Motive.OtherIntention)!=0))
+                    throw new InvalidOperationException("Willingness plan evidence");
                 if((r.Hold!=Interruptibility.Free)!=((r.Competing&Motive.CurrentActivity)!=0))throw new InvalidOperationException("Willingness activity claim");
             }
             if(PointsInclined<0||PointsDisinclined<0||PointsUndecided<0||PointsWithoutSuggestion<0||PointsInclined+PointsDisinclined+PointsUndecided+PointsWithoutSuggestion!=PointsNoticed)throw new InvalidOperationException("Willingness totals");

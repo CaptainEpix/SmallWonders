@@ -30,7 +30,7 @@ namespace SmallWonders.Core
             ulong Digest,bool Trace,ulong[] Random,bool[] Blocked,bool[] Beds,Project Project,
             Agent[] People,Item[] Items,Claim[] Claims,TaskRecord[] Tasks,ExpeditionRecord[] Trips,
             LabCommand[] Pending,LabCommand[] Applied,GiantPoint[] Points=null,long PointTotal=0,long PointValid=0,long Noticed=0,long Unnoticed=0,
-            long Formed=0,long Ambiguous=0,long Unclear=0,long Inclined=0,long Disinclined=0,long Undecided=0,long Unasked=0,long[] Responses=null);
+            long Formed=0,long Ambiguous=0,long Unclear=0,long Inclined=0,long Disinclined=0,long Undecided=0,long Unasked=0,long[] Responses=null,string Weighing=null);
         Pcg32[] Streams()=>new[]{Choice,Expeditions,Discovery,Demographics,Offline};
         public byte[] SaveLab()
         {
@@ -40,7 +40,7 @@ namespace SmallWonders.Core
                 Streams().SelectMany(r=>new[]{r.State,r.Increment}).ToArray(),Blocked,BedUntidy,Construction,
                 Agents.ToArray(),Items.ToArray(),Claims.ToArray(),Tasks.ToArray(),Trips.ToArray(),pending.ToArray(),AppliedCommands.ToArray(),
                 Points.ToArray(),PointCount,ValidPointCount,PointsNoticed,PointsUnnoticed,PointsFormed,PointsAmbiguous,PointsUnclear,
-                PointsInclined,PointsDisinclined,PointsUndecided,PointsWithoutSuggestion,PointResponses);
+                PointsInclined,PointsDisinclined,PointsUndecided,PointsWithoutSuggestion,PointResponses,PointsNoticed==0?null:WillingnessContract);
             var json=JsonSerializer.Serialize(data,Options);
             return JsonSerializer.SerializeToUtf8Bytes(new Envelope(2,CoreVersion,Catalog.SourceHash,Units.Hash(json),json));
         }
@@ -74,7 +74,9 @@ namespace SmallWonders.Core
             // SW-C01e willingness totals. Likewise, an interpreted point without its willingness (from before SW-C01e) is refused by
             // Validate: what the resident felt then cannot be known from their state now.
             s.PointsInclined=d.Inclined;s.PointsDisinclined=d.Disinclined;s.PointsUndecided=d.Undecided;s.PointsWithoutSuggestion=d.Unasked;
-            Check(s.Points.All(q=>q.Willingness==null||Enum.IsDefined(q.Willingness.Basis)&&Enum.IsDefined(q.Willingness.Disposition)&&Enum.IsDefined(q.Willingness.Grounds)&&q.Willingness.Use!=null&&q.Willingness.Activity!=null&&q.Willingness.Intention!=null));
+            // No safe inference of historical plan stakes, even after records have rolled off.
+            Check(d.Noticed==0||d.Weighing==WillingnessContract);
+            Check(s.Points.All(q=>q.Willingness==null||Enum.IsDefined(q.Willingness.Plan)&&Enum.IsDefined(q.Willingness.Basis)&&Enum.IsDefined(q.Willingness.Disposition)&&Enum.IsDefined(q.Willingness.Grounds)&&q.Willingness.Use!=null&&q.Willingness.Activity!=null&&q.Willingness.Intention!=null));
             // SW-C01f response totals. A weighed point without its response, or totals from before SW-C01f, are refused by Validate:
             // whether the resident answered then, and what they were doing, cannot be known from their state now.
             if(d.Responses!=null){Check(d.Responses.Length==s.PointResponses.Length);d.Responses.CopyTo(s.PointResponses,0);}

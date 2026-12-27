@@ -1,0 +1,227 @@
+=== all ===
+B0 PASS: PCG published vector, validated definitions, 1000 fixed ticks replay. hash=4755c5c8427bbda64a1864a64327233c84e2e6a7e0f3f29c180bf3aa821cc22c config=5affd8b4dc1bbb9fa685bb76865f2e0fc067a0e12f398a62a433b99b6f294098
+B01 PASS replay hash=348d4fa432ba008bc5468418a49bd12d6d01e1f1f334fb4b8d976fcd962dab3e eventDigest=eb320379f27cb319
+B02 PASS equal-weight n=50000 histogram=10097,9898,9954,9978,10073 U=134 N=2 D=820 V=552 P=0 K=650 C=0 S=0 H=0 R=71 E=917 Q=0
+B03 PASS four-agent critical food/rest contention recovers; forced fallback=1; ordinary commitment preempted
+B04 PASS collision one owner; interrupt/remove/expiry release and retry pass
+B05 PASS interrupted carry deposits same ID; staged cap dish completes once; food ledger=26=26
+B06 PASS 20 seeds x 10 cycles x 4 agents pass, elapsedMs=12091
+B07 PASS 20 matched seeds, 1000 choices per profile/seed: explore+experiment high/low=17409/11501; social high/low=2788/0; exact reversal after trait swap. Per seed originalH,originalL,swappedH,swappedL:
+1,884,595,595,884
+2,868,565,565,868
+3,868,589,589,868
+4,875,595,595,875
+5,875,605,605,875
+6,862,594,594,862
+7,866,534,534,866
+8,861,562,562,861
+9,885,555,555,885
+10,855,569,569,855
+11,891,598,598,891
+12,879,580,580,879
+13,842,587,587,842
+14,890,521,521,890
+15,869,532,532,869
+16,878,572,572,878
+17,872,600,600,872
+18,868,578,578,868
+19,855,572,572,855
+20,866,598,598,866
+
+=== b11 ===
+B0 PASS: PCG published vector, validated definitions, 1000 fixed ticks replay. hash=4755c5c8427bbda64a1864a64327233c84e2e6a7e0f3f29c180bf3aa821cc22c config=5affd8b4dc1bbb9fa685bb76865f2e0fc067a0e12f398a62a433b99b6f294098
+B11 PASS practice relief, interruption, claims, craft only, no material creation
+B11 PASS same card ID, commit-only fold, no duplicate input or repeat reward
+B11 PASS real bed use creates dirtiness; tending clears only the claimed bed
+B11 PASS communal relaxation requires real company; quiet sitting works alone
+B11 PASS 48-candidate cap retains all essential slots; stimulation diminishing, survival unchanged
+
+=== b2 ===
+B0 PASS: PCG published vector, validated definitions, 1000 fixed ticks replay. hash=4755c5c8427bbda64a1864a64327233c84e2e6a7e0f3f29c180bf3aa821cc22c config=5affd8b4dc1bbb9fa685bb76865f2e0fc067a0e12f398a62a433b99b6f294098
+B08 experiment choices sighted/occluded 1175/4552 of 20000 each, observed acquisitions 15/20
+seed=1 practice choices after craft/play 155/109
+seed=2 practice choices after craft/play 140/128
+seed=3 practice choices after craft/play 141/116
+seed=4 practice choices after craft/play 127/114
+seed=5 practice choices after craft/play 148/118
+seed=6 practice choices after craft/play 152/124
+seed=7 practice choices after craft/play 152/128
+seed=8 practice choices after craft/play 146/130
+seed=9 practice choices after craft/play 149/126
+seed=10 practice choices after craft/play 150/137
+seed=11 practice choices after craft/play 133/104
+seed=12 practice choices after craft/play 158/110
+seed=13 practice choices after craft/play 158/128
+seed=14 practice choices after craft/play 146/121
+seed=15 practice choices after craft/play 130/119
+seed=16 practice choices after craft/play 153/114
+seed=17 practice choices after craft/play 148/133
+seed=18 practice choices after craft/play 133/114
+seed=19 practice choices after craft/play 172/114
+seed=20 practice choices after craft/play 143/104
+B08 matched choices 2934/2391 of 20000 each, sight, recovery, memory and local contact passed
+B08 table stress 200 fixture keys, 24 tastes and 48 associations retained. Experiment success +2, failure +1 ingenuity. Irritation recovered, expectation persisted.
+autonomous seed=1 chats=5 asymmetric pairs=3 observed discoveries=2
+autonomous seed=2 chats=6 asymmetric pairs=3 observed discoveries=1
+autonomous seed=3 chats=5 asymmetric pairs=3 observed discoveries=1
+autonomous seed=4 chats=4 asymmetric pairs=3 observed discoveries=2
+autonomous seed=5 chats=5 asymmetric pairs=3 observed discoveries=2
+autonomous seed=6 chats=6 asymmetric pairs=4 observed discoveries=2
+autonomous seed=7 chats=7 asymmetric pairs=4 observed discoveries=1
+autonomous seed=8 chats=5 asymmetric pairs=2 observed discoveries=0
+autonomous seed=9 chats=7 asymmetric pairs=3 observed discoveries=2
+autonomous seed=10 chats=4 asymmetric pairs=4 observed discoveries=0
+autonomous seed=11 chats=3 asymmetric pairs=2 observed discoveries=3
+autonomous seed=12 chats=4 asymmetric pairs=2 observed discoveries=1
+autonomous seed=13 chats=6 asymmetric pairs=3 observed discoveries=1
+autonomous seed=14 chats=5 asymmetric pairs=3 observed discoveries=1
+autonomous seed=15 chats=4 asymmetric pairs=3 observed discoveries=0
+autonomous seed=16 chats=6 asymmetric pairs=4 observed discoveries=1
+autonomous seed=17 chats=3 asymmetric pairs=3 observed discoveries=0
+autonomous seed=18 chats=4 asymmetric pairs=3 observed discoveries=2
+autonomous seed=19 chats=2 asymmetric pairs=1 observed discoveries=0
+autonomous seed=20 chats=5 asymmetric pairs=3 observed discoveries=0
+B08 autonomous chats=96 asymmetric pairs=59 observed discoveries=22
+B09 4 agents tick=0 claims=0 bytes=18614
+B09 4 agents tick=4 claims=7 bytes=24914
+B09 4 agents tick=175 claims=7 bytes=27726
+B09 4 agents tick=1200 claims=4 bytes=39639
+B09 4 agents tick=6000 claims=6 bytes=65678
+B09 4 agents tick=12000 claims=4 bytes=68757
+B09 8 agents tick=0 claims=0 bytes=30939
+B09 8 agents tick=4 claims=13 bytes=42131
+B09 8 agents tick=175 claims=13 bytes=50287
+B09 8 agents tick=1200 claims=13 bytes=74145
+B09 8 agents tick=6000 claims=10 bytes=120360
+B09 8 agents tick=12000 claims=13 bytes=131632
+B09 canonical equality, RNG continuation, invalid target and owner, duplicate claims and checksum passed
+
+=== social-tests ===
+PASS busy participant
+PASS independent intentions without new claims
+PASS no busy access or reward
+PASS restore active intentions
+PASS intent deterministic continuation
+PASS expires while busy
+PASS available partner earns only optional H
+PASS offstage recheck
+PASS lost sight invalidates opportunity
+PASS recipient cooldown recheck
+PASS directional refusal
+PASS refusal suppression
+PASS second refusal preserves first cooldown
+PASS retry after suppression
+PASS emergency interrupts bilateral claim without reward
+PASS minimum commitment
+PASS idle recipient may decline and keep action
+PASS willing idle recipient
+PASS real completion grants relief and bond
+PASS stale proposal respects deliberate solitude without refusal
+PASS first explicit refusal
+PASS repeated explicit refusal refreshes only one direction
+PASS retry restoration
+PASS production defaults to corrected OpenIdle
+PASS default and explicit OpenIdle state and event parity
+PASS bounded episodes OpenIdle
+PASS instrumentation parity OpenIdle
+PASS bounded episodes Original
+PASS instrumentation parity Original
+PASS bounded episodes Combined
+PASS instrumentation parity Combined
+
+=== c01a ===
+B0 PASS: PCG published vector, validated definitions, 1000 fixed ticks replay. hash=4755c5c8427bbda64a1864a64327233c84e2e6a7e0f3f29c180bf3aa821cc22c config=5affd8b4dc1bbb9fa685bb76865f2e0fc067a0e12f398a62a433b99b6f294098
+C01a PASS Positive: first cue 170|2|10011|eat|101|Source|Reserved|639/650|ordinary|since 170 resident Tern → food source #101; 2-cycle cue-ticks=576 distinct=10 digest=254cee8db6bb6c9d
+C01a PASS Negative: rejected: no current action, current action is not Eat, no food need, invalid referent, invalid referent, invalid referent, Eat action ended (Complete), stale referent version, referent empty, resident offstage
+C01a PASS Clearing: first cue cleared by Complete at tick 242; interrupt cleared (no current action); shortage cleared (referent empty); 2426 cue-ticks re-verified, 43 cues started, 43 cleared, 0 live at run end
+C01a PASS Parity: 6000 ticks, observed cue-ticks=324, hash=387b49af12171a4e1665ee741ab2dcf91e0c746742ee0474b6f318481f66a210 eventDigest=83d3d5f5e45a2a7d
+
+=== c01b ===
+B0 PASS: PCG published vector, validated definitions, 1000 fixed ticks replay. hash=4755c5c8427bbda64a1864a64327233c84e2e6a7e0f3f29c180bf3aa821cc22c config=5affd8b4dc1bbb9fa685bb76865f2e0fc067a0e12f398a62a433b99b6f294098
+C01b PASS Valid: record 1|170|2|105|v0|Valid|107|90; event 28|170|GiantPoint|0|105|1|for 2 at 105 v0 Valid; food cue 170|2|10011|eat|101|Source|Reserved|639/650|ordinary|since 170 identical to unpointed twin
+C01b PASS Invalid: UnknownRecipient; UnknownRecipient; UnknownRecipient; UnknownReferent; UnknownReferent; StaleReferent; StaleReferent; Retired → ReferentUnavailable; cap changed at 259 (CarriedByAgent) → StaleReferent, located at cell 103; Pip offstage at 135 → RecipientOffstage
+C01b PASS Duplicates: ledger 1|201|2|105|v0|Valid|35|90 ; 2|201|2|105|v0|Duplicate|35|90 ; 3|201|3|105|v0|Valid|70|90 ; 4|201|2|999|v0|UnknownReferent|35|-1 ; 5|201|2|999|v0|UnknownReferent|35|-1 ; 6|202|2|105|v0|Valid|35|90; rejected at submission 4
+C01b PASS Ordering: order 1|301|2|105|v0|Valid|87|90 ; 2|301|3|105|v0|Valid|70|90 ; 3|301|2|105|v0|Duplicate|87|90 ; 4|302|4|113|v0|Valid|104|101 ; 5|305|3|110|v0|Valid|70|70 ; 6|305|3|999|v0|UnknownReferent|70|-1 ; 8|311|2|105|v0|Valid|90|90; seq 7 after seq 8 dropped at processing; hash=e6a5aad660478463
+C01b PASS Replay: 27 points (Valid=17, UnknownRecipient=1, RecipientOffstage=6, UnknownReferent=1, StaleReferent=1, Duplicate=1), 27 commands; ledger 6a0f526cf3766bae; C01b-view hash afc41ee0fccc5ce5c7b4038a0733909b817ce5b292383fda54a34ca215d2636e; full hash 2552e7c5d2e06dfb84f4232ea5c3736529a315163aaf9a72d548329ba77994bb events 78458ba3b7fbda77
+C01b PASS NoSideEffects: seed 42 no-player 7583aead2576ff4e = pre-C01b; seed 7 no-player 038891cfa2696151 = pre-C01b; seed 42: 27 points (17 valid), 601 world-state comparisons, every tick's world events equal; seed 7: 27 points (17 valid), 601 world-state comparisons, every tick's world events equal
+C01b PASS PointPersistence: JSON trace 27 commands replays 2552e7c5d2e06dfb; checkpoint at tick 3000 with 19 points and 1 pending resumes to 657b1496e2cc3a86
+
+=== c01c ===
+B0 PASS: PCG published vector, validated definitions, 1000 fixed ticks replay. hash=4755c5c8427bbda64a1864a64327233c84e2e6a7e0f3f29c180bf3aa821cc22c config=5affd8b4dc1bbb9fa685bb76865f2e0fc067a0e12f398a62a433b99b6f294098
+C01c PASS Perceived: record 1|170|2|105|v0|Valid|107|90 ~ 1|Noticed|Watchful|170|107|2; event 29|170|PointNoticed|2|105|1|Watchful d2; 20 ticks later still one outcome; world and Tern's mind equal the unpointed twin
+C01c PASS Constraints: watchful at 5 cells → Noticed/Watchful t+0 d5; watchful at 6 cells → Unnoticed/TooFar t+7 d6; line blocked → Unnoticed/Obstructed t+7 d5; line clears at t+3 → Noticed/Watchful t+3 d5; line clears after the window → still Unnoticed/Obstructed; engaged, 2 cells → Noticed/Glanced t+0 d2; engaged, 4 cells → Unnoticed/Occupied t+7 d4; asleep, 1 cell → Unnoticed/Asleep t+7 d1; threat → Unnoticed/Absorbed t+7 d5; food emergency → Unnoticed/Absorbed t+7 d2
+C01c PASS InvalidAndDuplicates: 1|14|2|105|v0|Valid|170|90 ~ 1|Noticed|Watchful|14|170|5 ; 2|14|2|105|v0|Duplicate|170|90 ~ 2|NotApplicable|None|-1|-1|-1 ; 3|14|99|105|v0|UnknownRecipient|-1|-1 ~ 3|NotApplicable|None|-1|-1|-1 ; 4|14|2|999|v0|UnknownReferent|170|-1 ~ 4|NotApplicable|None|-1|-1|-1 ; 5|14|2|105|v7|StaleReferent|170|90 ~ 5|NotApplicable|None|-1|-1|-1 ; 6|34|2|105|v0|Valid|170|90 ~ 6|Noticed|Watchful|34|170|5; resubmission refused
+C01c PASS Ordering: 1|301|1|105|v0|RecipientOffstage|-1|-1 ~ 1|NotApplicable|None|-1|-1|-1 ; 2|301|2|105|v0|Valid|87|90 ~ 2|Noticed|Watchful|301|87|3 ; 3|301|3|101|v0|Valid|70|34 ~ 3|Unnoticed|TooFar|308|70|6 ; 4|301|4|109|v0|Valid|104|159 ~ 4|Unnoticed|TooFar|308|104|10 ; 5|301|2|109|v0|Valid|87|159 ~ 5|Unnoticed|TooFar|308|89|10 ; 6|303|3|104|v0|Valid|70|88 ~ 6|Noticed|Watchful|303|70|3
+C01c PASS Stale: Pip departs at 134: 1|132|1|101|v0|Valid|143|34 ~ 1|Unnoticed|Away|139|-1|-1; spool removed at t+1, line clears t+3: 2|14|2|105|v0|Valid|170|90 ~ 2|Noticed|Watchful|17|170|5; offstage recipient and removed referent at processing → NotApplicable
+C01c PASS Bounded: 120 points in one tick, ledger 64, 41 evicted before their check (LedgerOverflow), noticed 2, unnoticed 43, valid 45
+C01c PASS Replay: 17 valid points: noticed 11, unnoticed 6 (Noticed/Glanced=8, Noticed/Watchful=3, Unnoticed/Occupied=4, Unnoticed/TooFar=2); perception 6a4ed124d4f19a92; C01c-view hash f05ab0ad781f348601a49458b117ad8abde8f6a3f862e005d1091a8c2c9bd756; full hash 2552e7c5d2e06dfb84f4232ea5c3736529a315163aaf9a72d548329ba77994bb; C01b view afc41ee0fccc5ce5 unchanged
+C01c PASS NoSideEffects: seed 42 no-player 7583aead2576ff4e = pre-C01b; seed 7 no-player 038891cfa2696151 = pre-C01b; seed 42: 27 points (17 valid), 601 world-state comparisons, every tick's world events equal; seed 7: 27 points (17 valid), 601 world-state comparisons, every tick's world events equal; seed 42 perceived 11, unnoticed 6; seed 7 perceived 11, unnoticed 6
+C01c PASS PerceptionPersistence: saved +1 (Pending) → resumed 7bb0c1e5581fefbf, PointNoticed 0 before save + 1 after resume; saved +2 (Pending) → resumed 7bb0c1e5581fefbf, PointNoticed 0 before save + 1 after resume; saved +5 (Noticed) → resumed 7bb0c1e5581fefbf, PointNoticed 1 before save + 0 after resume; saved +12 (Noticed) → resumed 7bb0c1e5581fefbf, PointNoticed 1 before save + 0 after resume; uninterrupted 7bb0c1e5581fefbf decided at t+3
+C01c PASS C01bExportCompatibility: Evidence/C01b/lab-export-seed42-tick231-replay.json: C01b view 3af81609951757b2 reproduced; full hash now a6f5ceeec22421c6 with perception Noticed/Watchful
+
+=== c01d ===
+B0 PASS: PCG published vector, validated definitions, 1000 fixed ticks replay. hash=4755c5c8427bbda64a1864a64327233c84e2e6a7e0f3f29c180bf3aa821cc22c config=5affd8b4dc1bbb9fa685bb76865f2e0fc067a0e12f398a62a433b99b6f294098
+C01d PASS Plausible: unscripted: Tern at tick 170, spool → ShowingObject@105 [KnownUse, Remembered]; Tern sitting on the stool → RelevantToActivity/quiet-sit@114 [KnownUse, CurrentAction, Drive]; Pip, planning to practise, workbench → RelevantToActivity/practice@111 [KnownUse, OpenIntention]; the same plan, expired → ShowingObject@111 [KnownUse]; hungry Pip, food store → SuggestingUse/eat@100 [KnownUse, PressingNeed]; Pip not hungry, food store → ShowingObject@100 [KnownUse]; Wren, who collects, loose cap → SuggestingUse/admire@108 [KnownUse, Drive]
+C01d PASS Circumstances: stool: Tern (drives make, order) → SuggestingUse/quiet-sit@114; stool: Moss (protect, socialize) → SuggestingUse/relax@114; stool: Pip (explore, invent) → ShowingObject@114; loose cap: Tern → SuggestingUse/deliver@108; loose cap: Wren (collect, play) → SuggestingUse/admire@108; stool: Pip, companionship least → SuggestingUse/relax@114; spool: Tern watching → ShowingObject@105; spool: Tern inspecting it → RelevantToActivity/inspect@105; clip: Pip, never tried it → Unclear/NoKnownSignificance; clip: Pip, remembers a failed attempt → ShowingObject@106; clip: Pip, has discovered its use → ShowingObject@106
+C01d PASS Ambiguous: orderly Tern, lonely, stool → Ambiguous(SuggestingUse/quiet-sit@114 or SuggestingUse/relax@114); protective Moss, hungry, food source → Ambiguous(SuggestingUse/eat@101 or SuggestingUse/gather@101); sociable Moss sitting alone on the stool → Ambiguous(RelevantToActivity/quiet-sit@114 or SuggestingUse/relax@114)
+C01d PASS Unclear: Tern, matchbox → Unclear/NoKnownSignificance; Tern, spool #10021 that Pip brought back → Unclear/UnfamiliarObject; Pip, who found it → SuggestingUse/inspect@10021; spool taken away before Tern looked → Unclear/NothingThere
+C01d PASS NoPlayerIntention: Tern: exit #109 or unfamiliar spool #10021 in the same cell → ShowingObject@109 either way; command sequence has no influence
+C01d PASS Timing: processed at t (would read ShowingObject@105), noticed at t+3 after a need changed → SuggestingUse/inspect@105; context changed back, 20 ticks later still SuggestingUse/inspect@105, one event
+C01d PASS OnlyNoticed: Valid/Noticed → ShowingObject@105 ; Duplicate/NotApplicable → none ; UnknownRecipient/NotApplicable → none ; UnknownReferent/NotApplicable → none ; StaleReferent/NotApplicable → none ; Valid/Unnoticed → none
+C01d PASS Ordering: 1@14 SuggestingUse/quiet-sit@114 ; 2@14 ShowingObject@105 ; 3@21 Unnoticed ; 4@14 SuggestingUse/deliver@108 ; 5@16 ShowingObject@105
+C01d PASS Bounded: 10 objects in one cell: 8 candidates kept, 11 omitted, Ambiguous; 200 points: 78 interpreted, 26 still in the 64-record ledger (formed 68, ambiguous 0, unclear 10)
+C01d PASS Natural: Ambiguous=785, Formed/RelevantToActivity=2345, Formed/ShowingObject=7296, Formed/SuggestingUse=2762, Unclear/NoKnownSignificance=860, Unclear/NothingThere=2; 2810 of 4448 gestures visible to several residents read differently, e.g. seed 42 tick 20, refuge #102: Moss SuggestingUse/refuge@102, Wren ShowingObject@102
+C01d PASS Replay: noticed 11: formed 6, ambiguous 0, unclear 5; t171 Tern ShowingObject@105 ; t201 Moss Unclear/NoKnownSignificance ; t801 Tern Unclear/NoKnownSignificance ; t1001 Moss ShowingObject@100 ; t1401 Wren ShowingObject@105 ; t2601 Moss ShowingObject@105 ; t3001 Wren Unclear/NoKnownSignificance ; t3801 Tern ShowingObject@105 ; t4201 Moss Unclear/NoKnownSignificance ; t4601 Wren ShowingObject@100 ; t5401 Tern Unclear/NoKnownSignificance; digest b8fa88405d87a48a; C01d-view hash 8c99f17a20028a17eee945f43f115bca1777e71a98019aa1ac104c70f6c057a7; C01b and C01c views unchanged
+C01d PASS NoSideEffects: seed 42 no-player 7583aead2576ff4e = pre-C01b; seed 7 no-player 038891cfa2696151 = pre-C01b; seed 42: 27 points (17 valid), 601 world-state comparisons, every tick's world events equal; seed 7: 27 points (17 valid), 601 world-state comparisons, every tick's world events equal; seed 42: formed 6, ambiguous 0, unclear 5; seed 7: formed 9, ambiguous 0, unclear 2; Interpret for every resident and cell writes nothing
+C01d PASS InterpretationPersistence: 2|Formed|None|17|observe|0=664|1/1|0|ShowingObject/@105[1]m0|+0; +0: 0 before save, 1 after resume; +1: 0 before save, 1 after resume; +3: 0 before save, 1 after resume; +4: 1 before save, 0 after resume; +5: 1 before save, 0 after resume; +12: 1 before save, 0 after resume; all resume to 17ff4a7a041d76a3; pre-C01d noticed record refused
+C01d PASS C01cExportCompatibility: Evidence/C01c/lab-export-seed42-tick191-replay.json: C01c view cea482446d91dfc5 reproduced; full hash now 8df06b2bb0e87a83; 1|Formed|None|170||0=639|1/1|0|ShowingObject/@105[33]m1|+0 ; 2|none
+
+=== c01e ===
+B0 PASS: PCG published vector, validated definitions, 1000 fixed ticks replay. hash=4755c5c8427bbda64a1864a64327233c84e2e6a7e0f3f29c180bf3aa821cc22c config=5affd8b4dc1bbb9fa685bb76865f2e0fc067a0e12f398a62a433b99b6f294098
+C01e PASS Contrast: spool, same needs: Pip → Inclined/OwnReasons inspect [for Drive, Temperament; against None; claims None]; Tern → Undecided/MixedFeelings inspect [for Value, Preference, Temperament; against Risk; claims None]; Moss → Disinclined/Unappealing inspect [for None; against Risk; claims None]; Wren → Undecided/Indifferent inspect [for None; against None; claims None]
+C01e PASS Circumstances: Wren at leisure, cap → Inclined/OwnReasons admire [for Drive, Value, Temperament; against None; claims None]; Wren, sitting quietly → Inclined/OwnReasons admire [for Drive, Value, Temperament; against None; claims None]; Wren, practising → Undecided/Preoccupied admire [for Drive, Value, Temperament; against None; claims CurrentActivity]; Wren, planning to practise without a need → Inclined/OwnReasons admire [for Drive, Value, Temperament; against None; claims None]; Wren, lonely → Undecided/Preoccupied admire [for Drive, Value, Temperament; against None; claims CompetingNeed]; Moss, a little bored, spool → Disinclined/Unappealing inspect [for None; against Risk; claims None]; Moss, very bored, spool → Undecided/MixedFeelings inspect [for NeedServed; against Risk; claims None]; Moss, very bored with ordinary plans, spool → Undecided/MixedFeelings inspect [for NeedServed; against Risk; claims None]; Pip, exit, never been out → Inclined/OwnReasons expedition [for Drive, Value, Temperament; against None; claims None]; Pip, exit, after coming home with nothing (seed 7, memory 10) → Undecided/MixedFeelings expedition [for Drive, Value, Temperament; against BadExperience; claims None]
+C01e PASS Urgent: Wren, urgently hungry, cap → Disinclined/MoreUrgentNeed admire [for Drive, Value, Temperament; against None; claims UrgentNeed]; Pip, urgently hungry, food store → Inclined/UrgentRelief eat [for NeedServed; against None; claims None]; Pip, urgently hungry and tired, food store → Undecided/TwoUrgentNeeds eat [for NeedServed; against None; claims UrgentNeed]; Pip, only peckish, food store → Undecided/Indifferent eat [for None; against None; claims None]; Wren, hungry but not urgently, cap → Undecided/Preoccupied admire [for Drive, Value, Temperament; against None; claims CompetingNeed]
+C01e PASS Feasibility: hungry Pip, empty store → Inclined/OwnReasons eat, but Core: empty; Tern, cap Wren is admiring → Inclined/OwnReasons deliver, but Core: claimed; Moss, free spool → Disinclined/Unappealing inspect, though Core finds it feasible
+C01e PASS NotApplicable: hungry Pip shown the stool → NotApplicable/ShownSomething; Tern, already sitting there → NotApplicable/OwnActivity; Pip, already planning to practise → NotApplicable/OwnActivity; lonely Tern, stool: sit or join in? → NotApplicable/AmbiguousMeaning; Tern, matchbox nobody has a use for → NotApplicable/UnclearMeaning
+C01e PASS NoPlayerIntention: exit or unfamiliar spool #10021 in the same cell → Inclined/OwnReasons expedition either way; command sequence has no influence
+C01e PASS Timing: processed at t, noticed at t+3 after a need changed → Undecided/MixedFeelings inspect; now urgently hungry, 20 ticks later still Undecided/MixedFeelings inspect, one event
+C01e PASS OnlyNoticed: Valid/Noticed → NotApplicable/ShownSomething ; Duplicate/NotApplicable → none ; UnknownRecipient/NotApplicable → none ; UnknownReferent/NotApplicable → none ; StaleReferent/NotApplicable → none ; Valid/Unnoticed → none
+C01e PASS Ordering: 1@14 Inclined/OwnReasons quiet-sit ; 2@14 Undecided/MixedFeelings inspect ; 3@21 Unnoticed ; 4@14 NotApplicable/AmbiguousMeaning ; 5@16 Undecided/MixedFeelings inspect
+C01e PASS Bounded: 200 points: 78 weighed or not applicable, 26 still in the 64-record ledger (inclined 18, disinclined 5, undecided 10, not applicable 45)
+C01e PASS NoBehaviour: Pip Inclined/OwnReasons inspect; Moss Disinclined/Unappealing inspect; Tern Undecided/MixedFeelings inspect; Wren Disinclined/MoreUrgentNeed admire; Pip Inclined/UrgentRelief eat: 240 ticks each identical to an unpointed twin (world, action, intention)
+C01e PASS Natural: Disinclined/MoreImportantActivity=26, Disinclined/NotEnoughAppeal=140, Disinclined/Unappealing=30, Inclined/OwnReasons=1473, NotApplicable/AmbiguousMeaning=785, NotApplicable/OwnActivity=2345, NotApplicable/ShownSomething=7296, NotApplicable/UnclearMeaning=862, Undecided/Indifferent=60, Undecided/MixedFeelings=829, Undecided/Preoccupied=204; 36 of 131 suggestions read alike by several residents were felt differently, e.g. seed 42 tick 20, quiet-sit@114: Tern Inclined/OwnReasons, Wren Disinclined/Unappealing
+C01e PASS Replay: noticed 11: inclined 0, disinclined 0, undecided 0, not applicable 11; t171 Tern NotApplicable/ShownSomething ; t201 Moss NotApplicable/UnclearMeaning ; t801 Tern NotApplicable/UnclearMeaning ; t1001 Moss NotApplicable/ShownSomething ; t1401 Wren NotApplicable/ShownSomething ; t2601 Moss NotApplicable/ShownSomething ; t3001 Wren NotApplicable/UnclearMeaning ; t3801 Tern NotApplicable/ShownSomething ; t4201 Moss NotApplicable/UnclearMeaning ; t4601 Wren NotApplicable/ShownSomething ; t5401 Tern NotApplicable/UnclearMeaning; digest 7fae100c9a1b4fed; C01e-view hash 3ffbc1cda0ec5ccff35ef2bb27295b993fafbad4bd8c7c8871103377c4f57200; full hash 2552e7c5d2e06dfb84f4232ea5c3736529a315163aaf9a72d548329ba77994bb; C01b, C01c and C01d views unchanged
+C01e PASS ReplaySuggestions: 375 points, noticed 160: inclined 22, disinclined 1, undecided 18, not applicable 119; world equal to a no-player run at 601 samples; C01e-view hash 5a5676a152517c133826b9f4d1e7aa302e5c4f7cbc85890f50b9183077763b47; events 548be4488035578c; full hash 2803f3594d176878537715074f70795e602a49b56201b68545568c6bd639804b
+C01e PASS NoSideEffects: seed 42 no-player 7583aead2576ff4e = pre-C01b; seed 7 no-player 038891cfa2696151 = pre-C01b; seed 42: 27 points (17 valid), 601 world-state comparisons, every tick's world events equal; seed 7: 27 points (17 valid), 601 world-state comparisons, every tick's world events equal; seed 42: inclined 0, disinclined 0, undecided 0, not applicable 11; seed 7: inclined 0, disinclined 0, undecided 0, not applicable 11; Weigh for every resident and cell (13 suggestions) writes nothing
+C01e PASS WillingnessPersistence: 2|Suggestion|Undecided|MixedFeelings|17|inspect@105|+1|-1024|~0|5=300|-1=0|observe||m0|Free/None; +0: 0 before save, 1 after resume; +1: 0 before save, 1 after resume; +3: 0 before save, 1 after resume; +4: 1 before save, 0 after resume; +5: 1 before save, 0 after resume; +12: 1 before save, 0 after resume; all resume to 93b9584ad0adaa4d; pre-C01e interpreted record and wrong totals refused
+C01e PASS C01dExportCompatibility: Evidence/C01d/lab-export-seed42-tick348-replay.json: C01d view a391f0db2921381b reproduced; full hash now c8aa5053b9b7f2d1; 1|Suggestion|Inclined|OwnReasons|171|deliver@108|+38|-0|~0|4=970|-1=0|eat||m0|Free/Leisure ; 2|ShownSomething|NotApplicable|None|171|@0|+0|-0|~0|-1=0|-1=0|||m0 ; 3|OwnActivity|NotApplicable|None|171|@0|+0|-0|~0|-1=0|-1=0|||m0 ; 4|UnclearMeaning|NotApplicable|None|172|@0|+0|-0|~0|-1=0|-1=0|||m0 ; 5|AmbiguousMeaning|NotApplicable|None|348|@0|+0|-0|~0|-1=0|-1=0|||m0
+
+=== c01f ===
+B0 PASS: PCG published vector, validated definitions, 1000 fixed ticks replay. hash=4755c5c8427bbda64a1864a64327233c84e2e6a7e0f3f29c180bf3aa821cc22c config=5affd8b4dc1bbb9fa685bb76865f2e0fc067a0e12f398a62a433b99b6f294098
+C01f PASS Grades: watching → Free/None; sitting quietly → Free/Leisure; sitting quietly, starved of stimulation → Costly/OwnNeed; exploring → Free/Leisure; napping at rest 60% → Free/Leisure; napping at rest 40% → Costly/OwnNeed; napping at rest 20% → Critical/UrgentNeed; eating at nourishment 60% → Free/Leisure; eating at nourishment 40% → Costly/OwnNeed; eating at nourishment 20% → Critical/UrgentNeed; practising a craft → Costly/Work; tidying a bed (household task, low urgency) → Costly/Work; restocking food the household is short of → Important/HouseholdNeed; the same restocking once nobody needs it → Costly/Work; carrying that food → Important/CarryingGoods; talking to Wren → Costly/Conversation; being talked to by Moss → Costly/Conversation; in the refuge, no danger → Free/Leisure; in the refuge from a threat → Critical/Danger
+C01f PASS Availability: Wren sitting quietly, cap (Free) → Inclined/OwnReasons admire; Wren practising, cap (Costly) → Undecided/Preoccupied admire; Wren restocking food the household is short of, cap (Important) → Disinclined/MoreImportantActivity admire; Wren eating because urgently hungry, cap (Critical) → Disinclined/MoreUrgentNeed admire; Moss sitting quietly, spool (Free) → Disinclined/Unappealing inspect; Tern sitting quietly, spool (Free) → Undecided/MixedFeelings inspect; Wren sitting quietly, cap Pip is using (Free) → Inclined/OwnReasons admire; but Core: claimed
+C01f PASS Answers: Moss, shown the cap: ShownSomething → Acknowledge/Sociable; Tern, shown the spool: ShownSomething → StaySilent/NothingToAnswer; Moss, pointed at the stool they sit on: OwnActivity → Acknowledge/Sociable; Moss, shown the bead they enjoyed playing with: ShownSomething → ShowInterest/FondMemory; Tern, lonely, stool: sit or join in?: AmbiguousMeaning → ShowUncertainty/SeveralMeanings; Tern, matchbox nobody has a use for: UnclearMeaning → ShowUncertainty/NotUnderstood; Tern, a find they do not know: UnclearMeaning → ShowInterest/Curious; Pip, spool: Inclined to inspect → ShowInterest/LikesTheIdea; Tern, stool: Inclined to quiet-sit → StaySilent/KeptPrivate; Pip, urgently hungry, food store: Inclined to eat → ShowInterest/RelievesUrgentNeed; Tern, spool: Undecided to inspect → ShowUncertainty/OfTwoMinds; Wren, lonely, cap: Undecided to admire → Acknowledge/NotSettled; Wren, stool: Disinclined to quiet-sit → Decline/Frank; Moss, spool: Disinclined to inspect → Acknowledge/WithoutAgreeing; Tern, wanting purpose, exit: Disinclined to expedition → Disengage/Withdraws; Wren, urgently hungry, cap: Disinclined to admire → StaySilent/Pressed
+C01f PASS Differences: spool, same needs: Pip (sociable 550, assertive 720) Inclined to inspect → ShowInterest/LikesTheIdea; Tern (sociable 380, assertive 450) Undecided to inspect → ShowUncertainty/OfTwoMinds; Moss (sociable 820, assertive 580) Disinclined to inspect → Acknowledge/WithoutAgreeing; Wren (sociable 620, assertive 680) Undecided to inspect → Acknowledge/NotSettled; a franker Moss, equally disinclined → Decline/Frank; a shyer one → Disengage/Withdraws. Pip and the spool: at leisure: Inclined to inspect → ShowInterest/LikesTheIdea; practising: Undecided to inspect → Acknowledge/NotSettled; restocking food the household is short of: Disinclined to inspect → Disengage/BackToActivity; eating because urgently hungry: Disinclined to inspect → StaySilent/Pressed; while Moss talks to them: Undecided to inspect → StaySilent/InConversation; practising, shown the stool: ShownSomething → StaySilent/Occupied
+C01f PASS NoPlayerIntention: exit or unfamiliar spool in the same cell → ShowInterest/LikesTheIdea either way
+C01f PASS Timing: pending at t to t+2: no record; noticed at t+3 → Acknowledge/WithoutAgreeing, unchanged 20 ticks later though now urgently hungry, one event; Tern's deliberate silence is a record: StaySilent/KeptPrivate
+C01f PASS OnlyNoticed: Valid/Noticed → StaySilent/NothingToAnswer ; Duplicate/NotApplicable → none ; UnknownRecipient/NotApplicable → none ; UnknownReferent/NotApplicable → none ; StaleReferent/NotApplicable → none ; Valid/Unnoticed → none
+C01f PASS Repeated: Moss, still relaxing throughout: +0 Acknowledge/WithoutAgreeing; +10 StaySilent/AlreadyAnswered (Acknowledge, #1); +11 ShowUncertainty/OfTwoMinds; +12 Acknowledge/Sociable; +119 StaySilent/AlreadyAnswered (Acknowledge, #1); +120 Acknowledge/WithoutAgreeing
+C01f PASS Ordering: 1@14 ShowUncertainty/SeveralMeanings ; 2@14 Acknowledge/WithoutAgreeing ; 3@21 Unnoticed ; 4@14 Acknowledge/NotSettled ; 5@16 StaySilent/AlreadyAnswered
+C01f PASS Bounded: 200 points: 78 answered or met with silence, 26 still in the 64-record ledger (StaySilent 41, Acknowledge 18, ShowInterest 7, ShowUncertainty 8, Decline 4, Disengage 0)
+C01f PASS NoBehaviour: Pip ShowInterest/LikesTheIdea; Tern ShowUncertainty/OfTwoMinds; Moss Acknowledge/WithoutAgreeing; Wren Decline/Frank; Tern Disengage/Withdraws; Tern StaySilent/KeptPrivate; Moss Acknowledge/WithoutAgreeing: 240 ticks each identical to an unpointed twin (world, action, intention)
+C01f PASS MatchedSurvey: 42160 gestures, 14050 noticed, 2762 suggestions; before Disinclined=984, Inclined=111, Undecided=1667; after Disinclined=729, Inclined=382, Undecided=1651; responses Acknowledge=5395, Decline=212, Disengage=95, ShowInterest=1916, ShowUncertainty=1857, StaySilent=4575
+C01f PASS Replay: C01b scenario, 11 noticed: StaySilent 4, Acknowledge 2, ShowInterest 1, ShowUncertainty 4, Decline 0, Disengage 0; digest 75dc6319a829b37e; hash 2552e7c5d2e06dfb84f4232ea5c3736529a315163aaf9a72d548329ba77994bb. Suggestions, 375 points, 160 noticed: StaySilent 50, Acknowledge 48, ShowInterest 47, ShowUncertainty 15, Decline 0, Disengage 0; world equal to a no-player run at 601 samples; events 548be4488035578c; hash 2803f3594d176878537715074f70795e602a49b56201b68545568c6bd639804b
+C01f PASS NoSideEffects: seed 42 no-player 7583aead2576ff4e = pre-C01b; seed 7 no-player 038891cfa2696151 = pre-C01b; seed 42: 27 points (17 valid), 601 world-state comparisons, every tick's world events equal; seed 7: 27 points (17 valid), 601 world-state comparisons, every tick's world events equal; Hold and Respond for every resident and cell (754 communicated) write nothing
+C01f PASS ResponsePersistence: 2|Acknowledge|WithoutAgreeing|17|90|observe|Free/None|820/580/400|m0|StaySilent@0 ; 4|StaySilent|AlreadyAnswered|24|90|observe|Free/None|820/580/400|m0|Acknowledge@2; +0: 0 before save, 1 after resume; +1: 0 before save, 1 after resume; +3: 0 before save, 1 after resume; +4: 1 before save, 0 after resume; +5: 1 before save, 0 after resume; +10: 1 before save, 0 after resume; +11: 1 before save, 0 after resume; +12: 1 before save, 0 after resume; all resume to ffc04e638edd6e02; pre-C01f weighed record and wrong totals refused
+C01f PASS C01eExportCompatibility: Evidence/C01e/lab-export-seed42-tick170-replay.json: C01e view eec4554584b34684 reproduced; full hash now 147d654134c0afe5; #1 Tern Undecided → Inclined, StaySilent/KeptPrivate ; #2 Moss Inclined → Inclined, ShowInterest/LikesTheIdea ; #3 Wren Disinclined → Disinclined, Decline/Frank ; #4 Tern Undecided → Undecided, StaySilent/KeptPrivate ; #5 Tern Inclined → Inclined, StaySilent/KeptPrivate ; #6 Moss NotApplicable → NotApplicable, StaySilent/Occupied
+
+=== c01g ===
+B0 PASS: PCG published vector, validated definitions, 1000 fixed ticks replay. hash=4755c5c8427bbda64a1864a64327233c84e2e6a7e0f3f29c180bf3aa821cc22c config=5affd8b4dc1bbb9fa685bb76865f2e0fc067a0e12f398a62a433b99b6f294098
+Wren: Suggestion|Inclined|OwnReasons|13|admire@108|+22|-0|~0|5=700|-1=0|observe|expedition|m0|Free/None|plan=Ordinary; personal Suggestion|Undecided|Preoccupied|13|admire@108|+23|-0|~32768|5=499|-1=0|observe|expedition|m0|Free/None|plan=WantingNeed; sponsor Suggestion|Undecided|Preoccupied|13|admire@108|+23|-0|~32768|5=499|-1=0|observe|assemble|m0|Free/None|plan=SponsoredTask; expiry, other sponsor, stale task, hunger and pre-pickup gathering protected
+seed 42, 279 ticks, same-cell group, silence, suppression, unclear and missed; replay 88146ae9a98917e684b4d06c975d62096a17740fbc77222fed114ca5008d86f0
+C01g PASS pending, answered and repeated, unversioned refused a8f6c72c83836133c7f955ed612617b4c2065653f791790c363d2893b2ef6e04
+C01g PASS plan restore through eviction 2803f3594d176878537715074f70795e602a49b56201b68545568c6bd639804b
+
+=== c01g-survey ===
+B0 PASS: PCG published vector, validated definitions, 1000 fixed ticks replay. hash=4755c5c8427bbda64a1864a64327233c84e2e6a7e0f3f29c180bf3aa821cc22c config=5affd8b4dc1bbb9fa685bb76865f2e0fc067a0e12f398a62a433b99b6f294098
+matched 111,1667,984,382,1651,729,1473,1093,196,1481,1085,196 additional 854,4900,2701,1854,4949,1652,4621,3242,592,4644,3240,571

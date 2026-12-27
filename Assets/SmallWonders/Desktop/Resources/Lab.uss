@@ -15,7 +15,7 @@ Button:active { background-color: #658260; }
 .row { flex-direction: row; }
 .row Button { flex-grow: 1; }
 .left Button { white-space: normal; }
-.agent { height: 54px; -unity-text-align: middle-left; white-space: normal; }
+.agent { height: 44px; -unity-text-align: middle-left; white-space: normal; }
 .agent.selected { border-color: var(--accent); background-color: #3a5549; }
 .small { font-size: 12px; color: var(--muted); white-space: normal; }
 .unity-text-field { margin-top: 8px; margin-bottom: 8px; }

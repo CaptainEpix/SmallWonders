@@ -33,6 +33,48 @@ class Program
             if(args[0]=="c01c"){var results=new List<object>();foreach(var check in new Func<Catalog,string>[]{C01cAcceptance.Perceived,C01cAcceptance.Constraints,C01cAcceptance.InvalidAndDuplicates,C01cAcceptance.Ordering,C01cAcceptance.Stale,C01cAcceptance.Bounded,C01cAcceptance.Replay,C01cAcceptance.NoSideEffects,PerceptionPersistence,C01bExportCompatibility}){string detail=check(cat);Console.WriteLine("C01c PASS "+check.Method.Name+": "+detail);results.Add(new{test=check.Method.Name,result="PASS",detail});}File.WriteAllText(Path.Combine(EvidenceRoot,"c01c-resident-perception.json"),JsonSerializer.Serialize(new{core=Simulation.CoreVersion,contract=Simulation.PerceptionContract,pointContract=Simulation.PointContract,config=cat.SourceHash,runtime=Environment.Version.ToString(),results},new JsonSerializerOptions{WriteIndented=true}));return 0;}
             if(args[0]=="c01d"){var results=new List<object>();foreach(var check in new Func<Catalog,string>[]{C01dAcceptance.Plausible,C01dAcceptance.Circumstances,C01dAcceptance.Ambiguous,C01dAcceptance.Unclear,C01dAcceptance.NoPlayerIntention,C01dAcceptance.Timing,C01dAcceptance.OnlyNoticed,C01dAcceptance.Ordering,C01dAcceptance.Bounded,C01dAcceptance.Natural,C01dAcceptance.Replay,C01dAcceptance.NoSideEffects,InterpretationPersistence,C01cExportCompatibility}){string detail=check(cat);Console.WriteLine("C01d PASS "+check.Method.Name+": "+detail);results.Add(new{test=check.Method.Name,result="PASS",detail});}File.WriteAllText(Path.Combine(EvidenceRoot,"c01d-gesture-interpretation.json"),JsonSerializer.Serialize(new{core=Simulation.CoreVersion,contract=Simulation.InterpretationContract,perceptionContract=Simulation.PerceptionContract,pointContract=Simulation.PointContract,config=cat.SourceHash,runtime=Environment.Version.ToString(),results},new JsonSerializerOptions{WriteIndented=true}));return 0;}
             if(args[0]=="c01e"){var results=new List<object>();foreach(var check in new Func<Catalog,string>[]{C01eAcceptance.Contrast,C01eAcceptance.Circumstances,C01eAcceptance.Urgent,C01eAcceptance.Feasibility,C01eAcceptance.NotApplicable,C01eAcceptance.NoPlayerIntention,C01eAcceptance.Timing,C01eAcceptance.OnlyNoticed,C01eAcceptance.Ordering,C01eAcceptance.Bounded,C01eAcceptance.NoBehaviour,C01eAcceptance.Natural,C01eAcceptance.Replay,C01eAcceptance.ReplaySuggestions,C01eAcceptance.NoSideEffects,WillingnessPersistence,C01dExportCompatibility}){string detail=check(cat);Console.WriteLine("C01e PASS "+check.Method.Name+": "+detail);results.Add(new{test=check.Method.Name,result="PASS",detail});}File.WriteAllText(Path.Combine(EvidenceRoot,"c01e-independent-willingness.json"),JsonSerializer.Serialize(new{core=Simulation.CoreVersion,contract=Simulation.WillingnessContract,interpretationContract=Simulation.InterpretationContract,perceptionContract=Simulation.PerceptionContract,pointContract=Simulation.PointContract,config=cat.SourceHash,runtime=Environment.Version.ToString(),results},new JsonSerializerOptions{WriteIndented=true}));return 0;}
+            if(args[0]=="c01g-survey"){CommunicationSurvey.Write(cat,EvidenceRoot);return 0;}
+            if(args[0]=="c01g")
+            {
+                Console.WriteLine(C01gAcceptance.Plans(cat));
+                Console.WriteLine(C01gAcceptance.Pipeline(cat));
+                var s=new Simulation(cat,42);C01gAcceptance.Study(s);
+                var pending=Simulation.LoadLab(cat,s.SaveLab());s.Step();pending.Step();
+                var restored=Simulation.LoadLab(cat,s.SaveLab());
+                foreach(var world in new[]{s,pending,restored})
+                {
+                    if(!world.Enqueue(C01bAcceptance.Point(world,5,3,113)))throw new Exception("study repeat");
+                    world.Step();
+                    if(!world.Enqueue(C01bAcceptance.Point(world,6,3,113)))throw new Exception("study repeat 2");
+                    world.Step(39);
+                    if(world.LastPoint.Response?.Earlier!=5||world.EventDigest!=s.EventDigest||world.CanonicalState()!=s.CanonicalState())
+                        throw new Exception("study restore");
+                }
+                // Even an internally checksummed legacy payload must not acquire D07 plan evidence on load.
+                var envelope=JsonSerializer.Deserialize<Simulation.Envelope>(s.SaveLab());
+                var old=System.Text.Json.Nodes.JsonNode.Parse(envelope.Payload).AsObject();
+                if(!old.Remove("Weighing"))throw new Exception("missing contract");
+                string payload=old.ToJsonString();
+                var legacy=JsonSerializer.SerializeToUtf8Bytes(envelope with{Payload=payload,Checksum=Units.Hash(payload)});
+                try{Simulation.LoadLab(cat,legacy);throw new Exception("unversioned responses accepted");}
+                catch(InvalidDataException){}
+                Console.WriteLine("C01g PASS pending, answered and repeated, unversioned refused "+s.CanonicalHash());
+                var stream=new Simulation(cat,42);long seq=0;bool witnessed=false;
+                for(int i=0;i<6000;i++)
+                {
+                    C01eAcceptance.SubmitSuggestions(stream,ref seq);stream.Step();
+                    if(!witnessed&&stream.Points.Any(p=>p.Willingness?.Plan==PlanBasis.Ordinary))
+                    {
+                        var copy=Simulation.LoadLab(cat,stream.SaveLab());
+                        if(stream.CanonicalState()!=copy.CanonicalState())throw new Exception("lost ordinary plan");
+                        stream=copy;witnessed=true;
+                    }
+                }
+                if(!witnessed||stream.Points.Count!=Simulation.PointLedgerLimit||stream.CanonicalHash()!=C01fAcceptance.SuggestionHash||
+                    stream.EventDigest!=C01fAcceptance.SuggestionEvents)throw new Exception("plan restore through eviction");
+                Console.WriteLine("C01g PASS plan restore through eviction "+stream.CanonicalHash());
+                return 0;
+            }
             if(args[0]=="c01f"){var results=new List<object>();foreach(var check in new Func<Catalog,string>[]{C01fAcceptance.Grades,C01fAcceptance.Availability,C01fAcceptance.Answers,C01fAcceptance.Differences,C01fAcceptance.NoPlayerIntention,C01fAcceptance.Timing,C01fAcceptance.OnlyNoticed,C01fAcceptance.Repeated,C01fAcceptance.Ordering,C01fAcceptance.Bounded,C01fAcceptance.NoBehaviour,C01fAcceptance.MatchedSurvey,C01fAcceptance.Replay,C01fAcceptance.NoSideEffects,ResponsePersistence,C01eExportCompatibility}){string detail=check(cat);Console.WriteLine("C01f PASS "+check.Method.Name+": "+detail);results.Add(new{test=check.Method.Name,result="PASS",detail});}File.WriteAllText(Path.Combine(EvidenceRoot,"c01f-communicated-response.json"),JsonSerializer.Serialize(new{core=Simulation.CoreVersion,contract=Simulation.ResponseContract,willingnessContract=Simulation.WillingnessContract,interpretationContract=Simulation.InterpretationContract,perceptionContract=Simulation.PerceptionContract,pointContract=Simulation.PointContract,config=cat.SourceHash,runtime=Environment.Version.ToString(),results},new JsonSerializerOptions{WriteIndented=true}));return 0;}
             if(args[0]=="c01f-survey"){File.WriteAllText(Path.Combine(EvidenceRoot,"c01f-survey.json"),JsonSerializer.Serialize(new{method="Hypothetical gestures: every 20 ticks of one activity cycle, every object, every resident. Before = the same recorded motives under the c01e-willing-1 activity claim.",matched=C01fAcceptance.Survey(cat,42,7),otherSeeds=C01fAcceptance.Survey(cat,1,2,3,4,5,6,8,9)},new JsonSerializerOptions{WriteIndented=true,IncludeFields=true,Encoder=System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping}));return 0;}
             if(args[0]=="replay") { var input=JsonSerializer.Deserialize<CommandTrace>(File.ReadAllText(args[1]),new JsonSerializerOptions{IncludeFields=true});if(input.CoreVersion!=Simulation.CoreVersion||input.Definitions!=cat.SourceHash)throw new Exception("Replay core/content version mismatch");var replay=new Simulation(cat,input.Seed);foreach(var command in input.Commands)if(!replay.Enqueue(command))throw new Exception("Invalid replay command");replay.Step(checked((int)input.Ticks));if(replay.CanonicalHash()!=input.ExpectedHash)throw new Exception("Replay hash mismatch "+replay.CanonicalHash());Console.WriteLine("Replay PASS "+replay.CanonicalHash());return 0; }

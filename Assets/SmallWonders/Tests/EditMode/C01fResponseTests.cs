@@ -13,6 +13,8 @@ namespace SmallWonders.Tests
     public sealed class C01fResponseTests
     {
         Catalog Catalog()=>SmallWonders.Core.Catalog.Load(Resources.Load<TextAsset>("actions").text);
+        [Test]public void PlanEvidenceAndUrgency()=>TestContext.WriteLine(C01gAcceptance.Plans(Catalog()));
+        [Test]public void IntegratedPointingStudy()=>TestContext.WriteLine(C01gAcceptance.Pipeline(Catalog()));
         [Test]public void ActivitiesDifferInWhatInterruptingThemCosts()=>TestContext.WriteLine(C01fAcceptance.Grades(Catalog()));
         [Test]public void LeisureIsAvailableAndCommitmentsAreNot()=>TestContext.WriteLine(C01fAcceptance.Availability(Catalog()));
         [Test]public void EveryKindOfAnswerHasItsReason()=>TestContext.WriteLine(C01fAcceptance.Answers(Catalog()));
@@ -53,6 +55,21 @@ namespace SmallWonders.Tests
                 }
                 Assert.AreEqual(C01fAcceptance.SuggestionHash,bare.CanonicalHash(),"Mono scenario hash differs from the pinned .NET result");Assert.AreEqual(bare.CanonicalHash(),drawn.CanonicalHash());
                 Assert.AreEqual(C01fAcceptance.SuggestionEvents,bare.EventDigest,"Mono event digest differs from the pinned .NET result");Assert.AreEqual(bare.EventDigest,drawn.EventDigest);
+                // Under D07 the 375-point stream no longer elicits decline or disengagement.
+                var study=new Simulation(cat,42);
+                using(var home=new SettlementPresentation(study,parent.transform,null,true))
+                using(var signs=new ResidentResponseView(study,home,null))
+                {
+                    C01gAcceptance.Study(study);study.Step(9);
+                    foreach(int id in new[]{4,2})
+                    {
+                        if(id==2){study.Step(234);Assert.IsTrue(study.Enqueue(C01bAcceptance.Point(study,5,2,113)));study.Step(7);}
+                        string hash=study.CanonicalHash();home.Draw(0,false,false,false);signs.Draw(0);
+                        var expected=id==4?CommunicativeIntent.Decline:CommunicativeIntent.Disengage;
+                        Assert.AreEqual(expected,signs.Showing(id));seen[expected]=1;
+                        Assert.AreEqual(hash,study.CanonicalHash());
+                    }
+                }
                 Assert.IsFalse(seen.ContainsKey(CommunicativeIntent.StaySilent),"silence was drawn");Assert.AreEqual(5,seen.Count,"not every cue was drawn");Assert.Greater(silent,0);
                 points.Dispose();
             }
