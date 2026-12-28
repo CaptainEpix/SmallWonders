@@ -1,0 +1,10 @@
+12-28 15:20:02.013  9569  9592 I Unity   : SW_XR Focused app=True focus=True head=True hand=False control=False/0/False valid=False ready=False held=False selected=0 hit=0
+12-28 15:20:04.012  9569  9592 I Unity   : SW_XR Focused app=True focus=True head=True hand=False control=False/0/False valid=False ready=False held=False selected=0 hit=0
+12-28 15:20:06.030  9569  9592 I Unity   : SW_XR Focused app=True focus=True head=True hand=False control=False/0/False valid=False ready=False held=False selected=0 hit=0
+12-28 15:20:07.681  9569  9592 I Unity   : SW_XR Focused app=True focus=True head=True hand=True control=False/0/False valid=True ready=False held=False selected=0 hit=4
+12-28 15:20:07.846  9569  9592 I Unity   : SW_XR Focused app=True focus=True head=True hand=True control=False/0/False valid=True ready=True held=False selected=0 hit=4
+12-28 15:20:08.527  9569  9592 I Unity   : SW_XR Focused app=True focus=True head=True hand=True control=False/0/False valid=True ready=True held=True selected=0 hit=4
+12-28 15:20:08.979  9569  9592 I Unity   : SW_XR Focused app=True focus=True head=True hand=True control=False/0/False valid=True ready=False held=False selected=4 hit=4
+12-28 15:20:08.995  9569  9592 I Unity   : SW_XR Focused app=True focus=True head=True hand=True control=False/0/False valid=True ready=False held=False selected=4 hit=0
+12-28 15:20:09.163  9569  9592 I Unity   : SW_XR Focused app=True focus=True head=True hand=True control=False/0/False valid=True ready=True held=False selected=4 hit=0
+12-28 15:20:09.561  9569  9592 I Unity   : SW_XR Focused app=True focus=True head=True hand=False control=False/0/False valid=False ready=False held=False selected=0 hit=0

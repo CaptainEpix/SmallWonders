@@ -1,0 +1,9 @@
+12-28 15:20:16.288 10298 10315 I Unity   : XrEventDataBufferFunction sessionstate=1
+12-28 15:20:16.288 10298 10315 I Unity   : XrEventDataBufferFunction sessionstate=2
+12-28 15:20:16.698 10298 10315 I Unity   : XrEventDataBufferFunction sessionstate=3
+12-28 15:20:16.699 10298 10315 I Unity   : XrEventDataBufferFunction sessionstate=4
+12-28 15:20:16.699 10298 10315 I [PxrUnityNative]: [OpenXrProgram.cpp] [HandleSessionStateChangedEvent:757] session_manage_state XR_SESSION_STATE_FOCUSED received
+12-28 15:20:16.699 10298 10315 I Unity   : XrEventDataBufferFunction sessionstate=5
+12-28 15:20:21.785 10298 10315 I Unity   : SW_B21 started: authoritative B2.1 core b2.1 config=5affd8b4dc1bbb9fa685bb76865f2e0fc067a0e12f398a62a433b99b6f294098 data=/storage/emulated/0/Android/data/com.spaceprogram.smallwonders.c02a/files/B21
+12-28 15:20:21.798 10298 10315 I Unity   : SW_XR Unknown app=True focus=True head=True hand=False control=False/0/False valid=False ready=False held=False selected=0 hit=0
+12-28 15:20:22.830 10298 10315 I Unity   : SW_XR Unknown app=True focus=True head=True hand=False control=False/0/False valid=False ready=False held=False selected=0 hit=0

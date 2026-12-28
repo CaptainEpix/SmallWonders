@@ -1,0 +1,12 @@
+{
+    "editor": "6000.6.12f1",
+    "core": "b2.1",
+    "target": "Android",
+    "scene": "Assets/SmallWonders/Scenes/PicoSettlement.unity",
+    "path": "C:\\Magic Wand\\Projects\\Small Wonders\\Builds\\PicoB21-C02a\\SmallWonders-5.apk",
+    "result": "Succeeded",
+    "errors": 0,
+    "warnings": 9,
+    "bytes": 928164089,
+    "seconds": 46.5586371
+}

@@ -1,0 +1,146 @@
+12-28 15:24:08.594 11251 11271 I Unity   : XrEventDataBufferFunction sessionstate=1
+12-28 15:24:08.595 11251 11271 I Unity   : XrEventDataBufferFunction sessionstate=2
+12-28 15:24:09.374 11251 11271 I Unity   : XrEventDataBufferFunction sessionstate=3
+12-28 15:24:09.375 11251 11271 I Unity   : XrEventDataBufferFunction sessionstate=4
+12-28 15:24:09.377 11251 11271 I Unity   : XrEventDataBufferFunction sessionstate=5
+12-28 15:24:14.182 11251 11271 I Unity   : SW_B21 calibration {"x":0.0,"y":0.8500000238418579,"z":2.5999999046325684,"yaw":0.0,"metresPerCell":0.08500000089406967,"activitySpeed":1,"paused":true,"controller":true,"advanceTo":2,"labels":false,"frame":false,"diagnostics":false}
+12-28 15:24:14.251 11251 11271 I Unity   : SW_B21 started: authoritative B2.1 core b2.1 config=5affd8b4dc1bbb9fa685bb76865f2e0fc067a0e12f398a62a433b99b6f294098 data=/storage/emulated/0/Android/data/com.spaceprogram.smallwonders.c02a/files/B21
+12-28 15:24:14.260 11251 11271 I Unity   : SW_B21 tick=0 hash=06e825c344dc8737345f4033645336eb3491e2682dea9a38efb78e9dcf5ba621 population=4 project=0 fallback=0 xr=True
+12-28 15:24:14.270 11251 11271 I Unity   : SW_XR Focused app=True focus=True head=True hand=False control=True/3/False valid=False ready=False held=False selected=0 hit=0
+12-28 15:24:14.377 11251 11271 I Unity   : SW_XR Focused app=True focus=True head=True hand=False control=True/3/False valid=True ready=False held=False selected=0 hit=3
+12-28 15:24:14.536 11251 11271 I Unity   : SW_XR Focused app=True focus=True head=True hand=False control=True/3/False valid=True ready=True held=False selected=0 hit=3
+12-28 15:24:16.132 11251 11271 I Unity   : SW_B21 tick=2 hash=4e0582cffd8a172aac34905fdec00f58c1acbff5279e340ef88e7ebf4b54a58a population=4 project=0 fallback=0 xr=True
+12-28 15:24:16.536 11251 11271 I Unity   : SW_XR Focused app=True focus=True head=True hand=False control=True/3/False valid=True ready=True held=False selected=0 hit=3
+12-28 15:24:18.546 11251 11271 I Unity   : SW_XR Focused app=True focus=True head=True hand=False control=True/3/False valid=True ready=True held=False selected=0 hit=3
+12-28 15:24:19.138 11251 11271 I Unity   : SW_B21 tick=2 hash=4e0582cffd8a172aac34905fdec00f58c1acbff5279e340ef88e7ebf4b54a58a population=4 project=0 fallback=0 xr=True
+12-28 15:24:20.562 11251 11271 I Unity   : SW_XR Focused app=True focus=True head=True hand=False control=True/3/False valid=True ready=True held=False selected=0 hit=3
+12-28 15:24:22.155 11251 11271 I Unity   : SW_B21 tick=2 hash=4e0582cffd8a172aac34905fdec00f58c1acbff5279e340ef88e7ebf4b54a58a population=4 project=0 fallback=0 xr=True
+12-28 15:24:22.578 11251 11271 I Unity   : SW_XR Focused app=True focus=True head=True hand=False control=True/3/False valid=True ready=True held=False selected=0 hit=3
+12-28 15:24:24.595 11251 11271 I Unity   : SW_XR Focused app=True focus=True head=True hand=False control=True/3/False valid=True ready=True held=False selected=0 hit=3
+12-28 15:24:25.158 11251 11271 I Unity   : SW_B21 tick=2 hash=4e0582cffd8a172aac34905fdec00f58c1acbff5279e340ef88e7ebf4b54a58a population=4 project=0 fallback=0 xr=True
+12-28 15:24:26.597 11251 11271 I Unity   : SW_XR Focused app=True focus=True head=True hand=False control=True/3/False valid=True ready=True held=False selected=0 hit=3
+12-28 15:24:26.629 11251 11271 I Unity   : SW_XR Focused app=True focus=True head=True hand=False control=True/3/False valid=True ready=True held=False selected=0 hit=1
+12-28 15:24:26.679 11251 11271 I Unity   : SW_XR Focused app=True focus=True head=True hand=False control=True/3/True valid=True ready=True held=True selected=0 hit=1
+12-28 15:24:27.196 11251 11271 I Unity   : SW_XR Focused app=True focus=True head=True hand=False control=True/3/False valid=True ready=False held=False selected=1 hit=1
+12-28 15:24:27.212 11251 11271 I Unity   : SW_XR Focused app=True focus=True head=True hand=False control=True/3/False valid=True ready=False held=False selected=1 hit=0
+12-28 15:24:27.378 11251 11271 I Unity   : SW_XR Focused app=True focus=True head=True hand=False control=True/3/False valid=True ready=True held=False selected=1 hit=0
+12-28 15:24:28.165 11251 11271 I Unity   : SW_B21 tick=2 hash=4e0582cffd8a172aac34905fdec00f58c1acbff5279e340ef88e7ebf4b54a58a population=4 project=0 fallback=0 xr=True
+12-28 15:24:28.937 11251 11271 I Unity   : XrEventDataBufferFunction sessionstate=4
+12-28 15:24:28.945 11251 11271 I Unity   : SW_XR Visible app=True focus=False head=True hand=False control=False/0/False valid=False ready=False held=False selected=0 hit=0
+12-28 15:24:30.945 11251 11271 I Unity   : SW_XR Visible app=True focus=False head=True hand=False control=False/0/False valid=False ready=False held=False selected=0 hit=0
+12-28 15:24:31.156 11251 11271 I Unity   : SW_B21 tick=2 hash=4e0582cffd8a172aac34905fdec00f58c1acbff5279e340ef88e7ebf4b54a58a population=4 project=0 fallback=0 xr=True
+12-28 15:24:32.946 11251 11271 I Unity   : SW_XR Visible app=True focus=False head=True hand=False control=False/0/False valid=False ready=False held=False selected=0 hit=0
+12-28 15:24:33.750 11251 11271 I Unity   : XrEventDataBufferFunction sessionstate=5
+12-28 15:24:33.761 11251 11271 I Unity   : SW_XR Focused app=True focus=True head=True hand=False control=True/3/False valid=True ready=False held=False selected=0 hit=0
+12-28 15:24:33.778 11251 11271 I Unity   : SW_XR Focused app=True focus=True head=True hand=False control=True/3/False valid=False ready=False held=False selected=0 hit=0
+12-28 15:24:33.795 11251 11271 I Unity   : SW_XR Focused app=True focus=True head=True hand=False control=True/3/False valid=True ready=False held=False selected=0 hit=1
+12-28 15:24:33.963 11251 11271 I Unity   : SW_XR Focused app=True focus=True head=True hand=False control=True/3/False valid=True ready=True held=False selected=0 hit=1
+12-28 15:24:34.154 11251 11271 I Unity   : SW_B21 tick=2 hash=4e0582cffd8a172aac34905fdec00f58c1acbff5279e340ef88e7ebf4b54a58a population=4 project=0 fallback=0 xr=True
+12-28 15:24:35.963 11251 11271 I Unity   : SW_XR Focused app=True focus=True head=True hand=False control=True/3/False valid=True ready=True held=False selected=0 hit=1
+12-28 15:24:37.159 11251 11271 I Unity   : SW_B21 tick=2 hash=4e0582cffd8a172aac34905fdec00f58c1acbff5279e340ef88e7ebf4b54a58a population=4 project=0 fallback=0 xr=True
+12-28 15:24:37.824 11251 11271 I Unity   : XrEventDataBufferFunction sessionstate=4
+12-28 15:24:37.829 11251 11271 I Unity   : SW_XR Visible app=True focus=False head=True hand=False control=False/0/False valid=False ready=False held=False selected=0 hit=0
+12-28 15:24:37.836 11251 11271 I Unity   : XrEventDataBufferFunction sessionstate=3
+12-28 15:24:37.836 11251 11271 I Unity   : XrEventDataBufferFunction sessionstate=6
+12-28 15:24:37.846 11251 11271 I Unity   : SW_XR Stopping app=True focus=False head=True hand=False control=False/0/False valid=False ready=False held=False selected=0 hit=0
+12-28 15:24:37.859 11251 11271 I Unity   : XrEventDataBufferFunction sessionstate=1
+12-28 15:24:37.860 11251 11271 I Unity   : XrEventDataBufferFunction sessionstate=2
+12-28 15:24:37.862 11251 11271 I Unity   : SW_XR Ready app=True focus=False head=True hand=False control=False/0/False valid=False ready=False held=False selected=0 hit=0
+12-28 15:24:37.884 11251 11271 I Unity   : XrEventDataBufferFunction sessionstate=3
+12-28 15:24:37.885 11251 11271 I Unity   : XrEventDataBufferFunction sessionstate=4
+12-28 15:24:37.886 11251 11271 I Unity   : XrEventDataBufferFunction sessionstate=5
+12-28 15:24:37.896 11251 11271 I Unity   : SW_XR Focused app=True focus=True head=True hand=False control=True/3/False valid=False ready=False held=False selected=0 hit=0
+12-28 15:24:37.913 11251 11271 I Unity   : SW_XR Focused app=True focus=True head=True hand=False control=True/3/False valid=True ready=False held=False selected=0 hit=1
+12-28 15:24:38.078 11251 11271 I Unity   : SW_XR Focused app=True focus=True head=True hand=False control=True/3/False valid=True ready=True held=False selected=0 hit=1
+12-28 15:24:40.096 11251 11271 I Unity   : SW_XR Focused app=True focus=True head=True hand=False control=True/3/False valid=True ready=True held=False selected=0 hit=1
+12-28 15:24:40.170 11251 11271 I Unity   : SW_B21 tick=2 hash=4e0582cffd8a172aac34905fdec00f58c1acbff5279e340ef88e7ebf4b54a58a population=4 project=0 fallback=0 xr=True
+12-28 15:24:42.113 11251 11271 I Unity   : SW_XR Focused app=True focus=True head=True hand=False control=True/3/False valid=True ready=True held=False selected=0 hit=1
+12-28 15:24:43.167 11251 11271 I Unity   : SW_B21 tick=2 hash=4e0582cffd8a172aac34905fdec00f58c1acbff5279e340ef88e7ebf4b54a58a population=4 project=0 fallback=0 xr=True
+12-28 15:24:44.112 11251 11271 I Unity   : SW_XR Focused app=True focus=True head=True hand=False control=True/3/False valid=True ready=True held=False selected=0 hit=1
+12-28 15:24:46.130 11251 11271 I Unity   : SW_XR Focused app=True focus=True head=True hand=False control=True/3/False valid=True ready=True held=False selected=0 hit=1
+12-28 15:24:46.186 11251 11271 I Unity   : SW_B21 tick=2 hash=4e0582cffd8a172aac34905fdec00f58c1acbff5279e340ef88e7ebf4b54a58a population=4 project=0 fallback=0 xr=True
+12-28 15:24:48.130 11251 11271 I Unity   : SW_XR Focused app=True focus=True head=True hand=False control=True/3/False valid=True ready=True held=False selected=0 hit=1
+12-28 15:24:49.204 11251 11271 I Unity   : SW_B21 tick=2 hash=4e0582cffd8a172aac34905fdec00f58c1acbff5279e340ef88e7ebf4b54a58a population=4 project=0 fallback=0 xr=True
+12-28 15:24:50.147 11251 11271 I Unity   : SW_XR Focused app=True focus=True head=True hand=False control=True/3/False valid=True ready=True held=False selected=0 hit=1
+12-28 15:24:52.146 11251 11271 I Unity   : SW_XR Focused app=True focus=True head=True hand=False control=True/3/False valid=True ready=True held=False selected=0 hit=1
+12-28 15:24:52.220 11251 11271 I Unity   : SW_B21 tick=2 hash=4e0582cffd8a172aac34905fdec00f58c1acbff5279e340ef88e7ebf4b54a58a population=4 project=0 fallback=0 xr=True
+12-28 15:24:54.162 11251 11271 I Unity   : SW_XR Focused app=True focus=True head=True hand=False control=True/3/False valid=True ready=True held=False selected=0 hit=1
+12-28 15:24:55.237 11251 11271 I Unity   : SW_B21 tick=2 hash=4e0582cffd8a172aac34905fdec00f58c1acbff5279e340ef88e7ebf4b54a58a population=4 project=0 fallback=0 xr=True
+12-28 15:24:55.244 11251 11271 I Unity   : SW_XR Focused app=True focus=True head=True hand=False control=True/3/False valid=True ready=True held=False selected=0 hit=0
+12-28 15:24:55.312 11251 11271 I Unity   : SW_XR Focused app=True focus=True head=True hand=False control=True/3/True valid=True ready=False held=False selected=0 hit=0
+12-28 15:24:55.829 11251 11271 I Unity   : SW_XR Focused app=True focus=True head=True hand=False control=True/3/False valid=True ready=False held=False selected=0 hit=0
+12-28 15:24:55.996 11251 11271 I Unity   : SW_XR Focused app=True focus=True head=True hand=False control=True/3/False valid=True ready=True held=False selected=0 hit=0
+12-28 15:24:57.147 11251 11271 I Unity   : SW_XR Focused app=True focus=True head=True hand=False control=True/3/False valid=True ready=True held=False selected=0 hit=1
+12-28 15:24:57.213 11251 11271 I Unity   : SW_XR Focused app=True focus=True head=True hand=False control=True/3/True valid=True ready=True held=True selected=0 hit=1
+12-28 15:24:57.712 11251 11271 I Unity   : SW_XR Focused app=True focus=True head=True hand=False control=True/3/False valid=True ready=False held=False selected=1 hit=1
+12-28 15:24:57.728 11251 11271 I Unity   : SW_XR Focused app=True focus=True head=True hand=False control=True/3/False valid=True ready=False held=False selected=1 hit=0
+12-28 15:24:57.896 11251 11271 I Unity   : SW_XR Focused app=True focus=True head=True hand=False control=True/3/False valid=True ready=True held=False selected=1 hit=0
+12-28 15:24:58.239 11251 11271 I Unity   : SW_B21 tick=2 hash=4e0582cffd8a172aac34905fdec00f58c1acbff5279e340ef88e7ebf4b54a58a population=4 project=0 fallback=0 xr=True
+12-28 15:24:59.064 11251 11271 I Unity   : SW_XR Focused app=True focus=True head=True hand=False control=True/3/False valid=True ready=True held=False selected=1 hit=113
+12-28 15:24:59.128 11251 11271 I Unity   : SW_XR Focused app=True focus=True head=True hand=False control=True/3/True valid=True ready=True held=True selected=1 hit=113
+12-28 15:24:59.546 11251 11271 I Unity   : SW_XR Focused app=True focus=True head=True hand=False control=True/3/True valid=True ready=False held=False selected=0 hit=0
+12-28 15:24:59.930 11251 11271 I Unity   : SW_XR Focused app=True focus=True head=True hand=False control=True/3/False valid=True ready=False held=False selected=0 hit=0
+12-28 15:25:00.096 11251 11271 I Unity   : SW_XR Focused app=True focus=True head=True hand=False control=True/3/False valid=True ready=True held=False selected=0 hit=0
+12-28 15:25:01.253 11251 11271 I Unity   : SW_B21 tick=2 hash=4e0582cffd8a172aac34905fdec00f58c1acbff5279e340ef88e7ebf4b54a58a population=4 project=0 fallback=0 xr=True
+12-28 15:25:02.096 11251 11271 I Unity   : SW_XR Focused app=True focus=True head=True hand=False control=True/3/False valid=True ready=True held=False selected=0 hit=0
+12-28 15:25:02.214 11251 11271 I Unity   : SW_XR Focused app=True focus=True head=True hand=False control=True/3/False valid=True ready=True held=False selected=0 hit=1
+12-28 15:25:02.280 11251 11271 I Unity   : SW_XR Focused app=True focus=True head=True hand=False control=True/3/True valid=True ready=True held=True selected=0 hit=1
+12-28 15:25:02.782 11251 11271 I Unity   : SW_XR Focused app=True focus=True head=True hand=False control=True/3/False valid=True ready=False held=False selected=1 hit=1
+12-28 15:25:02.798 11251 11271 I Unity   : SW_XR Focused app=True focus=True head=True hand=False control=True/3/False valid=True ready=False held=False selected=1 hit=0
+12-28 15:25:02.962 11251 11271 I Unity   : SW_XR Focused app=True focus=True head=True hand=False control=True/3/False valid=True ready=True held=False selected=1 hit=0
+12-28 15:25:04.271 11251 11271 I Unity   : SW_B21 tick=2 hash=4e0582cffd8a172aac34905fdec00f58c1acbff5279e340ef88e7ebf4b54a58a population=4 project=0 fallback=0 xr=True
+12-28 15:25:04.979 11251 11271 I Unity   : SW_XR Focused app=True focus=True head=True hand=False control=True/3/False valid=True ready=True held=False selected=1 hit=0
+12-28 15:25:05.464 11251 11271 I Unity   : SW_XR Focused app=True focus=True head=True hand=False control=True/3/False valid=True ready=True held=False selected=1 hit=113
+12-28 15:25:05.527 11251 11271 I Unity   : SW_XR Focused app=True focus=True head=True hand=False control=True/3/True valid=True ready=True held=True selected=1 hit=113
+12-28 15:25:06.029 11251 11271 I Unity   : SW_XR submitted 1 tick=3 resident=1 object=113 v=0
+12-28 15:25:06.030 11251 11271 I Unity   : SW_XR Focused app=True focus=True head=True hand=False control=True/3/False valid=True ready=False held=False selected=0 hit=113
+12-28 15:25:06.207 11251 11271 I Unity   : SW_XR Focused app=True focus=True head=True hand=False control=True/3/False valid=True ready=False held=False selected=0 hit=3
+12-28 15:25:06.218 11251 11271 I Unity   : SW_XR Focused app=True focus=True head=True hand=False control=True/3/False valid=True ready=True held=False selected=0 hit=3
+12-28 15:25:07.263 11251 11271 I Unity   : SW_XR Focused app=True focus=True head=True hand=False control=True/3/False valid=True ready=True held=False selected=0 hit=2
+12-28 15:25:07.268 11251 11271 I Unity   : SW_B21 tick=2 hash=92b024e998132a4f514265ddd80a1cfe67f3cb41dbd5592a1ae6b53305fa6939 population=4 project=0 fallback=0 xr=True
+12-28 15:25:07.329 11251 11271 I Unity   : SW_XR Focused app=True focus=True head=True hand=False control=True/3/True valid=True ready=True held=True selected=0 hit=2
+12-28 15:25:07.845 11251 11271 I Unity   : SW_XR Focused app=True focus=True head=True hand=False control=True/3/False valid=True ready=False held=False selected=2 hit=2
+12-28 15:25:07.861 11251 11271 I Unity   : SW_XR Focused app=True focus=True head=True hand=False control=True/3/False valid=True ready=False held=False selected=2 hit=0
+12-28 15:25:08.029 11251 11271 I Unity   : SW_XR Focused app=True focus=True head=True hand=False control=True/3/False valid=True ready=True held=False selected=2 hit=0
+12-28 15:25:09.096 11251 11271 I Unity   : SW_XR Focused app=True focus=True head=True hand=False control=True/3/False valid=True ready=True held=False selected=2 hit=113
+12-28 15:25:09.163 11251 11271 I Unity   : SW_XR Focused app=True focus=True head=True hand=False control=True/3/True valid=True ready=True held=True selected=2 hit=113
+12-28 15:25:09.678 11251 11271 I Unity   : SW_XR submitted 2 tick=3 resident=2 object=113 v=0
+12-28 15:25:09.679 11251 11271 I Unity   : SW_XR Focused app=True focus=True head=True hand=False control=True/3/False valid=True ready=False held=False selected=0 hit=113
+12-28 15:25:09.696 11251 11271 I Unity   : SW_XR Focused app=True focus=True head=True hand=False control=True/3/False valid=True ready=False held=False selected=0 hit=3
+12-28 15:25:09.862 11251 11271 I Unity   : SW_XR Focused app=True focus=True head=True hand=False control=True/3/False valid=True ready=True held=False selected=0 hit=3
+12-28 15:25:10.265 11251 11271 I Unity   : SW_B21 tick=2 hash=847e54493eaa8c1c29d10afdac148b5b114de0d84e57143afed3f148fa0ca511 population=4 project=0 fallback=0 xr=True
+12-28 15:25:10.946 11251 11271 I Unity   : SW_XR Focused app=True focus=True head=True hand=False control=True/3/True valid=True ready=True held=True selected=0 hit=3
+12-28 15:25:11.447 11251 11271 I Unity   : SW_XR Focused app=True focus=True head=True hand=False control=True/3/False valid=True ready=False held=False selected=3 hit=3
+12-28 15:25:11.462 11251 11271 I Unity   : SW_XR Focused app=True focus=True head=True hand=False control=True/3/False valid=True ready=False held=False selected=3 hit=113
+12-28 15:25:11.629 11251 11271 I Unity   : SW_XR Focused app=True focus=True head=True hand=False control=True/3/False valid=True ready=True held=False selected=3 hit=113
+12-28 15:25:12.762 11251 11271 I Unity   : SW_XR Focused app=True focus=True head=True hand=False control=True/3/True valid=True ready=True held=True selected=3 hit=113
+12-28 15:25:13.280 11251 11271 I Unity   : SW_XR submitted 3 tick=3 resident=3 object=113 v=0
+12-28 15:25:13.280 11251 11271 I Unity   : SW_XR Focused app=True focus=True head=True hand=False control=True/3/False valid=True ready=False held=False selected=0 hit=113
+12-28 15:25:13.284 11251 11271 I Unity   : SW_B21 tick=2 hash=c6be996788b2465ab1fb42f13a3e17dbd2793e20c8bc71e8f6edfed7788c8459 population=4 project=0 fallback=0 xr=True
+12-28 15:25:13.296 11251 11271 I Unity   : SW_XR Focused app=True focus=True head=True hand=False control=True/3/False valid=True ready=False held=False selected=0 hit=3
+12-28 15:25:13.463 11251 11271 I Unity   : SW_XR Focused app=True focus=True head=True hand=False control=True/3/False valid=True ready=True held=False selected=0 hit=3
+12-28 15:25:14.496 11251 11271 I Unity   : SW_XR Focused app=True focus=True head=True hand=False control=True/3/False valid=True ready=True held=False selected=0 hit=4
+12-28 15:25:14.546 11251 11271 I Unity   : SW_XR Focused app=True focus=True head=True hand=False control=True/3/True valid=True ready=True held=True selected=0 hit=4
+12-28 15:25:15.063 11251 11271 I Unity   : SW_XR Focused app=True focus=True head=True hand=False control=True/3/False valid=True ready=False held=False selected=4 hit=4
+12-28 15:25:15.079 11251 11271 I Unity   : SW_XR Focused app=True focus=True head=True hand=False control=True/3/False valid=True ready=False held=False selected=4 hit=0
+12-28 15:25:15.245 11251 11271 I Unity   : SW_XR Focused app=True focus=True head=True hand=False control=True/3/False valid=True ready=True held=False selected=4 hit=0
+12-28 15:25:16.299 11251 11271 I Unity   : SW_B21 tick=2 hash=c6be996788b2465ab1fb42f13a3e17dbd2793e20c8bc71e8f6edfed7788c8459 population=4 project=0 fallback=0 xr=True
+12-28 15:25:16.313 11251 11271 I Unity   : SW_XR Focused app=True focus=True head=True hand=False control=True/3/False valid=True ready=True held=False selected=4 hit=113
+12-28 15:25:16.363 11251 11271 I Unity   : SW_XR Focused app=True focus=True head=True hand=False control=True/3/True valid=True ready=True held=True selected=4 hit=113
+12-28 15:25:16.880 11251 11271 I Unity   : SW_XR submitted 4 tick=3 resident=4 object=113 v=0
+12-28 15:25:16.880 11251 11271 I Unity   : SW_XR Focused app=True focus=True head=True hand=False control=True/3/False valid=True ready=False held=False selected=0 hit=113
+12-28 15:25:16.897 11251 11271 I Unity   : SW_XR Focused app=True focus=True head=True hand=False control=True/3/False valid=True ready=False held=False selected=0 hit=3
+12-28 15:25:17.061 11251 11271 I Unity   : SW_XR Focused app=True focus=True head=True hand=False control=True/3/False valid=True ready=True held=False selected=0 hit=3
+12-28 15:25:19.079 11251 11271 I Unity   : SW_XR Focused app=True focus=True head=True hand=False control=True/3/False valid=True ready=True held=False selected=0 hit=3
+12-28 15:25:19.317 11251 11271 I Unity   : SW_B21 tick=2 hash=53c8bd706c1493d80f7bdc670ee8036a31554a79cbc9d21cd939a70460f88c50 population=4 project=0 fallback=0 xr=True
+12-28 15:25:21.097 11251 11271 I Unity   : SW_XR Focused app=True focus=True head=True hand=False control=True/3/False valid=True ready=True held=False selected=0 hit=3
+12-28 15:25:22.318 11251 11271 I Unity   : SW_B21 tick=2 hash=53c8bd706c1493d80f7bdc670ee8036a31554a79cbc9d21cd939a70460f88c50 population=4 project=0 fallback=0 xr=True
+12-28 15:25:23.113 11251 11271 I Unity   : SW_XR Focused app=True focus=True head=True hand=False control=True/3/False valid=True ready=True held=False selected=0 hit=3
+12-28 15:25:23.146 11251 11271 I Unity   : SW_B21 calibration {"x":0.0,"y":0.8500000238418579,"z":2.5999999046325684,"yaw":0.0,"metresPerCell":0.08500000089406967,"activitySpeed":1,"paused":true,"controller":true,"advanceTo":11,"labels":false,"frame":false,"diagnostics":false}
+12-28 15:25:23.158 11251 11271 I Unity   : SW_XR Focused app=True focus=True head=True hand=False control=True/3/False valid=True ready=False held=False selected=0 hit=4
+12-28 15:25:23.311 11251 11271 I Unity   : SW_XR Focused app=True focus=True head=True hand=False control=True/3/False valid=True ready=True held=False selected=0 hit=4
+12-28 15:25:25.329 11251 11271 I Unity   : SW_XR Focused app=True focus=True head=True hand=False control=True/3/False valid=True ready=True held=False selected=0 hit=4
+12-28 15:25:25.340 11251 11271 I Unity   : SW_B21 tick=11 hash=c3fc39f306e6dcadca1a24af484e911016a522fe9f8f1f84cd1682464b43ab4d population=4 project=0 fallback=0 xr=True
+12-28 15:25:27.329 11251 11271 I Unity   : SW_XR Focused app=True focus=True head=True hand=False control=True/3/False valid=True ready=True held=False selected=0 hit=4
+12-28 15:25:28.343 11251 11271 I Unity   : SW_B21 tick=11 hash=c3fc39f306e6dcadca1a24af484e911016a522fe9f8f1f84cd1682464b43ab4d population=4 project=0 fallback=0 xr=True
+12-28 15:25:29.345 11251 11271 I Unity   : SW_XR Focused app=True focus=True head=True hand=False control=True/3/False valid=True ready=True held=False selected=0 hit=4

@@ -1,0 +1,46 @@
+# SW-C02a · D08 verification · December 28, 2026
+
+## Reproduction
+
+CaptainEpix/SmallWonders main and origin/main at 851ff2079e8373d22f3ebe2417a9894a89ff465c (PR #7). The workspace checkout is now C:\Magic Wand\Projects\Small Wonders. No packages, assets, sibling projects, network configuration or SDK versions changed.
+
+From checkout root in the project environment, build Headless in Release. Set SMALL_WONDERS_EVIDENCE to a fresh scratch directory for each build. Run the resulting SmallWonders.Headless.dll via dotnet with each argument below. Preserve the accepted fixtures.
+
+    all  b11  b2  b21  c01a  c01b  c01c  c01d  c01e  c01f  c01g  c01g-survey
+
+All passed before edits and in the candidate. See base.txt and current.txt. Retested after adding the headless restore check. Simulation and validation sources unchanged. Byte-identical D07 survey.json (SHA256 9ef0da5fd07f658159671e559e1a96dec6b244397cc6986e35d1152432f809dd) and B21 social-tests.txt. Timing is machine dependent. Existing duplicate, stale, invalid, retention, ordering, privacy, non-behaviour, deterministic no-player and lab persistence checks retained.
+
+Run replay on each JSON under Evidence. Accepted hashes reproduced before and after.
+
+    B21/Android/live-replay  ed9a7d05ead3317894cb541dca264512182dd014c988b30700862069e45f13b6
+    B21/Desktop/live-replay  68e631327d129595ff4c44a05402916b3b1c20a1bd887e7beb71a4812c5a4e29
+    B21/replay-1200          bd8ceefd480a70621790bc6494269242bbec43f08e74045832b061449aa6faf3
+    B21/replay-6000          348d4fa432ba008bc5468418a49bd12d6d01e1f1f334fb4b8d976fcd962dab3e
+    C01g/lab-replay          0d55af5d781a43231307ee7344adebfb1812275d4529a49dbb005f2c9d638494
+
+## Editor and build
+
+Unity 6000.6.12f1, CLI 1.4.0, Pipeline 1.1.0. One batch writer at a time. Example from root with an unused output filename.
+
+    unity build . --target Android --execute-method SmallWonders.Spatial.Editor.B21Build.BuildPointing --output "Builds/PicoB21-C02a/SmallWonders-next.apk" --android-export-type apk --allow-dirty-build --no-tail --log-file "Logs/C02a-next.log" --timeout 1800 --format json
+    unity test . --mode PlayMode --output "Evidence/Raw/PlayMode.xml" --timeout 1500 --format json -- -buildTarget Win64
+    unity test . --mode EditMode --output "Evidence/Raw/EditMode.xml" --timeout 1500 --format json -- -buildTarget Win64
+
+Final Win64 totals are 91/91 EditMode and 8/8 PlayMode, zero skipped. The Android-target desktop PlayMode attempt passed 1/8. SpatialAdapter's missing Spatial Camera and XR orthographic warnings violated existing desktop log assertions. Win64 ran the desktop suite cleanly, with no warning exclusions. See unity-PlayMode.xml and unity-EditMode.xml. The five additional tests cover confirmation, interruptions, timing, calibrated targeting and presentation, the D07 hash and the native replay.
+
+Local development APK Builds/PicoB21-C02a/SmallWonders-5.apk (ignored), SHA256 c88f66cd5d79dc4b92c89b0532e02b4f9193a0972aa4ed4c567c1b694ac857e9. Build succeeded with 0 errors and 9 warnings. build.json reports Unity build size, not the APK file length. SDK and renderer warnings remain. No assertion of a warning-free native environment.
+
+## Native exercise
+
+Managed SpaceProgramCupToss_OS6 on emulator-5554, emulator bundle 6.3.0. Manual fixed bedroom, one running XR display, floor-space pose. See the owner supplement for setup. ADB installed the development player with -r and retrieved the app data. Device panel agent-device opened the app, captured the Android composite and exercised Home and Cancel. PICO's own emulator input APIs supplied the immersive controller rays and simulated hand joints. Host dispatch is not a guest assertion. No injection into Unity or Core.
+
+Iteration history retained to distinguish evidence. Attempt 1 hit the relocated Bee cache. Attempt 2 reached the hand privacy prompt with tracking active but no XR focus (permission.png, startup.txt). Denial confirmed no hand input. Attempt 3 qualified the controller alternative. Attempt 4 exercised both paths, enlarged point feedback, separated signs and captured the missed early Focused event on restart (startup-race.txt). installed.txt is the permission-denied state. hand-access.txt records the subsequent approved grant. Attempt 5 subscribes at SubsystemRegistration ahead of XR Management. hand-log.txt shows sessionstate=5 before World creation with the first sample correctly focused. No override of the permission or session guard.
+
+## Final evidence map
+
+Win64 EditMode 91/91, PlayMode 8/8. Additional fixtures exercise the input state machine with synthetic samples, not headset sensors. Android launch independently passed 1200 and 6000 tick replays under IL2CPP. See replay-*.json. Camera startup and tracking bits were observed in OS 6. Floor-zero and dropped frames are isolated tests only.
+
+* Controller profile. native.log.txt, focus.txt and pending.json. Seed 42 paused tick 2. Off-target press and interrupted.json drag after selection canceled, no submission. Home changed Focused to Visible with app=True and head=True, selection cleared. Cancel rearmed with a neutral interval. For the matched run use Invoke-C02aPoint.ps1 four times with ResidentX .420, .438, .458, .399, ResidentY .672 and object (.459,.678). Two 350 ms trigger holds per trial. No live-replay file while queued. Advance to 11. runtime.json, state.txt, events.jsonl, calibration.json, live-replay.json, selected.png, communication.png. inspect.json and inspect.png use the same tick with diagnostics. Resumed to tick 41 and paused again (resumed.json). Cold restart and one controller trial in restarted.json.
+* Hand profile. hand-log.txt, hand-runtime.json, hands.png and hand-replay.json. Repeat with Invoke-C02aHand.ps1 and ResidentX .440, .459, .479, .420 at Y .672, object (.480,.678), 0.50 m depth. Client v1 open/pinch/open at each target then release. No webcam, eye-target injection or custom joints. loss.txt is an additional APK 4 hand loss after selection. recovery.txt is the APK 4 Home trial after resuming. On APK 5 the two input histories each yielded SHA256 46ec6e47770e60cb2a24c3c8106cb07f123685a7c37860b4cefa8def77e882b9 for replay JSON and ae9e99ca3a22f94445f4be96575a72ee632a91bc711b9ae0be63c0e822bc34d0 for events.jsonl. Matching replay bytes are retained separately. One copy of events suffices.
+* replay.txt records .NET replay and pending/processed lab checkpoint restoration for both inputs, the resumed trace and restart. For each file use dotnet run --project Headless -c Release -- replay Evidence/C02a/live-replay.json then replace replay with c02a. Android and Unity Editor reproduced c3fc39f306e6dcadca1a24af484e911016a522fe9f8f1f84cd1682464b43ab4d at tick 11. The lab serializer runs only in .NET. Runtime reset is deterministic reconstruction from seed, not checkpoint loading.
+* native-warnings.txt includes Android performance-class, asset pack lookup and PXR diagnostics. This is a local APK with embedded content. Loaded definitions, exact replays and native commands were verified despite these logs. No Play Asset Delivery, release performance, hardware, physical input, comfort or human usability qualification.

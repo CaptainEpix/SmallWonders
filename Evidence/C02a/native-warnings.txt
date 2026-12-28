@@ -1,0 +1,6 @@
+12-28 15:24:05.548 11251 11251 E BoostFramework: BoostFramework() : Exception_1 = java.lang.ClassNotFoundException: com.qualcomm.qti.Performance
+12-28 15:24:05.548 11251 11251 E BoostFramework: BoostFramework() Ux Perf: Exception = java.lang.ClassNotFoundException: com.qualcomm.qti.UxPerformance
+12-28 15:24:06.490 11251 11271 E Unity   : java.lang.ClassNotFoundException: Didn't find class "com.google.android.play.core.assetpacks.AssetPackManager" on path: DexPathList[[zip file "/data/app/~~6NvzX4Dn8AUj
+12-28 15:24:07.752 11251 11271 E [PxrUnityNative]: [logger.cpp] [getSystemPropertyString:208] Got log tag value: I
+12-28 15:24:08.000 11251 11271 E [PxrUnityNative]: [XRModel.cpp] [InitAddr:38] Instance！=null  true
+12-28 15:24:08.003 11251 11271 E [PxrUnityNative]: [OpenXRHook.cpp] [OXR_CheckErrors:40] OpenXR error: GetProcAddr(InInstance, "xrCreateTriangleMeshFB", (PFN_xrVoidFunction*)(&xrCreateTriangleMeshFB)): XR_ERROR
