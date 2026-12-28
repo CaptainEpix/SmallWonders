@@ -86,6 +86,7 @@ namespace SmallWonders.Presentation
             Vector3 toward=eye?Vector3.ProjectOnPlane(view.Root.InverseTransformDirection(-eye.transform.forward),Vector3.up):Vector3.back;
             toward=toward.sqrMagnitude>1e-4f?toward.normalized:Vector3.back;
             float hover=state==State.Pending?1.1f:.55f;Vector3 end=at+Vector3.up*hover,start=end+toward*1.6f+Vector3.up*2.8f;
+            if(eye&&!eye.orthographic)start+=view.Root.InverseTransformDirection(eye.transform.right)*1.8f;
             Vector3 d=start-end;finger.transform.localPosition=(start+end)*.5f;finger.transform.localScale=new Vector3(.26f,d.magnitude,.26f);finger.transform.localRotation=Quaternion.FromToRotation(Vector3.up,d.normalized);
             tip.transform.localPosition=end;
             // Attention: only from Core's Noticed record, only for a short time after the tick it was decided.
@@ -106,6 +107,7 @@ namespace SmallWonders.Presentation
             if(state==State.Invalid&&!details)headline+=" — "+Plain(outcome);
             if(state==State.Valid&&record.Perception==PointPerception.Noticed)headline+=$"\n{whoName} noticed"+(ResidentResponseView.StateOf(world,record)>=CueState.Showing?" and gave a sign":"");
             if(state==State.Valid&&record.Perception==PointPerception.Unnoticed)headline+=$"\n{whoName} didn't notice"+(details?"":" — "+Reason(record.PerceptionReason));
+            if(eye&&!eye.orthographic)label.characterSize=details?.125f:.16f;
             label.text=details?headline+"\n"+detail:headline;
             label.transform.localPosition=end+Vector3.up*(details?2.45f:3.3f);if(eye)label.transform.rotation=eye.transform.rotation; // above the fingertip, centred on the referent; the longer inspect text sits two lines lower
         }

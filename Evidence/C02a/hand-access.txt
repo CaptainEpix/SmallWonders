@@ -1,0 +1,4 @@
+primaryCpuAbi=arm64-v8a
+versionCode=220 minSdk=29 targetSdk=36
+versionName=0.4.0
+com.picovr.permission.HAND_TRACKING: granted=true, flags=[ USER_SET|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]

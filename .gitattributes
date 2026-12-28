@@ -1,2 +1,5 @@
 # Frozen reference files are verified byte-for-byte; never convert line endings.
 Historical/** -text
+# Preserve the Android evidence bytes and recorded checksums on Windows.
+Evidence/C02a/*replay.json -text
+Evidence/C02a/*.jsonl -text

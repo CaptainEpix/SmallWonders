@@ -42,6 +42,25 @@ namespace SmallWonders.Presentation
             placed.Add(at);
             return eye.transform.TransformPoint(at);
         }
+        // Compare projected positions in the eye plane. Raise a collision at the same depth,
+        // keeping each sign above its owner's horizontal bearing in both eyes.
+        Vector3 SeparateSpatial(Vector3 anchor)
+        {
+            var at=eye.transform.InverseTransformPoint(anchor);
+            if(at.z<=0)return anchor;
+            float cell=view.Root.lossyScale.x/at.z;
+            var bearing=new Vector3(at.x/at.z,at.y/at.z,cell);
+            for(int i=0;i<placed.Count;i++)
+            {
+                var other=placed[i];
+                float size=Mathf.Max(cell,other.z);
+                if(Mathf.Abs(bearing.x-other.x)>=1.15f*size||Mathf.Abs(bearing.y-other.y)>=.86f*size)continue;
+                bearing.y=other.y+.9f*size;i=-1;
+            }
+            placed.Add(bearing);
+            at.y=bearing.y*at.z;
+            return eye.transform.TransformPoint(at);
+        }
         public ResidentResponseView(Simulation simulation,SettlementPresentation presentation,Camera camera)
         {
             world=simulation;view=presentation;eye=camera;geometry=new GeometryFactory(null);Root=GeometryFactory.Group("C01f resident responses (provisional cues)",view.Root);
@@ -72,6 +91,11 @@ namespace SmallWonders.Presentation
                 shown.Add(p.Recipient,p.Response.Intent);m.Group.SetActive(true);
                 m.Group.transform.localPosition=rig.Root.localPosition+Vector3.up*1.62f;
                 if(eye&&eye.orthographic)m.Group.transform.position=Separate(m.Group.transform.position)-eye.transform.forward*InFront;
+                else if(eye)
+                {
+                    m.Group.transform.position=SeparateSpatial(m.Group.transform.position);
+                    m.Ring.transform.rotation=eye.transform.rotation*Quaternion.Euler(90,0,0);
+                }
                 Vector3 toward=view.Cell(p.Response.Cell)-rig.Root.localPosition;toward.y=0;toward=toward.sqrMagnitude>.01f?toward.normalized:Vector3.forward;
                 Pose(m,p.Response.Intent,toward,(world.Tick-p.Response.Tick-BeatTicks)/(float)CueTicks);
             }

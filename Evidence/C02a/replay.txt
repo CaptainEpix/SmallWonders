@@ -1,0 +1,25 @@
+hand-replay
+Replay PASS c3fc39f306e6dcadca1a24af484e911016a522fe9f8f1f84cd1682464b43ab4d
+1 tick=3 resident=1 Valid Noticed NotApplicable Acknowledge
+2 tick=3 resident=2 Valid Noticed Inclined StaySilent
+3 tick=3 resident=3 Valid Noticed Inclined ShowInterest
+4 tick=3 resident=4 Valid Noticed Disinclined Decline
+C02a PASS pending and processed lab restores c3fc39f306e6dcadca1a24af484e911016a522fe9f8f1f84cd1682464b43ab4d
+live-replay
+Replay PASS c3fc39f306e6dcadca1a24af484e911016a522fe9f8f1f84cd1682464b43ab4d
+1 tick=3 resident=1 Valid Noticed NotApplicable Acknowledge
+2 tick=3 resident=2 Valid Noticed Inclined StaySilent
+3 tick=3 resident=3 Valid Noticed Inclined ShowInterest
+4 tick=3 resident=4 Valid Noticed Disinclined Decline
+C02a PASS pending and processed lab restores c3fc39f306e6dcadca1a24af484e911016a522fe9f8f1f84cd1682464b43ab4d
+resumed
+Replay PASS 3c7d84fb964340b028646d42ac5217940d1ca3b524ff04da77dcaf92eb6930af
+1 tick=3 resident=1 Valid Noticed NotApplicable Acknowledge
+2 tick=3 resident=2 Valid Noticed Inclined StaySilent
+3 tick=3 resident=3 Valid Noticed Inclined ShowInterest
+4 tick=3 resident=4 Valid Noticed Disinclined Decline
+C02a PASS pending and processed lab restores 3c7d84fb964340b028646d42ac5217940d1ca3b524ff04da77dcaf92eb6930af
+restarted
+Replay PASS 13c32c4ea52d9253ec879193eef8a77cd9a88a919e097e8e659a1d2abde5c2c1
+1 tick=3 resident=1 Valid Noticed NotApplicable Acknowledge
+C02a PASS pending and processed lab restores 13c32c4ea52d9253ec879193eef8a77cd9a88a919e097e8e659a1d2abde5c2c1

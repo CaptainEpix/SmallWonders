@@ -92,3 +92,9 @@ Opened, identified and quit as for SW-C01c. Final batch PlayMode and EditMode ru
 ## SW-C01g · December 27, 2026
 
 Stayed on CLI 1.4.0, Pipeline 1.1.0 and 6000.6.12f1. The project MCP status tool verified the interactive Editor. Project-targeted CLI handled tests, Windows build, console, scene, Play, script evaluation and captures. The [verification record](../Evidence/C01g/verification.txt) distinguishes synthetic panel input, live Editor, native player startup and outstanding human and PICO checks. Magic Wand follow-up candidates include the recurring Account API timeout, a batch AI bridge handshake warning, PICO package shader and controller warnings and the runtime panel ICU fallback. No global registration, procurement, account or SDK changes.
+
+## SW-C02a · December 28, 2026
+
+Use the [native guide](D08-playtest.md) and [qualification commands](../Evidence/C02a/verification.txt). Verify the moved project root before using any older path. Use the scoped CLI and one writer. BuildPointing configures the Android player at build time. Use a new B21 output path and preserve D07. After Android work pass `-- -buildTarget Win64` to the CLI for desktop tests. The Android active target loads XR checks that flag the Laboratory orthographic camera.
+
+On OS 6 the app can report foreground and tracked head while XR is Visible under a dialog. Require the SDK focus query and Focused event. Subscribe before XR Management starts because cached permissions can make the event precede scene load. Check the guest trace after emulator input. The host reports dispatch only. The emulator test scripts address the active local server, so use a single intended emulator. No host port, security or virtualization changes are required here.

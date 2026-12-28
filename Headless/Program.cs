@@ -77,6 +77,30 @@ class Program
             }
             if(args[0]=="c01f"){var results=new List<object>();foreach(var check in new Func<Catalog,string>[]{C01fAcceptance.Grades,C01fAcceptance.Availability,C01fAcceptance.Answers,C01fAcceptance.Differences,C01fAcceptance.NoPlayerIntention,C01fAcceptance.Timing,C01fAcceptance.OnlyNoticed,C01fAcceptance.Repeated,C01fAcceptance.Ordering,C01fAcceptance.Bounded,C01fAcceptance.NoBehaviour,C01fAcceptance.MatchedSurvey,C01fAcceptance.Replay,C01fAcceptance.NoSideEffects,ResponsePersistence,C01eExportCompatibility}){string detail=check(cat);Console.WriteLine("C01f PASS "+check.Method.Name+": "+detail);results.Add(new{test=check.Method.Name,result="PASS",detail});}File.WriteAllText(Path.Combine(EvidenceRoot,"c01f-communicated-response.json"),JsonSerializer.Serialize(new{core=Simulation.CoreVersion,contract=Simulation.ResponseContract,willingnessContract=Simulation.WillingnessContract,interpretationContract=Simulation.InterpretationContract,perceptionContract=Simulation.PerceptionContract,pointContract=Simulation.PointContract,config=cat.SourceHash,runtime=Environment.Version.ToString(),results},new JsonSerializerOptions{WriteIndented=true}));return 0;}
             if(args[0]=="c01f-survey"){File.WriteAllText(Path.Combine(EvidenceRoot,"c01f-survey.json"),JsonSerializer.Serialize(new{method="Hypothetical gestures: every 20 ticks of one activity cycle, every object, every resident. Before = the same recorded motives under the c01e-willing-1 activity claim.",matched=C01fAcceptance.Survey(cat,42,7),otherSeeds=C01fAcceptance.Survey(cat,1,2,3,4,5,6,8,9)},new JsonSerializerOptions{WriteIndented=true,IncludeFields=true,Encoder=System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping}));return 0;}
+            if(args[0]=="c02a")
+            {
+                var trace=JsonSerializer.Deserialize<CommandTrace>(File.ReadAllText(args[1]),new JsonSerializerOptions{IncludeFields=true});
+                if(trace.CoreVersion!=Simulation.CoreVersion||trace.Definitions!=cat.SourceHash||trace.Commands.Length==0)
+                    throw new Exception("Expected an Android pointing trace with matching Core and definitions");
+                var sim=new Simulation(cat,trace.Seed);
+                foreach(var group in trace.Commands.GroupBy(c=>c.Tick))
+                {
+                    sim.Step(checked((int)(group.Key-sim.Tick-1)));
+                    foreach(var c in group)
+                        if(c.Kind!=LabCommandKind.Point||!sim.Enqueue(c))throw new Exception("Unexpected command");
+                    var pending=Simulation.LoadLab(cat,sim.SaveLab());
+                    if(pending.CanonicalHash()!=sim.CanonicalHash())throw new Exception("Pending restore mismatch");
+                    sim.Step();pending.Step();
+                    if(pending.CanonicalHash()!=sim.CanonicalHash())throw new Exception("Application mismatch");
+                    sim=Simulation.LoadLab(cat,pending.SaveLab());
+                }
+                sim.Step(checked((int)(trace.Ticks-sim.Tick)));
+                if(sim.Tick!=trace.Ticks||sim.CanonicalHash()!=trace.ExpectedHash)throw new Exception("Continuation mismatch");
+                foreach(var p in sim.Points)
+                    Console.WriteLine($"{p.Sequence} tick={p.Tick} resident={p.Recipient} {p.Outcome} {p.Perception} {p.Willingness?.Disposition} {p.Response?.Intent}");
+                Console.WriteLine($"C02a PASS pending and processed lab restores {sim.CanonicalHash()}");
+                return 0;
+            }
             if(args[0]=="replay") { var input=JsonSerializer.Deserialize<CommandTrace>(File.ReadAllText(args[1]),new JsonSerializerOptions{IncludeFields=true});if(input.CoreVersion!=Simulation.CoreVersion||input.Definitions!=cat.SourceHash)throw new Exception("Replay core/content version mismatch");var replay=new Simulation(cat,input.Seed);foreach(var command in input.Commands)if(!replay.Enqueue(command))throw new Exception("Invalid replay command");replay.Step(checked((int)input.Ticks));if(replay.CanonicalHash()!=input.ExpectedHash)throw new Exception("Replay hash mismatch "+replay.CanonicalHash());Console.WriteLine("Replay PASS "+replay.CanonicalHash());return 0; }
             var reports=new List<object>();int fails=0;
             for(int i=1;i<=7;i++)

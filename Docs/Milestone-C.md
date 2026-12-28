@@ -30,6 +30,10 @@ Use existing proxy characters for early interaction checks. Renderers, speech an
 * Preserve Gate B regression and fixture evidence, no-player survival, voluntary leisure and unequal initiative. Version changed contracts and establish new deterministic fixtures across .NET, desktop Mono and Android IL2CPP for material shared changes. Verify builds, console, clean mode and live exports. Physical PICO checks remain separate.
 * Observe an unscripted 15–20 minute clean desktop session with only controls and premise explained. Ask what the resident wanted, how refusal was recognized and whether help felt optional. Record examples and misunderstandings. Stop for owner review before extending scope.
 
+## SW-C02a · native pointing · December 28
+
+The owner moved the native input check ahead of desktop usability review. Both emulator input methods reached the same pipeline using the accepted point command. No behavior follows the signal. See the [daily record](D08-qualification.md), [emulator guide](D08-playtest.md) and [runtime evidence](../Evidence/C02a/verification.txt). Historical scheduling below is superseded for D08 only. No further assignment has started.
+
 ## C1 progress
 
 C1 is proceeding in owner-authorized daily slices under the v1.9 metered protocol. Each slice is one tested increment; none of them authorizes the next.

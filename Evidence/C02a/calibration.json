@@ -1,0 +1,14 @@
+{
+  "diagnostics": false,
+  "activitySpeed": 1,
+  "metresPerCell": 0.085,
+  "frame": false,
+  "advanceTo": 11,
+  "paused": true,
+  "labels": false,
+  "controller": true,
+  "x": 0,
+  "z": 2.6,
+  "yaw": 0,
+  "y": 0.85
+}

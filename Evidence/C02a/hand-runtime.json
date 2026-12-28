@@ -1,0 +1,39 @@
+{
+    "tick": 11,
+    "hash": "c3fc39f306e6dcadca1a24af484e911016a522fe9f8f1f84cd1682464b43ab4d",
+    "core": "b2.1",
+    "definitions": "5affd8b4dc1bbb9fa685bb76865f2e0fc067a0e12f398a62a433b99b6f294098",
+    "anchor": "{\"x\":0.0,\"y\":0.8500000238418579,\"z\":2.5999999046325684,\"yaw\":0.0,\"metresPerCell\":0.08500000089406967,\"activitySpeed\":1,\"paused\":true,\"controller\":false,\"advanceTo\":11,\"labels\":false,\"frame\":false,\"diagnostics\":false}",
+    "capturedUtc": "2026-12-28T23:23:31.7315730Z",
+    "eyePosition": {
+        "x": 0.0,
+        "y": 1.649999976158142,
+        "z": 0.0
+    },
+    "eyeEuler": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+    },
+    "population": 4,
+    "food": 24,
+    "consumed": 0,
+    "carried": 0,
+    "project": 0,
+    "fallBacks": 0,
+    "agents": [
+        "Pip|20|Explore|Navigate|offstage=False",
+        "Tern|88|Inspect|Navigate|offstage=False",
+        "Moss|101|Relax|Perform|offstage=False",
+        "Wren|85|Play|Navigate|offstage=False"
+    ],
+    "completed": [
+        "Pip|",
+        "Tern|",
+        "Moss|",
+        "Wren|"
+    ],
+    "xrRunning": true,
+    "replayAvailable": true,
+    "xrDisplays": 1
+}
