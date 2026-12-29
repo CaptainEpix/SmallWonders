@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="10" result="Passed" total="10" passed="10" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-29 15:56:36Z" end-time="2026-12-29 15:57:00Z" duration="23.3191479">
+  <test-suite type="TestSuite" id="1025" name="Small Wonders Laboratory" fullname="Small Wonders Laboratory" runstate="Runnable" testcasecount="10" result="Passed" start-time="2026-12-29 15:56:36Z" end-time="2026-12-29 15:57:00Z" duration="23.319148" total="10" passed="10" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1044" name="SmallWonders.PlayTests.dll" fullname="C:/Magic Wand/Projects/Small Wonders/Library/ScriptAssemblies/SmallWonders.PlayTests.dll" runstate="Runnable" testcasecount="10" result="Passed" start-time="2026-12-29 15:56:36Z" end-time="2026-12-29 15:57:00Z" duration="23.292664" total="10" passed="10" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="87804" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="1045" name="SmallWonders" fullname="SmallWonders" runstate="Runnable" testcasecount="10" result="Passed" start-time="2026-12-29 15:56:36Z" end-time="2026-12-29 15:57:00Z" duration="23.291094" total="10" passed="10" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1046" name="Tests" fullname="SmallWonders.Tests" runstate="Runnable" testcasecount="10" result="Passed" start-time="2026-12-29 15:56:36Z" end-time="2026-12-29 15:57:00Z" duration="23.289151" total="10" passed="10" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1026" name="LaboratoryTests" fullname="SmallWonders.Tests.LaboratoryTests" classname="SmallWonders.Tests.LaboratoryTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-29 15:56:36Z" end-time="2026-12-29 15:56:39Z" duration="2.821610" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1027" name="LaboratoryAdapterControlsAndLayout" fullname="SmallWonders.Tests.LaboratoryTests.LaboratoryAdapterControlsAndLayout" methodname="LaboratoryAdapterControlsAndLayout" classname="SmallWonders.Tests.LaboratoryTests" runstate="Runnable" seed="750817204" result="Passed" start-time="2026-12-29 15:56:36Z" end-time="2026-12-29 15:56:39Z" duration="2.799777" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1028" name="LaboratoryTestsC01aFoodCue" fullname="SmallWonders.Tests.LaboratoryTestsC01aFoodCue" classname="SmallWonders.Tests.LaboratoryTestsC01aFoodCue" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-29 15:56:39Z" end-time="2026-12-29 15:56:41Z" duration="1.804133" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1029" name="LaboratoryShowsDiagnosticFoodNeedCue" fullname="SmallWonders.Tests.LaboratoryTestsC01aFoodCue.LaboratoryShowsDiagnosticFoodNeedCue" methodname="LaboratoryShowsDiagnosticFoodNeedCue" classname="SmallWonders.Tests.LaboratoryTestsC01aFoodCue" runstate="Runnable" seed="558651645" result="Passed" start-time="2026-12-29 15:56:39Z" end-time="2026-12-29 15:56:41Z" duration="1.800207" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1030" name="LaboratoryTestsC01bPoint" fullname="SmallWonders.Tests.LaboratoryTestsC01bPoint" classname="SmallWonders.Tests.LaboratoryTestsC01bPoint" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-29 15:56:41Z" end-time="2026-12-29 15:56:43Z" duration="1.625163" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1031" name="LaboratoryPlayerPointsAtHabitatObject" fullname="SmallWonders.Tests.LaboratoryTestsC01bPoint.LaboratoryPlayerPointsAtHabitatObject" methodname="LaboratoryPlayerPointsAtHabitatObject" classname="SmallWonders.Tests.LaboratoryTestsC01bPoint" runstate="Runnable" seed="40501084" result="Passed" start-time="2026-12-29 15:56:41Z" end-time="2026-12-29 15:56:43Z" duration="1.616089" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1032" name="LaboratoryTestsC01cPerception" fullname="SmallWonders.Tests.LaboratoryTestsC01cPerception" classname="SmallWonders.Tests.LaboratoryTestsC01cPerception" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-29 15:56:43Z" end-time="2026-12-29 15:56:44Z" duration="1.223636" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1033" name="LaboratoryShowsWhetherTheRecipientNoticed" fullname="SmallWonders.Tests.LaboratoryTestsC01cPerception.LaboratoryShowsWhetherTheRecipientNoticed" methodname="LaboratoryShowsWhetherTheRecipientNoticed" classname="SmallWonders.Tests.LaboratoryTestsC01cPerception" runstate="Runnable" seed="122240113" result="Passed" start-time="2026-12-29 15:56:43Z" end-time="2026-12-29 15:56:44Z" duration="1.215485" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1034" name="LaboratoryTestsC01dInterpretation" fullname="SmallWonders.Tests.LaboratoryTestsC01dInterpretation" classname="SmallWonders.Tests.LaboratoryTestsC01dInterpretation" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-29 15:56:44Z" end-time="2026-12-29 15:56:45Z" duration="1.179254" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1035" name="LaboratoryExplainsInterpretationOnlyToTheDeveloper" fullname="SmallWonders.Tests.LaboratoryTestsC01dInterpretation.LaboratoryExplainsInterpretationOnlyToTheDeveloper" methodname="LaboratoryExplainsInterpretationOnlyToTheDeveloper" classname="SmallWonders.Tests.LaboratoryTestsC01dInterpretation" runstate="Runnable" seed="1399055493" result="Passed" start-time="2026-12-29 15:56:44Z" end-time="2026-12-29 15:56:45Z" duration="1.168945" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1036" name="LaboratoryTestsC01eWillingness" fullname="SmallWonders.Tests.LaboratoryTestsC01eWillingness" classname="SmallWonders.Tests.LaboratoryTestsC01eWillingness" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-29 15:56:45Z" end-time="2026-12-29 15:56:46Z" duration="1.360360" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1037" name="LaboratoryExplainsWillingnessOnlyToTheDeveloper" fullname="SmallWonders.Tests.LaboratoryTestsC01eWillingness.LaboratoryExplainsWillingnessOnlyToTheDeveloper" methodname="LaboratoryExplainsWillingnessOnlyToTheDeveloper" classname="SmallWonders.Tests.LaboratoryTestsC01eWillingness" runstate="Runnable" seed="1713515664" result="Passed" start-time="2026-12-29 15:56:45Z" end-time="2026-12-29 15:56:46Z" duration="1.350593" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1038" name="LaboratoryTestsC01fResponse" fullname="SmallWonders.Tests.LaboratoryTestsC01fResponse" classname="SmallWonders.Tests.LaboratoryTestsC01fResponse" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-29 15:56:46Z" end-time="2026-12-29 15:56:49Z" duration="3.019596" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1039" name="CleanStudyRestartsAndRoutesConcurrentClicks" fullname="SmallWonders.Tests.LaboratoryTestsC01fResponse.CleanStudyRestartsAndRoutesConcurrentClicks" methodname="CleanStudyRestartsAndRoutesConcurrentClicks" classname="SmallWonders.Tests.LaboratoryTestsC01fResponse" runstate="Runnable" seed="1007370401" result="Passed" start-time="2026-12-29 15:56:46Z" end-time="2026-12-29 15:56:47Z" duration="1.087401" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1040" name="LaboratoryShowsAnswersAndKeepsReasonsPrivate" fullname="SmallWonders.Tests.LaboratoryTestsC01fResponse.LaboratoryShowsAnswersAndKeepsReasonsPrivate" methodname="LaboratoryShowsAnswersAndKeepsReasonsPrivate" classname="SmallWonders.Tests.LaboratoryTestsC01fResponse" runstate="Runnable" seed="769216500" result="Passed" start-time="2026-12-29 15:56:47Z" end-time="2026-12-29 15:56:49Z" duration="1.910855" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1041" name="VelunuTests" fullname="SmallWonders.Tests.VelunuTests" classname="SmallWonders.Tests.VelunuTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-29 15:56:49Z" end-time="2026-12-29 15:57:00Z" duration="10.249159" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1042" name="LiveAdultsFollowTheHousehold" fullname="SmallWonders.Tests.VelunuTests.LiveAdultsFollowTheHousehold" methodname="LiveAdultsFollowTheHousehold" classname="SmallWonders.Tests.VelunuTests" runstate="Runnable" seed="1572669749" result="Passed" start-time="2026-12-29 15:56:49Z" end-time="2026-12-29 15:56:59Z" duration="9.385265" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[V01 skinned meshes 13382776 bytes, palettes 21312 bytes
+]]></output>
+            </test-case>
+            <test-case id="1043" name="SampleHouseholdCounters" fullname="SmallWonders.Tests.VelunuTests.SampleHouseholdCounters" methodname="SampleHouseholdCounters" classname="SmallWonders.Tests.VelunuTests" runstate="Runnable" seed="858933101" result="Passed" start-time="2026-12-29 15:56:59Z" end-time="2026-12-29 15:57:00Z" duration="0.857941" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[V01 primitive=False tick=0 CPU(ns)=879486 GPU(ns)=0 draws=0 triangles=0 allocated=749215231
+V01 primitive=True tick=0 CPU(ns)=731811 GPU(ns)=0 draws=0 triangles=0 allocated=749492049
+Saving results to: C:/Users/capta/AppData/LocalLow/SpaceProgram/Small Wonders Laboratory\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

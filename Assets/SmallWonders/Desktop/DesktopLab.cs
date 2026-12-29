@@ -37,6 +37,12 @@ namespace SmallWonders.Desktop
         VisualElement labArea;Label pointStatus;Button pointButton;
         const float PickRadius=40; // panel units at the 1280x720 reference
         int observationView;
+        bool primitive;
+        public void ToggleCharacters()
+        {
+            primitive=!primitive;
+            presentation.ShowCharacters(!primitive);
+        }
         string tab="Agent",notice="No player input needed. All inhabitants choose their own work.";
         void Start()
         {
@@ -62,6 +68,7 @@ namespace SmallWonders.Desktop
         {
             seed=value;World=new Simulation(catalog,seed){TraceChoices=true};command=0;accumulator=0;
             responseView?.Dispose();pointView?.Dispose();foodCues?.Dispose();presentation?.Dispose();presentation=new SmallWonders.Presentation.SettlementPresentation(World,transform,Camera.main,false);
+            if(primitive)presentation.ShowCharacters(false);
             foodCues=new SmallWonders.Presentation.FoodNeedCueView(World,presentation,Camera.main);
             pointView=new SmallWonders.Presentation.GiantPointView(World,presentation,Camera.main);responseView=new SmallWonders.Presentation.ResidentResponseView(World,presentation,Camera.main);PendingPoint=null;
             notice="New disposable scenario; seed "+seed+". No production save modified.";
@@ -83,7 +90,9 @@ namespace SmallWonders.Desktop
             left.Add(Styled("GIANT · POINT","section"));pointButton=Button(left,PointLabel(),TogglePointMode);
             left.Add(Styled("Click a resident to choose whom you mean, then click a habitat object. A point is a signal, not an order: nobody has to notice, understand or act on it.","small"));
             pointStatus=Styled("","small");left.Add(pointStatus);
-            Button(left,"Change observation view",()=>{observationView=(observationView+1)%3;ApplyObservationView();});
+            Button(left,"Change observation view",()=>{observationView=observationView==3?0:(observationView+1)%3;ApplyObservationView();});
+            Button(left,"Follow selected resident",()=>{observationView=3;ApplyObservationView();});
+            Button(left,"Velunu / primitive",ToggleCharacters);
             if(!Developer)
             {
                 Button(left,"Restart household",()=>StartObservation(false));
@@ -153,6 +162,7 @@ namespace SmallWonders.Desktop
             if(!Paused){accumulator+=Time.unscaledDeltaTime*Speed;int steps=0;while(accumulator>=.25&&steps++<8*Speed){World.Step();accumulator-=.25;}}
             report+=Time.unscaledDeltaTime;if(report>=3){report=0;if(seed==42)SmallWonders.Presentation.RuntimeProof.Export(World,Path.Combine(Application.persistentDataPath,"B21/Desktop"));}
             presentation.Draw(Paused?0:Time.unscaledDeltaTime*Speed,Developer,false,false);foodCues.Draw(Paused?0:Time.unscaledDeltaTime*Speed,FoodCuesShown);
+            if(observationView==3)ApplyObservationView();
             if(PendingPoint!=null&&World.Tick>=PendingPoint.Tick)PendingPoint=null;pointView.Draw(Paused?0:Time.unscaledDeltaTime*Speed,PendingPoint,Developer);responseView.Draw(Paused?0:Time.unscaledDeltaTime*Speed);refresh+=Time.unscaledDeltaTime;if(refresh>.25){refresh=0;RefreshInspector();}
         }
         void RefreshInspector()
@@ -193,6 +203,14 @@ namespace SmallWonders.Desktop
         void ApplyObservationView()
         {
             var camera=Camera.main;if(!camera)return;var focus=new Vector3(7.5f,0,5.5f);
+            if(observationView==3 && presentation.People.TryGetValue(Selected,out var rig) && rig.Root.gameObject.activeInHierarchy)
+            {
+                focus=rig.Root.position+Vector3.up*.55f;
+                camera.orthographicSize=.84f;
+                camera.transform.position=focus+new Vector3(.65f,.48f,1.65f);
+                camera.transform.LookAt(focus);
+                return;
+            }
             camera.orthographic=true;camera.orthographicSize=observationView==1?8.6f:5.8f;
             camera.transform.position=focus+(observationView==2?new Vector3(-8,12,-13):new Vector3(7,12,16));camera.transform.LookAt(focus);
         }

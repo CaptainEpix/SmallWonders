@@ -20,13 +20,15 @@ namespace SmallWonders.Spatial.Editor
             if(!AssetDatabase.LoadAssetAtPath<Material>(template)){var m=new Material(Shader.Find("Universal Render Pipeline/Lit"));m.SetFloat("_Smoothness",.12f);AssetDatabase.CreateAsset(m,template);}
             AssetDatabase.SaveAssets();return SettlementBuild.ReadConfiguration();
         }
-        public static void BuildPointing()
+        public static void BuildPointing()=>BuildNative("com.spaceprogram.smallwonders.c02a");
+        public static void BuildVelunu()=>BuildNative("com.spaceprogram.smallwonders.v01");
+        static void BuildNative(string packageName)
         {
             Configure();
             var config=ByteDance.PICO.XR.PXR_ProjectSetting.GetProjectConfig();
             config.handTrackingSupportType=ByteDance.PICO.XR.HandTrackingSupport.ControllersAndHands;
             EditorUtility.SetDirty(config);AssetDatabase.SaveAssets();
-            PlayerSettings.SetApplicationIdentifier(NamedBuildTarget.Android,"com.spaceprogram.smallwonders.c02a");
+            PlayerSettings.SetApplicationIdentifier(NamedBuildTarget.Android,packageName);
             PlayerSettings.Android.bundleVersionCode=220;PlayerSettings.bundleVersion="0.4.0";
             Build(BuildTarget.Android,SettlementBuild.PicoScene,".apk");
         }

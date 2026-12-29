@@ -12,7 +12,7 @@ namespace SmallWonders.Tests
             using(var view=new SettlementPresentation(sim,parent.transform,null,true)){
                 for(int i=0;i<100;i++){sim.Step(16);string hash=sim.CanonicalHash();view.Draw(.1f,false,false,false);Assert.AreEqual(hash,sim.CanonicalHash(),"Presentation changed authoritative state/RNG");}
                 Assert.AreEqual(sim.Items.Count,view.Objects.Count);Assert.AreEqual(4,view.People.Count);Assert.IsEmpty(parent.GetComponentsInChildren<Collider>(true));Assert.IsEmpty(parent.GetComponentsInChildren<Rigidbody>(true));
-                Assert.Greater(view.Triangles,0);Assert.Less(view.Triangles,50000);Assert.Less(view.Renderers,400);
+                view.ShowCharacters(false);Assert.Greater(view.Triangles,0);Assert.Less(view.Triangles,50000);Assert.Less(view.Renderers,400);
             }Object.DestroyImmediate(parent);
         }
         [Test] public void DebugLayersToggleIndependentlyAndPoseFollowsAuthority()

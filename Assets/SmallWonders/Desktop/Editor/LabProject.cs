@@ -15,7 +15,7 @@ namespace SmallWonders.Desktop.Editor
             var camera=new GameObject("Lab Camera").AddComponent<Camera>(); camera.tag="MainCamera"; camera.transform.position=new Vector3(8,15,-10);camera.transform.LookAt(new Vector3(8,0,6));camera.orthographic=true;camera.orthographicSize=9;camera.backgroundColor=new Color(.1f,.14f,.18f);camera.clearFlags=CameraClearFlags.SolidColor;
             camera.gameObject.AddComponent<UniversalAdditionalCameraData>();
             var light=new GameObject("Daylight").AddComponent<Light>();light.type=LightType.Directional;light.intensity=1.6f;light.transform.rotation=Quaternion.Euler(50,-30,0); RenderSettings.ambientLight=new Color(.6f,.65f,.7f);
-            Primitive("Habitat",PrimitiveType.Cube,new Vector3(7.5f,-.2f,5.5f),new Vector3(16,.3f,12),new Color(.22f,.31f,.3f));
+            Primitive("Habitat",PrimitiveType.Cube,new Vector3(7.5f,-.15f,5.5f),new Vector3(16,.3f,12),new Color(.22f,.31f,.3f));
             for(int i=0;i<4;i++){var b=Primitive(new[]{"Pip","Tern","Moss","Wren"}[i],PrimitiveType.Capsule,new Vector3(5+i*2,.6f,5),new Vector3(.45f,.55f,.45f),Color.HSVToRGB(i*.23f,.55f,.85f));Primitive("Head",PrimitiveType.Sphere,new Vector3(5+i*2,1.25f,5),Vector3.one*.5f,Color.HSVToRGB(i*.23f,.3f,1)).transform.SetParent(b.transform,true);}
             new GameObject("Laboratory").AddComponent<BootstrapLab>();
             Directory.CreateDirectory("Assets/SmallWonders/Scenes"); EditorSceneManager.SaveScene(EditorSceneManager.GetActiveScene(),"Assets/SmallWonders/Scenes/Laboratory.unity");

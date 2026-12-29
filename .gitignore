@@ -14,3 +14,7 @@
 /*.csproj
 /*.slnx
 /Packages/com.bytedance.pico.spatialadapter/
+
+# Locally baked research art. Distribution clearance pending.
+/Assets/SmallWonders/Content/Resources/Velunu/
+/Assets/SmallWonders/Content/Resources/Velunu.meta
