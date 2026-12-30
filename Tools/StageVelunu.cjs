@@ -14,6 +14,11 @@ const src = read('Presentation/live-renderer.js', '45303770FDC7C944B4EC15A328BD8
 const lines = (a,b) => src.slice(a-1,b).join('\n');
 const make = vm.runInNewContext([lines(3,3), lines(39,83), lines(86,103), lines(130,130),
     lines(136,137), 'makeVariant'].join('\n'), {A, AD, EYE, atob, btoa, mesh:p=>p});
+if (process.argv.includes('--population')) {
+    // Private numerical source only. No research world, behavior or random stream in Unity.
+    require('./StagePopulation.cjs')({A, AD, EYE, lines});
+    return;
+}
 const {names,parents,pivots} = A.adult.face;
 const {idle,walk} = A.adult.clips;
 const adults = [];

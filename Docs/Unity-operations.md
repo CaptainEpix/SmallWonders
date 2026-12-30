@@ -102,3 +102,7 @@ On OS 6 the app can report foreground and tracked head while XR is Visible under
 ## SW-V01 · December 29, 2026
 
 The current project root is `C:\Magic Wand\Projects\Small Wonders`. Earlier paths above are historical. CLI 1.4.0, Editor 6000.6.12f1 and Pipeline 1.1.0, one writer. Check the [private art staging instructions](D09-qualification.md) before a graphical build. Use B21Build.BuildDesktop and B21Build.BuildVelunu with unused B21 paths. For the separate V01 package, pass -Velunu to Set-C02aObservation.ps1. Keep D08 focus and tracking checks. If the Android flat surface is black, capture the actual PICO spatial FOV with the authorized XR capture route. No package upgrades or global configuration changes were needed.
+
+## SW-V02 · December 30, 2026
+
+Use the same relocated project and CLI. Run the [private population stage](D10-qualification.md) after D09. Use BuildDesktop and BuildPopulation in B21Build with new output folders. The development Windows player accepts -appearanceAlbum followed by an unused absolute private folder for automated native camera captures. This mode uses the Laboratory camera, renders to a texture, records frame times and exits. It does not drive the physical desktop. Run it separately from Editor replay exports because both write B21/Desktop. Ordinary launches leave the review controls with the owner. The Android package is com.spaceprogram.smallwonders.v02. Select -Population on the D08 calibration helper. Use only the intended emulator. Confirm focus and guest-side submission separately from virtual ray delivery.

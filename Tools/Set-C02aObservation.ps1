@@ -3,6 +3,7 @@ param(
     [switch]$Paused,
     [switch]$Controller,
     [switch]$Velunu,
+    [switch]$Population,
     [switch]$Inspect,
     [ValidateRange(0,6000)][int]$AdvanceTo=0,
     [ValidateRange(1,16)][int]$Speed=1,
@@ -20,7 +21,7 @@ $profile=@{
 $local=[System.IO.Path]::GetTempFileName()
 try {
     $profile | ConvertTo-Json | Set-Content -LiteralPath $local -Encoding ascii
-    $package = if ($Velunu) { 'com.spaceprogram.smallwonders.v01' } else { 'com.spaceprogram.smallwonders.c02a' }
+    $package = if ($Population) { 'com.spaceprogram.smallwonders.v02' } elseif ($Velunu) { 'com.spaceprogram.smallwonders.v01' } else { 'com.spaceprogram.smallwonders.c02a' }
     pico-cli files push $local "/sdcard/Android/data/$package/files/B21/calibration.json" --device $Device --format json
     if ($LASTEXITCODE) { throw 'Configuration push failed. Launch the selected player once first.' }
 } finally {
