@@ -1,0 +1,9 @@
+head+body faces 11236 reclassified 2272 remapped vertices 1297 ear tips 0
+eye 10
+part 11 poses 9 samples 2508 min projected gap 0.0011170209618285298 nonpositive 0
+part 12 poses 3 samples 2808 min projected gap 0.0013275318779051304 nonpositive 0
+part 13 poses 3 samples 2200 min projected gap 0.0032151397317647934 nonpositive 0
+eye 15
+part 16 poses 9 samples 2508 min projected gap 0.0015796617371961474 nonpositive 0
+part 17 poses 3 samples 2808 min projected gap 0.003016921691596508 nonpositive 0
+part 18 poses 3 samples 2200 min projected gap 0.0031833574175834656 nonpositive 0

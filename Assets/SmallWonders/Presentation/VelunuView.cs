@@ -13,14 +13,11 @@ namespace SmallWonders.Presentation
 
         public VelunuView(HumanoidRig rig, long id)
         {
-            var prefab = Resources.Load<GameObject>("Velunu/Adult"+id);
-            if (!prefab) return;
+            var model = PopulationMesh.Create(rig.Root,id,Appearance.For(id));
+            if (!model) return;
             proxies = rig.Posture.GetComponentsInChildren<MeshRenderer>(true).Where(r=>r.enabled).ToArray();
-            var model = Object.Instantiate(prefab,rig.Root,false);
             animator = model.GetComponent<Animator>();
             phase = Mathf.Repeat(id*.31f,1);
-            model.transform.localScale = Vector3.one * (HumanoidRig.StandingHeight /
-                model.GetComponent<SkinnedMeshRenderer>().sharedMesh.bounds.size.y);
         }
 
         public void Show(bool enabled)

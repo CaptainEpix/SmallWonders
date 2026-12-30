@@ -44,6 +44,15 @@ namespace SmallWonders.Desktop
             presentation.ShowCharacters(!primitive);
         }
         string tab="Agent",notice="No player input needed. All inhabitants choose their own work.";
+        AppearanceReview review;
+        public void ReviewAppearance()
+        {
+            if(review!=null) { review.Dispose();review=null; labArea.style.display=DisplayStyle.Flex;return; }
+            if(!SmallWonders.Presentation.PopulationMesh.Available) return;
+            var ids=World.Agents.Select(a=>a.Id).ToArray();
+            review=new AppearanceReview(Root,ids,World.Agents.Select(a=>a.Name).ToArray(),Array.IndexOf(ids,Selected),ReviewAppearance);
+            labArea.style.display=DisplayStyle.None;
+        }
         void Start()
         {
             Application.runInBackground=true;catalog=Catalog.Load(Resources.Load<TextAsset>("actions").text);
@@ -56,8 +65,79 @@ namespace SmallWonders.Desktop
             SmallWonders.Presentation.RuntimeProof.Verify(catalog,Path.Combine(Application.persistentDataPath,"B21/Desktop"));
             Reset(seed);BuildSidebar();RefreshInspector();ApplyObservationView();
             if(!Application.isEditor)ToggleDeveloper();
+#if DEVELOPMENT_BUILD && UNITY_STANDALONE_WIN
+            var args=Environment.GetCommandLineArgs();
+            int album=Array.IndexOf(args,"-appearanceAlbum");
+            if(album>=0 && album+1<args.Length) StartCoroutine(Album(args[album+1]));
+#endif
         }
-        void OnDestroy(){responseView?.Dispose();pointView?.Dispose();foodCues?.Dispose();presentation?.Dispose();}
+#if DEVELOPMENT_BUILD && UNITY_STANDALONE_WIN
+        // Opt-in native evidence, for private local review only.
+        System.Collections.IEnumerator Album(string folder)
+        {
+            if(Directory.Exists(folder)) throw new IOException("Use a fresh private album path");
+            Directory.CreateDirectory(folder);
+            var lens=Camera.main;
+            var buffer=RenderTexture.GetTemporary(1600,900,24);
+            var pixels=new Texture2D(1600,900,TextureFormat.RGB24,false);
+            var start=Time.realtimeSinceStartupAsDouble;
+            var times=new System.Text.StringBuilder();
+            void Capture(string file)
+            {
+                var viewport=lens.rect;
+                var previous=RenderTexture.active;
+                try {
+                    lens.targetTexture=buffer;
+                    lens.rect=new Rect(0,0,1,1);
+                    lens.Render();
+                    RenderTexture.active=buffer;
+                    pixels.ReadPixels(new Rect(0,0,1600,900),0,0,false);
+                    times.AppendLine(FormattableString.Invariant($"{Path.GetFileName(file)},{Time.realtimeSinceStartupAsDouble-start:F5},{World.Tick}"));
+                    File.WriteAllBytes(file,pixels.EncodeToPNG());
+                }
+                finally { RenderTexture.active=previous;lens.targetTexture=null;lens.rect=viewport; }
+            }
+            yield return null;
+            ReviewAppearance();
+            string[] groups={"Residents","Before-after","Structure","Contrast","Tonal","Growth","Family"};
+            for(int i=0;i<groups.Length;i++)
+            for(int angle=0;angle<3;angle++)
+            {
+                review.Show(i,angle,i>=1&&i<=4);
+                yield return null; yield return new WaitForEndOfFrame();
+                Capture(Path.Combine(folder,groups[i]+"-"+angle+".png"));
+            }
+            for(int i=0;i<4;i++)
+            {
+                review.Show(0,1,true,i);
+                yield return null; yield return new WaitForEndOfFrame();
+                Capture(Path.Combine(folder,"Portrait-"+i+".png"));
+            }
+            review.Show(2,0,false);
+            yield return null; yield return new WaitForEndOfFrame();
+            Capture(Path.Combine(folder,"Frames.png"));
+            review.Show(0,1,false,0,true);
+            yield return new WaitForSecondsRealtime(.32f);
+            Capture(Path.Combine(folder,"Walk.png"));
+            yield return null;ReviewAppearance();
+            yield return new WaitForSecondsRealtime(1);
+            Capture(Path.Combine(folder,"Habitat.png"));
+            var frames=Directory.CreateDirectory(Path.Combine(folder,"frames"));
+            for(int i=0;i<216;i++)
+            {
+                if(i==60 || i==138) { Select(i==60?1:3);observationView=3;ApplyObservationView(); }
+                yield return new WaitForEndOfFrame();
+                Capture(Path.Combine(frames.FullName,i.ToString("D4")+".png"));
+                yield return null;
+            }
+            yield return new WaitForSecondsRealtime(1);
+            File.WriteAllText(Path.Combine(folder,"cadence.csv"),times.ToString());
+            Destroy(pixels);
+            RenderTexture.ReleaseTemporary(buffer);
+            Application.Quit();
+        }
+#endif
+        void OnDestroy(){review?.Dispose();responseView?.Dispose();pointView?.Dispose();foodCues?.Dispose();presentation?.Dispose();}
         public void ToggleFoodCues(){FoodCuesEnabled=!FoodCuesEnabled;foodCues?.Draw(0,FoodCuesShown);RefreshInspector();}
         public void TogglePause(){Paused=!Paused;}
         public void SetSpeed(int value){if(value==1||value==4||value==16)Speed=value;}
@@ -84,7 +164,9 @@ namespace SmallWonders.Desktop
         }
         void BuildSidebar()
         {
-            left.Clear();agentButtons.Clear();left.Add(Styled("INHABITANTS","section"));
+            left.Clear();agentButtons.Clear();
+            if(SmallWonders.Presentation.PopulationMesh.Available) Button(left,"Compare appearances",ReviewAppearance);
+            left.Add(Styled("INHABITANTS","section"));
             foreach(var a in World.Agents){long id=a.Id;var b=Button(left,a.Name,()=>Select(id));b.AddToClassList("agent");agentButtons.Add(b);}
             left.Add(Styled("Observe actions and movement. No jobs are assigned.","small"));
             left.Add(Styled("GIANT · POINT","section"));pointButton=Button(left,PointLabel(),TogglePointMode);
@@ -158,7 +240,7 @@ namespace SmallWonders.Desktop
         }
         void Update()
         {
-            if(World==null)return;
+            if(World==null||review!=null)return;
             if(!Paused){accumulator+=Time.unscaledDeltaTime*Speed;int steps=0;while(accumulator>=.25&&steps++<8*Speed){World.Step();accumulator-=.25;}}
             report+=Time.unscaledDeltaTime;if(report>=3){report=0;if(seed==42)SmallWonders.Presentation.RuntimeProof.Export(World,Path.Combine(Application.persistentDataPath,"B21/Desktop"));}
             presentation.Draw(Paused?0:Time.unscaledDeltaTime*Speed,Developer,false,false);foodCues.Draw(Paused?0:Time.unscaledDeltaTime*Speed,FoodCuesShown);

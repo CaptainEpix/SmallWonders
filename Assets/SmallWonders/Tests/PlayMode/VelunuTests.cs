@@ -3,6 +3,7 @@ using System.Linq;
 using NUnit.Framework;
 using SmallWonders.Core;
 using SmallWonders.Desktop;
+using SmallWonders.Presentation;
 using Unity.Profiling;
 using UnityEngine;
 using UnityEngine.Profiling;
@@ -33,18 +34,25 @@ namespace SmallWonders.Tests
             foreach (var a in lab.World.Agents)
             {
                 var skin = skins.Single(x=>x.transform.parent.name==a.Name);
-                Assert.AreSame(Resources.Load<GameObject>("Velunu/Adult"+a.Id).GetComponent<SkinnedMeshRenderer>().sharedMesh,skin.sharedMesh);
+                var fit=skin.GetComponent<PopulationMesh>();
+                if(PopulationMesh.Available) {
+                    Assert.AreEqual(Appearance.For(a.Id),fit.Traits);
+                    Assert.Greater(fit.LockTriangles,0);
+                    Assert.AreEqual(10,skin.sharedMesh.blendShapeCount);
+                    Assert.AreEqual(fit.Traits.Scale(21),skin.transform.localScale);
+                }
+                else Assert.AreSame(Resources.Load<GameObject>("Velunu/Adult"+a.Id).GetComponent<SkinnedMeshRenderer>().sharedMesh,skin.sharedMesh);
                 Assert.AreEqual(63,skin.bones.Length);
-                Assert.AreEqual(34431,skin.sharedMesh.GetIndexCount(0)/3);
+                Assert.AreEqual(fit?34479:34431,skin.sharedMesh.GetIndexCount(0)/3);
                 Assert.AreEqual(1,skin.sharedMaterials.Length);
                 Assert.IsTrue(skin.sharedMaterial.shader.isSupported);
                 Assert.IsFalse(skin.GetComponent<Animator>().applyRootMotion);
-                Assert.AreEqual(1.08f,skin.transform.localScale.y*skin.sharedMesh.bounds.size.y,.001f);
+                Assert.That(skin.transform.localScale.y*skin.sharedMesh.bounds.size.y,Is.InRange(.90f,1.23f));
                 Assert.AreEqual(0,skin.sharedMesh.bounds.min.y,.002f);
                 meshBytes+=Profiler.GetRuntimeMemorySizeLong(skin.sharedMesh);
                 textureBytes+=Profiler.GetRuntimeMemorySizeLong(skin.sharedMaterial.GetTexture("_BaseMap"));
             }
-            TestContext.WriteLine($"V01 skinned meshes {meshBytes} bytes, palettes {textureBytes} bytes");
+            TestContext.WriteLine($"V02 skinned meshes {meshBytes} bytes, palettes {textureBytes} bytes");
             var idle = skins[0].GetComponent<Animator>();
             float time = idle.GetCurrentAnimatorStateInfo(0).normalizedTime;
             var hash = lab.World.CanonicalHash();
@@ -85,6 +93,79 @@ namespace SmallWonders.Tests
             yield return null;
             Assert.IsTrue(skins.All(x=>!x),"Reset must dispose all old models");
             Assert.AreEqual(4,lab.GetComponentsInChildren<SkinnedMeshRenderer>().Length);
+            if(PopulationMesh.Available) {
+                foreach(var a in lab.World.Agents)
+                    Assert.AreEqual(Appearance.For(a.Id),lab.GetComponentsInChildren<PopulationMesh>().Single(x=>x.transform.parent.name==a.Name).Traits);
+            }
+            LogAssert.NoUnexpectedReceived();
+        }
+
+        [UnityTest]
+        public IEnumerator AppearanceIsIndependentOfDrawOrderAndInspection()
+        {
+            var catalog=Catalog.Load(Resources.Load<TextAsset>("actions").text);
+            var sim=new Simulation(catalog,42);
+            var hash=sim.CanonicalHash();
+            var first=sim.Agents.Select(a=>Appearance.For(a.Id)).ToArray();
+            Assert.AreEqual(4,first.Distinct().Count());
+            Assert.AreEqual(3,first.Select(g=>g.style).Distinct().Count());
+            for(int i=0;i<256;i++) {
+                var g=Appearance.For(i+1);
+                Assert.That(g.style,Is.InRange(0,2));
+                Assert.That(g.cloth,Is.InRange(0,4));
+                Assert.That(g.ear,Is.InRange(.8f,1.22f));
+                Assert.Less(g.Scale(7).y,g.Scale(14).y);
+                Assert.Less(g.Scale(14).y,g.Scale(21).y);
+            }
+            CollectionAssert.AreEqual(first,sim.Agents.AsEnumerable().Reverse().Select(a=>Appearance.For(a.Id)).ToArray().Reverse());
+            Assert.AreEqual(hash,sim.CanonicalHash());
+            if(!PopulationMesh.Available)yield break;
+            yield return SceneManager.LoadSceneAsync("Laboratory");
+            yield return null;
+            var lab=GameObject.Find("Laboratory").GetComponent<DesktopLab>();
+            lab.StartObservation(true);
+            yield return null;
+            var before=lab.World.CanonicalHash();
+            var camera=Camera.main;
+            var pose=camera.transform.position;
+            lab.ReviewAppearance();
+            yield return null;
+            Assert.AreEqual(before,lab.World.CanonicalHash());
+            lab.ReviewAppearance();
+            yield return null;
+            Assert.AreEqual(pose,camera.transform.position);
+            Assert.AreEqual(before,lab.World.CanonicalHash());
+            var holder=new GameObject("Appearance fixtures");
+            var timer=new System.Diagnostics.Stopwatch();
+            for(int i=0;i<12;i++) {
+                timer.Start();
+                var old=PopulationMesh.Create(holder.transform,i%4+1,default,21,true);
+                timer.Stop();
+                Object.Destroy(old);
+                yield return null;
+            }
+            TestContext.WriteLine($"V01 twelve prefab instances {timer.Elapsed.TotalMilliseconds:F2} ms");
+            timer.Reset();
+            for(int style=0;style<3;style++) for(int tone=0;tone<4;tone++) {
+                var g=first[style];
+                g.style=style;g.skin=tone%2;g.hair=tone/2;
+                timer.Start();
+                var model=PopulationMesh.Create(holder.transform,1,g);
+                timer.Stop();
+                var mesh=model.GetComponent<SkinnedMeshRenderer>().sharedMesh;
+                Assert.AreEqual(34479,mesh.GetIndexCount(0)/3);
+                Assert.IsTrue(mesh.vertices.All(p=>p.sqrMagnitude<2));
+                Assert.Greater(mesh.uv.Count(u=>u.y<1f/128 && u.x==2.5f/64),0);
+                Object.Destroy(model);
+                yield return null;
+            }
+            TestContext.WriteLine($"V02 twelve warm fits (instantiate + mesh + palette) {timer.Elapsed.TotalMilliseconds:F2} ms");
+            Object.Destroy(holder);
+            Assert.AreEqual(before,lab.World.CanonicalHash());
+            lab.ToggleCharacters();
+            for(int i=0;i<12;i++)lab.StepOnce();
+            sim.Step((int)lab.World.Tick);
+            Assert.AreEqual(sim.CanonicalHash(),lab.World.CanonicalHash());
             LogAssert.NoUnexpectedReceived();
         }
 
@@ -112,7 +193,7 @@ namespace SmallWonders.Tests
                     t+=tris.LastValue;
                     if (gpu.Valid) g+=gpu.LastValue;
                 }
-                TestContext.WriteLine($"V01 primitive={primitive} tick={lab.World.Tick} CPU(ns)={c/60} GPU(ns)={g/60} draws={d/60} triangles={t/60} allocated={Profiler.GetTotalAllocatedMemoryLong()}");
+                TestContext.WriteLine($"V02 primitive={primitive} tick={lab.World.Tick} CPU(ns)={c/60} GPU(ns)={g/60} draws={d/60} triangles={t/60} allocated={Profiler.GetTotalAllocatedMemoryLong()}");
             }
         }
     }
