@@ -1,0 +1,53 @@
+Stationary selection and object. Separate run from the moving check.
+12-31 07:33:33.675 I/Unity   ( 5046): SW_XR Focused app=True focus=True head=True hand=False control=True/3/False valid=True ready=True held=False selected=0 hit=0
+12-31 07:33:35.693 I/Unity   ( 5046): SW_XR Focused app=True focus=True head=True hand=False control=True/3/False valid=True ready=True held=False selected=0 hit=0
+12-31 07:33:37.695 I/Unity   ( 5046): SW_XR Focused app=True focus=True head=True hand=False control=True/3/False valid=True ready=True held=False selected=0 hit=0
+12-31 07:33:39.512 I/Unity   ( 5046): SW_XR Focused app=True focus=True head=True hand=False control=True/3/False valid=True ready=True held=False selected=0 hit=1
+12-31 07:33:39.557 I/Unity   ( 5046): SW_XR Focused app=True focus=True head=True hand=False control=True/3/True valid=True ready=True held=True selected=0 hit=1
+12-31 07:33:40.093 I/Unity   ( 5046): SW_XR Focused app=True focus=True head=True hand=False control=True/3/False valid=True ready=False held=False selected=1 hit=1
+12-31 07:33:40.111 I/Unity   ( 5046): SW_XR Focused app=True focus=True head=True hand=False control=True/3/False valid=True ready=False held=False selected=1 hit=0
+12-31 07:33:40.278 I/Unity   ( 5046): SW_XR Focused app=True focus=True head=True hand=False control=True/3/False valid=True ready=True held=False selected=1 hit=0
+12-31 07:33:42.279 I/Unity   ( 5046): SW_XR Focused app=True focus=True head=True hand=False control=True/3/False valid=True ready=True held=False selected=1 hit=0
+12-31 07:33:43.113 I/Unity   ( 5046): SW_XR Focused app=True focus=True head=True hand=False control=True/3/False valid=True ready=True held=False selected=1 hit=113
+12-31 07:33:43.180 I/Unity   ( 5046): SW_XR Focused app=True focus=True head=True hand=False control=True/3/True valid=True ready=True held=True selected=1 hit=113
+12-31 07:33:43.697 I/Unity   ( 5046): SW_XR submitted 1 tick=3 resident=1 object=113 v=0
+12-31 07:33:43.697 I/Unity   ( 5046): SW_XR Focused app=True focus=True head=True hand=False control=True/3/False valid=True ready=False held=False selected=0 hit=113
+
+Home prompt and same-process recovery. Excerpts.
+12-31 07:35:08.192 I/Unity   ( 5046): SW_XR Focused app=True focus=True head=True hand=False control=True/3/False valid=True ready=True held=False selected=0 hit=3
+12-31 07:35:08.612 I/Unity   ( 5046): SW_XR Visible app=True focus=False head=True hand=False control=False/0/False valid=False ready=False held=False selected=0 hit=0
+12-31 07:35:16.076 I/Unity   ( 5046): SW_B21 tick=167 hash=99eca7fe0d81dc5191128b9b4a912f13ff42d6ef046573a83814b737fb6655d7 population=4 project=0 fallback=0 xr=True
+12-31 07:35:16.637 I/Unity   ( 5046): SW_XR Visible app=True focus=False head=True hand=False control=False/0/False valid=False ready=False held=False selected=0 hit=0
+12-31 07:35:30.728 I/Unity   ( 5046): SW_XR Visible app=True focus=False head=True hand=False control=False/0/False valid=False ready=False held=False selected=0 hit=0
+12-31 07:35:31.106 I/Unity   ( 5046): SW_B21 tick=227 hash=13ca4967780428d4646bb56a97d1b065fcb27dc0f628c877505d618da17bb078 population=4 project=0 fallback=0 xr=True
+12-31 07:35:31.676 I/Unity   ( 5046): SW_XR Focused app=True focus=True head=True hand=False control=True/3/False valid=True ready=False held=False selected=0 hit=0
+12-31 07:35:31.692 I/Unity   ( 5046): SW_XR Focused app=True focus=True head=True hand=False control=True/3/False valid=False ready=False held=False selected=0 hit=0
+12-31 07:35:31.709 I/Unity   ( 5046): SW_XR Focused app=True focus=True head=True hand=False control=True/3/False valid=True ready=False held=False selected=0 hit=0
+12-31 07:35:31.878 I/Unity   ( 5046): SW_XR Focused app=True focus=True head=True hand=False control=True/3/False valid=True ready=True held=False selected=0 hit=0
+12-31 07:35:34.124 I/Unity   ( 5046): SW_B21 tick=239 hash=554679d769e5afa2c0f09e46fb44584c4d7896f6f497b94a2526e1caac09f7df population=4 project=0 fallback=0 xr=True
+
+Live moving selection. Separate fresh run.
+12-31 07:37:52.307 I/Unity   ( 8466): SW_B21 tick=2 hash=4e0582cffd8a172aac34905fdec00f58c1acbff5279e340ef88e7ebf4b54a58a population=4 project=0 fallback=0 xr=True
+12-31 07:37:52.527 I/Unity   ( 8466): SW_XR Focused app=True focus=True head=True hand=False control=True/3/False valid=True ready=True held=False selected=0 hit=0
+12-31 07:37:54.541 I/Unity   ( 8466): SW_XR Focused app=True focus=True head=True hand=False control=True/3/False valid=True ready=True held=False selected=0 hit=0
+12-31 07:37:55.316 I/Unity   ( 8466): SW_B21 tick=2 hash=4e0582cffd8a172aac34905fdec00f58c1acbff5279e340ef88e7ebf4b54a58a population=4 project=0 fallback=0 xr=True
+12-31 07:37:56.459 I/Unity   ( 8466): SW_B21 calibration {"x":0.0,"y":0.8500000238418579,"z":2.5999999046325684,"yaw":0.0,"metresPerCell":0.08500000089406967,"activitySpeed":1,"paused":false,"controller":true,"advanceTo":0,"labels":false,"frame":false,"diagnostics":false}
+12-31 07:37:56.462 I/Unity   ( 8466): SW_XR Focused app=True focus=True head=True hand=False control=True/3/False valid=True ready=False held=False selected=0 hit=0
+12-31 07:37:56.622 I/Unity   ( 8466): SW_XR Focused app=True focus=True head=True hand=False control=True/3/False valid=True ready=True held=False selected=0 hit=0
+12-31 07:37:58.195 I/Unity   ( 8466): SW_XR Focused app=True focus=True head=True hand=False control=True/3/False valid=True ready=True held=False selected=0 hit=1
+12-31 07:37:58.227 I/Unity   ( 8466): SW_XR Focused app=True focus=True head=True hand=False control=True/3/True valid=True ready=True held=True selected=0 hit=1
+12-31 07:37:58.315 I/Unity   ( 8466): SW_B21 tick=9 hash=a86c2fb94614aa96b58e965b00c6328e96faa2a11076f3db04cdbfc610e7c50c population=4 project=0 fallback=0 xr=True
+12-31 07:37:58.578 I/Unity   ( 8466): SW_XR Focused app=True focus=True head=True hand=False control=True/3/False valid=True ready=False held=False selected=1 hit=1
+12-31 07:37:58.594 I/Unity   ( 8466): SW_XR Focused app=True focus=True head=True hand=False control=True/3/False valid=True ready=False held=False selected=1 hit=0
+12-31 07:37:58.759 I/Unity   ( 8466): SW_XR Focused app=True focus=True head=True hand=False control=True/3/False valid=True ready=True held=False selected=1 hit=0
+12-31 07:38:00.760 I/Unity   ( 8466): SW_XR Focused app=True focus=True head=True hand=False control=True/3/False valid=True ready=True held=False selected=1 hit=0
+12-31 07:38:01.342 I/Unity   ( 8466): SW_B21 tick=21 hash=4b7e4891523a20d309a84f10aa868152d5f64874eb0adc1114215eac5e3258e7 population=4 project=0 fallback=0 xr=True
+
+Speed changes and return to ordinary observation. Excerpts.
+12-31 07:39:36.826 I/Unity   ( 8466): SW_B21 calibration {"x":0.0,"y":0.8500000238418579,"z":2.5999999046325684,"yaw":0.0,"metresPerCell":0.08500000089406967,"activitySpeed":4,"paused":false,"controller":false,"advanceTo":0,"labels":false,"frame":false,"diagnostics":false}
+12-31 07:39:37.636 I/Unity   ( 8466): SW_B21 tick=416 hash=f047f192b75fff8207f7cc365c59638da105097876a6182c28d6ec58a02eae85 population=4 project=3 fallback=0 xr=True
+12-31 07:39:45.960 I/Unity   ( 8466): SW_B21 calibration {"x":0.0,"y":0.8500000238418579,"z":2.5999999046325684,"yaw":0.0,"metresPerCell":0.08500000089406967,"activitySpeed":16,"paused":false,"controller":false,"advanceTo":0,"labels":false,"frame":false,"diagnostics":false}
+12-31 07:39:46.657 I/Unity   ( 8466): SW_B21 tick=594 hash=bc73683909086b540a1a2063bbab3ce0d84f62eba29820b9a7844833d0fbf956 population=4 project=3 fallback=0 xr=True
+12-31 07:39:59.159 I/Unity   ( 8466): SW_B21 calibration {"x":0.0,"y":0.8500000238418579,"z":2.5999999046325684,"yaw":0.0,"metresPerCell":0.08500000089406967,"activitySpeed":1,"paused":false,"controller":false,"advanceTo":0,"labels":false,"frame":false,"diagnostics":false}
+12-31 07:40:01.711 I/Unity   ( 8466): SW_B21 tick=1405 hash=7e503a690c6290a1f0f0e83fd8a545684a93d0493f8b113c5dc58f0e2175c707 population=4 project=3 fallback=0 xr=True
+12-31 07:40:16.737 I/Unity   ( 8466): SW_B21 tick=1465 hash=990373309b3b2839a015cefa7aea4ac46ea37c1ae49b08b1ce5f7af3a6cf14fa population=4 project=3 fallback=0 xr=True

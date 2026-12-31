@@ -15,6 +15,70 @@ namespace SmallWonders.Tests
     public class VelunuTests
     {
         [UnityTest]
+        public IEnumerator WalkSurvivesPauseInspectionAndSpeedChanges()
+        {
+            if(!PopulationMesh.Available)yield break;
+            yield return SceneManager.LoadSceneAsync("Laboratory");
+            yield return null;
+            var lab=GameObject.Find("Laboratory").GetComponent<DesktopLab>();
+            lab.StartObservation(false);
+            yield return null;
+            var skin=lab.GetComponentsInChildren<SkinnedMeshRenderer>().Single(x=>x.transform.parent.name==lab.World.Agent(1).Name);
+            var foot=skin.bones.Single(x=>x.name=="Left_Toes");
+            var animator=skin.GetComponent<Animator>();
+            float deadline=Time.realtimeSinceStartup+15;
+            var chest=skin.bones.Single(x=>x.name=="Chest");
+            while(lab.World.Tick<6 && Time.realtimeSinceStartup<deadline) {
+                yield return null;
+                Assert.Less(Quaternion.Angle(chest.localRotation,Quaternion.identity),30,
+                    "Posture must not accumulate on constant Animator curves");
+            }
+            Assert.IsTrue(animator.GetCurrentAnimatorStateInfo(0).IsName("Walk"));
+            lab.TogglePause();
+            yield return null;
+            var hash=lab.World.CanonicalHash();
+            yield return new WaitForFixedUpdate();
+            var position=foot.position;
+            float phase=animator.GetCurrentAnimatorStateInfo(0).normalizedTime;
+            for(int i=0;i<10;i++)yield return null;
+            yield return new WaitForFixedUpdate();
+            Assert.Less(Vector3.Distance(foot.position,position),.001f);
+            lab.ReviewAppearance();
+            for(int i=0;i<4;i++)yield return null;
+            lab.ReviewAppearance();
+            yield return new WaitForFixedUpdate();
+            Assert.Less(Quaternion.Angle(chest.localRotation,Quaternion.identity),30);
+            Assert.AreEqual(hash,lab.World.CanonicalHash());
+            Assert.AreEqual(phase,animator.GetCurrentAnimatorStateInfo(0).normalizedTime,.001f);
+            lab.TogglePause();
+            yield return null;
+            yield return null;
+            Assert.Greater(animator.GetCurrentAnimatorStateInfo(0).normalizedTime,phase);
+            while(lab.World.Tick<9 && Time.realtimeSinceStartup<deadline)yield return null;
+            // Sample after LateUpdate and before the next Update restores clip values.
+            yield return new WaitForFixedUpdate();
+            var seated=lab.GetComponentsInChildren<SkinnedMeshRenderer>().Single(x=>x.transform.parent.name==lab.World.Agent(3).Name);
+            Assert.AreEqual("Relax",lab.World.Agent(3).Action.Candidate.Def.Family);
+            var hips=seated.bones.Single(x=>x.name=="Hips");
+            var root=seated.transform.parent;
+            Assert.AreEqual(.39f,root.InverseTransformPoint(hips.position).y,.01f);
+            foreach(var leg in seated.bones.Where(x=>x.name.EndsWith("_Foot")))
+                Assert.Greater(root.InverseTransformPoint(leg.position).z,.28f,"Clear the front of the stool");
+            var point=lab.PanelPositionOf(1,true);
+            Assert.IsTrue(point.HasValue);
+            Assert.AreEqual(1,lab.Pick(point.Value,out bool resident));
+            Assert.IsTrue(resident);
+            foreach(int speed in new[]{4,16,1}) {
+                lab.SetSpeed(speed);
+                for(int i=0;i<20;i++)yield return null;
+            }
+            var reference=new Simulation(Catalog.Load(Resources.Load<TextAsset>("actions").text),42);
+            reference.Step((int)lab.World.Tick);
+            Assert.AreEqual(reference.CanonicalHash(),lab.World.CanonicalHash());
+            LogAssert.NoUnexpectedReceived();
+        }
+
+        [UnityTest]
         public IEnumerator LiveAdultsFollowTheHousehold()
         {
             yield return SceneManager.LoadSceneAsync("Laboratory");
@@ -175,6 +239,7 @@ namespace SmallWonders.Tests
             yield return SceneManager.LoadSceneAsync("Laboratory");
             yield return null;
             var lab = GameObject.Find("Laboratory").GetComponent<DesktopLab>();
+            using var contact = ProfilerRecorder.StartNew(ProfilerCategory.Scripts,"Velunu.Contact");
             using var cpu = ProfilerRecorder.StartNew(ProfilerCategory.Internal,"Main Thread");
             using var draws = ProfilerRecorder.StartNew(ProfilerCategory.Render,"Draw Calls Count");
             using var tris = ProfilerRecorder.StartNew(ProfilerCategory.Render,"Triangles Count");
@@ -184,16 +249,17 @@ namespace SmallWonders.Tests
                 if (primitive) lab.ToggleCharacters();
                 lab.StartObservation(false);
                 for (int frame=0;frame<12;frame++) yield return null;
-                long c=0,d=0,t=0,g=0;
+                long c=0,d=0,t=0,g=0,correction=0;
                 for (int frame=0;frame<60;frame++)
                 {
                     yield return null;
+                    if(contact.Valid) correction+=contact.LastValue;
                     c+=cpu.LastValue;
                     d+=draws.LastValue;
                     t+=tris.LastValue;
                     if (gpu.Valid) g+=gpu.LastValue;
                 }
-                TestContext.WriteLine($"V02 primitive={primitive} tick={lab.World.Tick} CPU(ns)={c/60} GPU(ns)={g/60} draws={d/60} triangles={t/60} allocated={Profiler.GetTotalAllocatedMemoryLong()}");
+                TestContext.WriteLine($"V02 primitive={primitive} tick={lab.World.Tick} CPU(ns)={c/60} Contact(ns)={correction/60} GPU(ns)={g/60} draws={d/60} triangles={t/60} allocated={Profiler.GetTotalAllocatedMemoryLong()}");
             }
         }
     }

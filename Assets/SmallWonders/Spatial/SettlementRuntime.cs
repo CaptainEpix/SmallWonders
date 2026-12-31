@@ -54,7 +54,7 @@ namespace SmallWonders.Spatial
                     while(accumulator>=.25&&steps++<8*calibration.activitySpeed){World.Step();accumulator-=.25;}
                 }
             }
-            presenter.Draw(calibration);
+            presenter.Draw(calibration,(float)accumulator,suspended);
             pointing.Draw(calibration.paused?0:Time.unscaledDeltaTime*calibration.activitySpeed,calibration.diagnostics,!suspended,calibration.controller);
             if(report>=3){report=0;SaveReport();}
         }
