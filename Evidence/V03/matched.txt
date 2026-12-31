@@ -1,0 +1,82 @@
+Matched checkpoints 33 9900 6480 b13b50bd42802c3e9ac1c9e492f6aa1b385c7807f315419438c4b380686e75df
+Vectors are mean, median, p95, maximum unless broken down by ID.
+D10 1 x
+nav pairs, cell changes 1678 113
+walk entries, departures 24 1
+walk pairs, non-advancing 1678 0
+maximum visible yaw delta 180.0
+speed in cells/s [ 2.011  0.336 12.    12.006]
+distance to cell centre [0.17 0.2  0.2  0.6 ]
+first perform frame 23 [0.076 0.081 0.097 0.097]
+lower toe mm/frame [ 6.25   2.149 31.375 41.642]
+same lower side 1565 [ 6.273  2.149 31.375 41.642]
+mean by ID [6.2, 6.46, 6.72, 5.77]
+walk cycles/s [1. 1. 1. 1.]
+wall ms after capture [ 2.01   1.706  3.991 23.619]
+moving cycles/cell by ID [0.386, 0.386, 0.386, 0.386]
+D11 1 x
+nav pairs, cell changes 1678 113
+walk entries, departures 25 1
+walk pairs, non-advancing 1668 0
+maximum visible yaw delta 15.51
+speed in cells/s [2.013 2.    2.551 2.658]
+distance to cell centre [0.021 0.    0.2   0.5  ]
+first perform frame 23 [0. 0. 0. 0.]
+lower toe mm/frame [ 2.218  0.378  7.167 10.245]
+same lower side 1441 [1.495 0.    6.358 8.411]
+mean by ID [2.2, 2.2, 2.55, 2.13]
+walk cycles/s [1.964 2.056 2.637 2.756]
+wall ms after capture [ 1.674  1.53   3.184 10.461]
+moving cycles/cell by ID [0.907, 1.037, 1.032, 1.028]
+D10 4 x
+nav pairs, cell changes 352 100
+walk entries, departures 26 2
+walk pairs, non-advancing 352 0
+maximum visible yaw delta 180.0
+speed in cells/s [2.131 0.    7.5   7.5  ]
+distance to cell centre [0.155 0.2   0.2   0.2  ]
+first perform frame 23 [0.174 0.2   0.2   0.2  ]
+lower toe mm/frame [27.986  7.275 93.086 95.457]
+same lower side 255 [19.687  6.893 89.191 94.4  ]
+mean by ID [27.64, 31.16, 26.47, 29.97]
+walk cycles/s [1. 1. 1. 1.]
+wall ms after capture [ 2.176  1.706  4.687 67.564]
+D11 4 x
+nav pairs, cell changes 352 100
+walk entries, departures 26 2
+walk pairs, non-advancing 333 0
+maximum visible yaw delta 62.0
+speed in cells/s [2.053 2.    2.443 2.524]
+distance to cell centre [0.011 0.    0.    0.5  ]
+first perform frame 23 [0. 0. 0. 0.]
+lower toe mm/frame [10.67   8.979 26.364 42.608]
+same lower side 166 [ 4.359  3.518 10.453 42.162]
+mean by ID [9.43, 12.53, 12.96, 13.17]
+walk cycles/s [1.929 1.814 2.495 2.605]
+wall ms after capture [1.78  1.63  3.641 9.112]
+D10 16 x
+nav pairs, cell changes 373 373
+walk entries, departures 100 7
+walk pairs, non-advancing 373 0
+maximum visible yaw delta 180.0
+speed in cells/s [1.98  1.875 3.75  3.75 ]
+distance to cell centre [0.148 0.2   0.2   0.2  ]
+first perform frame 94 [0.172 0.2   0.2   0.2  ]
+lower toe mm/frame [ 91.148  88.686 153.884 185.339]
+same lower side 26 [ 89.285  86.375  95.78  171.369]
+mean by ID [93.45, 83.87, 88.59, 93.95]
+walk cycles/s [1. 1. 1. 1.]
+wall ms after capture [  3.238   2.192   7.018 199.039]
+D11 16 x
+nav pairs, cell changes 373 373
+walk entries, departures 94 7
+walk pairs, non-advancing 361 0
+maximum visible yaw delta 180.0
+speed in cells/s [1.953 2.    2.122 2.139]
+distance to cell centre [0.016 0.    0.1   0.5  ]
+first perform frame 94 [0. 0. 0. 0.]
+lower toe mm/frame [ 87.453  89.982  93.691 103.918]
+same lower side 291 [ 87.656  90.169  93.691 103.918]
+mean by ID [91.55, 84.08, 83.78, 84.24]
+walk cycles/s [1.899 1.814 2.176 2.203]
+wall ms after capture [1.729 1.451 3.922 9.799]

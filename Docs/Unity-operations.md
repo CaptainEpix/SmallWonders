@@ -106,3 +106,8 @@ The current project root is `C:\Magic Wand\Projects\Small Wonders`. Earlier path
 ## SW-V02 · December 30, 2026
 
 Use the same relocated project and CLI. Run the [private population stage](D10-qualification.md) after D09. Use BuildDesktop and BuildPopulation in B21Build with new output folders. The development Windows player accepts -appearanceAlbum followed by an unused absolute private folder for automated native camera captures. This mode uses the Laboratory camera, renders to a texture, records frame times and exits. It does not drive the physical desktop. Run it separately from Editor replay exports because both write B21/Desktop. Ordinary launches leave the review controls with the owner. The Android package is com.spaceprogram.smallwonders.v02. Select -Population on the D08 calibration helper. Use only the intended emulator. Confirm focus and guest-side submission separately from virtual ray delivery.
+
+
+## SW-V03 · December 31, 2026
+
+Continue the D09 and D10 staging process above. Use B21Build.BuildDesktop and BuildLocomotion in new V03 output folders and select -Locomotion on the calibration helper for com.spaceprogram.smallwonders.v03. The profile replaces the previous calibration. Restore ordinary observation after testing. Keep the [measurement probe](../Evidence/V03/verification.txt) outside the delivered player. Its capture clock requires separate instrumentation in both comparison builds. See [qualification](D11-qualification.md) for limits on the Windows and XR measurements.

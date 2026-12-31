@@ -6,6 +6,54 @@ namespace SmallWonders.Tests
 {
     public class PresentationTests
     {
+        [Test]
+        public void NavigationStraddlesCommitWithoutChangingAuthority()
+        {
+            var catalog=Catalog.Load(Resources.Load<TextAsset>("actions").text);
+            var sim=new Simulation(catalog,42);
+            var reference=new Simulation(catalog,42);
+            var parent=new GameObject("Route sampling");
+            try {
+                using var view=new SettlementPresentation(sim,parent.transform,null,false);
+                int steady=0,turns=0,offstage=0;
+                for(int tick=1;tick<=300;tick++)
+                {
+                    sim.Step();
+                    for(int frame=0;frame<5;frame++)
+                    {
+                        var root=view.People[1].Root;
+                        var position=root.localPosition;
+                        var rotation=root.localRotation;
+                        bool active=root.gameObject.activeSelf;
+                        view.Draw(.05f,false,false,false,frame*.05f);
+                        var a=sim.Agent(1);
+                        if(a.Offstage) { Assert.IsFalse(root.gameObject.activeSelf); offstage++; continue; }
+                        if(active) {
+                            float angle=Quaternion.Angle(rotation,root.localRotation);
+                            Assert.LessOrEqual(angle,23.3f);
+                            if(angle>1)turns++;
+                        }
+                        Assert.LessOrEqual(Vector3.Distance(root.localPosition,view.Cell(a.Cell)),.501f);
+                        var x=a.Action;
+                        if(x?.Stage==Stage.Navigate && x.PathIndex>1 && x.PathIndex<x.Candidate.Path.Length)
+                        {
+                            Assert.AreEqual(.10f,Vector3.Distance(position,root.localPosition),.002f);
+                            steady++;
+                        }
+                        position=root.localPosition;
+                        view.Draw(0,false,false,false);
+                        Assert.AreEqual(position,root.localPosition,"Pause must hold mid-step");
+                    }
+                }
+                Assert.Greater(steady,40);
+                Assert.Greater(turns,10);
+                Assert.Greater(offstage,0);
+                reference.Step(300);
+                Assert.AreEqual(reference.CanonicalHash(),sim.CanonicalHash());
+            }
+            finally { Object.DestroyImmediate(parent); }
+        }
+
         [Test] public void SharedPresentationIsReadOnlyAndPhysicsFree()
         {
             var catalog=Catalog.Load(Resources.Load<TextAsset>("actions").text);var sim=new Simulation(catalog,42);var parent=new GameObject("Disposable presentation test");

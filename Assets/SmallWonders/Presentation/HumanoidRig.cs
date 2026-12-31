@@ -6,6 +6,8 @@ namespace SmallWonders.Presentation
     // Shared articulated hierarchy. All pose inputs describe actual core actions/claims.
     public sealed class HumanoidRig
     {
+        internal long LastTick=-1;
+        internal int LastCell,PreviousCell;
         public readonly Transform Root,Posture,Head,CarryPoint;
         public readonly Transform[] Hands=new Transform[2];
         readonly Transform[] upperArms=new Transform[2],forearms=new Transform[2],thighs=new Transform[2],shins=new Transform[2];

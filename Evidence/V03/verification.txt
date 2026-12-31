@@ -1,0 +1,46 @@
+Small Wonders · SW-V03 · D11 · 2026-12-31
+
+Receiving
+CaptainEpix/SmallWonders main 8c2636a9cd8e511e69aea8dae43f37b11b2ea1f8 (PR #10), local and remote equal, clean. Work on v03-grounded-locomotion in C:\Magic Wand\Projects\Small Wonders. Pre-existing stash 932df5fce5f03e277973cb0652104c4ae660c8de. No attached Editor (CLI status and process check), project-scoped MCP command points here. One batch writer. CLI self-update check 1.4.0 current, Pipeline 1.1.0, project and build reports Unity 6000.6.12f1. No SDK, rendering, player setting or package change intended. Unity regenerated its analyzer path as before. Use the permanent CLI after dot-sourcing C:\GameDev\SpaceProjectPICO\SpaceProgram\Enter-SpaceProgram.ps1. PowerShell required execution outside the sandbox on this host.
+
+Private v1.9 verifier 796/796 with zero extras. All 38 V01 bake hashes pass before and after, Population.bytes 7e337f21a7e731a6f45ead6692b14df03ccd20875d81f371bad67af1e4f5fb32. Prior review players kept separately. No procurement. See Docs/D11-qualification.md for limitations.
+
+Capture recipe
+Only for a private, disposable instrumented build. Apply to PR #10 and D11 separately with Unity closed and the same authorized D10 bake. Copy MotionProbe.cs.txt into Assets/SmallWonders/Desktop as MotionProbe.cs. For capture only replace Time.unscaledDeltaTime by Time.deltaTime in DesktopLab and the D10 VelunuView. Unity captureDeltaTime does not fix the unscaled wall timer. BuildDesktop into unused V03-B21-Control and V03-B21-Fitted paths. Restore production sources before testing and shipping. No lab time substitution, probe or research policy in the delivered players.
+Run each Windows executable with -screen-fullscreen 0 -screen-width 640 -screen-height 360 -logFile "<absolute folder>.log" -motionProbe "<absolute folder>" in a new private path. Use control and final respectively under Evidence/Raw/D11. Wait for player exit. Replay hashes are written every 300 frames. Read motion.csv and compare with
+python Evidence/V03/measure.py Evidence/Raw/D11/control Evidence/Raw/D11/final
+NumPy required. See matched.txt for raw aggregates. Frame-rate and camera path specified by the probe. Compare the 1,350 home and 720 near frames at 30 fps in filename order. Ignore the first unequal-clock pilot and rejected pose trial. The trial accumulated pitch on constant curves. Only the final capture was delivered.
+CSV SHA256 control 53ebd7d9e32cf3de30154bc90b1b9f3c9f7ec284b3836879a40b8ac9c8c7ebc8
+CSV SHA256 final   452d5f4b4644d3bb4e9da8a6eae6c599b68adc927a6ea233dd7ed929b9e768b8
+All 33 state hashes and 39,600 rows of tick/identity/navigation fields match. No-player .NET replay of the 6,480-tick endpoint passes b13b50bd42802c3e9ac1c9e492f6aa1b385c7807f315419438c4b380686e75df. At all three speeds the furthest visible root was .50 cell from the current cell. In all 23 ordinary Navigate to Perform frame pairs the new root reached the cell centre. Endpoint accuracy does not guarantee collision clearance.
+
+Regression
+dotnet build Headless -c Release, then dotnet Headless/bin/Release/net10.0/SmallWonders.Headless.dll with SMALL_WONDERS_EVIDENCE at Evidence/Raw/D11/headless.
+all b11 b2 b21 c01a c01b c01c c01d c01e c01f c01g c01g-survey exit 0. Survey 9ef0da5fd07f658159671e559e1a96dec6b244397cc6986e35d1152432f809dd identical to D10.
+replay Evidence/<name>.json passed for B21/Android/live-replay, B21/Desktop/live-replay, B21/replay-1200, B21/replay-6000, C01g/lab-replay, V01 and V02 Windows-replay and Android-replay. See replays.txt. Headless SaveLab/LoadLab at tick 317, four stable IDs and appearances in reverse, compare hashes at restore and after 300 more ticks on seeds 42, 19 and 103. See checkpoint.txt. No player checkpoint loader exists. World recreation exercised separately in Play Mode.
+
+unity test . --mode PlayMode --output Evidence/Raw/D11/PlayModeFinal.xml --timeout 1500 --format json -- -buildTarget Win64
+12/12 passed including pause mid-walk, inspection return, phase progress, selection, seated clearance, speed changes, resets, primitive parity, fits, pointing and responses. 60-frame Editor sample after 12 warm frames with four visible models at tick 2 averaged 2.20 ms main thread and .047 ms for the Velunu.Contact late pass. Primitive comparison 1.99 ms and zero contact. Short sample during startup excludes most gait work. No GPU/draw counters, Animator-only profile or physical headset performance claim.
+unity test . --mode EditMode --output Evidence/Raw/D11/EditMode.xml --timeout 1500 --format json -- -buildTarget Win64
+92/92 passed in 274.8 seconds including B06_Soak at 127.2 seconds, navigation bound and XR safeguards. No skips. Home and project prefixes removed in test XML.
+
+Windows
+unity build . --target StandaloneWindows64 --execute-method SmallWonders.Spatial.Editor.B21Build.BuildDesktop --output Builds/V03-B21-Win64-Review/SmallWonders.exe --allow-dirty-build --no-tail --log-file Logs/V03-B21-Win64-Review.log --timeout 1800 --format json
+Development build succeeded with 0 errors, 13 warnings. One UI warning about missing ICU data and use of minimal text segmentation. Hidden launch with -appearanceAlbum to a fresh folder, existing comparison pages and 216 activity frames, exit 0. No MotionProbe in delivered desktop assembly. Startup matched both fixtures (1200, 6000). Windows-replay tick 67 headless PASS 9dbf9a7ac0c6bcc18e23886d59ae1d5ebbc154baaaa9ef07743adb778f566e80. Windows ZIP CRC tested and key files byte compared, 378 files, 124937173 bytes, SHA256 7414fa9396b2a6135751cf28d83ac14ead46aca2f743dbe45069bac47196732d. Excludes private debug backups and build manifests.
+
+
+Android
+unity build . --target Android --execute-method SmallWonders.Spatial.Editor.B21Build.BuildLocomotion --output Builds/V03-B21-Android/SmallWonders.apk --android-export-type apk --allow-dirty-build --no-tail --log-file Logs/V03-B21-Android.log --timeout 1800 --format json
+Unity 6000.6.12f1, existing PICO XR, GLES3, embedded Android toolchain target 36. Succeeded with 0 errors, 17 warnings. Generic doctor warnings included Android 35 and performance service availability. No upgrades. APK archive and ARM64 libunity.so and libil2cpp.so verified. 63839278 bytes SHA256 b5169f1f1e8334ef4a0855553940eb091031f1a2959fb41d0c8dc05679c50818. Installed com.spaceprogram.smallwonders.v03 on SpaceProgramCupToss_OS6 emulator-5554. One active XR display. Android-1200 and Android-6000 passed both IL2CPP hashes.
+Use Tools/Set-C02aObservation.ps1 -Locomotion -Controller -Paused -AdvanceTo 2 on a fresh run, release the OS modal and wait for readiness, then Tools/Invoke-C02aPoint.ps1. Advance to 11 while paused. Android-replay.json reproduced in headless .NET at 13c32c4ea52d9253ec879193eef8a77cd9a88a919e097e8e659a1d2abde5c2c1. PointNoticed, PointInterpreted (ShowingObject), PointWeighed and PointAnswered (Acknowledge). Android-runtime.json records the subsequent close placement at the same tick. See Android-XR.txt for actual focus and selection logs. Home was cancelled. No consent to hand tracking. Controller qualification only.
+For a separate live selection, resume a second paused tick-2 setup. Hold the simulated right ray from (.415,.686) to (.415,.688) for 160 ms during the straight approach. Host startup and input delivery times vary. Confirm SW_XR held and selected on the guest. A prior tap at (.418,.681) arrived after the turn and missed. No selection command enters Core until an object is confirmed. Restored ordinary unpaused profile and eye_hand input. Only the original approved asset set is present.
+PICO CLI spatial screenshot and capture record start/stop. Video tracks remuxed without metadata streams. 2160 by 2158. Close placement (0.285,1.50,0.89) 334 frames in 18.38 s. Ordinary (0,.85,2.6) 387 frames in 22.77 s. Both 0.085 m per cell, 1x. Capture cadence is not display frame rate. Hand hardware, thermal load, binocular quality and physical contact perception require device review.
+Tool guidance consulted includes using-unity/SKILL.md, unity-cli.md, unity-pipeline.md, build-run-test.md, pico-unity-build/SKILL.md, pico-emulator-usage/SKILL.md and eye-hand-input.md, capture-camera/SKILL.md and pico-cli-screenshot/SKILL.md.
+
+
+Later ordinary compositor sample 368 frames in 24.55 s. Android-extended.json is a separate live no-command seed 42 run through 1x, 4x, 16x and 1x. Tick 1465 replayed in .NET with hash 990373309b3b2839a015cefa7aea4ac46ea37c1ae49b08b1ce5f7af3a6cf14fa. Device speed transitions and excerpts are in Android-XR.txt.
+
+
+Owner review delivery
+Private mounted path E:\My Drive\Magic Wand\Small Wonders\D11 - Locomotion
+20 files, 255247410 bytes. Every file read back and checked against private staging by size and SHA256. SHA256.txt digest 711423d83dd478620ea9ac30528f927c1735560a0dfaec8ae62922eb3ebbe2ea. Windows ZIP and APK CRC pass from the mount. ffprobe validated all seven video streams. These results verify mounted read-back only. Cloud sync and owner review remain open.

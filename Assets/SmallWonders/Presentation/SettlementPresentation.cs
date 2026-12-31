@@ -44,20 +44,20 @@ namespace SmallWonders.Presentation
         }
         public Vector3 Cell(int cell)=>new Vector3(cell%Grid.Width-(centered?7.5f:0),0,cell/Grid.Width-(centered?5.5f:0));
         TextMesh Label(string name,Transform parent,float size){var t=GeometryFactory.Group(name,parent).gameObject.AddComponent<TextMesh>();t.font=font;t.GetComponent<MeshRenderer>().sharedMaterial=font.material;t.fontSize=40;t.characterSize=size;t.anchor=TextAnchor.MiddleCenter;t.color=new Color(.94f,.91f,.79f);return t;}
-        public void Draw(float activityDelta,bool labels,bool footprint,bool diagnostics)
+        public void Draw(float activityDelta,bool labels,bool footprint,bool diagnostics,float remainder=0)
         {
             clock+=Mathf.Max(0,activityDelta);Labels.gameObject.SetActive(labels);Footprint.gameObject.SetActive(footprint);Diagnostics.gameObject.SetActive(diagnostics);
             foreach(var a in world.Agents){
-                var rig=People[a.Id];rig.Root.gameObject.SetActive(!a.Offstage);names[a.Id].gameObject.SetActive(!a.Offstage);if(a.Offstage)continue;
-                bool walk=a.Action?.Stage==Stage.Navigate;var pose=Pose(a);Vector3 target=Cell(a.Cell);
-                if(pose==HabitatPose.Sleeping)target+=Vector3.up*.02f;
-                else if(a.Action?.Stage==Stage.Perform){Vector3 d=Target(a)-target;if(d.sqrMagnitude>.01f)target+=d.normalized*.20f;}
-                Vector3 delta=target-rig.Root.localPosition;rig.Root.localPosition=activityDelta>0?Vector3.Lerp(rig.Root.localPosition,target,Mathf.Min(1,activityDelta*12)):target;
-                Vector3 facing=walk?delta:Target(a)-rig.Root.localPosition;facing.y=0;
-                if(pose==HabitatPose.Sleeping)rig.Root.localRotation=Quaternion.identity;
-                else if(facing.sqrMagnitude>.005f)rig.Root.localRotation=Quaternion.LookRotation(facing.normalized,Vector3.up);
-                rig.Apply(pose,walk,clock,(int)a.Id);
-                characters[a.Id].Draw(rig,walk,activityDelta);
+                var rig=People[a.Id];
+                var character=characters[a.Id];
+                rig.Root.gameObject.SetActive(!a.Offstage);
+                names[a.Id].gameObject.SetActive(!a.Offstage);
+                if(a.Offstage) { rig.LastTick=-1;character.Suspend();continue; }
+                var pose=Pose(a);
+                Vector3 target=Cell(a.Cell);
+                Place(a,rig,activityDelta,remainder,out float distance);
+                rig.Apply(pose,distance>0,clock,(int)a.Id);
+                character.Draw(rig,distance,activityDelta);
                 if(pose!=HabitatPose.Sleeping)
                 {
                     var life=a.Life;
@@ -88,6 +88,65 @@ namespace SmallWonders.Presentation
             for(int i=0;i<beds.Length;i++)beds[i].Update(0,0,world.BedUntidy[i]);
             if(diagnostics){status.text=$"tick {world.Tick} | food {world.Store}+{world.Source} | project {world.Construction.Stage}\n{world.CanonicalHash().Substring(0,16)}";Billboard(status);}
         }
+        // A route edge takes two 250 ms ticks. Straddle its commit by one tick
+        // on either side, so the last edge ends as Perform begins. Never seek
+        // past the adjacent cell, even when several ticks arrived in one frame.
+        void Place(Agent a, HumanoidRig rig, float dt, float remainder, out float distance)
+        {
+            var action=a.Action;
+            var path=action?.Candidate.Path;
+            var root=rig.Root;
+            var start=root.localPosition;
+            distance=0;
+            bool reset=rig.LastTick<0 || world.Tick-rig.LastTick>3;
+            if(!reset && dt==0 && rig.LastTick==world.Tick)return;
+            if(dt==0)characters[a.Id].Suspend();
+            if(a.Cell!=rig.LastCell || reset) {
+                rig.PreviousCell=reset?a.Cell:rig.LastCell;
+                rig.LastCell=a.Cell;
+            }
+            rig.LastTick=world.Tick;
+            Vector3 pos=Cell(a.Cell);
+            Vector3 face=Vector3.zero;
+            bool moving=false;
+            if(action?.Stage==Stage.Navigate && path!=null && path.Length>0)
+            {
+                bool committed=action.MoveTick==0;
+                int edge=action.PathIndex-(committed?1:0);
+                if(edge>=0 && edge<path.Length)
+                {
+                    var from=Cell(!committed?a.Cell:edge>0?path[edge-1]:rig.PreviousCell);
+                    var to=Cell(path[edge]);
+                    float t=(committed ? .5f : 0)+Mathf.Clamp(remainder,0,.25f)*2;
+                    // Ease only the ends of a journey. Interior cells share velocity.
+                    float u=t;
+                    if(edge==0 && t<.5f)u=t*t*(4-4*t);
+                    if(edge==path.Length-1 && t>.5f)u=1-4*t*(1-t)*(1-t);
+                    pos=Vector3.Lerp(from,to,u);
+                    face=to-from;
+                    if(face.sqrMagnitude>0 && edge+1<path.Length && t>.68f)
+                        face=Vector3.Slerp(face,Cell(path[edge+1])-to,(t-.68f)*1.56f);
+                    moving=true;
+                }
+            }
+            if(!moving) {
+                if(path!=null && action.PathIndex<path.Length &&
+                    (action.Stage==Stage.Reserved || action.Stage==Stage.Navigate))
+                    face=Cell(path[action.PathIndex])-pos;
+                else if(Pose(a)==HabitatPose.Sleeping)face=Vector3.forward;
+                else if(action!=null || rig.Pose==HabitatPose.Chatting)face=Target(a)-pos;
+                // Release a cancelled half-step without walking on the spot.
+                if(!reset && dt>0)pos=Vector3.MoveTowards(start,pos,dt*2.3f);
+            }
+            root.localPosition=pos;
+            if(moving && !reset)distance=Vector3.Distance(start,pos);
+            face.y=0;
+            if(face.sqrMagnitude>.001f) {
+                var look=Quaternion.LookRotation(face);
+                root.localRotation=reset || dt==0?look:Quaternion.RotateTowards(root.localRotation,look,dt*465);
+            }
+        }
+
         void Billboard(TextMesh text){if(eye)text.transform.rotation=eye.transform.rotation;}
         Vector3 Target(Agent a)
         {

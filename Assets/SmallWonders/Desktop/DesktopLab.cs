@@ -50,6 +50,7 @@ namespace SmallWonders.Desktop
             if(review!=null) { review.Dispose();review=null; labArea.style.display=DisplayStyle.Flex;return; }
             if(!SmallWonders.Presentation.PopulationMesh.Available) return;
             var ids=World.Agents.Select(a=>a.Id).ToArray();
+            presentation.Draw(0,Developer,false,false,(float)accumulator);
             review=new AppearanceReview(Root,ids,World.Agents.Select(a=>a.Name).ToArray(),Array.IndexOf(ids,Selected),ReviewAppearance);
             labArea.style.display=DisplayStyle.None;
         }
@@ -243,7 +244,7 @@ namespace SmallWonders.Desktop
             if(World==null||review!=null)return;
             if(!Paused){accumulator+=Time.unscaledDeltaTime*Speed;int steps=0;while(accumulator>=.25&&steps++<8*Speed){World.Step();accumulator-=.25;}}
             report+=Time.unscaledDeltaTime;if(report>=3){report=0;if(seed==42)SmallWonders.Presentation.RuntimeProof.Export(World,Path.Combine(Application.persistentDataPath,"B21/Desktop"));}
-            presentation.Draw(Paused?0:Time.unscaledDeltaTime*Speed,Developer,false,false);foodCues.Draw(Paused?0:Time.unscaledDeltaTime*Speed,FoodCuesShown);
+            presentation.Draw(Paused?0:Time.unscaledDeltaTime*Speed,Developer,false,false,(float)accumulator);foodCues.Draw(Paused?0:Time.unscaledDeltaTime*Speed,FoodCuesShown);
             if(observationView==3)ApplyObservationView();
             if(PendingPoint!=null&&World.Tick>=PendingPoint.Tick)PendingPoint=null;pointView.Draw(Paused?0:Time.unscaledDeltaTime*Speed,PendingPoint,Developer);responseView.Draw(Paused?0:Time.unscaledDeltaTime*Speed);refresh+=Time.unscaledDeltaTime;if(refresh>.25){refresh=0;RefreshInspector();}
         }
