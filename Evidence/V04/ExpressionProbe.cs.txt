@@ -1,0 +1,112 @@
+// Private capture build only. Runs a text script against the ordinary laboratory and writes JPEG frames.
+using UnityEngine;
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using SmallWonders.Desktop;
+using SmallWonders.Presentation;
+
+[DefaultExecutionOrder(9000)]
+public class ExpressionProbe : MonoBehaviour
+{
+    sealed class Shot{public string Name,Kind;public long Id;public int Frame,W,H;public float Yaw;public bool Turning;public long Object;public Vector3 Focus;}
+    DesktopLab lab;StreamWriter log;string folder;string[] script;
+    readonly List<Shot> shots=new List<Shot>();
+    readonly Dictionary<(int,int),(RenderTexture rt,Texture2D t)> buffers=new Dictionary<(int,int),(RenderTexture,Texture2D)>();
+    [RuntimeInitializeOnLoadMethod] static void Run()
+    {
+        var args=Environment.GetCommandLineArgs();int n=Array.IndexOf(args,"-expressionProbe");if(n<0)return;
+        var p=new GameObject("Private expression probe").AddComponent<ExpressionProbe>();
+        p.script=File.ReadAllLines(args[n+1]);p.folder=args[n+2];Directory.CreateDirectory(p.folder);
+        p.log=new StreamWriter(Path.Combine(p.folder,"log.csv"));
+        QualitySettings.vSyncCount=0;Application.targetFrameRate=-1;Time.captureDeltaTime=1f/30;
+    }
+    static float F(string s)=>float.Parse(s,CultureInfo.InvariantCulture);
+    IEnumerator Start()
+    {
+        for(int i=0;i<6;i++)yield return null;
+        lab=FindAnyObjectByType<DesktopLab>();
+        foreach(var raw in script)
+        {
+            var w=raw.Trim().Split(new[]{' '},StringSplitOptions.RemoveEmptyEntries);if(w.Length==0||w[0][0]=='#')continue;
+            switch(w[0])
+            {
+                case "start":lab.StartObservation(false);break;
+                case "study":lab.StartObservation(true);break;
+                case "pause":if(!lab.Paused)lab.TogglePause();break;
+                case "resume":if(lab.Paused)lab.TogglePause();break;
+                case "speed":lab.SetSpeed(int.Parse(w[1]));break;
+                case "marks":lab.ToggleMarks();break;
+                case "expression":lab.ToggleExpression();break;
+                case "select":lab.Select(long.Parse(w[1]));break;
+                case "view":lab.Observe(int.Parse(w[1]));break;
+                case "click":
+                    if(!lab.PointMode)lab.TogglePointMode();
+                    var at=lab.PanelPositionOf(long.Parse(w[2]),w[1]=="resident");
+                    log.WriteLine($"click {w[1]} {w[2]} {at} {(at.HasValue&&lab.ClickAt(at.Value))} selected {lab.Selected} tick {lab.World.Tick}");break;
+                case "point":lab.Select(long.Parse(w[1]));log.WriteLine($"point {w[1]} {w[2]} {lab.SubmitPoint(long.Parse(w[2]))} tick {lab.World.Tick}");break;
+                case "review":
+                    var field=typeof(DesktopLab).GetField("review",BindingFlags.NonPublic|BindingFlags.Instance);
+                    if(w[1]=="close"){if(field.GetValue(lab)!=null)lab.ReviewAppearance();break;}
+                    if(field.GetValue(lab)==null)lab.ReviewAppearance();
+                    var r=field.GetValue(lab);r.GetType().GetMethod("Show").Invoke(r,new object[]{int.Parse(w[1]),int.Parse(w[2]),w[4]=="1",int.Parse(w[3]),false});break;
+                // shot name kind id width height
+                case "shot":shots.Add(new Shot{Name=w[1],Kind=w[2],Id=long.Parse(w[3]),W=int.Parse(w[4]),H=int.Parse(w[5]),Object=w.Length>6?long.Parse(w[6]):0});Directory.CreateDirectory(Path.Combine(folder,w[1]));break;
+                case "cut":shots.RemoveAll(s=>w.Length==1||s.Name==w[1]);break;
+                case "run":for(int i=Mathf.RoundToInt(F(w[1])*30);i>0;i--){yield return null;yield return new WaitForEndOfFrame();Frame();}break;
+                case "until":while(lab.World.Tick<long.Parse(w[1])){yield return null;yield return new WaitForEndOfFrame();Frame();}break;
+                case "hash":log.WriteLine($"hash {lab.World.Tick} {lab.World.CanonicalHash()}");break;
+                case "note":log.WriteLine(string.Join(" ",w));break;
+            }
+            log.Flush();
+        }
+        log.Close();Application.Quit();
+    }
+    void Frame()
+    {
+        foreach(var s in shots)
+        {
+            Snap(s);
+            if(s.Frame%3==0)log.WriteLine($"{s.Name},{s.Frame},{lab.World.Tick},"+string.Join(",",lab.World.Agents.Select(a=>{var p=lab.View.Performance(a.Id);return p==null?a.Name:$"{a.Name}:{a.Action?.Candidate.Def.Family}/{a.Action?.Stage}:{p.Expression}:{p.Look.Kind}{p.Look.Id}:{p.Reply}";})));
+        }
+    }
+    void Snap(Shot s)
+    {
+        var cam=Camera.main;
+        if(!buffers.TryGetValue((s.W,s.H),out var b))
+            buffers[(s.W,s.H)]=b=(new RenderTexture(s.W,s.H,24,RenderTextureFormat.ARGB32,RenderTextureReadWrite.sRGB){antiAliasing=4},new Texture2D(s.W,s.H,TextureFormat.RGB24,false));
+        var rect=cam.rect;var size=cam.orthographicSize;var p=cam.transform.position;var q=cam.transform.rotation;
+        cam.targetTexture=b.rt;cam.rect=new Rect(0,0,1,1);
+        if(s.Kind!="lens"&&s.Kind!="home")
+        {
+            var rig=lab.View.People[s.Id].Root;var eyes=lab.View.Eyes(s.Id)??rig.position+Vector3.up*.8f;
+            if(s.Kind=="body"){cam.orthographicSize=1.36f;cam.transform.rotation=Quaternion.Euler(18,-32,0);cam.transform.position=rig.position+Vector3.up*.52f-cam.transform.forward*20;} // same lens as D11 "near"
+            else if(s.Kind=="scene") // the player's own view, closer, held still on the resident and the thing pointed at
+            {
+                if(!s.Turning){s.Turning=true;s.Focus=rig.position;if(lab.View.Objects.TryGetValue(s.Object,out var o))s.Focus=(rig.position+o.Root.position)*.5f;}
+                cam.orthographicSize=3.1f;cam.transform.position=s.Focus+Vector3.up*.3f-cam.transform.forward*20;
+            }
+            else if(s.Kind=="answer") // from the player's side of the room
+            {
+                cam.orthographicSize=.66f;cam.transform.rotation=Quaternion.Euler(22,q.eulerAngles.y,0);
+                cam.transform.position=rig.position+Vector3.up*.56f-cam.transform.forward*3.2f;
+            }
+            else
+            {
+                float facing=rig.eulerAngles.y+(s.Kind=="face"?24:30);
+                if(!s.Turning){s.Yaw=facing;s.Turning=true;}
+                float off=Mathf.DeltaAngle(s.Yaw,facing);if(Mathf.Abs(off)>34)s.Yaw+=(Mathf.Abs(off)-34)*Mathf.Sign(off)*(1-Mathf.Exp(-Time.deltaTime*1.8f));
+                bool face=s.Kind=="face";
+                cam.orthographicSize=face?.30f:.68f;cam.transform.rotation=Quaternion.Euler(face?7:12,s.Yaw+180,0);
+                cam.transform.position=(face?eyes+Vector3.down*.03f:rig.position+Vector3.up*.56f)-cam.transform.forward*(face?.9f:20);
+            }
+        }
+        cam.Render();RenderTexture.active=b.rt;b.t.ReadPixels(new Rect(0,0,s.W,s.H),0,0,false);
+        File.WriteAllBytes(Path.Combine(folder,s.Name,(++s.Frame).ToString("D4")+".jpg"),b.t.EncodeToJPG(93));
+        RenderTexture.active=null;cam.targetTexture=null;cam.rect=rect;cam.orthographicSize=size;cam.transform.SetPositionAndRotation(p,q);
+    }
+}

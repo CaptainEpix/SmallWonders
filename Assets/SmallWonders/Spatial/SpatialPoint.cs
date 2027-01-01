@@ -64,6 +64,7 @@ namespace SmallWonders.Spatial
         readonly GeometryFactory geometry;
         readonly GiantPointView point;
         readonly ResidentResponseView signs;
+        public bool Marks { set=>signs.Marks=value; }
         readonly PointConfirmation confirmation=new PointConfirmation();
         readonly GameObject cursor,ring;
         readonly TextMesh prompt;

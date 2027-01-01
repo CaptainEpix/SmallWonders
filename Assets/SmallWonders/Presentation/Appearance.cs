@@ -11,7 +11,7 @@ namespace SmallWonders.Presentation
         public int style, shirt, trousers, cloth;
 
         // Channels are permanent. Adding a swatch or drawing the same resident twice cannot shift them.
-        static float Sample(long id, uint channel)
+        internal static float Sample(long id, uint channel)
         {
             unchecked
             {

@@ -1,0 +1,3 @@
+seed 42, 4 appearances and manners stable, tick 617 cdb275c124e8709c4c9d7b3b8f69b99a8766e098baae2cf85efd1be815dff3d6
+seed 19, 4 appearances and manners stable, tick 617 34d542870dccd724f652e0cf8fe57a1e9a4d85674d2549e28e9d517b82a22300
+seed 103, 4 appearances and manners stable, tick 617 f5f090657ca0e422978fa5817210ce0e9362e0b7f1fcefc12bab72d7b43b5990

@@ -1,5 +1,6 @@
 using System.Linq;
 using UnityEngine;
+using SmallWonders.Core;
 
 namespace SmallWonders.Presentation
 {
@@ -9,10 +10,15 @@ namespace SmallWonders.Presentation
         readonly MeshRenderer[] proxies;
         readonly Animator animator;
         readonly VelunuContact contact;
+        readonly VelunuFace face;
+        readonly Manner manner;
+        readonly Performance performance=new Performance();
         readonly float phase;
+        long directed=-1;
+        bool cut;
         bool? walking;
 
-        public VelunuView(HumanoidRig rig, long id)
+        public VelunuView(HumanoidRig rig, long id, int[] traits)
         {
             var model = PopulationMesh.Create(rig.Root,id,Appearance.For(id));
             if (!model) return;
@@ -20,6 +26,11 @@ namespace SmallWonders.Presentation
             animator = model.GetComponent<Animator>();
             phase = Mathf.Repeat(id*.31f,1);
             if (Application.isPlaying) {
+                if(PopulationMesh.Available) { // the D09 meshes alone have no facial targets
+                    manner=Manner.For(id,traits);
+                    face=model.AddComponent<VelunuFace>();
+                    face.Bind(manner,true);
+                }
                 contact=model.AddComponent<VelunuContact>();
                 contact.Bind(rig.CarryPoint,phase);
             }
@@ -31,6 +42,26 @@ namespace SmallWonders.Presentation
             foreach (var proxy in proxies) proxy.enabled = !enabled;
             animator.gameObject.SetActive(enabled);
             walking = null;
+        }
+
+        // Null until the native face exists. Inspection and tests only.
+        public Performance Performance=>face?performance:null;
+        public VelunuFace Face=>face;
+        public Vector3? Eyes=>face && face.isActiveAndEnabled?face.Eyes:(Vector3?)null;
+        public bool Responding=>performance.Reply.HasValue;
+
+        // delta is activity time. The face never plays faster than real time, however fast the day passes.
+        // A single step while paused cuts straight to the new moment.
+        public void Direct(Simulation world, Agent a, HumanoidRig rig, float fraction, float delta, bool expressive,
+            System.Func<Look,long,Vector3?> locate)
+        {
+            if (!face || !animator.gameObject.activeInHierarchy) { directed=-1;return; }
+            bool fresh=directed<0 || delta<=0 && directed!=world.Tick || cut!=expressive;
+            if (delta<=0 && !fresh) return;
+            directed=world.Tick;cut=expressive;
+            if (expressive) BodyLanguage.Direct(world,a,rig.Pose,fraction,manner,performance);
+            else performance.Clear();
+            face.Perform(performance,locate(performance.Look,a.Id),Mathf.Min(delta,PresentationClock.Delta),fresh);
         }
 
         public void Suspend()

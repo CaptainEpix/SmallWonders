@@ -11,6 +11,7 @@ namespace SmallWonders.Spatial
         public bool paused,controller;
         public int advanceTo; // Optional absolute study tick. Only steps forward while paused.
         public bool labels=false, frame=false, diagnostics=false;
+        public bool marks=true; // V04: placeholder response marks over the residents' own body language
         public void Validate()
         {
             foreach(float v in new[]{x,y,z,yaw,metresPerCell})if(float.IsNaN(v)||float.IsInfinity(v))throw new ArgumentException("Calibration must be finite");

@@ -23,6 +23,7 @@ namespace SmallWonders.Spatial.Editor
         public static void BuildPointing()=>BuildNative("com.spaceprogram.smallwonders.c02a");
         public static void BuildVelunu()=>BuildNative("com.spaceprogram.smallwonders.v01");
         public static void BuildLocomotion()=>BuildNative("com.spaceprogram.smallwonders.v03");
+        public static void BuildExpression()=>BuildNative("com.spaceprogram.smallwonders.v04");
         public static void BuildPopulation()=>BuildNative("com.spaceprogram.smallwonders.v02");
         static void BuildNative(string packageName)
         {
