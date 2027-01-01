@@ -1,0 +1,34 @@
+Small Wonders · SW-V04 · D12 · 2027-01-01
+
+Receiving
+CaptainEpix/SmallWonders main c8530148f1ef67c510b6c34da72329a336b45d1b (PR #11), local and remote equal, clean. Work on v04-expressive-characters. Pre-existing analyzer stash untouched. One batch writer. Unity 6000.6.12f1, Pipeline 1.1.0, CLI 1.4.0, PICO XR 6.3.2, GLES3. No SDK, rendering, player setting or package change. Unity regenerated its analyzer path and build settings as on earlier days. Those files are not committed.
+All 38 V01 bake hashes match. Population.bytes unchanged from V03. New private Face.bytes, 5912 bytes, SHA256 1e7d21f63ea7da2c57daac6eacc91afe1e87ee95af120352ca96b2ace83b7fce, staged from the authorized v1.9 archive by node Tools/StageVelunu.cjs --face. No procurement, generation or upload. No Core or Headless source difference from c853014.
+
+Regression
+dotnet build Headless -c Release, 0 errors. Twelve suites all b11 b2 b21 c01a c01b c01c c01d c01e c01f c01g c01g-survey exit 0. Survey 9ef0da5fd07f658159671e559e1a96dec6b244397cc6986e35d1152432f809dd identical to D10 and D11.
+Twelve historical replays pass. See replays.txt. Checkpoints at tick 317 on seeds 42, 19 and 103 continue to the D11 hashes at tick 617, and manners are the same after restore. See checkpoint.txt.
+Play Mode 17/17 passed. PlayMode.xml.
+Edit Mode 101/101 passed in 278.7 seconds on the final code. EditMode.xml. Earlier the same day one full run passed everything except B06_Soak, and that test alone also failed. Both times it ran past its 180 second limit while other programs loaded the PC. Its behavioral result was reached each time and the same check passed outside Unity. The final run took 123.9 seconds, D11 took 127.2. Home and project prefixes removed in test XML.
+
+V04 checks
+Expression on and off give equal hashes, events and random state on five seeds. Varying a private reason behind a silence leaves the performance identical to an ordinary moment. Looks reach only people Core calls visible and objects already perceived. Nobody looks towards an unnoticed point. Eleven fits, 25 gaze directions and five closures, eye never in front of the lid. Ten busy bodies against ten quiet ones on the same ticks: feet and hips 0.00 thousandths of a cell, carrying hands at most 4.3. Four residents blinked 8, 9, 13 and 12 times in 40 s, 10 of them overlapping another.
+
+Capture recipe
+ExpressionProbe.cs.txt is a private, disposable component. Copy it to Assets/SmallWonders/Desktop as ExpressionProbe.cs, build with BuildDesktop to a new folder, remove it, and run the player with -expressionProbe <script> <folder>. It clicks through the player's own panel, never the physical desktop, and records at a fixed 1/30 s step. Rates in the videos say nothing about performance. Point outcomes came from the running simulation. Cases were found by searching headless seed 42 for each outcome, then clicked in the player.
+Expression-off frames against the frames recorded from the D11 build, same camera and ticks: a seated resident has the same pose with differences only at edges, a walking one differs by about one frame of timing. Video 04 is therefore labelled as the D12 build with expression off, not as D11.
+
+Windows
+unity build . --target StandaloneWindows64 --execute-method SmallWonders.Spatial.Editor.B21Build.BuildDesktop --output Builds/V04-B21-Win64-Review/SmallWonders.exe --allow-dirty-build --no-tail --log-file Logs/V04-B21-Win64-Review.log --timeout 1800 --format json
+0 errors. Hidden launch with -appearanceAlbum into a fresh folder, exit 0, 245 files. Startup matched both fixtures (1200, 6000). Live replay reproduced in .NET at ea94113542ba0b932a84cacdadb40cce9093168ce03cf08bc62f181326dc2098. No probe in the delivered assembly. ZIP of 378 entries, CRC clean, executable, level, player and presentation assembly byte-compared with the build.
+
+Android
+unity build . --target Android --execute-method SmallWonders.Spatial.Editor.B21Build.BuildExpression --output Builds/V04-B21-Android/SmallWonders.apk --android-export-type apk (remaining options as above)
+0 errors. ARM64 libunity.so and libil2cpp.so present, archive CRC clean. The file is 82.3 MB against 63.8 for D11, but its contents total 63.9 against 63.8. The rest is unused space left by the incremental rebuild. Manifest identical to V03 except the package name com.spaceprogram.smallwonders.v04.
+PICO OS 6 emulator, version 6.3.0. Hand-tracking permission declined, simulated right controller. Startup matched both fixtures on the device (Android-1200, Android-6000). Tick 2 hash 4e0582cffd8a172aac34905fdec00f58c1acbff5279e340ef88e7ebf4b54a58a equals D11. Pip and stool 113 submitted once at tick 3, answer Acknowledge, tick 11 hash 13c32c4ea52d9253ec879193eef8a77cd9a88a919e097e8e659a1d2abde5c2c1 equals D11 and replays in .NET. In a separate run the Home prompt moved the session from Focused to Visible at 15:14:51 with input held and the world advancing, and Cancel returned it to Focused and ready at 15:15:21 in the same process. Pause held tick 634 with no changed pixels. 4x, 16x and 1x were then used to tick 1449. That extended replay passes in .NET at f77abfe92629b8c24a39614813d38c0db43d383d4963c628affc8ea23092f30a. One logged error, Unity's optional Play AssetPackManager class is absent. See Android-XR.txt.
+A first attempt selected Moss instead of Pip and one install was refused once by adb. Both were repeated. Recording rates were 4 to 15 fps on a loaded PC. Back to back, D11 gave 9.5 and D12 8.6. Emulator only. No physical headset.
+
+Cost
+Editor, development PC, four residents. Late contact and face pass median 0.144 ms, face alone 0.060. Body construction about 40 ms typical, D11 about 46. The first version took about 120 because each brow vertex searched the whole forehead. The search now skips distant triangles. Vertices and all 39 blend shapes of eight bodies are bit-identical before and after. Skinned meshes 10,165,384 bytes, D11 9,796,424. No headset measurement.
+
+Owner review delivery
+Drive for desktop mount E:\My Drive\Magic Wand\Small Wonders\D12 - Expressive characters. Every file copied, read back and hash-compared. See mounted-readback.txt. This proves the mounted copy, not that Google has finished uploading.

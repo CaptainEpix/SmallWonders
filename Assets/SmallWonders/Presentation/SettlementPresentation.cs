@@ -20,10 +20,17 @@ namespace SmallWonders.Presentation
         {
             foreach(var character in characters.Values) character.Show(enabled);
         }
+        // V04: faces, gaze and gestures. Off leaves the D11 body motion exactly as it was. Comparison only.
+        public bool Expressive=true;
+        public Performance Performance(long id)=>characters[id].Performance;
+        public Vector3? Eyes(long id)=>characters[id].Eyes;
+        // Where the giant was when this resident began to answer. Taken once, so a moving camera is never followed.
+        readonly Func<Look,long,Vector3?> locate;
+        readonly Dictionary<long,Vector3> giant=new Dictionary<long,Vector3>();
         readonly HouseholdModel[] beds;readonly Simulation world;readonly GeometryFactory geometry;readonly Camera eye;readonly bool centered;readonly Font font;readonly TextMesh status;float clock;
         public SettlementPresentation(Simulation simulation,Transform parent,Camera camera,bool center,Material material=null,Font labelFont=null)
         {
-            world=simulation;eye=camera;centered=center;font=labelFont?labelFont:Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");geometry=new GeometryFactory(material);
+            locate=Locate;world=simulation;eye=camera;centered=center;font=labelFont?labelFont:Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");geometry=new GeometryFactory(material);
             Root=GeometryFactory.Group("Shared household presentation",parent);Labels=GeometryFactory.Group("Developer labels",Root);Footprint=GeometryFactory.Group("Calibration footprint",Root);Diagnostics=GeometryFactory.Group("Diagnostic text",Root);
             foreach(var a in world.Agents)
             {
@@ -31,7 +38,7 @@ namespace SmallWonders.Presentation
                 People.Add(a.Id,rig);
                 rig.Root.localPosition=Cell(a.Cell);
                 names.Add(a.Id,Label(a.Name,Labels,.11f));
-                var character=new VelunuView(rig,a.Id);
+                var character=new VelunuView(rig,a.Id,a.Traits);
                 characters.Add(a.Id,character);
                 character.Show(true);
                 food.Add(a.Id,geometry.Sphere("Authoritative serving proxy",rig.CarryPoint,Vector3.zero,Vector3.one*.16f,new Color(.70f,.25f,.13f)));
@@ -58,6 +65,8 @@ namespace SmallWonders.Presentation
                 Place(a,rig,activityDelta,remainder,out float distance);
                 rig.Apply(pose,distance>0,clock,(int)a.Id);
                 character.Draw(rig,distance,activityDelta);
+                character.Direct(world,a,rig,remainder*4,activityDelta,Expressive,locate);
+                if(!character.Responding)giant.Remove(a.Id);
                 if(pose!=HabitatPose.Sleeping)
                 {
                     var life=a.Life;
@@ -144,6 +153,48 @@ namespace SmallWonders.Presentation
             if(face.sqrMagnitude>.001f) {
                 var look=Quaternion.LookRotation(face);
                 root.localRotation=reset || dt==0?look:Quaternion.RotateTowards(root.localRotation,look,dt*465);
+            }
+        }
+
+        Vector3? Locate(Look look,long id)
+        {
+            var root=People[id].Root;
+            Vector3 World(Vector3 local)=>Root.TransformPoint(local);
+            float Bearing(Vector3 point)
+            {
+                var d=root.InverseTransformPoint(point);
+                return Mathf.Atan2(d.x,d.z)*Mathf.Rad2Deg;
+            }
+            switch(look.Kind)
+            {
+                case LookAt.Resident:
+                {
+                    if(!People.TryGetValue(look.Id,out var other)||!other.Root.gameObject.activeInHierarchy)return null;
+                    var at=characters[look.Id].Eyes??other.Root.TransformPoint(Vector3.up*.9f);
+                    // Nobody turns their head backwards for a passing look.
+                    return Mathf.Abs(Bearing(at))<100?at:(Vector3?)null;
+                }
+                case LookAt.Object:
+                {
+                    if(!Objects.TryGetValue(look.Id,out var model)||!model.Root.gameObject.activeInHierarchy)return null;
+                    var at=model.Root.TransformPoint(Vector3.up*.22f);
+                    return Mathf.Abs(Bearing(at))<100?at:(Vector3?)null;
+                }
+                case LookAt.Cell:
+                    return World(Cell(look.Cell)+Vector3.up*.25f);
+                case LookAt.Gesture:
+                    return World(Cell(look.Cell)+Vector3.up*.6f); // the fingertip, just above the place
+                case LookAt.AwayFromGesture:
+                {
+                    float side=Bearing(World(Cell(look.Cell)))>=0?-1:1;
+                    return root.TransformPoint(Quaternion.Euler(0,side*42,0)*new Vector3(0,.45f,2));
+                }
+                case LookAt.Giant:
+                    if(!giant.TryGetValue(id,out var from))
+                        giant.Add(id,from=Root.InverseTransformPoint(eye?eye.transform.position:World(Cell(look.Cell)+Vector3.up*3)));
+                    return World(from);
+                default:
+                    return null;
             }
         }
 

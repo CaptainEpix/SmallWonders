@@ -43,6 +43,13 @@ namespace SmallWonders.Desktop
             primitive=!primitive;
             presentation.ShowCharacters(!primitive);
         }
+        // V04 comparisons. Neither reaches the simulation.
+        bool still, hideMarks;
+        public void ToggleExpression(){still=!still;presentation.Expressive=!still;}
+        public void ToggleMarks(){hideMarks=!hideMarks;responseView.Marks=!hideMarks;}
+        public void Observe(int view){observationView=view;turning=false;ApplyObservationView();}
+        public SmallWonders.Presentation.SettlementPresentation View=>presentation;
+        float faceYaw;bool turning;
         string tab="Agent",notice="No player input needed. All inhabitants choose their own work.";
         AppearanceReview review;
         public void ReviewAppearance()
@@ -51,7 +58,7 @@ namespace SmallWonders.Desktop
             if(!SmallWonders.Presentation.PopulationMesh.Available) return;
             var ids=World.Agents.Select(a=>a.Id).ToArray();
             presentation.Draw(0,Developer,false,false,(float)accumulator);
-            review=new AppearanceReview(Root,ids,World.Agents.Select(a=>a.Name).ToArray(),Array.IndexOf(ids,Selected),ReviewAppearance);
+            review=new AppearanceReview(Root,ids,World.Agents.Select(a=>a.Name).ToArray(),World.Agents.Select(a=>a.Traits).ToArray(),Array.IndexOf(ids,Selected),ReviewAppearance);
             labArea.style.display=DisplayStyle.None;
         }
         void Start()
@@ -150,8 +157,9 @@ namespace SmallWonders.Desktop
             seed=value;World=new Simulation(catalog,seed){TraceChoices=true};command=0;accumulator=0;
             responseView?.Dispose();pointView?.Dispose();foodCues?.Dispose();presentation?.Dispose();presentation=new SmallWonders.Presentation.SettlementPresentation(World,transform,Camera.main,false);
             if(primitive)presentation.ShowCharacters(false);
+            presentation.Expressive=!still;
             foodCues=new SmallWonders.Presentation.FoodNeedCueView(World,presentation,Camera.main);
-            pointView=new SmallWonders.Presentation.GiantPointView(World,presentation,Camera.main);responseView=new SmallWonders.Presentation.ResidentResponseView(World,presentation,Camera.main);PendingPoint=null;
+            pointView=new SmallWonders.Presentation.GiantPointView(World,presentation,Camera.main);responseView=new SmallWonders.Presentation.ResidentResponseView(World,presentation,Camera.main){Marks=!hideMarks};PendingPoint=null;
             notice="New disposable scenario; seed "+seed+". No production save modified.";
         }
         // Two entry points into the ordinary seed. No pre-submitted gestures or changes to resident state.
@@ -166,15 +174,17 @@ namespace SmallWonders.Desktop
         void BuildSidebar()
         {
             left.Clear();agentButtons.Clear();
-            if(SmallWonders.Presentation.PopulationMesh.Available) Button(left,"Compare appearances",ReviewAppearance);
+            if(SmallWonders.Presentation.PopulationMesh.Available) Button(left,"Appearance and expression review",ReviewAppearance);
             left.Add(Styled("INHABITANTS","section"));
             foreach(var a in World.Agents){long id=a.Id;var b=Button(left,a.Name,()=>Select(id));b.AddToClassList("agent");agentButtons.Add(b);}
             left.Add(Styled("Observe actions and movement. No jobs are assigned.","small"));
             left.Add(Styled("GIANT · POINT","section"));pointButton=Button(left,PointLabel(),TogglePointMode);
             left.Add(Styled("Click a resident to choose whom you mean, then click a habitat object. A point is a signal, not an order: nobody has to notice, understand or act on it.","small"));
             pointStatus=Styled("","small");left.Add(pointStatus);
-            Button(left,"Change observation view",()=>{observationView=observationView==3?0:(observationView+1)%3;ApplyObservationView();});
+            Button(left,"Change observation view",()=>{observationView=observationView>=3?0:(observationView+1)%3;ApplyObservationView();});
             Button(left,"Follow selected resident",()=>{observationView=3;ApplyObservationView();});
+            if(SmallWonders.Presentation.PopulationMesh.Available)Button(left,"Face of selected resident",()=>{observationView=4;turning=false;ApplyObservationView();});
+            Button(left,"Response marks on / off",ToggleMarks);
             Button(left,"Velunu / primitive",ToggleCharacters);
             if(!Developer)
             {
@@ -186,6 +196,7 @@ namespace SmallWonders.Desktop
             left.Add(Styled("DISPOSABLE SCENARIO","section"));seedField=new TextField("Seed"){value=seed.ToString()};left.Add(seedField);Button(left,"Reset from seed",()=>{if(ulong.TryParse(seedField.value,out ulong value))Reset(value);else notice="Enter an unsigned seed.";});
             Button(left,"Interrupt selected",()=>Inject(LabCommandKind.Interrupt,Selected));Button(left,"Force food shortage",()=>Inject(LabCommandKind.Shortage,0));Button(left,"Brief threat",()=>Inject(LabCommandKind.Threat,0));Button(left,"Export diagnostics",Export);
             Button(left,"Food-need cue (diagnostic) on/off",ToggleFoodCues);
+            Button(left,"Expression (V04) on/off",ToggleExpression);
             var tabs=new VisualElement();tabs.AddToClassList("row");left.Add(tabs);foreach(string t in new[]{"Agent","World","Trace"}){string v=t;Button(tabs,t,()=>{tab=v;RefreshInspector();});}
         }
         string PointLabel()=>PointMode?"Point mode ON · click to stop":"Point at an object";
@@ -241,12 +252,14 @@ namespace SmallWonders.Desktop
         }
         void Update()
         {
-            if(World==null||review!=null)return;
-            if(!Paused){accumulator+=Time.unscaledDeltaTime*Speed;int steps=0;while(accumulator>=.25&&steps++<8*Speed){World.Step();accumulator-=.25;}}
-            report+=Time.unscaledDeltaTime;if(report>=3){report=0;if(seed==42)SmallWonders.Presentation.RuntimeProof.Export(World,Path.Combine(Application.persistentDataPath,"B21/Desktop"));}
-            presentation.Draw(Paused?0:Time.unscaledDeltaTime*Speed,Developer,false,false,(float)accumulator);foodCues.Draw(Paused?0:Time.unscaledDeltaTime*Speed,FoodCuesShown);
-            if(observationView==3)ApplyObservationView();
-            if(PendingPoint!=null&&World.Tick>=PendingPoint.Tick)PendingPoint=null;pointView.Draw(Paused?0:Time.unscaledDeltaTime*Speed,PendingPoint,Developer);responseView.Draw(Paused?0:Time.unscaledDeltaTime*Speed);refresh+=Time.unscaledDeltaTime;if(refresh>.25){refresh=0;RefreshInspector();}
+            if(World==null)return;
+            float frame=SmallWonders.Presentation.PresentationClock.Delta;
+            if(review!=null){review.Tick(frame);return;}
+            if(!Paused){accumulator+=frame*Speed;int steps=0;while(accumulator>=.25&&steps++<8*Speed){World.Step();accumulator-=.25;}}
+            report+=frame;if(report>=3){report=0;if(seed==42)SmallWonders.Presentation.RuntimeProof.Export(World,Path.Combine(Application.persistentDataPath,"B21/Desktop"));}
+            presentation.Draw(Paused?0:frame*Speed,Developer,false,false,(float)accumulator);foodCues.Draw(Paused?0:frame*Speed,FoodCuesShown);
+            if(observationView>=3)ApplyObservationView();
+            if(PendingPoint!=null&&World.Tick>=PendingPoint.Tick)PendingPoint=null;pointView.Draw(Paused?0:frame*Speed,PendingPoint,Developer);responseView.Draw(Paused?0:frame*Speed);refresh+=frame;if(refresh>.25){refresh=0;RefreshInspector();}
         }
         void RefreshInspector()
         {
@@ -273,6 +286,11 @@ namespace SmallWonders.Desktop
                 Text($"Giant F/S/A/R  {life.Familiarity} / {life.Safety} / {life.Affection} / {life.Reliability}");
                 Header("PLAYER POINTS FOR THIS RESIDENT · PERCEPTION, INTERPRETATION, WILLINGNESS AND RESPONSE");Text("Attention now: "+AttentionNow(a)+"\nInterruptible now: "+SmallWonders.Presentation.PointResponseText.Interruptible(World.Hold(a,out var holdReason),holdReason,a.Action?.Candidate.Def.Id??""));var mine=World.Points.Where(q=>q.Recipient==a.Id).ToList();Text(mine.Count==0?"None recorded.":string.Join("\n",mine.Skip(Math.Max(0,mine.Count-3)).Select(PointRecord)));
                 Header("FOOD-NEED CUE · DIAGNOSTIC, NOT A REQUEST");var foodCue=FoodNeedProjection.For(World,a,out string noCue);Text(!FoodCuesShown?"Hidden.":foodCue==null?"None: "+noCue:$"→ {foodCue.ReferentName} #{foodCue.Referent} ({foodCue.Phase}), nourishment {foodCue.Nourishment/10f:F1}% ≤ {foodCue.Ceiling/10f:F1}%, action {foodCue.Action} since tick {foodCue.Since}{(foodCue.Critical?", critical":"")}");
+                if(presentation.Performance(a.Id) is SmallWonders.Presentation.Performance seen)
+                {
+                    Header("VISIBLE MANNER · PRESENTATION ONLY");
+                    Text($"{seen.Expression} · looking: {seen.Look.Kind}{(seen.Look.Kind==SmallWonders.Presentation.LookAt.Resident?" "+World.Agent(seen.Look.Id)?.Name:seen.Look.Id>0?" #"+seen.Look.Id:"")}{(seen.Reply.HasValue?" · answering: "+seen.Reply:"")}\nDrawn from the state above. Core never reads it.");
+                }
                 Header("CURRENT ACTION");var x=a.Action;Text(x==null?"Idle / choosing":$"{x.Candidate.Def.Id} → {x.Candidate.Target}\n{x.Stage}, remaining {x.Remaining/4f:F1}s\nPath {x.PathIndex}/{x.Candidate.Path.Length}, cell {a.Cell}\n{a.Decision}");Text("Known uses: "+string.Join(", ",a.KnownUses)+"\nPerceived IDs: "+string.Join(", ",a.Perceived));
                 Header("REAL LAST DECISION · INTEGER / 1000");Text("N needs · D drive · V value · P preference · K skill · C communal · S social · H intention · R risk · E effort · Q repeat");
                 foreach(var candidate in a.Candidates.Where(c=>c.Rejection==null).OrderByDescending(c=>c.Score.Utility).Take(5))Text(candidate.Key+"\n"+candidate.Score);
@@ -292,6 +310,18 @@ namespace SmallWonders.Desktop
                 camera.orthographicSize=.84f;
                 camera.transform.position=focus+new Vector3(.65f,.48f,1.65f);
                 camera.transform.LookAt(focus);
+                return;
+            }
+            if(observationView==4 && presentation.Eyes(Selected) is Vector3 eyes && !World.Agent(Selected).Offstage)
+            {
+                // Stay in front of the face, but come round slowly rather than swinging with every step or glance.
+                float facing=presentation.People[Selected].Root.eulerAngles.y+24;
+                if(!turning){faceYaw=facing;turning=true;}
+                float off=Mathf.DeltaAngle(faceYaw,facing);
+                if(Mathf.Abs(off)>34)faceYaw+=(Mathf.Abs(off)-34)*Mathf.Sign(off)*(1-Mathf.Exp(-SmallWonders.Presentation.PresentationClock.Delta*1.8f));
+                camera.orthographicSize=.30f;
+                camera.transform.rotation=Quaternion.Euler(7,faceYaw+180,0);
+                camera.transform.position=eyes+Vector3.down*.03f-camera.transform.forward*.9f;
                 return;
             }
             camera.orthographic=true;camera.orthographicSize=observationView==1?8.6f:5.8f;

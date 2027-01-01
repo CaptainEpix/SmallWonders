@@ -14,10 +14,13 @@ namespace SmallWonders.Tests
 {
     public class VelunuTests
     {
+        [TearDown] public void RealFrames()=>Time.captureDeltaTime=0;
+
         [UnityTest]
         public IEnumerator WalkSurvivesPauseInspectionAndSpeedChanges()
         {
             if(!PopulationMesh.Available)yield break;
+            Time.captureDeltaTime=1f/60; // equal frames on a busy machine
             yield return SceneManager.LoadSceneAsync("Laboratory");
             yield return null;
             var lab=GameObject.Find("Laboratory").GetComponent<DesktopLab>();
@@ -102,7 +105,7 @@ namespace SmallWonders.Tests
                 if(PopulationMesh.Available) {
                     Assert.AreEqual(Appearance.For(a.Id),fit.Traits);
                     Assert.Greater(fit.LockTriangles,0);
-                    Assert.AreEqual(10,skin.sharedMesh.blendShapeCount);
+                    Assert.AreEqual(PopulationMesh.ShapeCount,skin.sharedMesh.blendShapeCount);
                     Assert.AreEqual(fit.Traits.Scale(21),skin.transform.localScale);
                 }
                 else Assert.AreSame(Resources.Load<GameObject>("Velunu/Adult"+a.Id).GetComponent<SkinnedMeshRenderer>().sharedMesh,skin.sharedMesh);
@@ -240,26 +243,31 @@ namespace SmallWonders.Tests
             yield return null;
             var lab = GameObject.Find("Laboratory").GetComponent<DesktopLab>();
             using var contact = ProfilerRecorder.StartNew(ProfilerCategory.Scripts,"Velunu.Contact");
+            using var face = ProfilerRecorder.StartNew(ProfilerCategory.Scripts,"Velunu.Face");
             using var cpu = ProfilerRecorder.StartNew(ProfilerCategory.Internal,"Main Thread");
             using var draws = ProfilerRecorder.StartNew(ProfilerCategory.Render,"Draw Calls Count");
             using var tris = ProfilerRecorder.StartNew(ProfilerCategory.Render,"Triangles Count");
             using var gpu = ProfilerRecorder.StartNew(ProfilerCategory.Render,"GPU Frame Time");
-            foreach (bool primitive in new[]{false,true})
+            foreach (var (primitive,expressive) in new[]{(false,true),(false,false),(true,true)})
             {
                 if (primitive) lab.ToggleCharacters();
+                if (lab.View.Expressive!=expressive) lab.ToggleExpression();
                 lab.StartObservation(false);
                 for (int frame=0;frame<12;frame++) yield return null;
-                long c=0,d=0,t=0,g=0,correction=0;
+                long c=0,d=0,t=0,g=0;
+                var correction=new long[60];var expression=new long[60]; // medians, so a busy machine does not decide
                 for (int frame=0;frame<60;frame++)
                 {
                     yield return null;
-                    if(contact.Valid) correction+=contact.LastValue;
+                    if(contact.Valid) correction[frame]=contact.LastValue;
+                    if(face.Valid) expression[frame]=face.LastValue;
                     c+=cpu.LastValue;
                     d+=draws.LastValue;
                     t+=tris.LastValue;
                     if (gpu.Valid) g+=gpu.LastValue;
                 }
-                TestContext.WriteLine($"V02 primitive={primitive} tick={lab.World.Tick} CPU(ns)={c/60} Contact(ns)={correction/60} GPU(ns)={g/60} draws={d/60} triangles={t/60} allocated={Profiler.GetTotalAllocatedMemoryLong()}");
+                System.Array.Sort(correction);System.Array.Sort(expression);
+                TestContext.WriteLine($"V04 primitive={primitive} expressive={expressive} tick={lab.World.Tick} CPU(ns)={c/60} Contact median(ns)={correction[30]} including Face median(ns)={expression[30]} GPU(ns)={g/60} draws={d/60} triangles={t/60} allocated={Profiler.GetTotalAllocatedMemoryLong()}");
             }
         }
     }

@@ -21,14 +21,19 @@ namespace SmallWonders.Desktop
         readonly string[] names;
         readonly long[] ids;
         GameObject stage;
+        ExpressionStudy study;
+        public void Tick(float dt)=>study?.Tick(dt);
         int page,angle,index;
         bool portrait=true,walk;
-        static readonly string[] Pages={"Household","D09 and D10","Frame study","Light and dark","Close tones","Growth","Family study"};
+        static readonly string[] Pages={"Household","D09 and D10","Frame study","Light and dark","Close tones","Growth","Family study",
+            "Expressions","Across residents","Across variants","Gaze","Blinking","Responses","While moving","Mouth shapes"};
+        public const int FirstPreview=7;
+        readonly int[][] traits;
         static readonly string[] Angles={"Front","Three-quarter","Profile"};
 
-        public AppearanceReview(VisualElement root,long[] residents,string[] labels,int selected,Action close)
+        public AppearanceReview(VisualElement root,long[] residents,string[] labels,int[][] temperament,int selected,Action close)
         {
-            names=labels;ids=residents;index=selected;
+            names=labels;ids=residents;traits=temperament;index=selected;
             camera=Camera.main; rect=camera.rect; position=camera.transform.position;
             rotation=camera.transform.rotation; size=camera.orthographicSize;
             camera.rect=new Rect(.19f,0,.81f,1);
@@ -47,12 +52,13 @@ namespace SmallWonders.Desktop
             Label("RESIDENT","section");
             for(int i=0;i<names.Length;i++) {
                 int choice=i;
-                Button(names[i],()=>{index=choice;page=0;portrait=true;Refresh();});
+                Button(names[i],()=>{index=choice;if(page<FirstPreview){page=0;portrait=true;}Refresh();});
             }
             Label("COMPARISONS","section");
             for(int i=0;i<Pages.Length;i++) {
                 int choice=i;
-                Button(Pages[i],()=>Show(choice,angle,choice>=1&&choice<=4,index));
+                if(i==FirstPreview) Label("EXPRESSION · DIAGNOSTIC PREVIEWS","section");
+                Button(Pages[i],()=>Show(choice,angle,choice>=1&&choice<=4||choice>=FirstPreview,index));
             }
             var strip=new VisualElement();strip.AddToClassList("row");strip.style.position=Position.Absolute;
             strip.style.bottom=16;strip.style.left=new Length(31,LengthUnit.Percent);overlay.Add(strip);
@@ -77,6 +83,14 @@ namespace SmallWonders.Desktop
         {
             if(stage) {stage.SetActive(false);UnityEngine.Object.Destroy(stage);}
             stage=new GameObject("Appearance review");
+            study?.Dispose();study=null;
+            if(page>=FirstPreview)
+            {
+                study=new ExpressionStudy(stage.transform,camera,page-FirstPreview,ids,names,traits,index,angle,portrait);
+                title.text=Pages[page].ToUpperInvariant();
+                caption.text="DIAGNOSTIC PREVIEW. Hand-picked poses, not household behaviour.\n"+study.Caption+"\n"+Angles[angle];
+                return;
+            }
             var g=Appearance.For(ids[index]);
             var samples=new[]{g};
             string description=names[index];
@@ -130,6 +144,7 @@ namespace SmallWonders.Desktop
         public void Dispose()
         {
             overlay.RemoveFromHierarchy();
+            study?.Dispose();
             UnityEngine.Object.Destroy(stage);
             UnityEngine.Object.Destroy(key.gameObject);
             if(camera){camera.rect=rect;camera.orthographicSize=size;camera.transform.SetPositionAndRotation(position,rotation);}

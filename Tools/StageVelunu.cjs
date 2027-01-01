@@ -19,6 +19,10 @@ if (process.argv.includes('--population')) {
     require('./StagePopulation.cjs')({A, AD, EYE, lines});
     return;
 }
+if (process.argv.includes('--face')) {
+    require('./StageFace.cjs')(A.adult);
+    return;
+}
 const {names,parents,pivots} = A.adult.face;
 const {idle,walk} = A.adult.clips;
 const adults = [];

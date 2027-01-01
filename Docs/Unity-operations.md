@@ -111,3 +111,15 @@ Use the same relocated project and CLI. Run the [private population stage](D10-q
 ## SW-V03 · December 31, 2026
 
 Continue the D09 and D10 staging process above. Use B21Build.BuildDesktop and BuildLocomotion in new V03 output folders and select -Locomotion on the calibration helper for com.spaceprogram.smallwonders.v03. The profile replaces the previous calibration. Restore ordinary observation after testing. Keep the [measurement probe](../Evidence/V03/verification.txt) outside the delivered player. Its capture clock requires separate instrumentation in both comparison builds. See [qualification](D11-qualification.md) for limits on the Windows and XR measurements.
+
+## SW-V04 · January 1, 2027
+
+Continue the D09 and D10 staging above, then add the recovered mouth shapes from the same authorized v1.9 archive:
+
+```powershell
+node Tools/StageVelunu.cjs --face
+```
+
+This writes the private, ignored `Assets/SmallWonders/Content/Resources/Velunu/Face.bytes` and nothing else. Without it every other expression still works. Use B21Build.BuildDesktop and BuildExpression with new V04 output folders. Output paths must contain B21. On PICO select -Expressive on the calibration helper for com.spaceprogram.smallwonders.v04, and -HideMarks to judge the body without the floating marks.
+
+Two Editor cautions from this increment. A batch-mode Editor left open for interactive commands once stopped accepting its own import workers and never finished a recompile. It was replaced with one-shot `unity test` and `unity build` runs. Poses written in LateUpdate are undone in the next Update, so tests read them after WaitForFixedUpdate.

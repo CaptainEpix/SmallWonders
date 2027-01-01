@@ -15,7 +15,8 @@ namespace SmallWonders.Presentation
     //   Disengage        one shrinking horizontal stroke receding from the place
     //   StaySilent       nothing. Clean mode does not mark a deliberate silence either; only the inspector tells it apart
     // One colour for all of them, so colour never reads as approval or refusal. These are laboratory placeholders, not a gesture
-    // language the residents are born with or the player is expected to know. No nod, headshake or other human convention is used.
+    // language the residents are born with or the player is expected to know. Since V04 the residents also answer with their own
+    // body in the same window (BodyLanguage.Reply). Set Marks to false to judge that alone.
     // Read-only: what is shown depends on Core's record and ticks alone, frame time only animates it, and Core never reads it.
     public sealed class ResidentResponseView : IDisposable
     {
@@ -23,11 +24,12 @@ namespace SmallWonders.Presentation
         public const int CueTicks=16;  // then 4 s
         const float InFront=8;            // drawn this much nearer the eye, so no resident, roof or giant fingertip hides a sign
         static readonly Color Sign=new Color(.80f,.68f,.96f);
-        sealed class Marks{public GameObject Group,Ring,Bar,Stroke;public GameObject[] Beads;}
+        sealed class Glyph{public GameObject Group,Ring,Bar,Stroke;public GameObject[] Beads;}
         public readonly Transform Root;
         readonly Simulation world;readonly SettlementPresentation view;readonly GeometryFactory geometry;readonly Camera eye;
-        readonly Dictionary<long,Marks> marks=new Dictionary<long,Marks>();readonly Dictionary<long,CommunicativeIntent> shown=new Dictionary<long,CommunicativeIntent>();
+        readonly Dictionary<long,Glyph> marks=new Dictionary<long,Glyph>();readonly Dictionary<long,CommunicativeIntent> shown=new Dictionary<long,CommunicativeIntent>();
         float clock;
+        public bool Marks=true;
         readonly List<Vector3> placed=new List<Vector3>();
         // Orthographic camera plane, in world units. Keep horizontal alignment with the resident.
         Vector3 Separate(Vector3 anchor)
@@ -66,7 +68,7 @@ namespace SmallWonders.Presentation
             world=simulation;view=presentation;eye=camera;geometry=new GeometryFactory(null);Root=GeometryFactory.Group("C01f resident responses (provisional cues)",view.Root);
             foreach(var a in world.Agents)
             {
-                var m=new Marks{Group=GeometryFactory.Group("Response cue · "+a.Name,Root).gameObject,Beads=new GameObject[3]};var t=m.Group.transform;
+                var m=new Glyph{Group=GeometryFactory.Group("Response cue · "+a.Name,Root).gameObject,Beads=new GameObject[3]};var t=m.Group.transform;
                 m.Ring=geometry.Ring("Acknowledgment ring",t,Vector3.zero,new Vector3(.62f,.62f,.62f),Sign);m.Bar=geometry.Box("Declining bar",t,Vector3.zero,new Vector3(.20f,.52f,.09f),Sign);
                 m.Stroke=geometry.Box("Receding stroke",t,Vector3.zero,new Vector3(.60f,.15f,.09f),Sign);
                 for(int i=0;i<3;i++)m.Beads[i]=geometry.Sphere("Bead "+(i+1),t,Vector3.zero,Vector3.one*.15f,Sign);
@@ -83,7 +85,7 @@ namespace SmallWonders.Presentation
         public void Draw(float activityDelta)
         {
             clock+=Mathf.Max(0,activityDelta);shown.Clear();placed.Clear();
-            foreach(var m in marks.Values)m.Group.SetActive(false);
+            foreach(var m in marks.Values)m.Group.SetActive(false);if(!Marks)return;
             for(int i=world.Points.Count-1;i>=0;i--) // latest first: a newer sign replaces an older one
             {
                 var p=world.Points[i];if(StateOf(world,p)!=CueState.Showing||shown.ContainsKey(p.Recipient)||!marks.TryGetValue(p.Recipient,out var m))continue;
@@ -100,7 +102,7 @@ namespace SmallWonders.Presentation
                 Pose(m,p.Response.Intent,toward,(world.Tick-p.Response.Tick-BeatTicks)/(float)CueTicks);
             }
         }
-        void Pose(Marks m,CommunicativeIntent intent,Vector3 toward,float progress)
+        void Pose(Glyph m,CommunicativeIntent intent,Vector3 toward,float progress)
         {
             m.Ring.SetActive(intent==CommunicativeIntent.Acknowledge);m.Bar.SetActive(intent==CommunicativeIntent.Decline);
             m.Bar.transform.localPosition=Vector3.zero;

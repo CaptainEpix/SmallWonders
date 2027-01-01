@@ -61,6 +61,52 @@ namespace SmallWonders.Presentation
             return parts;
         }
 
+        // Recovered CE speech targets: sparse jaw-open, round and spread for skin, lips and mouth interior.
+        static Dictionary<int,Vector3>[,] speech;
+        static Dictionary<int,Vector3>[,] ReadSpeech(TextAsset asset)
+        {
+            var result=new Dictionary<int,Vector3>[3,3];
+            for(int part=0;part<3;part++) for(int k=0;k<3;k++) result[part,k]=new Dictionary<int,Vector3>();
+            if(!asset) return result; // D10 private art alone keeps every other expression
+            using var r=new BinaryReader(new MemoryStream(asset.bytes));
+            if(new string(r.ReadChars(4))!="SW04") throw new InvalidDataException("Unsupported face revision");
+            foreach(var moved in result)
+                for(int n=r.ReadInt32();n>0;n--)
+                    moved.Add(r.ReadInt32(),new Vector3(r.ReadSingle(),r.ReadSingle(),r.ReadSingle()));
+            if(r.BaseStream.Position!=r.BaseStream.Length) throw new InvalidDataException("Unexpected face payload");
+            return result;
+        }
+
+        // Blend shape layout, for VelunuFace. Side 0 is the resident's left (Unity -X), 1 their right.
+        // Each eye: eight gaze targets, then five lid targets. Each brow: four. Then the mouth.
+        public const int GazeTargets=8, UpperHalf=16, UpperClosed=17, UpperWide=18, LowerHalf=19, LowerClosed=20, LidTargets=5,
+            BrowRaise=26, BrowLower=27, BrowInner=28, BrowKnit=29, BrowTargets=4,
+            Open=34, Round=35, Spread=36, Smile=37, Frown=38, ShapeCount=39;
+        static readonly string[] Gaze={"Right","Left","Up","Down","RightUp","RightDown","LeftUp","LeftDown"};
+        static readonly string[] Mouth={"Open","Round","Spread","Smile","Frown"};
+
+        // CE's bilinear gaze. The eye stops short of the folded lid above and settles towards the middle as the lids close.
+        public static void Look(float[] weights,int first,float h,float v,float closure)
+        {
+            v=Min(v,.8f)*(1-.4f*closure);
+            float x=Abs(h), y=Abs(v);
+            weights[first+(h>=0?0:1)]=x*(1-y);
+            weights[first+(v>=0?2:3)]=y*(1-x);
+            weights[first+4+(h<0?2:0)+(v<0?1:0)]=x*y;
+        }
+        // Corners of the mouth, in source bind space. One smooth field moves skin, lips and interior together.
+        static Vector3 Corner(Vector3 p,bool smile)
+        {
+            if(p.z<.05f) return Vector3.zero;
+            float ax=Abs(p.x);
+            float corner=Exp(-Pow((ax-.030f)/.0135f,2)-Pow((p.y-.777f)/.0115f,2));
+            float middle=Exp(-Pow(ax/.014f,2)-Pow((p.y-.777f)/.009f,2));
+            float cheek=Exp(-Pow((ax-.050f)/.018f,2)-Pow((p.y-.797f)/.014f,2));
+            return smile
+                ? new Vector3(Sign(p.x)*.0046f*corner,.0098f*corner-.0024f*middle+.0026f*cheek,-.0026f*corner+.0030f*cheek)
+                : new Vector3(-Sign(p.x)*.0016f*corner,-.0098f*corner+.0026f*middle,-.0010f*corner);
+        }
+
         Mesh mesh;
         Material material;
         Texture2D atlas;
@@ -77,6 +123,7 @@ namespace SmallWonders.Presentation
             if(fit)
             {
                 source??=Read(Resources.Load<TextAsset>("Velunu/Population"));
+                speech??=ReadSpeech(Resources.Load<TextAsset>("Velunu/Face"));
                 model.AddComponent<PopulationMesh>().Build(skin,traits,day);
                 model.transform.localScale=traits.Scale(day);
             }
@@ -181,11 +228,13 @@ namespace SmallWonders.Presentation
             var indices=new List<int>(104000);
             var seam=new Dictionary<int,int>();
             var starts=new int[source.Length];
+            var bind=new Vector3[source.Length][]; // before the individual fit, for facial targets
             for(int row=0;row<source.Length;row++)
             {
                 var p=source[row];
                 var cut=p.cuts[row==6?g.style:row==7?g.shirt:row==8?g.trousers:0];
                 int n=cut.Length,start=starts[row]=vertices.Count;
+                bind[row]=new Vector3[n];
                 for(int i=0;i<n;i++)
                 {
                     Vector3 v=cut[i];
@@ -202,6 +251,9 @@ namespace SmallWonders.Presentation
                         v.y=.832f+(v.y-.832f)*1.09f;
                         v.z-=.0034f;
                     }
+                    // A little fuller everywhere else, so a raised iris passes behind the folded lid.
+                    else if(row==12||row==13||row==17||row==18) v.z+=.0018f;
+                    bind[row][i]=v;
                     bool join=p.loop!=null && i<p.loop.Length;
                     vertices.Add(join?vertices[p.loop[i]]:Reflect(g.Fit(v,day)));
                     normals.Add(join?normals[p.loop[i]]:Reflect(p.normals[i]));
@@ -232,18 +284,27 @@ namespace SmallWonders.Presentation
                     }
                 }
             }
-            // Two static, tapered strips. Sample the fitted forehead rather than floating
-            // a straight line across the sockets. Follow the same head joint as the caps.
+            // Two tapered strips. Sample the fitted forehead rather than floating a straight line
+            // across the sockets. Follow the same head joint as the caps.
             var forehead=new List<int>();
             var body=source[0].faces;
             for(int t=0;t<body.Length;t+=3) {
                 var a=vertices[body[t]];
                 if(a.y>.79f && a.y<.94f && a.z>.015f && Abs(a.x)<.135f) forehead.Add(t);
             }
+            // Bounds first. Ten strips ask about far more triangles than they touch.
+            var reach=new float[4*forehead.Count];
+            for(int k=0;k<forehead.Count;k++) {
+                Vector3 a=vertices[body[forehead[k]]], b=vertices[body[forehead[k]+1]], c=vertices[body[forehead[k]+2]];
+                reach[4*k]=Min(a.x,Min(b.x,c.x))-1e-4f; reach[4*k+1]=Max(a.x,Max(b.x,c.x))+1e-4f;
+                reach[4*k+2]=Min(a.y,Min(b.y,c.y))-1e-4f; reach[4*k+3]=Max(a.y,Max(b.y,c.y))+1e-4f;
+            }
             float Surface(float x,float y)
             {
                 float z=0;
-                foreach(int t in forehead) {
+                for(int k=0;k<reach.Length;k+=4) {
+                    if(x<reach[k] || x>reach[k+1] || y<reach[k+2] || y>reach[k+3]) continue;
+                    int t=forehead[k/4];
                     var a=vertices[body[t]];
                     var b=vertices[body[t+1]]-a; var c=vertices[body[t+2]]-a;
                     float det=b.x*c.y-b.y*c.x;
@@ -253,43 +314,97 @@ namespace SmallWonders.Presentation
                 }
                 return z;
             }
-            for(int side=-1;side<=1;side+=2) {
-                int start=vertices.Count;
+            // pose -1 is the D10 resting brow. The others slide the same strip over the same forehead.
+            Vector3[] Brow(int side,int pose)
+            {
+                var strip=new Vector3[26];
                 for(int i=0;i<=12;i++) {
-                    float t=i/12f, arch=Sin(PI*t);
+                    float t=i/12f, arch=Sin(PI*t), inner=(1-t)*(1-t);
                     float y=.8555f+(.008f-.003f*g.frame)*arch-.003f*t+.002f*g.frame*(t-.5f);
                     float half=(.0038f+.0012f*g.frame)*(.14f+.86f*Pow(arch<0?0:arch,.5f));
+                    float x=Lerp(.023f,.076f,t), dx=0, dy=0;
+                    if(pose==0) dy=.0085f+.0035f*arch;
+                    if(pose==1) dy=-.0044f-.0040f*arch;
+                    if(pose==2) { dy=.0135f*inner-.0046f*t;dx=-.0016f*inner; }
+                    if(pose==3) { dy=-.0092f*inner+.0042f*t*t-.0016f*arch;dx=-.0052f*inner; }
                     for(int k=0;k<2;k++) {
-                        var v=g.Fit(new Vector3(side*Lerp(.023f,.076f,t),y+(k==0?-half:half),.09f),day);
+                        float edge=k==0?-half:half;
+                        var v=g.Fit(new Vector3(side*(x+dx),y+dy+edge,.09f),day);
                         // The bottom edge sometimes crosses the cut socket loop.
                         float surface=Max(Surface(v.x,v.y),Surface(v.x,v.y+.003f));
+                        if(pose>=0) {
+                            // A lowered brow rests on the closed socket rim instead of dipping into it.
+                            var rest=g.Fit(new Vector3(side*x,y+edge,.09f),day);
+                            surface=Max(surface,Max(Surface(rest.x,rest.y),Surface(rest.x,rest.y+.003f))-.0012f);
+                        }
                         if(surface>.03f)v.z=surface+.0032f;
-                        vertices.Add(v); normals.Add(Vector3.forward);
-                        weights.Add(new BoneWeight{boneIndex0=6,weight0=1});
-                        uv.Add(new Vector2(3.5f/64,.5f/128));
+                        strip[2*i+k]=v;
                     }
-                    if(i==0)continue;
-                    int j=start+2*i;
-                    indices.AddRange(new[]{j-2,j-1,j,j,j-1,j+1});
                 }
+                return strip;
             }
-            mesh=new Mesh{name="Velunu V02"};
+            var brows=new[]{vertices.Count,vertices.Count+26};
+            for(int side=-1;side<=1;side+=2) {
+                int start=vertices.Count;
+                foreach(var v in Brow(side,-1)) {
+                    vertices.Add(v); normals.Add(Vector3.forward);
+                    weights.Add(new BoneWeight{boneIndex0=6,weight0=1});
+                    uv.Add(new Vector2(3.5f/64,.5f/128));
+                }
+                for(int j=start+2;j<start+26;j+=2) indices.AddRange(new[]{j-2,j-1,j,j,j-1,j+1});
+            }
+            mesh=new Mesh{name="Velunu V04"};
             mesh.SetVertices(vertices); mesh.SetNormals(normals); mesh.SetUVs(0,uv); mesh.SetTriangles(indices,0);
             mesh.boneWeights=weights.ToArray(); mesh.bindposes=skin.sharedMesh.bindposes;
-            // Keep CE's independent gaze/closure targets dormant for facial engineering.
-            string[] shapes={"Right","Left","Up","Down","RightUp","RightDown","LeftUp","LeftDown","Closed","Half"};
             var delta=new Vector3[vertices.Count];
-            for(int k=0;k<shapes.Length;k++) {
+            Vector3 Moved(int row,int i,Vector3 offset)=>offset==Vector3.zero?Vector3.zero:
+                Reflect(g.Fit(bind[row][i]+offset,day))-vertices[starts[row]+i];
+            void Frame(string name)
+            {
+                mesh.AddBlendShapeFrame(name,100,delta,null,null);
                 Array.Clear(delta,0,delta.Length);
-                foreach(int row in new[]{11,12,13,16,17,18}) {
-                    var p=source[row];
-                    bool iris=row==11||row==16;
-                    if(iris!=(k<8)) continue;
-                    var target=p.targets[iris?k:k-8];
-                    for(int i=0;i<target.Length;i++)
-                        delta[starts[row]+i]=target[i]==Vector3.zero?Vector3.zero:Reflect(g.Fit(p.rest[i]+target[i],day))-vertices[starts[row]+i];
+            }
+            // CE's independent ocular targets, one set for each eye and lid.
+            void Ocular(int row,int target,float amount)
+            {
+                var p=source[row];
+                for(int i=0;i<p.rest.Length;i++) {
+                    var d=p.targets[target][i];
+                    if(d==Vector3.zero) continue;
+                    if(row!=11&&row!=16) d.z+=.0027f; // the closing lid clears the iris at every gaze
+                    delta[starts[row]+i]=(Reflect(g.Fit(p.rest[i]+d,day))-vertices[starts[row]+i])*amount;
                 }
-                mesh.AddBlendShapeFrame(shapes[k],100,delta,null,null);
+            }
+            string[] sides={"Left ","Right "};
+            for(int side=0;side<2;side++)
+                for(int k=0;k<GazeTargets;k++) { Ocular(11+5*side,k,1);Frame(sides[side]+"eye "+Gaze[k]); }
+            for(int side=0;side<2;side++) {
+                Ocular(12+5*side,1,1);Frame(sides[side]+"upper Half");
+                Ocular(12+5*side,0,1);Frame(sides[side]+"upper Closed");
+                Ocular(12+5*side,1,-.46f);Frame(sides[side]+"upper Wide");
+                Ocular(13+5*side,1,1);Frame(sides[side]+"lower Half");
+                Ocular(13+5*side,0,1);Frame(sides[side]+"lower Closed");
+            }
+            string[] poses={"Raise","Lower","Inner","Knit"};
+            for(int side=0;side<2;side++) for(int k=0;k<BrowTargets;k++) {
+                var strip=Brow(2*side-1,k);
+                for(int i=0;i<26;i++) delta[brows[side]+i]=strip[i]-vertices[brows[side]+i];
+                Frame(sides[side]+"brow "+poses[k]);
+            }
+            int[] oral={0,4,5};
+            for(int k=0;k<Mouth.Length;k++) {
+                for(int part=0;part<3;part++) {
+                    int row=oral[part];
+                    if(k<3) foreach(var d in speech[part,k]) delta[starts[row]+d.Key]=Moved(row,d.Key,d.Value);
+                    else for(int i=0;i<bind[row].Length;i++) {
+                        var d=Corner(source[row].rest[i],k==3);
+                        if(d.sqrMagnitude>1e-9f) delta[starts[row]+i]=Moved(row,i,d);
+                    }
+                }
+                // Socket collars share their outer ring with the skin. Keep it closed.
+                foreach(int row in new[]{9,14}) for(int i=0;i<source[row].loop.Length;i++)
+                    delta[starts[row]+i]=delta[source[row].loop[i]];
+                Frame(Mouth[k]);
             }
             material=new Material(skin.sharedMaterial);
             material.SetTexture("_BaseMap",atlas);

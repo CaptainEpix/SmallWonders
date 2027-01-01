@@ -68,11 +68,19 @@ namespace SmallWonders.Presentation
                 goal.x+=side*.092f;
                 Reach(goal,new Vector3(side,-1,-.25f),weight);
             }
+
+            // A hand carried through a gesture, in bind space. The wrist is absolute: the clip leaves it turned in.
+            public void Gesture(Vector3 goal, Vector3 palm, float side, float weight)
+            {
+                Reach(goal,new Vector3(side,-1,-.45f),weight);
+                end.localRotation=Quaternion.Slerp(end.localRotation,Quaternion.Euler(palm),weight);
+            }
         }
 
         Transform hips, chest, head, carry;
         Limb left, right, leftArm, rightArm;
         Animator animator;
+        VelunuFace face;
         float turn, lastYaw, time, gait, hold, rest, seat, lean, sleep, offset;
         public float Stride { get; private set; }
 
@@ -88,13 +96,15 @@ namespace SmallWonders.Presentation
             rightArm=new Limb(transform,Bone("Right_Hand"));
             adjusted=new[] { chest, head, Bone("Left_UpperLeg"), Bone("Left_LowerLeg"), Bone("Left_Foot"),
                 Bone("Right_UpperLeg"), Bone("Right_LowerLeg"), Bone("Right_Foot"),
-                Bone("Left_UpperArm"), Bone("Left_LowerArm"), Bone("Right_UpperArm"), Bone("Right_LowerArm") };
+                Bone("Left_UpperArm"), Bone("Left_LowerArm"), Bone("Right_UpperArm"), Bone("Right_LowerArm"),
+                Bone("Left_Hand"), Bone("Right_Hand") };
             sampled=new Quaternion[adjusted.Length];
             carry=anchor;
             offset=identity;
             // Stature sets the pace. Keep the stroke reachable at the narrowest fit.
             Stride=Min(.96f*transform.localScale.y,1.04f*transform.localScale.z);
             time=identity*17;
+            face=GetComponent<VelunuFace>();
         }
 
         public void Blend(HabitatPose pose, float speed, float dt, bool snap)
@@ -131,6 +141,7 @@ namespace SmallWonders.Presentation
         void OnDisable()=>Restore();
         void Restore()
         {
+            if(face)face.Restore(); // last on, first off
             if(!applied)return;
             for(int i=0;i<adjusted.Length;i++)adjusted[i].localRotation=sampled[i];
             hips.localPosition=hipPosition;
@@ -174,9 +185,38 @@ namespace SmallWonders.Presentation
                 left.Sit(weight);
                 right.Sit(weight);
             }
+            if(face) {
+                face.Load=hold;
+                face.Apply();
+                Gestures(phase);
+            }
             if(hold>0) {
                 leftArm.Hold(carry.position,-1,hold);
                 rightArm.Hold(carry.position,1,hold);
+            }
+        }
+
+        // Small conversational and answering gestures. A resident whose hands are occupied uses the head and face alone.
+        void Gestures(float phase)
+        {
+            float free=(1-hold)*(1-sleep);
+            float palm=face.Value(Channel.Palm)*free, sweep=face.Value(Channel.Sweep)*free;
+            float talk=face.Value(Channel.Talk)*free*(1-gait);
+            if(palm>.001f) {
+                // Both hands open low and a little apart. The right one leads.
+                rightArm.Gesture(new Vector3(.215f,.560f,.160f),new Vector3(-38,0,0),1,palm);
+                leftArm.Gesture(new Vector3(-.220f,.535f,.140f),new Vector3(-38,0,0),-1,palm*.85f);
+            }
+            if(sweep>.001f) {
+                float across=face.Value(Channel.SweepAcross);
+                rightArm.Gesture(new Vector3(.150f+.085f*across,.525f,.165f-.035f*across),new Vector3(52,0,0),1,sweep);
+            }
+            if(talk>.001f && palm+sweep<=.001f) {
+                // One hand near the waist. Left or right by resident, never the same height twice in a row.
+                bool lead=offset<.5f;
+                float beat=Sin(time*(3.1f+offset)), side=lead?1:-1;
+                (lead?rightArm:leftArm).Gesture(new Vector3(side*(.165f+.018f*Sin(time*1.9f)),.505f+.022f*beat,.150f+.012f*beat),
+                    new Vector3(-18,0,0),side,talk*.85f);
             }
         }
     }
